@@ -377,10 +377,10 @@ fs.mkdirSync(out,{recursive:true});
     await page.locator('[data-ir-device="desktop"]').click();
     assert.ok(await ir.evaluate(el=>el.classList.contains('desktop')));
     for(const tab of ['openai','profiles','format','user','world','backgrounds','extensions','characters']){
-      await ir.locator('[data-ir-tab="'+tab+'"]').click();
+      await ir.locator('.ir-topbar [data-ir-tab="'+tab+'"]').click();
       assert.equal(await ir.locator('.ir-settings').getAttribute('data-panel'),tab);
     }
-    await ir.locator('[data-ir-tab="chat"]').click();
+    await ir.locator('.ir-topbar [data-ir-tab="chat"]').click();
     await ir.locator('.ir-composer textarea').fill('Sample only');
     await ir.locator('[data-ir-action="send"]').click();
     assert.match(await ir.locator('.ir-chat').innerText(),/Sample only/);

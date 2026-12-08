@@ -67,7 +67,7 @@ function draw(){
  root.innerHTML='<div class="ir-stage" data-mode="'+data[s.palette].mode+'">'+nav+(s.tab==='chat'?chat():settings(s.tab))+'</div>';
  const stage=root.querySelector('.ir-stage');
  for(const [key,v] of Object.entries(colors))stage.style.setProperty('--'+v,p[key]);
- stage.style.setProperty('--ir-preview-font',s.settings.font+'%');
+ stage.style.setProperty('--ir-preview-font',String(s.settings.font/100));
  root.querySelectorAll('.mes_text q').forEach(q=>q.style.cssText=p.quote);
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.irPalette===s.palette)));
  gallery.querySelectorAll('[data-ir-variant]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.irVariant===s.variant)));
