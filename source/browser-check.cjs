@@ -18,6 +18,8 @@ fs.mkdirSync(out,{recursive:true});
     await page.evaluate(()=>document.fonts.load('400 16px PyeojinGothic','펴진고딕 ABC'));
     assert.ok(await page.evaluate(()=>[...document.fonts].some(f=>f.family==='PyeojinGothic'&&f.status==='loaded')),'PyeojinGothic not loaded');
     assert.match(await page.locator('body').evaluate(x=>getComputedStyle(x).fontFamily),/PyeojinGothic/);
+    assert.equal(await page.locator('link[rel=icon]').getAttribute('href'),'../assets/ambasa-icon-v2.svg');
+    assert.ok(!(await page.locator('.intro').innerText()).includes('한 곳에서'));
     await page.screenshot({path:out+'/desktop-light.png',fullPage:true});
     await page.locator('#theme').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
@@ -40,7 +42,7 @@ fs.mkdirSync(out,{recursive:true});
     await visit('ko/phrase-desk.html');
     await page.locator('.copy-install').click();
     assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'https://github.com/AmbasaS2/phrase-desk');
-    await page.locator('article.doc .image-link').first().click();
+    await page.locator('article.doc .image-link:visible').first().click();
     assert.equal(await page.locator('#zoom-dialog').evaluate(x=>x.open),true);
     await page.waitForFunction(()=>{const x=document.querySelector('#zoom-image');return x.complete&&x.naturalWidth>0&&x.getBoundingClientRect().width>10});
     await page.waitForFunction(()=>document.querySelector('#zoom-image').style.width.endsWith('px'));
@@ -53,6 +55,12 @@ fs.mkdirSync(out,{recursive:true});
     assert.ok(await page.locator('#zoom-scroll').evaluate(x=>x.scrollWidth>=x.clientWidth),'zoom scroll unavailable');
     await page.screenshot({path:out+'/zoom.png'});
     await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.engine-comparison .comparison-card').count(),2);
+    const engine=page.locator('[data-settings="phrase-settings"]');
+    await engine.locator('[data-field="engine"]').selectOption('google');
+    assert.equal(await engine.locator('[data-field="profile"]').isDisabled(),true);
+    await engine.locator('[data-field="display"]').selectOption('both');
+    assert.match(await engine.locator('[data-live="phrase"]').innerText(),/Take it easy today/);
     const demo=page.locator('[data-demo="translation"]');
     await demo.locator('.demo-tab').nth(1).click();
     assert.equal(await demo.locator('.demo-panel:visible').count(),1);
@@ -65,6 +73,26 @@ fs.mkdirSync(out,{recursive:true});
     await page.locator('#search-results .search-result').first().waitFor();
     assert.ok(await page.locator('#search-results .search-result').count()>0);
     await page.keyboard.press('Escape');
+    for(const lang of ['ko','en']){
+      for(const slug of slugs.filter(s=>s!=='iriver-theme'&&s!=='sloth-guide')){
+        await visit(lang+'/'+slug+'.html');
+        assert.ok(await page.locator('.settings-preview').count()>0,lang+'/'+slug+' missing settings preview');
+        const preview=page.locator('.settings-preview').first();
+        const tabs=preview.locator('.settings-tab');
+        if(await tabs.count()>1){await tabs.nth(1).click();assert.equal(await preview.locator('.settings-panel:visible').count(),1)}
+        const input=preview.locator('.settings-panel:visible select').first();
+        if(await input.count()){let opts=await input.locator('option').allTextContents();if(opts.length>1)await input.selectOption({index:1})}
+      }
+    }
+    await visit('ko/folio.html');
+    const folio=page.locator('[data-settings="folio-settings"]');
+    await folio.locator('.settings-tab').nth(2).click();
+    const mobileCols=folio.locator('.settings-panel:visible [data-field="cols"]');
+    await mobileCols.evaluate(el=>{el.value=4;el.dispatchEvent(new Event('input',{bubbles:true}))});
+    assert.equal(await folio.locator('.settings-panel:visible .preview-characters').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),4);
+    await folio.locator('.settings-tab').nth(1).click();
+    assert.equal(await folio.locator('.settings-panel:visible [data-field="cols"]').inputValue(),'4');
+    await page.screenshot({path:out+'/folio-settings.png'});
     await visit('en/iriver-theme.html');
     assert.equal(await page.locator('.palette-card').count(),12);
     await page.locator('[data-filter=light]').click();
@@ -97,7 +125,7 @@ fs.mkdirSync(out,{recursive:true});
     await m.locator('#toc-details summary').click();
     await m.screenshot({path:out+'/mobile-guide.png'});
     await m.goto(base+'ko/phrase-desk.html');
-    await m.locator('article.doc .image-link').first().click();
+    await m.locator('article.doc .image-link:visible').first().click();
     await m.waitForFunction(()=>{const x=document.querySelector('#zoom-image');return x.complete&&x.naturalWidth>0&&x.style.width.endsWith('px')});
     const mb=await m.locator('#zoom-image').evaluate(x=>x.getBoundingClientRect().width);
     await m.locator('#zoom-plus').click();
