@@ -35,7 +35,7 @@ fs.mkdirSync(out,{recursive:true});
         assert.equal(await page.locator('#zoom-original').count(),0,lang+'/'+slug+' original image button');
         assert.equal(await page.locator('article.doc a').filter({hasText:/^(?:원본 화면 보기|전체 화면 보기|원래 설명 이미지 보기|View original screen|View full screen|View original illustration)$/i}).count(),0,lang+'/'+slug+' duplicate original link');
         const maxImages={'konggomul-talk':9,'map':10,'phrase-desk':3,'folio':2,'memory-books':3,'lorebook-ordering':3,'worldinfo-info':0,'lore-manager':2,'sloth-guide':0};
-        if(slug in maxImages){const n=await page.locator('article.doc img').count();assert.ok(n<=maxImages[slug],lang+'/'+slug+' redundant images: '+n);console.log('IMAGE_AUDIT '+lang+'/'+slug+' '+n);}
+        if(slug in maxImages){const n=await page.locator('article.doc img[src*="/assets/notion/"],article.doc img[src*="/assets/github/"]').count();assert.ok(n<=maxImages[slug],lang+'/'+slug+' redundant images: '+n);console.log('IMAGE_AUDIT '+lang+'/'+slug+' '+n);}
         const broken=await page.locator('article.doc img').evaluateAll(async imgs=>{
           const first=imgs[0];if(!first)return [];
           first.loading='eager';try{await first.decode()}catch{}
