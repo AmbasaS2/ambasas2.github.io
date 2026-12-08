@@ -20,6 +20,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Generate bilingual guides
+        run: |
+          cp source/build-package.json source/package.json
+          npm install --prefix source --no-audit --no-fund
+          node source/build.mjs
+          python3 -c 'import json; a=json.load(open("image-map.json")); b=json.load(open("source/image-manifest.json"))["downloads"]; assert a == b, "Image mapping changed"'
       - name: Assemble static website
         run: |
           set -eu

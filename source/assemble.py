@@ -23,8 +23,11 @@ def download(pair):
             if attempt == 3:
                 raise
             time.sleep(2 ** attempt)
+font_base = "https://raw.githubusercontent.com/Jihwan-Suh/PyeojinGothic/0f9af0f3365037c1127a2e96828df3b2b9bd0c85/"
+fonts = [[font_base + "fonts/web/woff2/PyeojinGothic-" + name + ".woff2", "assets/fonts/PyeojinGothic-" + name + ".woff2"] for name in ("Regular","Medium","SemiBold","Bold","ExtraBold")]
+fonts.append([font_base + "LICENSE.txt", "assets/fonts/LICENSE.txt"])
 with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
-    list(pool.map(download, manifest["downloads"]))
+    list(pool.map(download, manifest["downloads"] + fonts))
 for dest, source in manifest["copies"]:
     target = root / dest
     target.parent.mkdir(parents=True, exist_ok=True)
