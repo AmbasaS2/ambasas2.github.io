@@ -49,8 +49,8 @@ export function completeGuides($,d,l){
  if(d.slug==='worldinfo-info'){
   add(/간단 사용 설명|Quick start/i,'wii-reader',t('책 버튼과 로어 열람창','Book button and lore reader'),t('책 버튼을 누르고 항목을 열어 실제 발동 이유와 저장된 본문을 확인하는 예시입니다.','Open the book, inspect entries and their recorded activation reasons.'));
   add(/대체 뭐가 얼마나 들어갔지|So what actually went in/i,'wii-insight',t('로어 인사이트','Lore Insight'),t('예시 보고서입니다. 주입 확인, 미주입 확인, 주입 미확인을 분리합니다.','Sample report. Verified insertion, verified omission and unverified inclusion are distinct.'));
-  if(inserted.has('wii-reader')){removeSettings('worldinfo-settings');removeImages('wii-reader',/worldinfo-info-00[1-5]-|activated-lore-mobile-wide|docked-lore-mobile|lore-reader-mobile-wide|docked-settings-mobile|message-count-mobile-wide/i);}
-  if(inserted.has('wii-insight')){removeDemo('insertion');removeImages('wii-insight',/worldinfo-info-00[67]-|lore-insight-mobile-wide|insight-details-mobile-wide/i);}
+  if(inserted.has('wii-reader')){removeSettings('worldinfo-settings');removeImages('wii-reader',/worldinfo-info-00[235]-|docked-lore-mobile|lore-reader-mobile-wide|message-count-mobile-wide/i);}
+  if(inserted.has('wii-insight')){removeDemo('insertion');removeImages('wii-insight',/worldinfo-info-006-|lore-insight-mobile-wide/i);}
  }
  if(d.slug==='lore-manager'){
   add(/서재 열고 책 고르기|Open the library and choose a book/i,'library-shelf',t('독립 서재','Lorebook library'),t('가상 로어북을 검색하고 책을 열어 읽기 방식과 서재 테마를 변경합니다.','Search sample lorebooks, open a book and switch reading modes and library themes.'));

@@ -50,6 +50,21 @@ jobs:
           cp -a site/. public/
           python3 source/assemble.py
           test -f public/index.html
+      - name: Pre-deployment browser validation
+        env:
+          SITE_URL: http://localhost:8765/
+        run: |
+          node --check site/assets/complete-showcase.js
+          node --check site/assets/lore-showcase.js
+          npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund playwright
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          if [ -n "$CHROME" ]; then export CHROME_BIN="$CHROME"; else "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install chromium; fi
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory public > /tmp/docs-preview.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          curl --fail --retry 5 --retry-connrefused --retry-delay 1 http://localhost:8765/ko/index.html -o /tmp/docs-preview.html
+          node source/browser-check.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

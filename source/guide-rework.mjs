@@ -14,7 +14,10 @@ export function reworkGuide($,d,l){
  // when the new preview does not cover their function; remove redundant illustrations.
  $('.demo-reference').each((_,n)=>{
    const q=$(n),src=(q.find('img').first().attr('src')||'');
-   const restore=d.slug==='konggomul-talk'&&/n1[1-5]\.|017-|01[89]-|02[01]-|dock-settings/i.test(src)
+   const restore=d.slug==='phrase-desk'&&/phrase-desk-00[2]-|phrase-desk-01[35]-|n02-v1648|n13-v1648|n15-v1648/i.test(src)
+     ||d.slug==='folio'&&/folio-009-|folio-010-|09-device-settings|10-common-settings/i.test(src)
+     ||d.slug==='worldinfo-info'&&/worldinfo-info-004-|docked-settings/i.test(src)
+     ||d.slug==='konggomul-talk'&&/n1[1-5]\.|017-|01[89]-|02[01]-|dock-settings/i.test(src)
      ||d.slug==='memory-books'&&/summary-presets|collection-ai|injection/i.test(src)
      ||d.slug==='map'&&/map-settings|guide-n02|map-002-|map-006-/i.test(src)
      ||d.slug==='lore-manager'&&/translation-settings|integrated-display/i.test(src);
