@@ -32,6 +32,10 @@ fs.mkdirSync(out,{recursive:true});
         await visit(lang+'/'+slug+'.html');
         assert.ok((await page.locator('article.doc').innerText()).trim().length>1000,lang+'/'+slug+' empty');
         assert.equal(await page.locator('.demo-reference').count(),0,lang+'/'+slug+' obsolete image disclosure');
+        assert.equal(await page.locator('#zoom-original').count(),0,lang+'/'+slug+' original image button');
+        assert.equal(await page.locator('article.doc a').filter({hasText:/^(?:원본 화면 보기|전체 화면 보기|원래 설명 이미지 보기|View original screen|View full screen|View original illustration)$/i}).count(),0,lang+'/'+slug+' duplicate original link');
+        const maxImages={'konggomul-talk':9,'map':10,'phrase-desk':3,'folio':2,'memory-books':3,'lorebook-ordering':3,'worldinfo-info':0,'lore-manager':2,'sloth-guide':0};
+        if(slug in maxImages){const n=await page.locator('article.doc img').count();assert.ok(n<=maxImages[slug],lang+'/'+slug+' redundant images: '+n);console.log('IMAGE_AUDIT '+lang+'/'+slug+' '+n);}
         const broken=await page.locator('article.doc img').evaluateAll(async imgs=>{
           const first=imgs[0];if(!first)return [];
           first.loading='eager';try{await first.decode()}catch{}
@@ -106,7 +110,7 @@ fs.mkdirSync(out,{recursive:true});
       'folio':['folio-shelf'],
       'lorebook-ordering':['stlo-budget','stlo-jev','stlo-report','stlo-tendency'],
       'worldinfo-info':['wii-reader','wii-insight'],
-      'lore-manager':['library-shelf','library-reading','library-bulk','library-backup'],
+      'lore-manager':['library-shelf','library-reading','library-theme','library-bulk','library-backup'],
       'sloth-guide':['sloth-workflow','sloth-metrics']
     };
     for(const lang of ['ko','en'])for(const [slug,ids] of Object.entries(expected)){
@@ -190,6 +194,9 @@ fs.mkdirSync(out,{recursive:true});
     assert.equal(await library.locator('.lb-min img').count(),1);
     await library.locator('[data-cp="restore"]').click();
     await library.screenshot({path:out+'/library-reader.png'});
+    const themePreview=page.locator('[data-complete="library-theme"]');
+    await themePreview.locator('[data-cpf="theme"]').selectOption('antique');
+    assert.equal(await themePreview.locator('.lb-window').getAttribute('data-lb-theme'),'antique');
     const bulk=page.locator('[data-complete="library-bulk"]');
     await bulk.locator('[data-cp="apply"]').click();
     assert.match(await bulk.locator('.cp-notice').innerText(),/1개/);

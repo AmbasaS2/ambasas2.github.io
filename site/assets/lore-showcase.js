@@ -103,9 +103,9 @@ const bookData=[
 const libraryThemes=[['mac','🍎 '+t('맥북','MacBook')],['blackberry','🌙 '+t('블랙베리','BlackBerry')],['ebook','📖 '+t('E북 서재','E-book Library')],['antique','🕰 '+t('클래식 아카이브','Classic Archive')]];
 const views=[['general',t('카드파일','Card file')],['memory',t('메모리','Memory')],['world',t('백과사전','Encyclopedia')],['people',t('인물록','People')]];
 const memoryViews=[['timeline',t('타임라인','Timeline')],['continuous',t('연속 기록장','Continuous')],['page',t('페이지 넘김','Page turn')]];
-function library(root,readerStart=false){
+function library(root,readerStart=false,themeStart=false){
  let books=bookData.map(x=>({...x,fav:false,type:x.type,entries:[...x.entries]})),entries=sampleLore.map(x=>({...x}));const npc={id:'npc-jamie',book:'NPC',title:'Jamie',originalTitle:'Jamie',body:'Jamie works at the library and is a friend of Avery.',translation:'Jamie는 도서관에서 일하며 Avery의 친구이다.',keys:['Jamie'],token:90};entries.push(npc);books[3].entries.push(npc.id);
- let s={theme:'mac',screen:readerStart?'book':'shelf',book:readerStart?'memory':'',entry:readerStart?'scene':'',query:'',tag:'all',connected:false,settings:false,rows:2,launcher:4,original:!ko,reading:'timeline',menu:false,edit:false,draft:'',min:false,last:null,notice:''};
+ let s={theme:'mac',screen:readerStart?'book':'shelf',book:readerStart?'memory':'',entry:readerStart?'scene':'',query:'',tag:'all',connected:false,settings:themeStart,rows:2,launcher:4,original:!ko,reading:'timeline',menu:false,edit:false,draft:'',min:false,last:null,notice:''};
  const b=()=>books.find(x=>x.id===s.book);const x=()=>entries.find(x=>x.id===s.entry);
  const filtered=()=>books.filter(x=>(!s.connected||x.connected)&&(s.tag==='all'||s.tag==='favorite'&&x.fav||x.tag===s.tag)&&(!s.query||x.name.toLowerCase().includes(s.query.toLowerCase())||x.entries.some(id=>{let n=entries.find(y=>y.id===id);return [n?.title,n?.body,n?.translation,n?.keys.join(',')].join(' ').toLowerCase().includes(s.query.toLowerCase())}))).sort((a,b)=>Number(b.fav)-Number(a.fav));
  function shelf(){return '<div class="lb-shelf" style="--lb-rows:'+s.rows+'">'+filtered().map(book=>'<div class="lb-book-wrap"><button class="lb-book" data-cp="book:'+book.id+'" style="--book-color:'+book.color+'"><span class="lb-book-cover"><span class="lb-book-icon">'+book.icon+'</span><strong>'+e(book.name)+'</strong><small>'+book.entries.length+' '+t('항목','entries')+'</small></span></button>'+B('favorite:'+book.id,book.fav?'★':'☆','lb-favorite',false,'aria-label="'+t('즐겨찾기','Favorite')+'" aria-pressed="'+book.fav+'"')+'</div>').join('')+'</div>'+(!filtered().length?empty(t('검색 결과가 없습니다.','No matching books.')):'')}
@@ -168,6 +168,6 @@ function slothMetrics(root){
  ];
  root.innerHTML='<div class="sloth-metric-grid">'+rows.map(([n,l,v,d])=>'<div class="sloth-metric"><small>'+e(n)+'</small><strong>'+e(l)+'</strong><b>'+e(v)+'</b><p>'+e(d)+'</p></div>').join('')+'</div>';
 }
-const widgets={'stlo-budget':stloBudget,'stlo-jev':stloJev,'stlo-report':stloReport,'stlo-tendency':stloTendency,'wii-reader':wiiReader,'wii-insight':wiiInsight,'library-shelf':r=>library(r,false),'library-reading':r=>library(r,true),'library-bulk':libraryBulk,'library-backup':libraryBackup,'sloth-workflow':slothWorkflow,'sloth-metrics':slothMetrics};
+const widgets={'stlo-budget':stloBudget,'stlo-jev':stloJev,'stlo-report':stloReport,'stlo-tendency':stloTendency,'wii-reader':wiiReader,'wii-insight':wiiInsight,'library-shelf':r=>library(r,false),'library-reading':r=>library(r,true),'library-theme':r=>library(r,false,true),'library-bulk':libraryBulk,'library-backup':libraryBackup,'sloth-workflow':slothWorkflow,'sloth-metrics':slothMetrics};
 document.querySelectorAll('[data-complete]').forEach(root=>{const fn=widgets[root.dataset.complete];if(fn)fn(root)});
 })();

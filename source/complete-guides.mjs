@@ -59,7 +59,7 @@ export function completeGuides($,d,l){
   add(/로어북과 번역 백업하기|Back up lorebooks and translations/i,'library-backup',t('백업과 원본 내보내기','Backup and original export'));
   if(inserted.has('library-shelf')){removeDemo('library');removeImages('library-shelf',/lore-manager-00[12]-|shelf-mac\.webp|library-settings\.webp/i);}
   if(inserted.has('library-reading')){removeSettings('library-reading');removeImages('library-reading',/lore-manager-00[3-9]-|lore-manager-01[01]-|reading-general|memory-format|reading-world|reading-people|memory-timeline-detail|memory-continuous|memory-page|library-reader(?:-menu)?\.webp/i);}
-  // Keep actual screenshots of the four themes and launcher artwork. The CSS preview is illustrative, not pixel-identical.
+  add(/로어북 서재 꾸미기|Decorate your lore library/i,'library-theme',t('서재 테마 선택','Choose the library theme'),t('테마를 바꾸고 책을 열거나 최소화해 각 테마의 화면을 비교합니다.','Switch themes, open books, and minimize the library to compare appearances.'));
   removeImages('library-backup',/lore-manager-023-|data-settings\.webp/i);
  }
  if(d.slug==='sloth-guide'){
