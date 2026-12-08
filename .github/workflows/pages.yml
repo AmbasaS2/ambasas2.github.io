@@ -25,7 +25,21 @@ jobs:
           set -eu
           mkdir -p public
           cat package/site.part.* | base64 -d > /tmp/site.zip
-          unzip -q /tmp/site.zip -d public
+          python3 - <<'PY'
+          import pathlib, zipfile
+          root = pathlib.Path("public").resolve()
+          with zipfile.ZipFile("/tmp/site.zip") as z:
+              for item in z.infolist():
+                  name = item.filename.replace(chr(92), "/")
+                  dest = (root / name).resolve()
+                  if not dest.is_relative_to(root):
+                      raise ValueError("Unsafe archive path")
+                  if name.endswith("/"):
+                      dest.mkdir(parents=True, exist_ok=True)
+                  else:
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      dest.write_bytes(z.read(item))
+          PY
           cp -a site/. public/
           python3 source/assemble.py
           test -f public/index.html
