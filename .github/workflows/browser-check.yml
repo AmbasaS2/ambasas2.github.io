@@ -1,0 +1,42 @@
+name: Public site browser checks
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/browser-check.yml', 'source/browser-check.cjs']
+  workflow_run:
+    workflows: ['Deploy documentation']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-site-check
+  cancel-in-progress: true
+jobs:
+  browser:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install browser test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund playwright
+          echo "NODE_PATH=$RUNNER_TEMP/qa/node_modules" >> "$GITHUB_ENV"
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          if [ -n "$CHROME" ]; then
+            echo "CHROME_BIN=$CHROME" >> "$GITHUB_ENV"
+          else
+            "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install chromium
+          fi
+      - name: Check public Pages address
+        run: curl --fail --retry 5 --retry-all-errors --retry-delay 3 --max-time 15 https://ambasas2.github.io/ko/index.html -o /tmp/ambasa.html
+      - name: Test desktop and mobile browser
+        run: node source/browser-check.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-screenshots
+          path: qa-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
