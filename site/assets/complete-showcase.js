@@ -25,7 +25,7 @@ const search=(n,v,ph)=>'<label class="cp-search">'+svg('search')+T(n,v,ph,'searc
 const nums=v=>Number(v).toLocaleString(ko?'ko-KR':'en-US');
 function bind(root,draw,act,change){
  root.addEventListener('click',ev=>{const b=ev.target.closest('[data-cp]');if(b&&!b.disabled&&root.contains(b)){act(b.dataset.cp,ev,b);}});
- const handle=ev=>{const x=ev.target,n=x.dataset.cpf;if(!n)return;const value=x.type==='checkbox'?x.checked:x.type==='number'||x.type==='range'?Number(x.value):x.value;change?.(n,value,ev.type,x)};
+ const handle=ev=>{const x=ev.target,n=x.dataset.cpf;if(!n)return;if(ev.type==='change'&&(x.tagName==='TEXTAREA'||x.tagName==='INPUT'&&!['checkbox','radio','range'].includes(x.type)))return;const value=x.type==='checkbox'?x.checked:x.type==='number'||x.type==='range'?Number(x.value):x.value;change?.(n,value,ev.type,x)};
  root.addEventListener('input',handle);root.addEventListener('change',handle);draw();
 }
 const notes=[
