@@ -1,0 +1,297 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Inspect verified inserted lore and activation reasons."><title>WorldInfo Info (Sloth) | Anon’s Share Channel</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><script src="../assets/theme-init.js"></script><script defer src="../assets/app.js"></script></head><body data-lang="en" data-page="worldinfo-info"><a href="#main" class="skip">Skip to content</a><header class="top"><div class="top-inner"><button class="soft-key menu-btn" id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="brand-icon">a.</span><span><strong>Anon’s</strong><small>Share Channel</small></span></a><div class="top-tools"><button id="search-open" class="soft-key search-key" aria-label="Search guides">⌕ <span>Search</span><kbd>/</kbd></button><a class="soft-key lang" href="../ko/worldinfo-info.html" hreflang="ko" lang="ko">한국어</a><button class="soft-key theme-key" id="theme" aria-label="Switch theme" title="Fig Campagne / Ravenclaw">◐</button></div></div></header><div class="layout "><nav class="sidebar" id="sidebar" aria-label="All guides"><a href="index.html" class="nav-home ">⌂ Home</a><div class="nav-group"><div class="nav-label">Extensions</div><a class="nav-link " href="konggomul-talk.html" ><span class="nav-icon">🐕</span><span>Konggomul Talk</span></a><a class="nav-link " href="map.html" ><span class="nav-icon">🗺️</span><span>Map</span></a><a class="nav-link " href="phrase-desk.html" ><span class="nav-icon">🔤</span><span>Phrase Desk</span></a><a class="nav-link " href="folio.html" ><span class="nav-icon">🗂️</span><span>Folio</span></a></div><div class="nav-group"><div class="nav-label">Sloth memory suite</div><a class="nav-link " href="sloth-guide.html" ><span class="nav-icon">🦥</span><span>Four Sloth extensions</span></a><a class="nav-link " href="memory-books.html" ><span class="nav-icon">📕</span><span>Memory Books (Sloth)</span></a><a class="nav-link " href="lorebook-ordering.html" ><span class="nav-icon">⚖️</span><span>Lorebook Ordering (Sloth)</span></a><a class="nav-link active" href="worldinfo-info.html" aria-current="page"><span class="nav-icon">📚</span><span>WorldInfo Info (Sloth)</span></a><a class="nav-link " href="lore-manager.html" ><span class="nav-icon">🦦</span><span>Lorebook Manager (Sloth)</span></a></div><div class="nav-group"><div class="nav-label">Themes</div><a class="nav-link " href="iriver-theme.html" ><span class="nav-icon">🎧</span><span>iRiver Theme</span></a></div><a class="nav-github" href="https://github.com/AmbasaS2">GitHub ↗</a></nav><main id="main"><div class="article-head"><a class="breadcrumb" href="index.html">Home</a><span> / </span><span>Sloth memory suite</span><div class="article-title"><span class="project-icon">📚</span><div><h1>WorldInfo Info (Sloth)</h1><p>Inspect verified inserted lore and activation reasons.</p></div></div><div class="action-row"><a class="primary" href="https://github.com/AmbasaS2/SillyTavern-WorldInfoInfo">GitHub ↗</a><button class="soft-key copy-install" data-copy="https://github.com/AmbasaS2/SillyTavern-WorldInfoInfo">Copy install URL</button><a class="soft-key" href="sloth-guide.html">Four-extension guide</a></div></div><article class="doc">
+
+<p><strong>WorldInfo Info (Sloth) is a SillyTavern extension for inspecting the lorebook entries verified as inserted in the current roleplay request, reading their contents, and checking recorded activation reasons without leaving the chat.</strong></p>
+<p>This is a fork of <a href="https://github.com/aikohanasaki/SillyTavern-WorldInfoInfo">aikohanasaki's WorldInfo Info</a>, itself based on <a href="https://github.com/LenAnderson/SillyTavern-WorldInfoInfo">LenAnderson's original WorldInfo Info</a>. The floating book, activation list and keyword/recursion report are the work this fork builds upon. Thank you to both authors for making this workflow possible.</p>
+<p><a href="../ko/worldinfo-info.html">한국어 안내 ↓</a> / <a href="../en/sloth-guide.html">Four-extension guide / 4종 연동 설명서</a></p>
+<p><strong>Use this when you want to see what actually went into your RP, not change what is injected.</strong></p>
+<h2 id="-install-this-fork">📥 Install this fork</h2>
+<p><a href="https://github.com/AmbasaS2/SillyTavern-WorldInfoInfo">Download on GitHub</a></p>
+<div class="code-wrap"><pre><code class="language-txt">https://github.com/AmbasaS2/SillyTavern-WorldInfoInfo
+</code></pre></div>
+<p>Open SillyTavern's extension installer, paste the URL, install, and reload.</p>
+<p>This fork uses the same internal identifier as the existing WorldInfo Info. Remove the existing extension before installing this fork.<br>Don't run both at once!</p>
+<h2 id="who-is-this-for-">Who is this for? ✍️(◔◡◔)</h2>
+<ul>
+<li>👀 Anyone who wants to see which entries from which lorebooks were <strong>actually inserted</strong> into this reply's request.</li>
+<li>🔎 Anyone who wants to know <strong>why an entry activated</strong>, or why it activated but didn't make it into the request.</li>
+<li>🧮 Anyone who wants to see the total lore tokens, their share of the input, and which books take up the most space.</li>
+<li>📌 Anyone who wants to check the remaining Sticky rounds and where lore is inserted in the prompt.</li>
+<li>📖 Anyone who wants to read activated lore without leaving the chat or opening the editor.</li>
+<li>🌐 Anyone who wants to read saved translations from Lorebook Manager (original and Sloth fork) or Cherry&amp;Solti's lorebook translator (RT). Only these three extensions' saved translations are supported.</li>
+</ul>
+<h2 id="-quick-start">⚡ Quick start</h2>
+<ol>
+<li>Roleplay as usual.</li>
+<li>Tap the book button to see the lore verified as inserted in the current reply.</li>
+<li>Tap an entry's title to read it. That's it!</li>
+</ol>
+<p><strong>Wonder why saved lore didn't go in?</strong><br>
+Right-click the book (long-press on mobile) → <strong>View Lore Insight</strong>!</p>
+<h2 id="-how-to-use">📖 How to use</h2>
+<h3 id="①-send-a-chat-message-and-open-the-book">① Send a chat message and open the book</h3>
+<p>Send a chat message as usual, and SillyTavern loads lore for the next reply.<br>
+If at least one entry is verified in the request immediately before sending, a number badge appears on the book button.<br>
+The number is the <strong>count of verified inserted lore entries</strong> for this normal RP generation.</p>
+<p>Tap the book button to open the list of verified inserted lore.</p>
+<a class="image-link" href="../assets/github/150-wii-ui-activated-lore-mobile-wide.svg"><img src="../assets/github/150-wii-ui-activated-lore-mobile-wide.svg" alt="Floating book and verified lore" loading="lazy" decoding="async" data-original-width="480"></a>
+
+<p><strong>Using Chat Top Bar?</strong><br>
+Enable <strong>Show book button in Chat Top Bar</strong> in the book settings.<br>
+Click the book to open a drawer directly below the bar.<br>
+Lorebooks, chat messages and Author’s Note appear in separate cards without changing the injection order.<br>
+The completed token estimate appears at the top when token display is enabled.</p>
+<a class="image-link" href="../assets/github/151-wii-docked-lore-mobile.svg"><img src="../assets/github/151-wii-docked-lore-mobile.svg" alt="Mobile example of the docked lore drawer" loading="lazy" decoding="async" data-original-width="480"></a>
+
+<h4 id="what-you-can-see-in-the-list">What you can see in the list</h4>
+<ul>
+<li><strong>Lorebook names and entry titles:</strong> which entries from which books were called, and in what order.</li>
+<li><strong>Activation strategy icons:</strong><br>🔵 Constant<br>🟢 Normal (keyword)<br>🔗 Vectorized and other configured strategies.<br>(With Lorebook Ordering (Sloth / STLO fork), verified Jev entries are marked 🔮.)</li>
+<li><strong>Remaining Sticky rounds:</strong><br>A marker such as 📌 3 tells you how many more messages the entry's activation remains active.<br>(It does not guarantee insertion into every request.)</li>
+<li><strong>Injected lore token total:</strong><br>If enabled, the estimate appears after the reply finishes and the list is opened.<br>The floating list shows it at the bottom.<br>The Chat Top Bar drawer shows it in the header.<br><strong>Off by default.</strong><br>It counts verified inserted lore, not the entire prompt.</li>
+</ul>
+<blockquote>
+<p>[!NOTE]
+<strong>Which reply is this based on?</strong></p>
+<p>The most recent normal RP generation.<br>
+An activated entry appears in the book list only when insertion into the pre-send Chat Completion request is verified.<br>
+This also applies to outlets.<br>
+After refreshing or switching chats, generate another reply.<br>
+You can still open a saved keyword report with <code>/wi-report</code>.</p>
+<p><strong>An entry met its activation conditions but isn't in the list?</strong><br>
+Check Lore Insight for verified omission reasons and the unverified-insertion count.</p>
+</blockquote>
+<hr>
+<h3 id="②-tap-the-lore-entry-youre-curious-about">② Tap the lore entry you're curious about</h3>
+<p>Tap a lore title to open a read-only reader over the chat.<br>
+Read the entry and see why it actually activated this time. Markdown makes it look nice!</p>
+<p>The reader shows the full currently stored text.<br>
+If Jev partial injection is enabled, check STLO Search results to see the excerpt actually used.</p>
+<p>Drag the reader's header to move it.<br>
+Desktop and mobile positions are remembered separately.</p>
+<a class="image-link" href="../assets/github/152-wii-ui-lore-reader-mobile-wide.svg"><img src="../assets/github/152-wii-ui-lore-reader-mobile-wide.svg" alt="Lore reader" loading="lazy" decoding="async" data-original-width="480"></a>
+
+<h4 id="-already-translated-the-lore-with-a-supported-extension">🌐 Already translated the lore with a supported extension?</h4>
+<ul>
+<li><strong>Lorebook Manager (original and Sloth fork):</strong> read saved title and body translations.</li>
+<li><strong>Cherry&amp;Solti's lorebook translator (RT):</strong> saved body translations are also supported.</li>
+<li>To read the original, right-click the book (long-press on mobile) and check <strong>View original text</strong>.</li>
+</ul>
+<p>Reading a saved translation doesn't trigger a new translation request or incur extra cost.</p>
+<p>If the original has changed or no valid saved translation is available, the original is displayed.<br>
+When linked to Lorebook Library, the library follows its own translation display settings.</p>
+<h4 id="why-exactly-did-this-lore-activate-the-reason-for-this-fork">"Why exactly did this lore activate?" (= the reason for this fork)</h4>
+<p>The list icon represents the configured activation strategy.<br>
+The reader's activation reason shows the <strong>actual cause recorded for this generation</strong>.</p>
+<p>For example, a vectorized entry may activate because a keyword matched instead.<br>
+That's why the list icon and the recorded reason can differ.</p>
+<p><strong>🟢 Keyword match</strong><br>
+Shows the matched primary keyword and recorded secondary conditions.</p>
+<p><strong>🔵 Always active</strong><br>
+An entry configured to be active at all times.</p>
+<p><strong>🔗 Vector search</strong><br>
+Activated through an actual vector retrieval result.</p>
+<p><strong>📌 Sticky continuation</strong><br>
+A previous activation remains active.</p>
+<p><strong>External activation</strong><br>
+Activated by another extension or feature.</p>
+<p><strong><code>@@activate</code></strong><br>
+Activated by this directive.</p>
+<p><strong>🔮 Jev</strong><br>
+Selected by Lorebook Ordering (Sloth / STLO fork) and verified as inserted.</p>
+<p><strong>Unknown</strong><br>
+There is not enough recorded evidence to determine the cause.</p>
+<p>If an always-active entry is verified in the request through an outlet, the reader can show <strong>🔵 Always active + Via outlet</strong>.<br>
+Identical text in another position or transformed text can make exact identification difficult.</p>
+<ul>
+<li>Recorded secondary keywords and activation conditions (including negative conditions such as NOT ANY / NOT ALL) can also be shown.<br>If multiple causes are verified, they can appear together.</li>
+</ul>
+<hr>
+<h3 id="③-book-button-settings">③ Book-button settings</h3>
+<p>🖥️ On desktop, <strong>right-click</strong> the book button.<br>
+📱 On mobile, <strong>long-press</strong> it to open the settings menu.<br>
+Tap outside the menu to close it.</p>
+<a class="image-link" href="../assets/github/153-wii-docked-settings-mobile.svg"><img src="../assets/github/153-wii-docked-settings-mobile.svg" alt="Compact book settings example with Chat Top Bar enabled" loading="lazy" decoding="async" data-original-width="480"></a>
+
+<ul>
+<li><p><input disabled="" type="checkbox"> 
+<strong>Group by lorebook:</strong><br>Groups activated lore by lorebook.<br>Default: On</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+<strong>Show in injection order:</strong><br>Sorts by injection position and order.<br>When off, sorts by title.<br>Default: On</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+<strong>Show chat message positions:</strong><br>Shows chat message positions between lore entries.<br>Default: On</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+<strong>Show injected lore token total:</strong><br>Estimates lore tokens when the list is opened after generation.<br>Default: Off</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+<strong>View original text:</strong><br>Shows original list titles and original titles and bodies in the built-in reader.<br>Default: Off</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+<strong>Link Lorebook Library:</strong><br>Opens the entry in the independent library of the compatible Lorebook Manager fork instead of the default floating reader.<br>Default: Off</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+<strong>Show book button in Chat Top Bar:</strong><br>Moves the book and its verified-entry badge into Chat Top Bar.<br>The option is hidden if Chat Top Bar is not installed.<br>Turning it off restores the floating book and list.<br>When enabled, a compatible STLO hides its own Chat Top Bar shortcut.<br>Budget and Jev statistics remain in STLO Search results.<br>Default: Off</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+<strong>Allow dragging the book button:</strong><br>Lets you move the floating book button wherever you like.<br>This option is hidden while the book is in Chat Top Bar.<br>Default: Off</p>
+</li>
+<li><p><strong>View Lore Insight:</strong><br>Opens a separate window showing verified inserted lore, token estimates, verified omissions, and the count and details of entries whose insertion is unverified. (See ④ below!)</p>
+</li>
+</ul>
+<p>Enter <code>/wi-position-reset</code> in the chat input to reset the book button's position.</p>
+<blockquote>
+<p>[!TIP]
+<strong>Want to see where lore is inserted?</strong></p>
+<p><strong>Group by lorebook OFF</strong><br>
+<strong>Show in injection order ON / Show chat message positions ON</strong></p>
+<p>See where lore is placed between chat messages without grouping by book.<br>
+Message groups display a count such as <strong>3 msgs</strong>.<br>
+Author's Note is labeled <strong>Author's Note</strong>.</p>
+</blockquote>
+<a class="image-link" href="../assets/github/154-wii-ui-message-count-mobile-wide.svg"><img src="../assets/github/154-wii-ui-message-count-mobile-wide.svg" alt="Chat message positions" loading="lazy" decoding="async" data-original-width="480"></a>
+
+<hr>
+<h3 id="④-so-what-actually-went-in-and-how-much">④ "So what actually went in, and how much?"</h3>
+<p>Right-click the book (long-press on mobile) and select <strong>View Lore Insight</strong>!</p>
+<p>Once the pre-send request check is complete, you can open it even while the reply is streaming.<br>
+Opening the window automatically estimates tokens.<br>
+No separate AI call is made. (It doesn't calculate tokens for a window you haven't opened!)</p>
+<a class="image-link" href="../assets/github/155-wii-ui-lore-insight-mobile-wide.svg"><img src="../assets/github/155-wii-ui-lore-insight-mobile-wide.svg" alt="Lore Insight" loading="lazy" decoding="async" data-original-width="480"></a>
+
+<h4 id="what-can-i-see">What can I see?</h4>
+<ul>
+<li><strong>Verified inserted lore:</strong> the number of verified inserted entries.</li>
+<li><strong>Verified lore token estimate:</strong> the token count estimated from the combined verified bodies.</li>
+<li><strong>Verified lore share of input:</strong> the approximate share of verified lore in the collected input text.</li>
+<li><strong>By lorebook / by activation reason:</strong> entry counts and estimated tokens for each book and recorded cause.</li>
+<li><strong>Inserted lore:</strong> expand to see each entry's activation reason and individual token estimate.</li>
+</ul>
+<p>The token count of the combined bodies can differ from the sum of individual estimates.</p>
+<h4 id="why-didnt-this-lore-get-inserted">"Why didn't this lore get inserted?"</h4>
+<a class="image-link" href="../assets/github/156-wii-ui-lore-insight-details-mobile-wide.svg"><img src="../assets/github/156-wii-ui-lore-insight-details-mobile-wide.svg" alt="Insertion evidence and omission reasons" loading="lazy" decoding="async" data-original-width="480"></a>
+
+<blockquote>
+<p><strong>Inserted lore</strong><br>Lore verified as included in this reply's request.</p>
+</blockquote>
+<blockquote>
+<p><strong>Activated but not inserted</strong><br>Entries that activated but were verified as omitted, for example because the preset insertion section was disabled or the entry was excluded during input assembly.</p>
+</blockquote>
+<blockquote>
+<p><strong>Insertion unverified</strong><br>There isn't enough evidence to tell whether the lore went in. <strong>That does not mean it was excluded!</strong> Check the count and collapsed details.</p>
+</blockquote>
+<blockquote>
+<p><strong>Lore that never activated</strong><br>This extension focuses on verifying insertion of activated entries.<br>Entries that never activated are not listed individually.</p>
+</blockquote>
+<p>Tap an underlined term or activation icon.<br>
+Its explanation will expand.<br>
+You can inspect the recorded evidence for confirmed insertions and omissions. Display and capture limits apply.</p>
+<h4 id="-also-using-lorebook-ordering-sloth-stlo-fork">🔮 Also using Lorebook Ordering (Sloth / STLO fork)?</h4>
+<p>When the relevant records are available, Jev entries can show the <strong>candidate route, selection score, and budget acceptance</strong>.<br>
+These are Jev's recorded selection results, not new explanations made up by AI.</p>
+<p>The two extensions share verified insertion records and compatible token measurements.<br>
+Use STLO to check Jev decisions and budgets, and WorldInfo Info to check actual insertion and activation reasons. Both work independently.</p>
+<details>
+<summary>💡 A little ketchup confession, insurance-policy edition</summary>
+
+<p>Token counts are estimates of the text confirmed in SillyTavern immediately before sending.<br>
+They are not the provider's actual billed token counts.<br>
+Later transformations and request routes without verification evidence are not guaranteed.<br>
+If you cannot see hidden lore, the overall input share is not calculated.<br>
+Measurements that reach the limits remain unmeasured.<br>
+Unmeasured does not mean zero.<br>
+Closing the window stops further counting.<br>
+Starting a new RP generation, switching chats, or changing the tokenizer prevents previous measurements from being mixed in...</p>
+</details>
+
+<hr>
+<h3 id="⑤-check-keyword-matches-and-recursion-records-skip-if-it-sounds-complicated">⑤ Check keyword matches and recursion records (skip if it sounds complicated)</h3>
+<p>If lore activates unexpectedly, enter this command in the chat input after generation:</p>
+<div class="code-wrap"><pre><code class="language-txt">/wi-report
+</code></pre></div>
+<p>This opens the <strong>Lore keyword report</strong>.</p>
+<h4 id="what-the-report-shows">What the report shows</h4>
+<ul>
+<li>Recorded activation-match counts for each keyword and associated lore entries.</li>
+<li>Recorded recursion rounds, entries and keywords for verified inserted lore.<br>Recursion means that one activated entry's body contains another entry's keyword, causing that entry to activate in turn.</li>
+</ul>
+<h3 id="other-commands-and-report-notes">Other commands and report notes</h3>
+<ul>
+<li><code>/wi-triggered</code>: returns the last displayed lore list as JSON.</li>
+<li><code>/wi-position-reset</code>: resets the book button's position.</li>
+</ul>
+<p>Match counts are recorded activation matches, not how often a word appears in the conversation.<br>
+The report gathers keyword and recursion records for verified inserted lore.<br>
+For confirmed omissions and the unverified-insertion count, see ④ Lore Insight.</p>
+<p>Jev is not included in keyword frequency.<br>
+Visibility and reporting of hidden lorebooks follow the applicable permission and hiding rules.</p>
+<h4 id="automatic-log-housekeeping">Automatic log housekeeping</h4>
+<ul>
+<li>Only the latest successfully captured report is saved with the chat, up to 64 KiB.</li>
+<li>When a new report is captured, previous detailed logs and duplicate records are automatically cleaned up.</li>
+<li>If the storage limit is exceeded, the complete report remains readable during the current session.</li>
+<li>If capture is incomplete, the previous saved report is retained.</li>
+</ul>
+<p>No separate command is needed.</p>
+<h2 id="-works-well-with">🧩 Works well with</h2>
+<p><strong><a href="https://github.com/AmbasaS2/SillyTavern-LorebookOrdering">Lorebook Ordering (Sloth)</a></strong> 🔮</p>
+<p>Manage the lorebook input budget by setting each book's importance and other options.<br>
+Jev can also judge importance and choose lore to insert.</p>
+<p><strong>How does it work with WorldInfo Info?</strong><br>
+Verified inserted Jev lore is marked 🔮 in the list.<br>
+When available, Lore Insight displays the candidate route, selection score, and budget acceptance record, and shares insertion verification and measurement results with the STLO report.</p>
+<p><strong><a href="https://github.com/AmbasaS2/lore-manager">Lorebook Manager (Sloth)</a></strong></p>
+<p>Read and manage lorebooks in a separate, easy-to-read floating window.<br>
+Find entries easily on mobile as well.</p>
+<p><strong>How does it work with WorldInfo Info?</strong><br>
+Right-click (or long-press) the book and enable <strong>Link Lorebook Library</strong> to open a verified entry directly in the Manager fork's independent library.<br>
+It links by lorebook name and entry UID.<br>
+If linking is off or unavailable, the built-in reader opens instead.</p>
+<p>Saved translations can be read from compatible original and Sloth versions of Lorebook Manager.<br>
+Independent library integration is supported by the compatible Sloth fork.</p>
+<p><strong><a href="https://github.com/AmbasaS2/SillyTavern-MemoryBooks">Memory Books (Sloth)</a></strong></p>
+<p>Collect memories into two kinds of lorebooks, Nexus and Memory.<br>
+Optimized for lazy people.</p>
+<p><strong>How does it work with WorldInfo Info?</strong><br>
+See whether lore saved by Memory Books actually entered the current RP request.</p>
+<p><strong><a href="../en/sloth-guide.html">Four-extension integration guide</a></strong></p>
+<p>All integrations are <strong>optional</strong>. WorldInfo Info (Sloth) also works on its own!</p>
+<details>
+<summary>Compatibility, language support and implementation notes</summary>
+
+<h2 id="-interface-languages">🌍 Interface Languages</h2>
+<p>The interface follows SillyTavern's language setting. English, Korean, Japanese, Simplified Chinese, Traditional Chinese, Spanish, and French UI strings are included, including navigation notices. Keyword-condition operators retain their original English labels in every locale; the Korean list token footer also keeps the original <code>Total</code> label. Unsupported UI languages fall back to English. Interface localization does not translate lorebook contents.</p>
+<h2 id="-whats-new">🔀 What’s new?</h2>
+<p>Compared with <a href="https://github.com/aikohanasaki/SillyTavern-WorldInfoInfo">aikohanasaki's WorldInfo Info v1.7.0</a>, this fork adds the following features.</p>
+<p><strong>Entry selection</strong><br><strong>Original</strong>: Opens the entry in the lorebook editor.<br><strong>Current version</strong>: Opens a floating, read-only Markdown reader by default.</p>
+<p><strong>Activation information</strong><br><strong>Original</strong>: Existing strategy icons and detailed keyword/recursion report.<br><strong>Current version</strong>: Keeps them and adds recorded activation reasons inside the reader.</p>
+<p><strong>Translations</strong><br><strong>Original</strong>: Existing lorebook entry navigation.<br><strong>Current version</strong>: Reads saved Manager title translations in the list and supported title/body translations in the floating reader.</p>
+<p><strong>List lifecycle</strong><br><strong>Original</strong>: Existing activated-entry list.<br><strong>Current version</strong>: Ignores non-visible generations; list membership requires verified insertion in the correlated pre-send request.</p>
+<p><strong>Token estimate</strong><br><strong>Original</strong>: Not included in its settings.<br><strong>Current version</strong>: Optional lore-only footer plus Lore Insight (live, on-open estimates and separate diagnostics).</p>
+<p><strong>Navigation</strong><br><strong>Original</strong>: Opens the native lorebook editor.<br><strong>Current version</strong>: Optional exact-entry navigation to the independent Lorebook Library.</p>
+<p><strong>Controls and display</strong><br><strong>Original</strong>: Floating button, grouping, ordering, dragging and reset.<br><strong>Current version</strong>: Keeps grouping, ordering and dragging; adds mobile long-press settings, localized UI and viewport-safe themed panels. The menu's former reset action is now Lore Insight; <code>/wi-position-reset</code> remains.</p>
+<p>This fork focuses on reading and inspecting lore directly during RP. The original keyword/recursion report and floating list remain central to this fork.</p>
+<h2 id="-scope-and-performance">🪶 Scope and Performance</h2>
+<p>The omitted and unverified sections start collapsed; details are built only on expansion and are not included in verified token totals. Text Completion support uses correlated host request data (Kobold, Horde, Text Generation WebUI and NovelAI), exact native story-template fields, literal outlet substitutions, and unambiguous non-instruct depth/Author’s Note groups. Complex templates, unsupported macros, changed payloads and uncertain paths remain unverified; no additional AI calls or macro execution. Chat Completion also recognizes a complete uniquely retained native block wrapped by another extension in the same request message.</p>
+<ul>
+<li><strong>Activation tracking:</strong> observes existing generation events, without a second lorebook activation scan.</li>
+<li><strong>Sticky:</strong> reads existing in-memory metadata.</li>
+<li><strong>List:</strong> defers closed-panel rendering; only confirmed request members are shown.</li>
+<li><strong>Translation:</strong> resolves saved Manager titles before sorting and painting the visible list, reads each needed book once per open session, and looks up the selected book when its reader opens. No original-title flash, polling, or automatic AI translation; unchanged reopens reuse the existing rows.</li>
+<li><strong>Token count:</strong> optional footer after the reply ends; Lore Insight counts only on open, including during streaming. Collapsed diagnostic sections are built on demand.</li>
+</ul>
+<p>WorldInfo Info does not decide what lore should be activated or injected. The core activation rules, probability, budget, recursion, and prompt assembly remain SillyTavern's responsibility.</p>
+<h3 id="integration-compatibility">Integration compatibility</h3>
+<p><strong>Compatibility:</strong> The original optional Jev marker is available from WorldInfo Info .4 and STLO .1 in compatible builds. Shared metrics and verified-request evidence were introduced in WorldInfo Info 1.7.1-ambasa.13 and STLO 2.2.4-ambasa.6. Each extension works independently.</p>
+<p><strong>Tested together (2026-11-30):</strong> SillyTavern 1.19.1 / Chromium (desktop and 390px mobile width), WorldInfo Info 1.7.1-ambasa.22, STLO 2.2.4-ambasa.13, Lorebook Manager 1.4.85-ambasa.103. <a href="https://github.com/AmbasaS2/lore-manager/blob/main/docs/sloth-suite-stability-20261130.md">Joint stability evidence and limits</a>. The STLO and Manager version-only checkpoint commits follow the verified runtime fixes. The host tests use deterministic provider/vector fixtures, not live services; real-device Safari/Termux and cross-device atomic writes are not certified.</p>
+<p>The independent Lorebook Library requires compatible Lorebook Manager v1.4.85-ambasa.65 or later. Manager translations support its 23 built-in lore languages and valid custom language identities; the Manager's saved translation is preferred over RT. No translation lookup is performed during generation.</p>
+<p>See <a href="https://github.com/AmbasaS2/SillyTavern-WorldInfoInfo/blob/master/docs/lore-insight-v1.md">development and verification notes</a> for release history, test scope, and rollback points.</p>
+</details>
+
+<hr>
+<p><a id="-월드인포인포"></a></p>
+<blockquote>
+<p>🐞 If you encounter an error, open <strong>Debug logs</strong> at the bottom of the book button's mini settings menu, copy the log and send it to me.</p>
+</blockquote>
+</article><div class="doc-end"><a href="index.html">← All guides</a><a href="#main">↑ Back to top</a></div></main><aside class="toc"><details open id="toc-details"><summary>On this page</summary><nav aria-label="Table of contents"><a class="h2" href="#-install-this-fork">📥 Install this fork</a><a class="h2" href="#who-is-this-for-">Who is this for? ✍️(◔◡◔)</a><a class="h2" href="#-quick-start">⚡ Quick start</a><a class="h2" href="#-how-to-use">📖 How to use</a><a class="h3" href="#①-send-a-chat-message-and-open-the-book">① Send a chat message and open the book</a><a class="h3" href="#②-tap-the-lore-entry-youre-curious-about">② Tap the lore entry you&#39;re curious about</a><a class="h3" href="#③-book-button-settings">③ Book-button settings</a><a class="h3" href="#④-so-what-actually-went-in-and-how-much">④ &quot;So what actually went in, and how much?&quot;</a><a class="h3" href="#⑤-check-keyword-matches-and-recursion-records-skip-if-it-sounds-complicated">⑤ Check keyword matches and recursion records (skip if it sounds complicated)</a><a class="h3" href="#other-commands-and-report-notes">Other commands and report notes</a><a class="h2" href="#-works-well-with">🧩 Works well with</a></nav></details><a class="back-top" href="#main">↑ Back to top</a></aside></div><footer>Copyright © 2026 AmbasaS2 <span>·</span> <a href="https://github.com/AmbasaS2">GitHub</a></footer><dialog id="search-dialog" class="search-dialog"><form method="dialog" class="dialog-head"><strong>Search guides</strong><button aria-label="Close">×</button></form><input id="search-input" type="search" placeholder="Search by extension or feature" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog><dialog id="zoom-dialog" class="zoom-dialog"><div class="zoom-toolbar"><button id="zoom-minus" aria-label="Zoom out">−</button><button id="zoom-fit" aria-label="Fit image">100%</button><button id="zoom-plus" aria-label="Zoom in">+</button><form method="dialog"><button aria-label="Close">×</button></form></div><div id="zoom-scroll"><img id="zoom-image" alt=""></div><p id="zoom-caption"></p></dialog></body></html>

@@ -1,0 +1,133 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {marked} from 'marked';
+import * as cheerio from 'cheerio';
+import sanitizeHtml from 'sanitize-html';
+const root=path.dirname(fileURLToPath(import.meta.url)),src=path.join(root,'source'),site=path.join(root,'site');
+const docs=[
+['konggomul-talk','🐕','Konggomul Talk','콩고물 톡','롤플 속 캐릭터와 별도의 채팅방에서 대화해요.','Chat with your RP characters in separate rooms.','original'],
+['map','🗺️','Map','지도','마법 지도, 위치 추적, 이벤트와 퀘스트.','Explore locations, people, events and quests.','original'],
+['phrase-desk','🔤','Phrase Desk','프레이즈 데스크','번역하고 표현을 모아 나만의 학습지를 만들어요.','Translate, collect phrases and practice languages.','original'],
+['folio','🗂️','Folio','폴리오','캐릭터 초상화 중심의 시작 화면과 채팅 관리.','A character-first home screen and chat library.','original'],
+['sloth-guide','🦥','Four Sloth extensions','기억 4종 연동 가이드','기억 수집부터 실제 주입 확인과 열람까지.','Collect, select, verify and read memories.','guide'],
+['memory-books','📕','Memory Books (Sloth)','게으름뱅이 메모리북','Nexus와 Memory로 기억을 수집하고 관리해요.','Collect and manage memories in Nexus and Memory.','memory'],
+['lorebook-ordering','⚖️','Lorebook Ordering (Sloth)','게으름뱅이 로어북 예산 관리기','로어북별 예산과 Jev의 AI 로어 선별.','Per-book token budgets and optional AI selection.','memory'],
+['worldinfo-info','📚','WorldInfo Info (Sloth)','게으름뱅이 월드인포인포','실제 주입된 로어와 발동 이유를 확인해요.','Inspect verified inserted lore and activation reasons.','memory'],
+['lore-manager','🦦','Lorebook Manager (Sloth)','게으름뱅이 로어북 매니저','로어북을 편집하고 번역하고 서재에서 읽어요.','Edit, translate and read lorebooks in your library.','memory'],
+['iriver-theme','🎧','iRiver Theme','아이리버 테마','12가지 색상, 기본 대사와 형광펜 2종.','12 palettes, each with two dialogue styles.','theme']
+].map(([slug,icon,en,ko,koDesc,enDesc,group])=>({slug,icon,en,ko,koDesc,enDesc,group,...JSON.parse(fs.readFileSync(path.join(src,slug+'.meta.json'),'utf8')),...JSON.parse(fs.readFileSync(path.join(src,slug+'.github.json'),'utf8'))}));
+const pageById=new Map(docs.map(d=>[d.id.replaceAll('-',''),d.slug]));
+const textEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const title=(d,l)=>l==='ko'?d.ko:d.en,desc=(d,l)=>l==='ko'?d.koDesc:d.enDesc;
+const T=(l,a,b)=>l==='ko'?a:b;
+const url=(slug,l)=>slug==='home'?'index.html':slug+'.html';
+const rootHref=(slug,l)=>'../'+l+'/'+url(slug,l);
+const images=new Map();const issues=[];const pages=[];const refs=[];
+const known=Object.fromEntries(docs.map(d=>[d.slug,d]));
+function internalNotion(h,l){let match=h.replaceAll('-','').match(/[a-f0-9]{32}/i);return match&&pageById.has(match[0])?rootHref(pageById.get(match[0]),l):h}
+function notion(d){
+ let md=fs.readFileSync(path.join(src,d.slug+'.ko.md'),'utf8');
+ const markers=[];const block=h=>'\n\n<!--AMBI'+(markers.push(h)-1)+'-->\n\n';
+ md=md.replace(/<image\b([^>]*?)\s*\/>|<image\b([^>]*?)>([\s\S]*?)<\/image>/g,(_,a,b,c)=>{
+  const attrs=a||b||'',source=attrs.match(/source="([^"]+)"/)?.[1]||'',caption=(c||'').trim();
+  const h='<figure class="guide-image"><a class="image-link" href="'+textEsc(source.startsWith('assets/')?'../'+source:source)+'"><img loading="lazy" decoding="async" src="'+textEsc(source.startsWith('assets/')?'../'+source:source)+'" alt="'+textEsc(caption.replace(/<[^>]*>/g,'')||d.ko+' 화면')+'"></a>'+(caption?'<figcaption>'+marked.parseInline(caption)+'</figcaption>':'')+'</figure>';return block(h);
+ });
+ md=md.replace(/<callout\b([^>]*)>/g,(_,a)=>block('<aside class="callout '+textEsc(a.match(/color="([^"]+)"/)?.[1]||'neutral')+'">')).replace(/<\/callout>/g,()=>block('</aside>'));
+ md=md.replace(/<toggle\b[^>]*>\s*([^\n]+)\n?/g,(_,a)=>block('<details class="guide-toggle"><summary>'+marked.parseInline(a.trim())+'</summary><div class="toggle-content">')).replace(/<\/toggle>/g,()=>block('</div></details>'));
+ md=md.replace(/<quote\b[^>]*>/g,()=>block('<blockquote>')).replace(/<\/quote>/g,()=>block('</blockquote>'));
+ md=md.replace(/<mention\b[^>]*url="([^"]+)"[^>]*>([\s\S]*?)<\/mention>/g,(_,h,t)=>'<a href="'+textEsc(internalNotion(h,'ko'))+'">'+t+'</a>');
+ md=md.replace(/<span\b[^>]*color="([^"]+)"[^>]*>/g,(_,color)=>'<span class="highlight '+textEsc(color)+'">').replace(/<p\s*\/>/g,'');
+ md=md.replace(/<h([1-6])>\s*\n([\s\S]*?)\n<\/h\1>/g,(_,n,heading)=>'\n\n'+'#'.repeat(Number(n))+' '+heading.trim()+'\n\n');
+ const h=marked.parse(md,{gfm:true,breaks:false});return h.replace(/<!--AMBI(\d+)-->/g,(_,i)=>markers[Number(i)]);
+}
+function english(d){
+ let md=fs.readFileSync(path.join(src,d.slug+'.readme.md'),'utf8');
+ let lines=md.split(/\r?\n/);
+ let cut=lines.findIndex((x,i)=>i>0&&/^# (?:[^a-zA-Z0-9]*)(?:한국어|게으름뱅이|콩고물 톡|지도(?:\s|$)|Folio 폴리오|아이리버 테마|실리태번 로어북)/u.test(x));
+ if(cut<0)throw Error('No language split: '+d.slug);
+ let end=cut;while(end>0&&(/^\s*$/.test(lines[end-1])||/^<a\b[^>]*><\/a>$/.test(lines[end-1])||/^---+$/.test(lines[end-1])||/^## 한국어 안내/.test(lines[end-1])))end--;
+ lines=lines.slice(0,end).filter(x=>!(/^\s*\[English\]\([^)]*\)\s*[|/]\s*\[한국어\]/.test(x)&&!x.includes('guide')));
+ md=lines.join('\n');
+ // First h1 repeats the site title; keep content headings.
+ md=md.replace(/^# [^\n]+\n/m,'').replace(/^# English\s*$/m,'');
+ return marked.parse(md,{gfm:true,breaks:false});
+}
+function safe(s){return sanitizeHtml(s,{allowedTags:[...new Set([...sanitizeHtml.defaults.allowedTags,'img','figure','figcaption','details','summary','aside','span','div','h1','h2','h3','h4','h5','h6','kbd','s','del','colgroup','col','input'])],allowedAttributes:{...sanitizeHtml.defaults.allowedAttributes,'*':['class','id','title'],'a':['href','name','target','rel','class','id','download'],'img':['src','alt','width','height','loading','decoding','class'],'input':['type','checked','disabled'],'td':['colspan','rowspan'],'th':['colspan','rowspan']},allowedSchemes:['http','https','mailto'],allowProtocolRelative:false,disallowedTagsMode:'discard',nonTextTags:['script','style','textarea','option','iframe']})}
+function imgPath(h,d){
+ let source;
+ if(/^https?:\/\//i.test(h)){
+  if(h.startsWith('https://github.com/')){let m=h.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/(.+?)(?:\?raw=true)?$/);if(m)source='https://raw.githubusercontent.com/'+m[1]+'/'+m[2]+'/'+m[3];}
+  source=source||h;
+ }else if(h.startsWith('../assets/notion/'))return h;
+ else if(h.startsWith('data:'))return h;
+ else source=new URL(h,new URL(d.file,d.base)).href;
+ const k=source.replace(/[?#].*$/,'');
+ if(!images.has(k)){const base=decodeURIComponent(new URL(k).pathname.split('/').pop()).replace(/[^a-zA-Z0-9._-]/g,'_');images.set(k,'assets/github/'+String(images.size+1).padStart(3,'0')+'-'+base)}
+ return '../'+images.get(k);
+}
+function rewrite(h,d,l){
+ if(!h)return '';
+ if(h.startsWith('#')){
+  if(/korean|한국어|-%ED%95%9C%EA%B5%AD%EC%96%B4|^-?지도|^-?메모리북/i.test(decodeURIComponent(h)))return rootHref(d.slug,'ko');
+  if(/english/i.test(h))return rootHref(d.slug,'en');
+  return h;
+ }
+ if(h.startsWith('../'+l+'/')||h.startsWith('../ko/')||h.startsWith('../en/')||h.startsWith('../assets/'))return h;
+ if(h.includes('four-extensions-guide.md')||h.includes('four-extensions-guide/'))return rootHref('sloth-guide',l);
+ if(h.includes('notion.com/p/')||h.includes('notion.site/'))return internalNotion(h,l);
+ if(/^https?:\/\//i.test(h)||h.startsWith('mailto:'))return h;
+ if(/^(?:javascript|data):/i.test(h))return '';
+ const relative=new URL(h,new URL(d.file,d.base));
+ const p=relative.pathname.split('/').slice(4).join('/');
+ if(/\.(?:png|jpe?g|webp|gif|svg)(?:$|[?#])/i.test(h))return imgPath(h,d);
+ return 'https://github.com/AmbasaS2/'+d.repo+'/blob/'+d.branch+'/'+p+relative.hash;
+}
+function slugify(x){return x.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-').replace(/-+/g,'-')||'section'}
+function render(d,l){
+ const $=cheerio.load(safe(l==='ko'?notion(d):english(d)),null,false);
+ // Fix relative paths and add interactive images.
+ $('img').each((_,el)=>{let im=$(el),orig=im.attr('src');if(!orig)return;let newSrc=imgPath(orig,d);im.attr({src:newSrc,loading:'lazy',decoding:'async'});im.removeAttr('height');let w=Number(im.attr('width'));if(w>0)im.attr('data-original-width',String(w));im.removeAttr('width');if(!im.attr('alt'))im.attr('alt',title(d,l)+' '+T(l,'화면','screenshot'));let parent=im.parent();if(parent.is('a'))parent.attr('href',newSrc).addClass('image-link');else im.wrap('<a class="image-link" href="'+textEsc(newSrc)+'"></a>');refs.push({slug:d.slug,lang:l,path:newSrc})});
+ $('a[href]').each((_,el)=>{let a=$(el);if(!a.hasClass('image-link'))a.attr('href',rewrite(a.attr('href'),d,l));});
+ $('table').each((_,el)=>$(el).wrap('<div class="table-scroll" tabindex="0"></div>'));
+ $('p').each((_,el)=>{let p=$(el);if(!p.text().trim()&&!p.find('img,a,code').length)p.remove()});
+ // Flatten large gray callouts: use them as real sections, retain colored tips.
+ $('aside.callout').each((_,el)=>{let a=$(el);if((a.hasClass('gray_bg')||a.hasClass('neutral'))&&a.children('h2,h3').length){a.replaceWith('<section class="guide-section">'+a.html()+'</section>')}});
+ $('pre').each((_,el)=>$(el).wrap('<div class="code-wrap"></div>'));
+ const toc=[],seen=new Map();
+ $('h1,h2,h3,h4').each((_,el)=>{let h=$(el),name=h.text().trim();if(!name)return;let k=slugify(name),n=seen.get(k)||0;seen.set(k,n+1);let id=n?k+'-'+(n+1):k;h.attr('id',id);if(!h.parents('details').length&&el.tagName!=='h4')toc.push({id,name,level:el.tagName});});
+ const body=$.html();const searchText=$.root().text().replace(/\s+/g,' ').trim();
+ return {body,toc,searchText};
+}
+function shell({l,d,main,toc=[],home=false}){
+ const other=l==='ko'?'en':'ko',slug=d?.slug||'home',name=d?title(d,l):'Anon’s Share Channel';
+ const nav=(group,label)=>'<div class="nav-group"><div class="nav-label">'+label+'</div>'+docs.filter(x=>group.includes(x.group)).map(x=>'<a class="nav-link '+(d?.slug===x.slug?'active':'')+'" href="'+url(x.slug,l)+'" '+(d?.slug===x.slug?'aria-current="page"':'')+'><span class="nav-icon">'+x.icon+'</span><span>'+textEsc(title(x,l))+'</span></a>').join('')+'</div>';
+ return '<!doctype html><html lang="'+l+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="'+textEsc(d?desc(d,l):T(l,'실리태번 확장과 테마의 공식 사용 설명서','SillyTavern extension and theme documentation'))+'"><title>'+textEsc(name+(home?'':' | Anon’s Share Channel'))+'</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><script src="../assets/theme-init.js"></script><script defer src="../assets/app.js"></script></head><body data-lang="'+l+'" data-page="'+slug+'"><a href="#main" class="skip">'+T(l,'본문 바로가기','Skip to content')+'</a><header class="top"><div class="top-inner"><button class="soft-key menu-btn" id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="'+T(l,'메뉴','Menu')+'">☰</button><a class="brand" href="index.html"><span class="brand-icon">a.</span><span><strong>Anon’s</strong><small>Share Channel</small></span></a><div class="top-tools"><button id="search-open" class="soft-key search-key" aria-label="'+T(l,'설명서 검색','Search guides')+'">⌕ <span>'+T(l,'검색','Search')+'</span><kbd>/</kbd></button><a class="soft-key lang" href="'+rootHref(slug,other)+'" hreflang="'+other+'" lang="'+other+'">'+T(l,'EN','한국어')+'</a><button class="soft-key theme-key" id="theme" aria-label="'+T(l,'화면 테마 전환','Switch theme')+'" title="Fig Campagne / Ravenclaw">◐</button></div></div></header><div class="layout '+(home?'home-layout':'')+'"><nav class="sidebar" id="sidebar" aria-label="'+T(l,'전체 메뉴','All guides')+'"><a href="index.html" class="nav-home '+(home?'active':'')+'">⌂ '+T(l,'처음으로','Home')+'</a>'+nav(['original'],T(l,'확장 프로그램','Extensions'))+nav(['guide','memory'],T(l,'게으름뱅이 기억 4종','Sloth memory suite'))+nav(['theme'],T(l,'테마','Themes'))+'<a class="nav-github" href="https://github.com/AmbasaS2">GitHub ↗</a></nav><main id="main">'+main+'</main>'+(home?'':'<aside class="toc"><details open id="toc-details"><summary>'+T(l,'이 페이지에서','On this page')+'</summary><nav aria-label="'+T(l,'목차','Table of contents')+'">'+toc.map(h=>'<a class="'+h.level+'" href="#'+textEsc(h.id)+'">'+textEsc(h.name)+'</a>').join('')+'</nav></details><a class="back-top" href="#main">↑ '+T(l,'맨 위로','Back to top')+'</a></aside>')+'</div><footer>Copyright © 2026 AmbasaS2 <span>·</span> <a href="https://github.com/AmbasaS2">GitHub</a></footer><dialog id="search-dialog" class="search-dialog"><form method="dialog" class="dialog-head"><strong>'+T(l,'설명서 검색','Search guides')+'</strong><button aria-label="'+T(l,'닫기','Close')+'">×</button></form><input id="search-input" type="search" placeholder="'+T(l,'확장 이름 또는 기능 검색','Search by extension or feature')+'" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog><dialog id="zoom-dialog" class="zoom-dialog"><div class="zoom-toolbar"><button id="zoom-minus" aria-label="Zoom out">−</button><button id="zoom-fit" aria-label="Fit image">100%</button><button id="zoom-plus" aria-label="Zoom in">+</button><form method="dialog"><button aria-label="'+T(l,'닫기','Close')+'">×</button></form></div><div id="zoom-scroll"><img id="zoom-image" alt=""></div><p id="zoom-caption"></p></dialog></body></html>';
+}
+function cards(l,group){return docs.filter(d=>d.group===group).map(d=>'<a class="project-card" href="'+url(d.slug,l)+'"><span class="project-icon">'+d.icon+'</span><div><h3>'+textEsc(title(d,l))+'</h3><p>'+textEsc(desc(d,l))+'</p></div><span class="chevron">›</span></a>').join('')}
+function home(l){
+ const guide=known['sloth-guide'],theme=known['iriver-theme'];
+ return '<div class="intro"><div class="player-label"><span class="led"></span> SILLYTAVERN / SHARE CHANNEL</div><h1>'+T(l,'익명이의 공유 채널','Anon’s Share Channel')+'</h1><p>'+T(l,'실리태번 확장 프로그램과 아이리버 테마를 한 곳에서.','SillyTavern extensions and iRiver themes, all in one place.')+'</p><div class="intro-meta"><span>8 '+T(l,'개 확장','extensions')+'</span><span>12 '+T(l,'가지 테마 색상','theme palettes')+'</span><span>한국어 / English</span></div></div><section class="home-section"><div class="section-heading"><h2>'+T(l,'확장 프로그램','Extensions')+'</h2><span>04</span></div><div class="project-grid">'+cards(l,'original')+'</div></section><section class="home-section"><div class="section-heading"><h2>'+T(l,'게으름뱅이 기억 4종','Sloth memory suite')+'</h2><span>04</span></div><a class="suite-banner" href="'+url(guide.slug,l)+'"><span>🦥</span><div><strong>'+textEsc(title(guide,l))+'</strong><p>'+textEsc(desc(guide,l))+'</p><div class="workflow-mini"><span>'+T(l,'수집','Collect')+'</span><b>→</b><span>'+T(l,'선별','Select')+'</span><b>→</b><span>'+T(l,'확인','Verify')+'</span><b>→</b><span>'+T(l,'열람','Read')+'</span></div></div><span class="chevron">›</span></a><div class="project-grid">'+cards(l,'memory')+'</div></section><section class="home-section"><div class="section-heading"><h2>'+T(l,'테마','Themes')+'</h2><span>12</span></div><a href="'+url(theme.slug,l)+'" class="theme-banner"><div class="palette-preview"><div class="mini-device fig"><div>iRiver</div><div class="mini-screen"><span>Fig Campagne</span><i></i><i></i><i></i></div><div class="mini-keys">◀　●　▶</div></div><div class="mini-device raven"><div>iRiver</div><div class="mini-screen"><span>Ravenclaw</span><i></i><i></i><i></i></div><div class="mini-keys">◀　●　▶</div></div></div><div><h3>'+title(theme,l)+'</h3><p>'+desc(theme,l)+'</p><span class="inline-link">'+T(l,'색상 둘러보기','Explore palettes')+' →</span></div></a></section>';
+}
+const themeNames=[['Plum_Milk','플럼 밀크','Plum Milk','light'],['Blueberry_Cheesecake','블루베리 치즈케이크','Blueberry Cheesecake','light'],['Fig_Campagne','피그 깜빠뉴','Fig Campagne','light'],['Finder_Blue','파인더 블루','Finder Blue','light'],['Fog_Gray','포그 그레이','Fog Gray','light'],['Pistachio_Cherry','피스타치오 체리','Pistachio Cherry','light'],['Redbean_Cream','단팥 크림','Redbean Cream','light'],['Riddle_Diary','리들 다이어리','Riddle Diary','dark'],['Gryffindor_Dark','그리핀도르','Gryffindor','dark'],['Slytherin_Dark','슬리데린','Slytherin','dark'],['Ravenclaw_Dark','래번클로','Ravenclaw','dark'],['Hufflepuff_Dark','후플푸프','Hufflepuff','dark']];
+function themeGallery(l){
+ const d=known['iriver-theme'], base=d.base;
+ return '<section class="palette-gallery" aria-label="'+T(l,'테마 색상 선택','Choose a palette')+'"><h2 id="palette-gallery">'+T(l,'색상 선택','Choose a palette')+'</h2><div class="filter-row" role="group"><button class="filter active" data-filter="all">'+T(l,'전체','All')+'</button><button class="filter" data-filter="light">'+T(l,'라이트','Light')+'</button><button class="filter" data-filter="dark">'+T(l,'다크','Dark')+'</button></div><div class="palette-grid">'+themeNames.map(([f,k,e,mode])=>'<div class="palette-card" data-palette="'+mode+'"><a class="image-link" href="'+base+'assets/previews/'+f+'.jpeg"><img loading="lazy" src="'+base+'assets/previews/'+f+'.jpeg" alt="'+textEsc(T(l,k,e))+'"></a><div><strong>'+textEsc(T(l,k,e))+'</strong><small>'+T(l,mode==='light'?'라이트':'다크',mode==='light'?'Light':'Dark')+'</small></div><a class="download-small" href="'+base+'downloads/iRiver_Theme_'+f+'.zip">'+T(l,'2종 다운로드','Download both')+' ↓</a></div>').join('')+'</div></section>';
+}
+function article(d,l,r){
+ let repo='https://github.com/AmbasaS2/'+d.repo;
+ const head='<div class="article-head"><a class="breadcrumb" href="index.html">'+T(l,'홈','Home')+'</a><span> / </span><span>'+T(l,d.group==='theme'?'테마':d.group==='original'?'확장 프로그램':'게으름뱅이 기억 4종',d.group==='theme'?'Themes':d.group==='original'?'Extensions':'Sloth memory suite')+'</span><div class="article-title"><span class="project-icon">'+d.icon+'</span><div><h1>'+textEsc(title(d,l))+'</h1><p>'+textEsc(desc(d,l))+'</p></div></div><div class="action-row"><a class="primary" href="'+repo+'">GitHub ↗</a>'+(d.group==='theme'?'<a class="soft-key" href="'+d.base+'downloads/iRiver_Theme_Complete.zip">'+T(l,'전체 다운로드','Download all')+' ↓</a>':d.group==='guide'?'':'<button class="soft-key copy-install" data-copy="'+repo+'">'+T(l,'설치 주소 복사','Copy install URL')+'</button>')+(d.group==='memory'?'<a class="soft-key" href="sloth-guide.html">'+T(l,'4종 연동 가이드','Four-extension guide')+'</a>':'')+'</div></div>';
+ return head+(d.group==='theme'?themeGallery(l):'')+'<article class="doc">'+r.body+'</article><div class="doc-end"><a href="index.html">← '+T(l,'전체 목록','All guides')+'</a><a href="#main">↑ '+T(l,'맨 위로','Back to top')+'</a></div>';
+}
+fs.mkdirSync(path.join(site,'assets'),{recursive:true});
+for(const l of ['ko','en']){
+ const folder=path.join(site,l);fs.mkdirSync(folder,{recursive:true});fs.writeFileSync(path.join(folder,'index.html'),shell({l,main:home(l),home:true}));
+ const search=[];
+ for(const d of docs){const r=render(d,l);if(d.group==='theme')r.toc.unshift({id:'palette-gallery',name:T(l,'색상 선택','Choose a palette'),level:'h2'});fs.writeFileSync(path.join(folder,url(d.slug,l)),shell({l,d,main:article(d,l,r),toc:r.toc}));search.push({slug:d.slug,title:title(d,l),description:desc(d,l),icon:d.icon,headings:r.toc,text:r.searchText});pages.push({slug:d.slug,lang:l,htmlChars:r.body.length,toc:r.toc.length});}
+ fs.writeFileSync(path.join(folder,'search.json'),JSON.stringify(search));
+}
+fs.writeFileSync(path.join(site,'index.html'),'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anon’s Share Channel</title><script>let l;try{l=localStorage.getItem("ambasa-lang")}catch(e){};if(!l)l=navigator.language.toLowerCase().startsWith("ko")?"ko":"en";location.replace("./"+(l==="ko"?"ko":"en")+"/index.html"+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0; url=ko/index.html"></noscript></head><body><a href="ko/index.html">한국어</a> / <a href="en/index.html">English</a></body></html>');
+fs.writeFileSync(path.join(site,'.nojekyll'),'');
+fs.writeFileSync(path.join(root,'image-map.json'),JSON.stringify([...images.entries()],null,2));
+fs.writeFileSync(path.join(root,'build-report.json'),JSON.stringify({pages,refs,images:images.size,issues},null,2));
+console.log('Built '+pages.length+' guides + 2 home pages. '+images.size+' GitHub image paths, '+refs.length+' image references.');

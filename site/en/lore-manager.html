@@ -1,0 +1,365 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Edit, translate and read lorebooks in your library."><title>Lorebook Manager (Sloth) | Anon’s Share Channel</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><script src="../assets/theme-init.js"></script><script defer src="../assets/app.js"></script></head><body data-lang="en" data-page="lore-manager"><a href="#main" class="skip">Skip to content</a><header class="top"><div class="top-inner"><button class="soft-key menu-btn" id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="brand-icon">a.</span><span><strong>Anon’s</strong><small>Share Channel</small></span></a><div class="top-tools"><button id="search-open" class="soft-key search-key" aria-label="Search guides">⌕ <span>Search</span><kbd>/</kbd></button><a class="soft-key lang" href="../ko/lore-manager.html" hreflang="ko" lang="ko">한국어</a><button class="soft-key theme-key" id="theme" aria-label="Switch theme" title="Fig Campagne / Ravenclaw">◐</button></div></div></header><div class="layout "><nav class="sidebar" id="sidebar" aria-label="All guides"><a href="index.html" class="nav-home ">⌂ Home</a><div class="nav-group"><div class="nav-label">Extensions</div><a class="nav-link " href="konggomul-talk.html" ><span class="nav-icon">🐕</span><span>Konggomul Talk</span></a><a class="nav-link " href="map.html" ><span class="nav-icon">🗺️</span><span>Map</span></a><a class="nav-link " href="phrase-desk.html" ><span class="nav-icon">🔤</span><span>Phrase Desk</span></a><a class="nav-link " href="folio.html" ><span class="nav-icon">🗂️</span><span>Folio</span></a></div><div class="nav-group"><div class="nav-label">Sloth memory suite</div><a class="nav-link " href="sloth-guide.html" ><span class="nav-icon">🦥</span><span>Four Sloth extensions</span></a><a class="nav-link " href="memory-books.html" ><span class="nav-icon">📕</span><span>Memory Books (Sloth)</span></a><a class="nav-link " href="lorebook-ordering.html" ><span class="nav-icon">⚖️</span><span>Lorebook Ordering (Sloth)</span></a><a class="nav-link " href="worldinfo-info.html" ><span class="nav-icon">📚</span><span>WorldInfo Info (Sloth)</span></a><a class="nav-link active" href="lore-manager.html" aria-current="page"><span class="nav-icon">🦦</span><span>Lorebook Manager (Sloth)</span></a></div><div class="nav-group"><div class="nav-label">Themes</div><a class="nav-link " href="iriver-theme.html" ><span class="nav-icon">🎧</span><span>iRiver Theme</span></a></div><a class="nav-github" href="https://github.com/AmbasaS2">GitHub ↗</a></nav><main id="main"><div class="article-head"><a class="breadcrumb" href="index.html">Home</a><span> / </span><span>Sloth memory suite</span><div class="article-title"><span class="project-icon">🦦</span><div><h1>Lorebook Manager (Sloth)</h1><p>Edit, translate and read lorebooks in your library.</p></div></div><div class="action-row"><a class="primary" href="https://github.com/AmbasaS2/lore-manager">GitHub ↗</a><button class="soft-key copy-install" data-copy="https://github.com/AmbasaS2/lore-manager">Copy install URL</button><a class="soft-key" href="sloth-guide.html">Four-extension guide</a></div></div><article class="doc"><p>A fork of <strong><a href="https://github.com/foreverharibo-boop/lore-manager">Lorebook Manager (로어북 매니저)</a></strong> for SillyTavern, made with the original author's permission.</p>
+<p>The original extension provides the foundation for lorebook editing, translation, token statistics and backups. This fork retains that foundation and adds an independent reading library, alternative display modes and changes suited to my own resource-constrained setup.</p>
+<p><a href="../ko/lore-manager.html">한국어 안내 ↓</a> | <a href="../en/sloth-guide.html">Four-extension guide / 4종 연동 설명서</a> | <a href="https://github.com/foreverharibo-boop/lore-manager">Original project</a> | <a href="https://github.com/AmbasaS2/lore-manager/blob/main/docs/UPSTREAM_README.md">Upstream documentation</a> | <a href="https://github.com/AmbasaS2/lore-manager/blob/main/AMBASA_FORK_NOTES.md">Fork development notes</a></p>
+<p><strong>One extension, two ways to use it.</strong> Keep SillyTavern's native editor if you only want the independent library. Use the integrated editor if you also want the original batch-editing and translation tools.</p>
+<h2 id="installation">Installation</h2>
+<ol>
+<li>Back up your SillyTavern data, settings and translations, particularly when switching from the original.</li>
+<li>Open SillyTavern's extension installer and enter:
+<code><a href="https://github.com/AmbasaS2/lore-manager">https://github.com/AmbasaS2/lore-manager</a></code></li>
+<li>Reload SillyTavern. Open <strong>Extensions → Lorebook Manager</strong> to configure the extension or use the <strong>Lorebook Manager</strong> item in the extension menu to open the library.</li>
+</ol>
+<blockquote>
+<p>[!IMPORTANT]
+Do not run the original and this fork together. Back up settings and translations, then replace only the extension code. Uninstalling the original through the extension manager deletes its translations and settings. Do not uninstall or reset data to migrate.</p>
+</blockquote>
+<ul>
+<li>The extension follows SillyTavern's interface language automatically. Korean is unchanged; English, Japanese, Simplified Chinese, Traditional Chinese, and Spanish are available for the main settings, library, and editor controls. Some secondary messages use English fallback.</li>
+</ul>
+<h2 id="who-is-this-for-">Who is this for? ✍️(◔◡◔)</h2>
+<ul>
+<li>📖 Anyone who wants to read lorebooks without opening the complicated World Info panel</li>
+<li>🔍 Anyone who wants to find a forgotten memory by title, keywords or body text (both original text and saved translations are searchable!)</li>
+<li>⭐ Anyone with too many books who wants to see only the lorebooks linked to the current character</li>
+<li>📖 Anyone who wants to resume reading or needs filters, tags and favorites</li>
+<li>🎨 Anyone who wants to read each lorebook in a suitable format and theme</li>
+<li>🌐 Anyone who wants to translate bodies, titles and trigger keywords, translate several books at once, or edit originals and translations separately</li>
+<li>🛠️ Anyone who wants to change activation settings for several entries at once</li>
+<li>⚡ Anyone who needs a (reasonably) lightweight extension for a low-powered device</li>
+</ul>
+<h2 id="-quick-start">⚡ Quick start</h2>
+<p>Extensions menu to the left of the chat input → <strong>Lorebook Manager</strong> → choose a book → tap a lore title!<br>You can read and search in the standalone library without changing the World Info editor.</p>
+<p>Looking for a particular lore entry?<br>
+Enter a term in the shelf search field and press Enter.<br>
+Inside a book, choose <strong>Search</strong>.</p>
+<h2 id="-how-to-use">📖 How to use</h2>
+<h3 id="①-choose-whether-to-use-only-the-library-or-change-the-world-info-panel-too">① Choose whether to use only the library or change the World Info panel too</h3>
+<h4 id="display-settings">Display settings</h4>
+<p>If you only use the standalone library, keep the default editor and skip to ②.<br>For editing and translation, use the three settings tabs:</p>
+<ul>
+<li><strong>Translation:</strong> language, connection profile, translation options and bulk translation.</li>
+<li><strong>Display:</strong> editor mode, display options and standalone library.</li>
+<li><strong>Data:</strong> backups, original file exports and data reset.</li>
+</ul>
+<p>Tap the information icon beside a group title for help.</p>
+<p>Extensions settings → Lorebook Manager → Display</p>
+<ul>
+<li><strong>Native SillyTavern editor:</strong> keep the original editor and use the standalone library separately.</li>
+<li><strong>Integrated Lorebook Manager:</strong> editing, translation and bulk editing on one screen.</li>
+<li><strong>Foldy integration:</strong> when using Foldy.</li>
+</ul>
+<p>You can open the library from the extensions menu in any mode.<br>
+The original extension's editing, translation, token counting and backup tools are still available!</p>
+<hr>
+<h3 id="②-open-the-library-and-choose-a-book">② Open the library and choose a book</h3>
+<p>Extensions menu to the left of the chat input → <strong>Lorebook Manager</strong></p>
+<p><a class="image-link" href="../assets/github/157-shelf-mac.webp"><img src="../assets/github/157-shelf-mac.webp" alt="Open the library" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<h4 id="search-the-library">Search the library</h4>
+<p>Type a title, keyword or phrase in the shelf search field and press Enter or the magnifier.<br>
+Inside a book, choose <strong>Search</strong> to open its search field.</p>
+<p>Search the entire library or just the book you are reading.<br>
+Saved translations are searchable too!</p>
+<details>
+<summary>💡 Search scope</summary>
+
+<ul>
+<li>Shelf magnifier: search original entries and saved translations across all books (up to 100 entry results).</li>
+<li><strong>Search</strong> inside a book searches its original entries and saved translations.</li>
+<li>Typing alone does not start a search.<br>The shelf search stays available, and the in-book search can be closed with Esc.</li>
+</ul>
+</details>
+
+<h4 id="too-many-books-to-find-the-right-one">Too many books to find the right one?</h4>
+<p>Tap the gear at the upper right of the shelf.</p>
+<p><a class="image-link" href="../assets/github/158-library-settings.webp"><img src="../assets/github/158-library-settings.webp" alt="Lorebook library settings" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<ul>
+<li><strong>Tags / categories:</strong> show only the books you want.</li>
+<li><strong>Favorites:</strong> mark a book in its tag panel to show it first.</li>
+<li><strong>Show only books linked to current character:</strong> shows all books if none are linked.</li>
+<li><strong>Resume reading:</strong> tap the book and entry title displayed on the shelf to return to the same entry.<br>Your reading position in a long entry is restored too.</li>
+</ul>
+<hr>
+<h3 id="③-choose-a-reading-format-that-suits-each-book-whatever-you-like">③ Choose a reading format that suits each book (whatever you like!)</h3>
+<p>Open a book and choose a <strong>reading format</strong>!<br>Try Card file or People for Nexus, Memory for event records, and Encyclopedia for world lore. Change them to suit your taste.</p>
+<h4 id="-card-file">🗂️ Card file</h4>
+<p><a class="image-link" href="../assets/github/159-reading-general.webp"><img src="../assets/github/159-reading-general.webp" alt="Card file" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p>Recommended for character settings, relationships, rules and individual records.</p>
+<h4 id="-memory">📕 Memory</h4>
+<p><a class="image-link" href="../assets/github/160-memory-format.webp"><img src="../assets/github/160-memory-format.webp" alt="Memory" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p>A format for reading memories as the story unfolds.<br>
+(Memory also supports three separate reading modes!)</p>
+<h4 id="-encyclopedia">🌍 Encyclopedia</h4>
+<p><a class="image-link" href="../assets/github/161-reading-world.webp"><img src="../assets/github/161-reading-world.webp" alt="Encyclopedia" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p>A wiki-like way to read information about the world, such as places, organizations and history.</p>
+<h4 id="-people">👥 People</h4>
+<p><a class="image-link" href="../assets/github/162-reading-people.webp"><img src="../assets/github/162-reading-people.webp" alt="People" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p>A contact-list-like format for character settings and NPC relationships.</p>
+<p>Read any book in whichever format you prefer.<br>
+Reading formats and sorting do not change the original lorebook data or injection order.</p>
+<details>
+<summary>📑 Contents and sorting</summary>
+
+<ul>
+<li>Display 5 / 10 / 20 entries at a time. Tap the page number to jump.</li>
+<li>Order↑/↓ sorts by the actual Order value; Title↑/↓ sorts by title.</li>
+<li>In Memory, Encyclopedia and People, use the arrow next to Contents to collapse the list.<br>The body stays in place!</li>
+</ul>
+</details>
+
+<h4 id="three-memory-reading-modes">Three memory reading modes</h4>
+<p>Shelf gear → Memory reading view: choose Timeline, Continuous or Page by page.</p>
+<p><strong>Timeline (default)</strong></p>
+<p><a class="image-link" href="../assets/github/163-memory-timeline-detail.webp"><img src="../assets/github/163-memory-timeline-detail.webp" alt="Timeline records and full-entry reading" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p>Quickly scan dates, titles and body previews.<br>
+Dates are shown when recognized in the body or title.<br>
+The reader does not automatically sort by date.</p>
+<p><strong>Continuous</strong></p>
+<p><a class="image-link" href="../assets/github/164-memory-continuous.webp"><img src="../assets/github/164-memory-continuous.webp" alt="Continuous memory" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p>Read the full text of consecutive events.</p>
+<p><strong>Page by page</strong></p>
+<p><a class="image-link" href="../assets/github/165-memory-page.webp"><img src="../assets/github/165-memory-page.webp" alt="Page-by-page reading" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p>Turn pages as if reading a diary.</p>
+<details>
+<summary>💡 How to use memory reading modes</summary>
+
+<p>Timeline and Continuous use the count and sort controls next to Contents, and load more entries in batches of 5 / 10 / 20.<br>
+In Timeline, tap <strong>Read full entry</strong> to expand the full body right there.<br>
+Tap <strong>Collapse full entry</strong> to return to the preview.<br>
+Your preferred default view is remembered.</p>
+</details>
+
+<h4 id="read-and-edit-originals-and-translations">Read and edit originals and translations</h4>
+<p><a class="image-link" href="../assets/github/166-library-reader.webp"><img src="../assets/github/166-library-reader.webp" alt="Read the original and saved translation" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p><a class="image-link" href="../assets/github/167-library-reader-menu.webp"><img src="../assets/github/167-library-reader-menu.webp" alt="Entry actions" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<ol>
+<li>Select an entry in a book to read its original or saved translation. If none exists, <strong>View translation</strong> asks for confirmation inside the reader. <strong>AI translation</strong> translates the body, title and primary/secondary keywords into the shared translation store; activation keys remain unchanged.</li>
+<li>The <strong>... menu</strong> lets you edit, translate, open the corresponding World Info entry or add a reference image.<br>For many entries at once, use bulk translation in the extension settings!</li>
+<li><strong>Open lorebook editor</strong> takes you directly to the corresponding entry in the SillyTavern World Info editor.</li>
+</ol>
+<p>If the original editor cannot show the entry, clear its search filters.<br>
+Foldy uses its own page navigation.</p>
+<hr>
+<h3 id="④-decorate-your-lore-library">④ Decorate your lore library!</h3>
+<p>Shelf gear → <strong>Theme</strong><br>
+The same book feels different in each theme!<br>
+Choose the theme in the gear settings, just below the minimized button size slider.</p>
+<p>The window title bar (minimize, settings, close) stays fixed.<br>
+The book title, search, contents, body and page controls scroll together below it.<br>
+BlackBerry stays within a maximum width of 350px, while the other shelves adapt to the available width.</p>
+<h4 id="-macbook">🍎 MacBook</h4>
+<p><strong>Bookshelf</strong></p>
+<p><a class="image-link" href="../assets/github/168-theme-mac-shelf.webp"><img src="../assets/github/168-theme-mac-shelf.webp" alt="MacBook bookshelf" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p><strong>When a book is open</strong></p>
+<p><a class="image-link" href="../assets/github/169-theme-mac-reader.webp"><img src="../assets/github/169-theme-mac-reader.webp" alt="MacBook reader" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<h4 id="-blackberry">🌙 BlackBerry</h4>
+<p><strong>Bookshelf</strong></p>
+<p><a class="image-link" href="../assets/github/170-shelf-blackberry.webp"><img src="../assets/github/170-shelf-blackberry.webp" alt="BlackBerry bookshelf" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p><strong>When a book is open</strong></p>
+<p><a class="image-link" href="../assets/github/171-theme-blackberry.webp"><img src="../assets/github/171-theme-blackberry.webp" alt="BlackBerry reader" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<h4 id="-e-book-library">📖 E-book Library</h4>
+<p><strong>Bookshelf</strong></p>
+<p><a class="image-link" href="../assets/github/172-shelf-ebook.webp"><img src="../assets/github/172-shelf-ebook.webp" alt="E-book Library bookshelf" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p><strong>When a book is open</strong></p>
+<p><a class="image-link" href="../assets/github/173-theme-ebook.webp"><img src="../assets/github/173-theme-ebook.webp" alt="E-book Library reader" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<h4 id="-classic-archive">🕰️ Classic Archive</h4>
+<p><strong>Bookshelf</strong></p>
+<p><a class="image-link" href="../assets/github/174-shelf-antique.webp"><img src="../assets/github/174-shelf-antique.webp" alt="Classic Archive bookshelf" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p><strong>When a book is open</strong></p>
+<p><a class="image-link" href="../assets/github/175-theme-antique.webp"><img src="../assets/github/175-theme-antique.webp" alt="Classic Archive reader" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p>Themes and reading formats are independent.<br>
+All four reading formats are available in every theme.</p>
+<h4 id="make-it-fit-your-screen">Make it fit your screen</h4>
+<ul>
+<li>Bookshelf rows: 1 / 2 / 3.</li>
+<li>Drag the header to move the window; drag the bottom-right corner to resize it.</li>
+<li>Minimize (-): collapse the library to a theme-specific button.<br>Drag the button to move it, and tap it to reopen the library at that position within the screen.<br>Minimize again to return to the original button position!</li>
+<li>Minimized button size: adjust the seven-step slider in the library's own gear settings.</li>
+<li>Reloading the same tab restores an open library as a small button.<br>Close (X) exits completely!</li>
+<li>E-book Library covers: right-click or long-press to select an image.</li>
+</ul>
+<p><strong>Minimized icons</strong></p>
+<p><a class="image-link" href="../assets/github/176-minimized-launchers.svg"><img src="../assets/github/176-minimized-launchers.svg" alt="Minimized buttons for the four themes" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<details>
+<summary>💡 Desktop and mobile window positions are remembered separately</summary>
+
+<p>The library distinguishes narrow and wide layouts at 760px.<br>
+It remembers the last manually dragged position and size for each layout and restores them within the screen.<br>
+Automatic adjustments caused by screen size or the mobile keyboard are not saved.</p>
+</details>
+
+<hr>
+<h3 id="⑤-translation-bulk-editing-and-token-statistics-tokens-are-for-control-freaks">⑤ Translation, bulk editing and token statistics (tokens are for control freaks)</h3>
+<h4 id="want-to-read-lore-in-a-different-language">Want to read lore in a different language?</h4>
+<p>Extensions settings → Lorebook Manager → <strong>Translation</strong></p>
+<p><a class="image-link" href="../assets/github/177-translation-settings.webp"><img src="../assets/github/177-translation-settings.webp" alt="Translation settings" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<ul>
+<li>Choose the source and translation languages.</li>
+<li>Choose a dedicated AI connection profile or Google Translate.</li>
+<li>Choose which fields to translate: body, title and trigger keywords.</li>
+<li><strong>Translate when opening an entry:</strong> enable this if you want to translate lore as you read.</li>
+<li><strong>Retranslate when the original changes:</strong> enable this to update translations when editing and saving originals in Lorebook Manager. This can trigger translation requests.</li>
+<li><strong>Sync edits to translation back to original:</strong> enable only if edits to translations should change the original lore.</li>
+</ul>
+<p>The standalone library applies both synchronization options when you save an edit. Enable both for two-way updates; failed automatic translations keep your saved edit.</p>
+<blockquote>
+<p><strong>Translated titles and keywords are for reading.</strong></p>
+<p>Actual trigger keywords remain unchanged.<br>
+Enable <strong>Sync edits to translation back to original</strong> only if you also want to change the original.</p>
+</blockquote>
+<details>
+<summary>🌐 Translation details</summary>
+
+<ul>
+<li>AI output token limit: 512~65,536.</li>
+<li>Test connection: check the selected profile.</li>
+<li>Additional AI translation instructions: style, names and terminology.</li>
+<li>Language badges: switch the configured original and translation language direction.</li>
+<li>Translation display: show the saved translation instead of the original when available.</li>
+<li>AI editing and keyword suggestions need an AI profile.<br>This also applies when using Google Translate.</li>
+<li>AI editing supports selected text or an instruction without selection. Unselected edits and suspected repeated context require preview approval. In the standalone library, AI editing changes the draft only; Save applies it through the existing synchronization settings.</li>
+</ul>
+</details>
+
+<h4 id="bulk-lorebook-translation">Bulk lorebook translation</h4>
+<p>In the Translation tab, select <strong>Bulk translate lorebooks</strong>.<br>
+Choose the books and translate untranslated entries only or all entries.<br>
+Progress appears below the button. Tap the button again to cancel.</p>
+<p>New AI translations, edits and keyword suggestions use AI requests.<br>
+Eligible short entries are grouped in bulk AI translation.<br>
+Cost depends on the AI provider and content.</p>
+<h4 id="integrated-editor-display-options">Integrated editor display options</h4>
+<p>Extensions settings → Lorebook Manager → Display → <strong>Integrated editor display options</strong></p>
+<p><a class="image-link" href="../assets/github/178-integrated-display.webp"><img src="../assets/github/178-integrated-display.webp" alt="Integrated editor display options" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p>Shared across desktop and mobile.</p>
+<ul>
+<li><p><strong>Show only the selected character's lorebooks:</strong> the World Info editor picker lists the primary and additional linked books on PC and mobile. Turn it off to see all books; actual links are unchanged.</p>
+</li>
+<li><p><strong>Activation icons:</strong> shown beside the entry title.</p>
+</li>
+<li><p><strong>Token statistics:</strong> total, constant, selective and vectorized tokens and entry counts.</p>
+</li>
+<li><p><strong>Entry filters:</strong> all / constant / keyword / vector.</p>
+</li>
+<li><p><strong>Bulk edit:</strong> change position, depth, order, probability and activation settings for multiple entries, or translate/delete them.</p>
+</li>
+</ul>
+<blockquote>
+<p>Check your selection before deleting.</p>
+<p>These statistics describe saved lorebooks.<br>
+For the estimated token count of lore verified as inserted in the current reply, use WorldInfo Info's inserted-lore token total or Lore Insight.</p>
+</blockquote>
+<hr>
+<h3 id="⑥-back-up-lorebooks-and-translations">⑥ Back up lorebooks and translations</h3>
+<blockquote>
+<p><strong>Does exporting the original lorebook also save its translations? No!</strong></p>
+<p>Original JSON ZIP export and backups containing translations are separate.<br>
+Back up precious translation records separately.<br>
+I'm more of a "just translate it again and call it a day" person, though.</p>
+</blockquote>
+<p>Extensions settings → Lorebook Manager → <strong>Data</strong></p>
+<p><a class="image-link" href="../assets/github/179-data-settings.webp"><img src="../assets/github/179-data-settings.webp" alt="Data settings: backups, original file exports and reset" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p>Choose the action you need in Data.<br>Export originals if you only need lorebook JSONs. Use backup to preserve translations as well. Reset is not an update function.<br>The saved backup list loads when you open the Data tab.</p>
+<h4 id="back-up">Back up</h4>
+<ul>
+<li>Back up now: save the currently selected book.</li>
+<li>Automatic backup: when opening a book, after three minutes without further edits, or after 30 minutes of continuous editing (off by default).<br>Identical content is not backed up twice.</li>
+<li>Import / export all backups: transfer browser-local backups as JSON.</li>
+</ul>
+<p>The browser retains the latest 20 backups across all books combined.</p>
+<h4 id="restore">Restore</h4>
+<ul>
+<li>Restore to the current book: create a safety backup immediately before restoring.</li>
+<li>Restore to a book under a new name.</li>
+<li>Export individual backups as JSON.</li>
+</ul>
+<h4 id="export-originals-only">Export originals only</h4>
+<p>Export selected lorebooks / Export all lorebooks → ZIP of the original JSON files.</p>
+<details>
+<summary>💾 Where are translation records stored?</summary>
+
+<p>Translations are stored in separate JSON files in the server's user directory, rather than in <code>settings.json</code>.</p>
+<ul>
+<li><code>data/default-user/user/files/</code> (depends on the actual user)</li>
+<li><code>lore-manager-translation-*.json</code></li>
+<li><code>lore-manager-translation-index-v1.json</code></li>
+<li>Related archives / recovery files</li>
+</ul>
+</details>
+
+<blockquote>
+<p><strong>Reset is not an update button!</strong></p>
+<p>Reset translations clears translation records.<br>
+Reset backups clears the backups stored in that browser.<br>
+Reset all data clears extension settings, translations, backups and cache.<br>
+Original lorebooks are kept, but recovery records may be lost.<br>
+Do not reset data to update the extension.</p>
+</blockquote>
+<details>
+<summary>⚡ How Lorebook Manager (Sloth) stays lightweight</summary>
+
+<p>Existing translations are archived and verified before migration to separate JSON files.<br>
+Saving settings does not repeatedly process every translation.<br>
+The library reads books on demand and displays lists in pages.<br>
+The native editor reuses up to two eligible recently visited pages.<br>
+Actual improvements vary by device.</p>
+</details>
+
+<h2 id="-works-well-with">🧩 Works well with</h2>
+<h3 id="worldinfo-info-sloth"><a href="https://github.com/AmbasaS2/SillyTavern-WorldInfoInfo">WorldInfo Info (Sloth)</a></h3>
+<p>Use the floating book button in the chat to inspect <strong>lore verified as inserted in the current reply and its recorded activation reasons</strong>.<br>
+Lore Insight shows estimated tokens by book and confirmed exclusion reasons.</p>
+<p><strong>How does it work with Lorebook Manager?</strong><br>
+Enable WorldInfo Info's library link to open the exact entry in the standalone library when clicking a verified inserted lore entry.</p>
+<h3 id="memory-books-sloth"><a href="https://github.com/AmbasaS2/SillyTavern-MemoryBooks">Memory Books (Sloth)</a></h3>
+<p>Collects memories in <strong>two lorebooks: Nexus and Memory</strong>.<br>
+Optimized for sloths.</p>
+<p><strong>How does it work with Lorebook Manager?</strong><br>
+Read saved events in Memory mode and relationships or current state in Card file or People.<br>
+Read your saved memories like books.</p>
+<h3 id="lorebook-ordering-sloth"><a href="https://github.com/AmbasaS2/SillyTavern-LorebookOrdering">Lorebook Ordering (Sloth)</a></h3>
+<p>Manage <strong>lorebook input budgets</strong> by setting book priorities and other options.<br>
+With Jev, <strong>Jev can judge relevance and select entries for injection</strong>.</p>
+<p><strong>How does it work with Lorebook Manager?</strong><br>
+Lorebook Ordering manages what memories are injected; Lorebook Manager reads and manages what is stored.</p>
+<p><a href="../en/sloth-guide.html">Four-extension integration guide</a></p>
+<p>All integrations are <strong>optional</strong>. Lorebook Manager works on its own!</p>
+<details>
+<summary>Joint stability evidence and limits (2026-11-30)</summary>
+
+<p><strong>Tested together (2026-11-30):</strong> SillyTavern 1.19.1 / Chromium (desktop and 390px mobile width), Lorebook Manager 1.4.85-ambasa.104, STLO 2.2.4-ambasa.13, WorldInfo Info 1.7.1-ambasa.22. <a href="https://github.com/AmbasaS2/lore-manager/blob/main/docs/sloth-suite-stability-20261130.md">Joint stability evidence and limits</a>. The STLO and Manager checkpoint version commits follow the verified runtime fixes. The tests use deterministic provider/vector fixtures, not live services. Real-device Safari/Termux and cross-device atomic writes are not certified; avoid simultaneous edits of the same book in separate tabs or devices.</p>
+</details>
+
+<h2 id="credits-and-license">Credits and license</h2>
+<p>Original project: <strong>로어북 매니저 / Lorebook Manager</strong>
+Original author and copyright: see the preserved <a href="https://github.com/AmbasaS2/lore-manager/blob/main/NOTICE">NOTICE</a>.
+Original source: <a href="https://github.com/foreverharibo-boop/lore-manager">Lorebook Manager</a></p>
+<p>This fork is maintained by AmbasaS2 with the original author's permission. Thank you to the original author for sharing the extension and allowing me to adapt it.</p>
+<p>Licensed under <strong>AGPL-3.0-only</strong>. See <a href="https://github.com/AmbasaS2/lore-manager/blob/main/LICENSE">LICENSE</a> and <a href="https://github.com/AmbasaS2/lore-manager/blob/main/NOTICE">NOTICE</a>. The original README is preserved in <a href="https://github.com/AmbasaS2/lore-manager/blob/main/docs/UPSTREAM_README.md">docs/UPSTREAM_README.md</a>, and changes to this fork are recorded in <a href="https://github.com/AmbasaS2/lore-manager/blob/main/AMBASA_FORK_NOTES.md">AMBASA_FORK_NOTES.md</a>. The original author's request to keep public forks accessible is a voluntary request; applicable AGPL obligations remain unchanged.</p>
+<hr>
+<blockquote>
+<p>🐞 If you encounter an error, open <strong>Debug logs</strong> at the bottom of Data management, copy the log and send it to me.</p>
+</blockquote>
+</article><div class="doc-end"><a href="index.html">← All guides</a><a href="#main">↑ Back to top</a></div></main><aside class="toc"><details open id="toc-details"><summary>On this page</summary><nav aria-label="Table of contents"><a class="h2" href="#installation">Installation</a><a class="h2" href="#who-is-this-for-">Who is this for? ✍️(◔◡◔)</a><a class="h2" href="#-quick-start">⚡ Quick start</a><a class="h2" href="#-how-to-use">📖 How to use</a><a class="h3" href="#①-choose-whether-to-use-only-the-library-or-change-the-world-info-panel-too">① Choose whether to use only the library or change the World Info panel too</a><a class="h3" href="#②-open-the-library-and-choose-a-book">② Open the library and choose a book</a><a class="h3" href="#③-choose-a-reading-format-that-suits-each-book-whatever-you-like">③ Choose a reading format that suits each book (whatever you like!)</a><a class="h3" href="#④-decorate-your-lore-library">④ Decorate your lore library!</a><a class="h3" href="#⑤-translation-bulk-editing-and-token-statistics-tokens-are-for-control-freaks">⑤ Translation, bulk editing and token statistics (tokens are for control freaks)</a><a class="h3" href="#⑥-back-up-lorebooks-and-translations">⑥ Back up lorebooks and translations</a><a class="h2" href="#-works-well-with">🧩 Works well with</a><a class="h3" href="#worldinfo-info-sloth">WorldInfo Info (Sloth)</a><a class="h3" href="#memory-books-sloth">Memory Books (Sloth)</a><a class="h3" href="#lorebook-ordering-sloth">Lorebook Ordering (Sloth)</a><a class="h2" href="#credits-and-license">Credits and license</a></nav></details><a class="back-top" href="#main">↑ Back to top</a></aside></div><footer>Copyright © 2026 AmbasaS2 <span>·</span> <a href="https://github.com/AmbasaS2">GitHub</a></footer><dialog id="search-dialog" class="search-dialog"><form method="dialog" class="dialog-head"><strong>Search guides</strong><button aria-label="Close">×</button></form><input id="search-input" type="search" placeholder="Search by extension or feature" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog><dialog id="zoom-dialog" class="zoom-dialog"><div class="zoom-toolbar"><button id="zoom-minus" aria-label="Zoom out">−</button><button id="zoom-fit" aria-label="Fit image">100%</button><button id="zoom-plus" aria-label="Zoom in">+</button><form method="dialog"><button aria-label="Close">×</button></form></div><div id="zoom-scroll"><img id="zoom-image" alt=""></div><p id="zoom-caption"></p></dialog></body></html>

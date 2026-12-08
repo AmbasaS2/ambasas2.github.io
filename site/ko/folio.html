@@ -1,0 +1,420 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="캐릭터 초상화 중심의 시작 화면과 채팅 관리."><title>폴리오 | Anon’s Share Channel</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><script src="../assets/theme-init.js"></script><script defer src="../assets/app.js"></script></head><body data-lang="ko" data-page="folio"><a href="#main" class="skip">본문 바로가기</a><header class="top"><div class="top-inner"><button class="soft-key menu-btn" id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="메뉴">☰</button><a class="brand" href="index.html"><span class="brand-icon">a.</span><span><strong>Anon’s</strong><small>Share Channel</small></span></a><div class="top-tools"><button id="search-open" class="soft-key search-key" aria-label="설명서 검색">⌕ <span>검색</span><kbd>/</kbd></button><a class="soft-key lang" href="../en/folio.html" hreflang="en" lang="en">EN</a><button class="soft-key theme-key" id="theme" aria-label="화면 테마 전환" title="Fig Campagne / Ravenclaw">◐</button></div></div></header><div class="layout "><nav class="sidebar" id="sidebar" aria-label="전체 메뉴"><a href="index.html" class="nav-home ">⌂ 처음으로</a><div class="nav-group"><div class="nav-label">확장 프로그램</div><a class="nav-link " href="konggomul-talk.html" ><span class="nav-icon">🐕</span><span>콩고물 톡</span></a><a class="nav-link " href="map.html" ><span class="nav-icon">🗺️</span><span>지도</span></a><a class="nav-link " href="phrase-desk.html" ><span class="nav-icon">🔤</span><span>프레이즈 데스크</span></a><a class="nav-link active" href="folio.html" aria-current="page"><span class="nav-icon">🗂️</span><span>폴리오</span></a></div><div class="nav-group"><div class="nav-label">게으름뱅이 기억 4종</div><a class="nav-link " href="sloth-guide.html" ><span class="nav-icon">🦥</span><span>기억 4종 연동 가이드</span></a><a class="nav-link " href="memory-books.html" ><span class="nav-icon">📕</span><span>게으름뱅이 메모리북</span></a><a class="nav-link " href="lorebook-ordering.html" ><span class="nav-icon">⚖️</span><span>게으름뱅이 로어북 예산 관리기</span></a><a class="nav-link " href="worldinfo-info.html" ><span class="nav-icon">📚</span><span>게으름뱅이 월드인포인포</span></a><a class="nav-link " href="lore-manager.html" ><span class="nav-icon">🦦</span><span>게으름뱅이 로어북 매니저</span></a></div><div class="nav-group"><div class="nav-label">테마</div><a class="nav-link " href="iriver-theme.html" ><span class="nav-icon">🎧</span><span>아이리버 테마</span></a></div><a class="nav-github" href="https://github.com/AmbasaS2">GitHub ↗</a></nav><main id="main"><div class="article-head"><a class="breadcrumb" href="index.html">홈</a><span> / </span><span>확장 프로그램</span><div class="article-title"><span class="project-icon">🗂️</span><div><h1>폴리오</h1><p>캐릭터 초상화 중심의 시작 화면과 채팅 관리.</p></div></div><div class="action-row"><a class="primary" href="https://github.com/AmbasaS2/folio">GitHub ↗</a><button class="soft-key copy-install" data-copy="https://github.com/AmbasaS2/folio">설치 주소 복사</button></div></div><article class="doc"><aside class="callout blue_bg">
+
+
+<p><b>Folio 폴리오 설치하기</b></p>
+<p><a href="https://github.com/AmbasaS2/folio">GitHub 다운로드</a></p>
+<div class="code-wrap"><pre><code class="language-txt">https://github.com/AmbasaS2/folio
+</code></pre></div>
+</aside>
+
+
+
+
+
+<aside class="callout yellow_bg">
+
+
+<h2 id="이-확장-누가-쓰면-좋을까-">이 확장, 누가 쓰면 좋을까? ✍️(◔◡◔)</h2>
+<ul>
+<li>🗂️ 실리태번 메인을 캐릭터 초상화 중심의 플랫폼처럼 꾸미고 싶은 사람</li>
+<li>🔎 캐릭터와 기존 채팅을 검색, 태그, 정렬로 편하게 찾고 싶은 사람</li>
+<li>📌 자주 쓰는 캐릭터를 고정하고 메모나 채팅을 한곳에서 관리하고 싶은 사람</li>
+</ul>
+</aside>
+
+
+
+
+
+<aside class="callout gray_bg">
+
+
+<p><b>메인을 플랫폼처럼 만들어버리자!</b></p>
+<p>Folio는 실리태번 메인 화면을 캐릭터 초상화 중심의 플랫폼처럼 바꾸는 확장 프로그램입니다.</p>
+</aside>
+
+
+
+<h2 id="-간단-사용-설명">⚡ 간단 사용 설명</h2>
+<aside class="callout pink_bg">
+
+
+<p><b>메인 화면 → Folio에서 캐릭터 찾기</b><br>초상화나 이름을 눌러 기존 채팅을 열거나 새 대화를 시작하세요.</p>
+<p>Recent Chats 표시 개수를 각각 1로 줄이는 것은 메인 로딩 부담을 낮추고 싶을 때만 하는 선택 설정입니다.</p>
+</aside>
+
+
+
+
+
+<figure class="guide-image"><a class="image-link" href="../assets/notion/folio-001-folio-guide-560-01.svg"><img loading="lazy" decoding="async" src="../assets/notion/folio-001-folio-guide-560-01.svg" alt="모바일 2열 사용 예시PC와 모바일에서 한 줄에 몇 명을 보여 줄지는 따로 조절 가능! 저는 모바일도 한 줄에 3명으로 해뒀습니다."></a><figcaption>모바일 2열 사용 예시<br>PC와 모바일에서 한 줄에 몇 명을 보여 줄지는 따로 조절 가능! <br>저는 모바일도 한 줄에 3명으로 해뒀습니다.</figcaption></figure>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+<h2 id="folio가-뭔가요">Folio가 뭔가요?</h2>
+<p><b>Folio</b>는</p>
+<ol>
+<li>최근 채팅을 불러오느라 실리태번 메인 화면 로딩이 길어지는 문제를 해결한 세팅 상태에서도 실리를 불편함 없이 사용하기 위해</li>
+<li>메인을 플랫폼처럼 보이게 UI를 구현하기 위해 제작한 확장 프로그램입니다.</li>
+</ol>
+<aside class="callout yellow_bg">
+
+
+<p><b>중요: Folio 자체에 실리태번 로딩을 빠르게 만드는 기능이 있는 것은 아닙니다.</b></p>
+<p>Recent Chats가 많은 채팅을 읽지 않도록 먼저 설정하고, 그 결과 메인에서 사라지는 채팅 접근성을 Folio가 대신 채우는 구조입니다.</p>
+<p>다른 이유로 로딩이 느린 것은... 다른 방법으로 해결해야 합니다.</p>
+</aside>
+
+
+
+
+</section>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+<h2 id="선택-메인-로딩이-느리다면-recent-chats를-가볍게-설정합니다">선택: 메인 로딩이 느리다면 Recent Chats를 가볍게 설정합니다</h2>
+<p>채팅이 무거워서 메인 화면 로딩이 지연되는 문제는 아래 과정으로 줄일 수 있습니다.</p>
+<ol>
+<li>메인 화면에서 <b>Recent Chats 칸 오른쪽의 톱니바퀴</b>를 누릅니다.</li>
+<li><b>Recent Chats Settings의 두 가지 숫자를 모두 1</b>로 바꿉니다.</li>
+<li>저장!</li>
+</ol>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/folio-002-folio-guide-560-02.svg"><img loading="lazy" decoding="async" src="../assets/notion/folio-002-folio-guide-560-02.svg" alt="이렇게 세팅 안 하셔도 폴리오는 사용 가능합니다.채팅이 무거워져서 로딩이 오래 걸리는 현상을 줄이기 위한 안내입니다."></a><figcaption>이렇게 세팅 안 하셔도 폴리오는 사용 가능합니다.<br>채팅이 무거워져서 로딩이 오래 걸리는 현상을 줄이기 위한 안내입니다.</figcaption></figure>
+
+
+
+<p>이렇게 하면 가장 최근의 채팅만 불러오기 때문에 메인 화면의 채팅 로딩 부담이 줄어듭니다.<br>(최근 채팅이 무거우면 어쩔 수 없이 느리겠지만...) 다만 Recent Chats에는 가장 최근 채팅 하나만 남고 나머지 채팅은 보이지 않게 됩니다.<br>나머지 최근 채팅을 메인에서 바로 열 수 없게 되는 것입니다.</p>
+<p>이 문제는 이제 Folio가 해결합니다.<br>Folio에서 원하는 캐릭터를 누르면 그 캐릭터의 저장된 채팅방 이름을 다시 볼 수 있습니다.</p>
+</section>
+
+
+
+<hr>
+<h2 id="-사용-설명서">📖 사용 설명서</h2>
+<section class="guide-section">
+
+
+<h2 id="1-설치하면-메인-화면이-자동으로-바뀝니다">1. 설치하면 메인 화면이 자동으로 바뀝니다</h2>
+<p>확장 프로그램을 설치하고 활성화하면, 채팅이 선택되지 않은 메인 화면에 캐릭터 초상화가 나열됩니다.</p>
+<ul>
+<li>캐릭터 이름으로 검색할 수 있습니다.</li>
+<li>실리태번에 이미 붙여 둔 태그를 카드에서 확인할 수 있습니다.<br>태그 표시가 꺼져 있으면 확장 관리에서 켤 수 있습니다.</li>
+<li>페이지를 넘기며 캐릭터를 찾아볼 수 있습니다.</li>
+<li>검색창 옆의 <b>정렬</b> 버튼을 누르면 캐릭터 정렬 순서를 바꿀 수 있습니다.</li>
+<li>그 옆의 버튼으로 <b>그리드</b>와 <b>목록</b> 보기를 바꿀 수 있습니다.</li>
+</ul>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/folio-003-folio-guide-560-03.svg"><img loading="lazy" decoding="async" src="../assets/notion/folio-003-folio-guide-560-03.svg" alt="목록 보기로 바꾼 모습"></a><figcaption>목록 보기로 바꾼 모습</figcaption></figure>
+
+
+
+
+
+<figure class="guide-image"><a class="image-link" href="../assets/notion/folio-004-folio-guide-560-04.svg"><img loading="lazy" decoding="async" src="../assets/notion/folio-004-folio-guide-560-04.svg" alt="캐릭터 정렬 메뉴"></a><figcaption>캐릭터 정렬 메뉴</figcaption></figure>
+
+
+
+
+</section>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+<h2 id="2-캐릭터를-검색태그정렬로-찾습니다">2. 캐릭터를 검색/태그/정렬로 찾습니다</h2>
+<ul>
+<li>🔎 <b>검색</b><br>캐릭터 이름을 기준으로 검색합니다.<br>채팅에서 메인으로 돌아오면 검색어가 유지됩니다.<br>실리태번을 다시 열면 새로 검색해야 합니다.</li>
+<li>🏷️ <b>태그</b><br>실리태번의 기존 태그를 여러 개 고를 수 있습니다.<br>여러 태그를 선택하면 <b>선택한 태그를 모두 가진 캐릭터만</b> 표시됩니다.<br>맨 위의 <b>전체</b>를 누르면 선택을 모두 해제하고 전체 캐릭터로 돌아갑니다.</li>
+</ul>
+<p>↕️ <b>캐릭터 정렬</b></p>
+<p>최근 대화순 / 이름 오름차순 / 이름 내림차순 / 대화량 많은 순 / 랜덤 정렬을 지원합니다.<br>랜덤을 다시 고르면 새로 섞고, 페이지를 넘기거나 필터를 바꿔도 순서를 유지합니다.</p>
+<p>대화량은 실리태번이 캐릭터 목록에 이미 넣어 둔 chat size 기준이며, 채팅방 개수와는 다릅니다.</p>
+</section>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+<h2 id="3-초상화를-누르면-채팅-서랍이-열립니다">3. 초상화를 누르면 채팅 서랍이 열립니다</h2>
+<p>캐릭터 초상화나 이름을 누르면 PC와 모바일 모두 채팅 영역 하단에 서랍이 열립니다.<br>PC에서는 채팅 영역 너비에 맞춰 표시됩니다.</p>
+<ul>
+<li>채팅방 이름을 누르면 해당 채팅으로 들어갑니다.<br>마지막으로 열었던 방에는 옅은 테마색 배경과 제목 오른쪽 끝의 작은 <b>시계 아이콘</b>이 표시됩니다.</li>
+<li>캐릭터 정보 영역 오른쪽의 <b>→ 이어하기</b>를 누르면 확인된 마지막 대화로 바로 들어갑니다.<br>마지막 대화가 사라졌다면 남아 있는 채팅방만 보여 줍니다.<br>서랍은 오른쪽 위의 <b>×</b>로 닫을 수 있습니다.</li>
+<li><b>채팅방 이름 검색</b>으로 선택한 캐릭터의 저장된 채팅 제목만 검색할 수 있습니다.<br>채팅 본문을 읽지는 않습니다.</li>
+<li>서랍 상단의 <b>정렬</b> 버튼을 눌러 채팅 제목을 오름차순/내림차순으로 정렬할 수 있습니다.<br>고정한 방은 맨 위에 표시합니다.</li>
+<li>페이지당 채팅 개수는 확장 설정에서 바꿀 수 있습니다.</li>
+<li>목록 아래 왼쪽에서 페이지를 이동하고, 오른쪽의 <b>새 대화 시작</b>으로 새 채팅을 만들 수 있습니다.<br>채팅이 많으면 목록만 스크롤되고, 버튼은 서랍 아래에 남아 있습니다.</li>
+</ul>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/folio-005-folio-guide-560-05.svg"><img loading="lazy" decoding="async" src="../assets/notion/folio-005-folio-guide-560-05.svg" alt="채팅 서랍 사용 예시. 마지막으로 연 채팅의 제목 오른쪽에 시계가 표시됩니다."></a><figcaption>채팅 서랍 사용 예시. <br>마지막으로 연 채팅의 제목 오른쪽에 시계가 표시됩니다.</figcaption></figure>
+
+
+
+<p>🖱️ <b>PC에서 이름 바꾸기와 삭제</b></p>
+<p>채팅 제목을 <b>우클릭</b>하면 작은 작업 메뉴가 열립니다.<br>여기서 채팅방을 고정하거나 고정을 해제하고, 이름을 바꾸거나 삭제할 수 있습니다.</p>
+<p>빠르게 이름을 바꾸거나 삭제하고 싶을 때는 채팅 제목에 마우스를 올리거나 키보드 포커스를 옮기면 오른쪽에 나타나는 연필과 휴지통 버튼을 눌러도 됩니다.</p>
+<ul>
+<li>📱 <b>모바일에서 이름 바꾸기와 삭제</b><br>채팅 제목을 <b>길게 누르거나</b> 오른쪽의 <b>⋯</b> 버튼을 누르면 작은 작업 메뉴가 열립니다.<br>여기서 채팅방을 고정하거나 고정을 해제하고, 이름을 바꾸거나 삭제할 수 있습니다.</li>
+</ul>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/folio-006-folio-guide-560-06.svg"><img loading="lazy" decoding="async" src="../assets/notion/folio-006-folio-guide-560-06.svg" alt="채팅 리스트 정렬하기"></a><figcaption>채팅 리스트 정렬하기</figcaption></figure>
+
+
+
+
+
+<figure class="guide-image"><a class="image-link" href="../assets/notion/folio-007-folio-guide-560-07.svg"><img loading="lazy" decoding="async" src="../assets/notion/folio-007-folio-guide-560-07.svg" alt="채팅방 고정, 이름 변경 및 삭제"></a><figcaption>채팅방 고정, 이름 변경 및 삭제</figcaption></figure>
+
+
+
+
+</section>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+<h2 id="4-메모를-남기고-자주-쓰는-캐릭터를-고정합니다">4. 메모를 남기고 자주 쓰는 캐릭터를 고정합니다</h2>
+<p>✍️ <b>메모</b></p>
+<p>정보 영역은 AI 메시지 흐림 틴트의 색상과 투명도를 그대로 따릅니다.<br>태그 배경은 사용자 메시지 배경색에 테마 밑줄 색을 섞고, 글씨에는 인용문 색상을 사용합니다.<br>메모를 누르면 최대 100자의 짧은 메모를 남길 수 있습니다.<br>메모에 입력한 줄바꿈은 저장됩니다.<br>기본형과 초상화형 카드에서는 최대 2줄, 미니멀과 목록 보기에서는 한 줄이 보입니다.</p>
+<p>캐릭터의 버전이나 AU, 간단한 구별 메모를 적기 좋습니다.</p>
+<p>📌 <b>고정</b></p>
+<p>PC에서는 초상화를 우클릭하고, 모바일에서는 길게 눌러 상단에 고정하거나 고정을 해제할 수 있습니다.</p>
+<p>검색과 태그 조건에 맞는 캐릭터 안에서 고정 캐릭터가 먼저 표시됩니다.<br>고정한 캐릭터에만 사진 밖에 작은 핀이 붙습니다.</p>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/folio-008-folio-guide-560-08.svg"><img loading="lazy" decoding="async" src="../assets/notion/folio-008-folio-guide-560-08.svg" alt="초상화형의 고정 표시와 테마 색상의 정보 영역"></a><figcaption>초상화형의 고정 표시와 테마 색상의 정보 영역</figcaption></figure>
+
+
+
+
+</section>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+<h2 id="5-확장-관리에서-화면을-조절합니다">5. 확장 관리에서 화면을 조절합니다</h2>
+<p>Folio의 화면 언어는 SillyTavern UI 언어를 자동으로 따릅니다.</p>
+<ul>
+<li><b>공통 설정:</b> Folio 활성화, 세팅 데이터 정리. 버튼 옆 ⓘ로 정리 범위를 확인할 수 있습니다.</li>
+<li><b>PC / 모바일:</b> 원하는 기기 영역을 펼쳐 설정하세요. 접속 중인 기기가 처음에 펼쳐지고 글씨 크기는 맨 위에 있습니다.</li>
+<li>화면 관련 설정은 PC와 모바일에서 각각 기억합니다. 기존 공통값은 기기별로 변경하기 전까지 그대로 적용됩니다.</li>
+</ul>
+<p>🖼️ <b>초상화</b></p>
+<ul>
+<li>화질: 저화질 썸네일 / 고화질 원본 (기본값: 고화질)</li>
+<li>비율: 세로형 / 정사각형 (기본값: 세로형).<br>세로형은 기본형과 초상화형에서 2:3, 미니멀에서 4:5로 표시합니다.<br>정사각형을 고르면 1:1로 표시합니다.</li>
+</ul>
+<p>🗂️ <b>PC와 모바일 배치</b></p>
+<ul>
+<li><b>카드 스타일</b>은 기본 / 미니멀 / 초상화 중에서 고릅니다.<br>기본은 초상화 아래에 정보가 있고, 미니멀은 초상화와 정보가 더 촘촘하게 배치됩니다.<br>초상화형은 그리드에서 사진 오른쪽 아래에 이름표를 보여 줍니다.</li>
+<li>가로 개수는 PC 2~7개, 모바일 1~5개 중에서 고릅니다.<br>추천값은 PC / 모바일 순으로 기본 4 / 2개, 미니멀 5 / 3개, 초상화 3 / 2개입니다.<br>기존에 저장한 가로 개수는 기본 스타일에서 이어받습니다.</li>
+<li>세로 줄 수: 1~8줄 (기본값: 4줄)</li>
+<li>한 페이지에 보이는 캐릭터 수는 가로 개수 × 세로 줄 수로 자동 계산합니다.</li>
+<li>메모, 태그, 이어하기 버튼, 최근 대화 캐릭터의 표시 여부와 가로 개수는 기기와 스타일에 따라 각각 기억합니다.<br><b>최근 대화 캐릭터 표시</b>는 기본으로 꺼져 있습니다.</li>
+<li>메인에서 고른 그리드와 목록 보기는 PC와 모바일에서 각각 기억합니다.</li>
+<li>페이지당 채팅 개수: PC와 모바일 각각의 드롭다운에서 5 / 10 / 15 / 20개 중 선택합니다. 기본값은 5개입니다.</li>
+</ul>
+<p>📄 <b>글씨와 모서리</b></p>
+<ul>
+<li>글씨 크기: PC와 모바일 각각 60%~150% (10% 단위, 기본값 100%).</li>
+<li>모서리: 각지게 / 라운드 (기본값: 라운드)</li>
+<li>글씨 크기는 카드 정보, 메모, 최근 대화 캐릭터, 메인 검색창, 채팅 서랍, 메뉴에 적용됩니다.<br>Folio 제목과 확장 설정 영역 자체는 커지지 않습니다.</li>
+</ul>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/folio-009-folio-guide-560-09.svg"><img loading="lazy" decoding="async" src="../assets/notion/folio-009-folio-guide-560-09.svg" alt="폴리오 화면"></a></figure>
+
+
+
+
+
+<figure class="guide-image"><a class="image-link" href="../assets/notion/folio-010-folio-guide-560-10.svg"><img loading="lazy" decoding="async" src="../assets/notion/folio-010-folio-guide-560-10.svg" alt="폴리오 화면"></a></figure>
+
+
+
+<h4 id="folio-저장-데이터를-완전히-정리하려면">Folio 저장 데이터를 완전히 정리하려면</h4>
+<p>Folio를 삭제하거나 다시 설치해도 실리태번 확장 설정에 저장된 Folio 정보는 남아 있을 수 있습니다.<br>완전히 초기화하려면 아래 순서대로 진행해 주세요.</p>
+<ol>
+<li><b>확장 관리 → Folio</b>를 펼칩니다.</li>
+<li>공통 설정에서 <b>세팅 데이터 정리</b>를 누릅니다. 버튼 옆 ⓘ로 삭제되는 데이터와 유지되는 데이터를 확인할 수 있습니다.</li>
+<li>확인창에서 정리 범위를 확인한 뒤 진행합니다.</li>
+</ol>
+<aside class="callout pink_bg">
+
+
+<p><b>정리되는 것:</b> 초상화 화질과 비율, PC와 모바일 각각의 카드 스타일, 보기 방식, 가로 개수, 표시 옵션, 기기별 세로 줄 수, 페이지당 채팅 수, 글씨 크기, 모서리, 캐릭터와 채팅 정렬, 고정 목록, 메모</p>
+<p><b>그대로 남는 것:</b> 캐릭터, 채팅, 태그, 초상화 등 기존의 실리태번 데이터</p>
+</aside>
+
+
+
+
+</section>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+
+
+<aside class="callout gray_bg">
+
+
+<p>오류가 생기면 확장 설정 맨 아래의 <b>디버그 로그</b> 버튼에서 로그를 복사해 제보해 주세요.</p>
+</aside>
+
+
+
+<h2 id="메인을-들어엎는데-로딩-구동을-어떻게-가볍게-유지할-수-있음">메인을 들어엎는데 로딩 구동을 어떻게 가볍게 유지할 수 있음?</h2>
+<p>폴리오는 실리태번이 메인 진입 때 이미 올려 둔 캐릭터 목록과 태그 정보, 정렬에 필요한 경량 정보만으로 첫 화면을 만듭니다.</p>
+<ul>
+<li>🏠 <b>메인 화면</b><br>첫 화면에서는 채팅 목록 API나 JSONL 본문을 읽지 않습니다.<br>현재 페이지의 캐릭터 카드만 만들고, 화면 가까이에 들어온 초상화부터 지연 로딩합니다.<br>다음 페이지의 카드는 페이지를 넘기기 전까지 만들지 않습니다.</li>
+<li>🚪 <b>캐릭터를 눌렀을 때</b><br>서랍을 열거나 이어하기를 누를 때 해당 캐릭터의 채팅 파일명 목록만 1회 가져옵니다.<br>닫았다 다시 열면 새 목록을 확인하기 위해 다시 1회 요청합니다.<br>제목 정렬과 페이지 이동은 이미 받은 목록으로 처리하므로 추가 요청이 없습니다.<br>이름 변경이나 삭제에 성공한 뒤에는 결과를 반영하려고 같은 경량 파일명 목록만 1회 다시 확인합니다.</li>
+<li>💾 <b>저장하는 것</b><br>메모, 고정 목록, 캐릭터와 채팅 정렬값, 확장 설정의 변수값(기기별 스타일과 보기, 화질, 페이지, 글씨, 모서리 등)을 실리태번 확장 설정에 저장합니다.<br>처음 기본값을 보여 줄 때는 따로 저장하지 않습니다.</li>
+<li>🪶 <b>저장하지 않는 것</b><br>검색어, 선택한 태그, 현재 페이지 번호, 채팅 파일명 목록, 이미지 사본과 채팅 JSONL 본문은 저장하지 않습니다.<br>같은 세션에서 채팅을 나와 메인으로 돌아오면 검색어, 태그, 정렬, 페이지는 유지됩니다.</li>
+</ul>
+<aside class="callout pink_bg">
+
+
+<p>채팅방 목록을 보여 주기 위해 본문, 마지막 메시지, 메시지 수, 용량과 수정 시각을 읽지 않습니다.<br>최근 대화 영역도 실리태번이 이미 불러온 캐릭터 정보로 표시합니다.<br>채팅 제목이나 이어하기를 눌러 실제로 들어갈 때는 당연히 실리태번이 선택한 채팅 JSONL을 엽니다.</p>
+</aside>
+
+
+
+
+</section>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+<h2 id="깔기-전에-읽어">깔기 전에 읽어!</h2>
+<aside class="callout yellow_bg">
+
+
+<p><b>확장 첫 구동 때는 캐시가 없어서 이미지 로딩에 시간이 걸릴 수 있습니다.</b></p>
+<p>이후에는 브라우저의 일반 이미지 캐시 덕분에 더 빨리 보일 수 있습니다.</p>
+<p>+초상화 픽셀이 깨지지 않게 하려고 기본값을 원본 이미지로 설정했습니다.<br>따라서 Folio가 없는 것과 로딩 비용이 완전히 같다고 할 수는 없습니다.<br>다만 여러 채팅 JSONL을 읽는 병목과는 급이 다릅니다.<br>카드 UI를 먼저 만든 뒤 화면 가까이에 들어온 이미지부터 불러옵니다.</p>
+</aside>
+
+
+
+
+
+<aside class="callout pink_bg">
+
+
+<p>기기 사양이 낮아서 이미지 로딩을 더 가볍게 하고 싶다면 <br><b>확장 관리 → Folio → PC 또는 모바일 → 초상화 화질 → 저화질 썸네일</b> 선택!<br>모바일에선 봐줄 만합니다.</p>
+<p>PC나 모바일의 가로 개수와 기기별 세로 줄 수를 줄여 한 페이지의 캐릭터 수를 낮추는 것도 도움이 됩니다.</p>
+</aside>
+
+
+
+
+
+<aside class="callout pink_bg">
+
+
+<p>메모와 고정 목록, 설정값은 실리태번 설정 파일에 정말 정말 작은 용량을 추가합니다.<br>채팅 목록이나 이미지 사본을 쌓는 구조는 아닙니다.</p>
+</aside>
+
+
+
+
+</section>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+<h2 id="앞으로도-구현되지-않을-기능">앞으로도 구현되지 않을 기능</h2>
+<ol>
+<li><b>캐릭터를 채팅방 개수순으로 정렬하는 기능</b><p>
+채팅방 개수를 확인하려면 전 캐릭터의 목록을 각각 조회해야 하므로 제외했습니다.<br>(이미 메모리에 있는 대화량 정보로 정렬하는 기능은 있습니다.)
+</p></li>
+<li><b>채팅방을 진짜 최근 대화순으로 정렬하는 기능</b><p>
+가벼운 파일명 목록에는 수정 시각이 없습니다.<br>날짜를 얻으려고 채팅 정보를 더 읽으면 Folio의 존재 이유와 어긋나므로 제목 오름차순/내림차순만 지원합니다.
+</p></li>
+<li><b>캐릭터를 눌렀을 때 정보와 그리팅이 먼저 뜨는 기능</b><p>
+채팅방 진입까지 단계가 늘어납니다.<br>제대로 구현하려면 번역을 넣거나 캐릭터 탭의 기능을 거의 다 가져와야 하는데, 메인 페이지를 직관적이고 가볍게 쓰려고 만든 Folio의 존재 이유와 어긋납니다.<br><s>캐릭터 수정은 캐릭터 탭에서!</s>
+</p></li>
+<li><b>전체 캐릭터의 채팅을 한꺼번에 검색하는 기능</b><p>
+Folio에서는 <b>선택한 캐릭터의 채팅방 제목 검색</b>을 이미 지원합니다.<br>다만 모든 캐릭터의 채팅을 한 화면에 모아 일괄 검색하는 기능은 제공하지 않습니다.<br>채팅 중심으로 관리하려면 챗리스트 확장을 추천드립니다.<br>두 확장은 모두 메인 화면을 바꾸므로 함께 사용하면 충돌할 수 있습니다.
+</p>
+
+<p>
+메인 화면에서 캐릭터가 아니라 채팅을 직관적으로 나열해서 보고 싶은 분께는 챗리스트를 추천드립니다!
+</p></li>
+</ol>
+<p><b>Folio는 가능한 한 실리태번이 메인 진입 때 이미 불러온 정보만으로 첫 화면을 만들기 때문에, 채팅을 미리 읽는 것과 관련된 기능은 앞으로도 추가할 계획이 없습니다.</b></p>
+</section>
+
+
+
+<hr>
+<h2 id="예상-qa">예상 Q&amp;A</h2>
+<details class="guide-toggle"><summary>1. Folio를 깔고 느려졌어요. 어떡하죠?</summary><div class="toggle-content">
+
+
+<p>뻥치지 마!<br>는 장난이고 Folio를 비활성화한 뒤 실리태번을 다시 열었을 때 속도가 확연히 빨라지는지 확인해 주세요.</p>
+<p>실제로 빨라진다면 이미지 렌더링을 기기가 버거워하고 있을 가능성이 있습니다.<br>초상화 화질을 저화질로 내리고, 가로 개수나 세로 줄 수를 줄여 주세요.</p>
+<p>
+또는 검색과 태그를 입력했을 때 느려질 수도 있습니다.<br>이것도 일반적인 환경에선 발생하지 않지만 다운받은 캐릭터가 수천...에 가까운 숫자일 경우 메모리를 뒤지느라 잠시 버거워할 수는 있습니다. 
+</p>
+
+<p>요약:<br>가능성 1) 폴리오 없이도 원래 느릴 수도... <br>가능성 2) 서버 성능이 안 좋아서 원본 초상화 렌더링을 못 견디는 것일 수도...<br>가능성 3) 캐릭터가 너무 많아서(수천) <b>검색할 때</b> 잠시 버벅거리는 것일 수도...</p>
+</div></details>
+
+
+
+
+
+<details class="guide-toggle"><summary>2. 특정 테마에서 깨져요. 어떡하죠?</summary><div class="toggle-content">
+
+
+<p>실리태번 기본 테마 기준으로 정상 구동됨을 확인했습니다.<br>하지만 메인에 여러 CSS가 얹혀 있거나 메인 화면을 크게 바꾸는 별도 확장을 함께 쓰면 당연히 깨질 수도 있습니다.</p>
+<p>모든 커스텀 조합까지는... 저의 권한 밖입니다...</p>
+</div></details>
+
+
+
+
+
+<details class="guide-toggle"><summary>3. CSS로 색이나 디자인을 바꿔도 되나요?</summary><div class="toggle-content">
+
+
+<p>저는 최대한 가볍고 모든 환경에 잘 연동되게 하려고 기존 테마를 계승하게 해 둔 것뿐이고, 얼마든지 취향대로 고쳐 쓰셔도 괜찮습니다.<br>사실은 저도 메인에서 폴리오를 제외하고는 모두 가리는 CSS를 이미 사용 중입니다.<br>앞으로도 좋은 거 있으면 내게도 공유해 달라.</p>
+</div></details>
+
+
+
+
+
+<details class="guide-toggle"><summary>4. 본문 예시 사진처럼 최근 채팅 없이 폴리오만 보이게 하고 싶어요</summary><div class="toggle-content">
+
+
+<p>/* 메인 화면의 기본 Recent Chats 패널 전체 숨기기 */<br>#chat &gt; .welcomePanel {<br>display: none !important;<br>}</p>
+<p>톱니바퀴 세팅 이후에 가리셔야 합니다!</p>
+</div></details>
+
+
+
+<p>Copyright © 2026 AmbasaS2<br>Licensed under the GNU Affero General Public License v3.0.</p>
+</article><div class="doc-end"><a href="index.html">← 전체 목록</a><a href="#main">↑ 맨 위로</a></div></main><aside class="toc"><details open id="toc-details"><summary>이 페이지에서</summary><nav aria-label="목차"><a class="h2" href="#이-확장-누가-쓰면-좋을까-">이 확장, 누가 쓰면 좋을까? ✍️(◔◡◔)</a><a class="h2" href="#-간단-사용-설명">⚡ 간단 사용 설명</a><a class="h2" href="#folio가-뭔가요">Folio가 뭔가요?</a><a class="h2" href="#선택-메인-로딩이-느리다면-recent-chats를-가볍게-설정합니다">선택: 메인 로딩이 느리다면 Recent Chats를 가볍게 설정합니다</a><a class="h2" href="#-사용-설명서">📖 사용 설명서</a><a class="h2" href="#1-설치하면-메인-화면이-자동으로-바뀝니다">1. 설치하면 메인 화면이 자동으로 바뀝니다</a><a class="h2" href="#2-캐릭터를-검색태그정렬로-찾습니다">2. 캐릭터를 검색/태그/정렬로 찾습니다</a><a class="h2" href="#3-초상화를-누르면-채팅-서랍이-열립니다">3. 초상화를 누르면 채팅 서랍이 열립니다</a><a class="h2" href="#4-메모를-남기고-자주-쓰는-캐릭터를-고정합니다">4. 메모를 남기고 자주 쓰는 캐릭터를 고정합니다</a><a class="h2" href="#5-확장-관리에서-화면을-조절합니다">5. 확장 관리에서 화면을 조절합니다</a><a class="h2" href="#메인을-들어엎는데-로딩-구동을-어떻게-가볍게-유지할-수-있음">메인을 들어엎는데 로딩 구동을 어떻게 가볍게 유지할 수 있음?</a><a class="h2" href="#깔기-전에-읽어">깔기 전에 읽어!</a><a class="h2" href="#앞으로도-구현되지-않을-기능">앞으로도 구현되지 않을 기능</a><a class="h2" href="#예상-qa">예상 Q&amp;A</a></nav></details><a class="back-top" href="#main">↑ 맨 위로</a></aside></div><footer>Copyright © 2026 AmbasaS2 <span>·</span> <a href="https://github.com/AmbasaS2">GitHub</a></footer><dialog id="search-dialog" class="search-dialog"><form method="dialog" class="dialog-head"><strong>설명서 검색</strong><button aria-label="닫기">×</button></form><input id="search-input" type="search" placeholder="확장 이름 또는 기능 검색" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog><dialog id="zoom-dialog" class="zoom-dialog"><div class="zoom-toolbar"><button id="zoom-minus" aria-label="Zoom out">−</button><button id="zoom-fit" aria-label="Fit image">100%</button><button id="zoom-plus" aria-label="Zoom in">+</button><form method="dialog"><button aria-label="닫기">×</button></form></div><div id="zoom-scroll"><img id="zoom-image" alt=""></div><p id="zoom-caption"></p></dialog></body></html>

@@ -1,0 +1,208 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Explore locations, people, events and quests."><title>Map | Anon’s Share Channel</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><script src="../assets/theme-init.js"></script><script defer src="../assets/app.js"></script></head><body data-lang="en" data-page="map"><a href="#main" class="skip">Skip to content</a><header class="top"><div class="top-inner"><button class="soft-key menu-btn" id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="brand-icon">a.</span><span><strong>Anon’s</strong><small>Share Channel</small></span></a><div class="top-tools"><button id="search-open" class="soft-key search-key" aria-label="Search guides">⌕ <span>Search</span><kbd>/</kbd></button><a class="soft-key lang" href="../ko/map.html" hreflang="ko" lang="ko">한국어</a><button class="soft-key theme-key" id="theme" aria-label="Switch theme" title="Fig Campagne / Ravenclaw">◐</button></div></div></header><div class="layout "><nav class="sidebar" id="sidebar" aria-label="All guides"><a href="index.html" class="nav-home ">⌂ Home</a><div class="nav-group"><div class="nav-label">Extensions</div><a class="nav-link " href="konggomul-talk.html" ><span class="nav-icon">🐕</span><span>Konggomul Talk</span></a><a class="nav-link active" href="map.html" aria-current="page"><span class="nav-icon">🗺️</span><span>Map</span></a><a class="nav-link " href="phrase-desk.html" ><span class="nav-icon">🔤</span><span>Phrase Desk</span></a><a class="nav-link " href="folio.html" ><span class="nav-icon">🗂️</span><span>Folio</span></a></div><div class="nav-group"><div class="nav-label">Sloth memory suite</div><a class="nav-link " href="sloth-guide.html" ><span class="nav-icon">🦥</span><span>Four Sloth extensions</span></a><a class="nav-link " href="memory-books.html" ><span class="nav-icon">📕</span><span>Memory Books (Sloth)</span></a><a class="nav-link " href="lorebook-ordering.html" ><span class="nav-icon">⚖️</span><span>Lorebook Ordering (Sloth)</span></a><a class="nav-link " href="worldinfo-info.html" ><span class="nav-icon">📚</span><span>WorldInfo Info (Sloth)</span></a><a class="nav-link " href="lore-manager.html" ><span class="nav-icon">🦦</span><span>Lorebook Manager (Sloth)</span></a></div><div class="nav-group"><div class="nav-label">Themes</div><a class="nav-link " href="iriver-theme.html" ><span class="nav-icon">🎧</span><span>iRiver Theme</span></a></div><a class="nav-github" href="https://github.com/AmbasaS2">GitHub ↗</a></nav><main id="main"><div class="article-head"><a class="breadcrumb" href="index.html">Home</a><span> / </span><span>Extensions</span><div class="article-title"><span class="project-icon">🗺️</span><div><h1>Map</h1><p>Explore locations, people, events and quests.</p></div></div><div class="action-row"><a class="primary" href="https://github.com/AmbasaS2/map">GitHub ↗</a><button class="soft-key copy-install" data-copy="https://github.com/AmbasaS2/map">Copy install URL</button></div></div><article class="doc"><p><strong>Install Map</strong></p>
+<p><a href="https://github.com/AmbasaS2/map">GitHub download</a></p>
+<div class="code-wrap"><pre><code class="language-txt">https://github.com/AmbasaS2/map
+</code></pre></div>
+<h2 id="who-is-this-extension-for-">Who is this extension for? ✍️(◔◡◔)</h2>
+<ul>
+<li>🗺️ Anyone who wants to see nearby places and characters in the current RP scene on a map</li>
+<li>✨ Anyone who wants to discover nearby events or quests</li>
+<li>📓 Anyone who wants to apply only the information they like to the RP or collect it in a notebook</li>
+</ul>
+<p><b>Map generates information about nearby places and people based on the current location of your character and persona.</b><br>See what is happening in nearby places at the same time,<br>where people are and why they are there,<br>and which events you can take part in, all at once.</p>
+<p><b>You can apply the generated quests, events, and other information to your RP.<br>Only the items you explicitly apply enter the RP.</b></p>
+<h2 id="-quick-start">⚡ Quick start</h2>
+<p><b>Just once:</b> Extensions → Map<br>Choose a connection profile (Main API or a separate profile), theme, and output mode.</p>
+<p><b>Everyday use:</b> RP → Open or generate the map<br>Check places, people, and quests, then apply only what you like or collect it in the notebook.</p>
+<p>Explore, search, and track when you need to! Information stored only in the notebook does not enter the RP.</p>
+<p><a class="image-link" href="../assets/github/023-mobile-map-intro.webp"><img src="../assets/github/023-mobile-map-intro.webp" alt="Explore the world around your RP" loading="lazy" decoding="async"></a></p>
+<p><a href="../assets/github/042-preview.webp">View original screen</a></p>
+<hr>
+<h2 id="-user-guide">📖 User guide</h2>
+<p><a class="image-link" href="../assets/github/024-map-guide-n02.webp"><img src="../assets/github/024-map-guide-n02.webp" alt="Extension settings" loading="lazy" decoding="async"></a></p>
+<h3 id="1-set-up-the-extension-first">1. Set up the extension first</h3>
+<p>Before opening the map, go to <b>Extensions → Map</b> and choose your connection profile, theme, and output mode!</p>
+<p>Change the font size when needed.<br>The explanations below follow the order of the actual settings screen.</p>
+<p>The map UI automatically follows the <b>SillyTavern display language</b>, with no separate language selector.</p>
+<h4 id="connection-profile">Connection profile</h4>
+<p>Choose <b>Main API</b> to use the currently active connection.<br>Choose a separate profile to send only map-related requests through that connection.</p>
+<h4 id="map-themes">Map themes</h4>
+<p><strong>Marauder's Map (HP AU)</strong></p>
+<p>A magical map with folded parchment, delicate ink decorations, ribbon-style place names, and footprints.</p>
+<p><a class="image-link" href="../assets/github/025-mobile-map-marauders.webp"><img src="../assets/github/025-mobile-map-marauders.webp" alt="Marauder's Map" loading="lazy" decoding="async"></a></p>
+<p><a href="../assets/github/042-preview.webp">View full screen</a></p>
+<p><strong>S.H.I.E.L.D. (MCU AU)</strong></p>
+<p>A dark command terminal with a grid, radar, and teal signals that show where places and people are.</p>
+<p><a class="image-link" href="../assets/github/026-mobile-map-shield.webp"><img src="../assets/github/026-mobile-map-shield.webp" alt="S.H.I.E.L.D. Field Locator" loading="lazy" decoding="async"></a></p>
+<p><a href="../assets/github/043-shield.webp">View full screen</a></p>
+<p><strong>Around</strong></p>
+<p>A navigation-style map with a bright background, clean place markers, and a blue current-location marker.<br>Existing Bonbon Board settings migrate to Around.<br>Your map, notebook, and tracking records carry over.</p>
+<p><a class="image-link" href="../assets/github/027-mobile-map-around.webp"><img src="../assets/github/027-mobile-map-around.webp" alt="Around" loading="lazy" decoding="async"></a></p>
+<p><a href="../assets/github/044-around.webp">View full screen</a></p>
+<p>Each theme uses its own default map board.<br>The model generates the emojis used to mark places.</p>
+<p>Whichever theme you choose, the map content follows the world and era of your current RP.</p>
+<p><a class="image-link" href="../assets/github/028-mobile-map-settings.webp"><img src="../assets/github/028-mobile-map-settings.webp" alt="Map extension settings" loading="lazy" decoding="async"></a></p>
+<p><a href="../assets/github/045-settings.webp">View original screen</a></p>
+<h4 id="output-mode">Output mode</h4>
+<p><strong>Basic</strong></p>
+<p>Generates 6~9 locations and 3~5 quests with detailed descriptions.<br>The maximum output for a full map is 8,000 tokens.<br>+ Revelio, Nearby Scan, Explore nearby: up to 5,000 tokens<br>Find person: up to 2,500 tokens<br><br>These are maximum output limits per request, not actual usage. Usage depends on the scene and model.</p>
+<p><strong>Saver</strong></p>
+<p>Reduces the map to 4~7 locations and 2~3 quests, with shorter location descriptions.<br>The maximum output for a full map is 4,000 tokens.<br>+ Revelio, Nearby Scan, Explore nearby: up to 2,500 tokens<br>Find person: up to 1,500 tokens<br><br>These are maximum output limits per request.<br>Actual usage depends on the scene and model.</p>
+<p>Saver mode uses the same criteria for people and footprints at each location.<br>If the output is too long or the cost is a concern, start with Saver!</p>
+<p><strong>Why does Map generate so much output?</strong></p>
+<p>Rather than creating each place and person separately, this extension builds them together.<br>That keeps the information about where people are, why they are there, and what is happening at each place at the same time logically consistent.</p>
+<p>The displayed token counts are <b>maximum output limits per request</b>, not actual usage.<br>Actual output depends on RP length, the number of people, scene complexity, and the model.</p>
+<h4 id="map-font-size">Map font size</h4>
+<p>Adjust the text on the map from 10~24 px.<br>The default is 13 px, and the same scale is used for all three themes.<br>Ordinary text inherits the current SillyTavern font.<br>The Marauder's Map title, spell, and close button retain their own serif font.</p>
+<blockquote>
+<p>🐞 If you encounter an error, open <strong>Debug logs</strong> at the bottom of extension settings, copy the log and send it to me.</p>
+</blockquote>
+<hr>
+<h3 id="2-open-the-map">2. Open the map</h3>
+<p>Select <b>Map</b> in the Extensions menu.<br>When the opening screen appears, press the button for your chosen theme.</p>
+<p><strong>Marauder's Map</strong></p>
+<p>Cast the spell to unfold the map.</p>
+<p><strong>S.H.I.E.L.D. Field Locator</strong></p>
+<p>For a new map, press <b>Authenticate and connect</b>. For a saved map, press <b>Authenticate and restore records</b>.</p>
+<p><strong>Around</strong></p>
+<p>Press <b>Open map</b>.</p>
+<ul>
+<li>If the current chat already has a saved map, it opens as it is.</li>
+<li>A new map is generated from recent RP only when no saved map exists.</li>
+<li>Closing the map window does not stop generation already in progress.</li>
+<li>If you switch chats or disable the extension during generation, the request is cancelled so that a late result cannot be saved to another chat.</li>
+</ul>
+<hr>
+<h3 id="3-look-around-the-map-board">3. Look around the map board</h3>
+<p>The current area, time of day, and scene summary appear at the top of the map.<br>S.H.I.E.L.D. also displays the last-checked time.<br>In a wide desktop window, details open beside the map board. In narrow or short windows, and on tablets or phones, details open below it.</p>
+<p><a class="image-link" href="../assets/github/029-mobile-map-wide.webp"><img src="../assets/github/029-mobile-map-wide.webp" alt="Map board layout" loading="lazy" decoding="async"></a></p>
+<p><a href="../assets/github/046-wide.webp">View original screen</a></p>
+<p><strong>Locations</strong></p>
+<p>Tap a location to see its current situation, nearby people, and quests.<br>The number beside a location is the number of quests you can find there.</p>
+<p><strong>Current location and selected location</strong></p>
+<p>The current location is where the two protagonists actually are.<br>The selected location is the place you are looking at. Viewing another place does not change your actual current location.<br>Press <b>Current location</b> below the map board to view that location again.<br>Your actual location in the RP does not change.</p>
+<p><strong>Footprints, location signals, and character markers</strong></p>
+<p>Open the location and status of a person shown on the map.</p>
+<p><strong>Floating emojis</strong></p>
+<p>Open animals, objects, letters, doors, packages, and other things found by exploring.</p>
+<p><strong>Handle below the map board</strong></p>
+<p>Drag it up or down to change the board's height.</p>
+<p>Use the <b>Person</b> and <b>Discovery</b> buttons below the map board to show or hide each type of marker.<br>Only the display changes; no AI request is sent and no data is saved.<br>Notebook and RP application information remain intact.<br>People and discovery markers are displayed individually according to their locations on the map.<br>If the screen is very narrow or the markers are too crowded to display them all, open the <b>Marker list</b> below the map board to see the remaining ones.</p>
+<h4 id="top-buttons">Top buttons</h4>
+<p>The control buttons sit on the right, directly above the map board and below the scene summary.<br>Here is what they do, in display order.</p>
+<p><strong>Continue and refresh (circular arrows)</strong></p>
+<p>Reads the recent RP together with the existing map and updates the world continuously.<br>Keeps the identities of matching locations, people, and quests, without automatically making suggested map events canon.</p>
+<p><strong>Generate a fresh map (document with a plus sign)</strong></p>
+<p>After confirmation, generates a new map separately from the existing one.<br>The notebook and already applied information are kept, and the previous map can be restored once.</p>
+<p><strong>Restore previous map (back arrow)</strong></p>
+<p>Restores the state immediately before the last refresh of the entire map or a single location.</p>
+<p><strong>Search (magnifying glass)</strong></p>
+<p>Find a person's location or search for places that suit the current RP.</p>
+<p><strong>Notebook (book)</strong></p>
+<p>Manage applied or collected information and people you are tracking.</p>
+<p><strong>Map memory (brain)</strong></p>
+<p>View a summary of the locations, quests, and application states stored in the current map.</p>
+<hr>
+<h3 id="4-check-locations-people-and-quests-on-the-mini-map">4. Check locations, people, and quests on the mini-map</h3>
+<p><a class="image-link" href="../assets/github/030-mobile-map-location.webp"><img src="../assets/github/030-mobile-map-location.webp" alt="Location details and quests" loading="lazy" decoding="async"></a></p>
+<p><a href="../assets/github/047-board.webp">View original screen</a></p>
+<h4 id="locations">Locations</h4>
+<p>Tap a location to see its <b>current situation, nearby people, and quests</b>.<br>The <code>🔄</code> on the location card refreshes only that location.<br>It is different from refreshing the whole map with the top button.</p>
+<h4 id="people">People</h4>
+<p>Tap a footprint, location signal, or character marker to see a person's current location and activity, relationships, belongings, and potential leads.<br>If only a name and location have been saved, opening the person for the first time generates and saves their details.<br>You can regenerate the details if they no longer match the current map signal.</p>
+<h4 id="quests">Quests</h4>
+<p>Rather than restating what the two protagonists are doing, quests focus on events already happening in other locations at the same time.<br>They show the current situation, possible ways to get involved, and expected rewards such as objects, equipment, access, promises, help, or information.<br>Press <b>Quests</b> below the map board to see quests from all locations and their application states together.<br>Tap a location name in the list to view that place.<br>Choose how to apply each quest individually from the location details or the full quest list.</p>
+<p><b>Simply reading information does not add it to the RP.</b><br>Choose an application mode for the items you want.</p>
+<hr>
+<h3 id="5-decide-whether-to-apply-information-or-just-collect-it">5. Decide whether to apply information or just collect it</h3>
+<p><a class="image-link" href="../assets/github/031-mobile-map-apply.webp"><img src="../assets/github/031-mobile-map-apply.webp" alt="Apply locations and quests" loading="lazy" decoding="async"></a></p>
+<p><a href="../assets/github/048-location-apply.webp">View original screen</a></p>
+<p><a class="image-link" href="../assets/github/032-mobile-map-quests.webp"><img src="../assets/github/032-mobile-map-quests.webp" alt="All quests" loading="lazy" decoding="async"></a></p>
+<p><a href="../assets/github/049-quest-overview.webp">View original screen</a></p>
+<p><a class="image-link" href="../assets/github/033-mobile-map-notebook.webp"><img src="../assets/github/033-mobile-map-notebook.webp" alt="Collect in the notebook" loading="lazy" decoding="async"></a></p>
+<p><a href="../assets/github/050-notebook-confirm.webp">View full screen</a></p>
+<p><strong>🪄 Apply as background</strong></p>
+<p>Pass the selected information to subsequent RP as background context.</p>
+<p><strong>👤 Apply to the character</strong></p>
+<p>Pass the information so that the character can notice it first.</p>
+<p><strong>🧍 Apply to the user</strong></p>
+<p>Pass the information so that the user can notice it first.</p>
+<p><strong>📓 Collect in the notebook only</strong></p>
+<p>Keep the information without adding it to the RP.<br>When collecting a location with linked quests, choose whether to collect just the location or both the location and its quests.</p>
+<p><strong>🗑️ Clear application</strong></p>
+<p>Remove the application setting. The original map item remains.</p>
+<p><b>Only information you explicitly apply enters the next RP response.</b><br>Information stored only in the notebook is not injected.<br>Applied content is not pasted into the input box; it is passed as background information through the extension prompt when the next response is generated.</p>
+<hr>
+<h3 id="6-explore-when-you-want-to-find-more">6. Explore when you want to find more</h3>
+<p><a class="image-link" href="../assets/github/034-mobile-map-discover.webp"><img src="../assets/github/034-mobile-map-discover.webp" alt="Start a discovery request" loading="lazy" decoding="async"></a></p>
+<p><a href="../assets/github/051-discover-trigger.webp">View full screen</a></p>
+<p><a class="image-link" href="../assets/github/035-mobile-map-discovery.webp"><img src="../assets/github/035-mobile-map-discovery.webp" alt="Discovery details" loading="lazy" decoding="async"></a></p>
+<p><a href="../assets/github/052-discovery-detail.webp">View original screen</a></p>
+<p>Press the button at the top right of the map board to send a separate request for specific objects and changes that are not yet visible on the current map.</p>
+<p>Depending on the theme, it is called 🪄 Revelio, 📡 Nearby Scan, or 🔎 Explore nearby.</p>
+<p>Basic mode aims for 5~7 discoveries, and Saver mode aims for 3~5.<br>Duplicates or formatting errors may reduce the actual number.<br>Each entry shows what you found, its current state, what may change if you leave it alone, and possible actions to try.</p>
+<p>New discoveries show an evidence level: <b>Confirmed in RP / Inferred / Rumor</b>.<br>Only information connected to something directly confirmed in the RP is classified as confirmed; previous AI-generated map descriptions alone do not establish facts.<br>These classifications are also AI judgments, not guarantees of truth.<br>Even if you apply an inference or rumor, it is passed to the RP without treating it as established fact.</p>
+<p>Discoveries appear on the map as emojis suited to the objects themselves.<br>Exploring again replaces uncollected markers with new results. Items already collected or applied remain in the notebook.<br>Choosing Hide from current map in a discovery's details removes only its map marker, leaving notebook and RP application information intact.</p>
+<hr>
+<h3 id="7-search-for-a-person-or-place">7. Search for a person or place</h3>
+<p>The following English guide images recreate Chapchu's RP example from the Korean captures.</p>
+<p><a class="image-link" href="../assets/github/036-map-guide-n13.webp"><img src="../assets/github/036-map-guide-n13.webp" alt="Search people and places" loading="lazy" decoding="async"></a></p>
+<p><em>Chapchu, chop-chop.</em></p>
+<p>Press the <code>🔎</code> at the top to open <b>Find person</b> and <b>Find place</b>.</p>
+<p><strong>Find person</strong></p>
+<p>First, check people who are already on the map.<br>If details exist, they are shown as they are. If only a name or location is known, the map keeps that location and checks the person's current activity and belongings in more detail.<br><br>For people not on the map, the search uses the current RP's world, time, role, and movement.<br>Press <b>Show on map</b> to place a location signal at the search result's location. If that location does not exist on the map, the search location is also added.</p>
+<p><strong>Find place</strong></p>
+<p>Quickly choose <b>Restaurants, Date spots, Trending places, or Walking routes</b>, or enter your own conditions.<br><br>Results may include a description, what the place is known for, its signature feature, and possible scenes.</p>
+<p>Person search history is automatically saved in the notebook.<br><b>Track future movements</b> lets you check for a new location after the RP progresses.<br>People and places you search for do not automatically enter the RP.</p>
+<p><a class="image-link" href="../assets/github/037-map-guide-n14.webp"><img src="../assets/github/037-map-guide-n14.webp" alt="Enter a search query" loading="lazy" decoding="async"></a></p>
+<p><em>Let's look for Voldemort at peaceful DKU.</em></p>
+<p><a class="image-link" href="../assets/github/038-map-guide-n15.webp"><img src="../assets/github/038-map-guide-n15.webp" alt="Read a character profile" loading="lazy" decoding="async"></a></p>
+<p><em>Edgelord.</em></p>
+<p><a class="image-link" href="../assets/github/039-map-guide-n16.webp"><img src="../assets/github/039-map-guide-n16.webp" alt="Show on map or track" loading="lazy" decoding="async"></a></p>
+<p><em>Sure, okay.</em></p>
+<p><a class="image-link" href="../assets/github/040-map-guide-n17.webp"><img src="../assets/github/040-map-guide-n17.webp" alt="Character position on map" loading="lazy" decoding="async"></a></p>
+<p><em>Press Show on map, and the person you searched for actually turns up on the map...</em></p>
+<hr>
+<h3 id="8-manage-the-notebook-and-tracking-list">8. Manage the notebook and tracking list</h3>
+<p>An RP example of viewing a previously searched person in the notebook.</p>
+<p><a class="image-link" href="../assets/github/041-map-guide-n18.webp"><img src="../assets/github/041-map-guide-n18.webp" alt="Notebook and tracking history" loading="lazy" decoding="async"></a></p>
+<p><em>Voldemort from DKU, recorded in the notebook.</em></p>
+<h4 id="what-you-can-see-in-the-notebook">What you can see in the notebook</h4>
+<ul>
+<li>Applied or collected locations, quests, discoveries, and person information</li>
+<li>Tracked people and their previous movements</li>
+<li>Person search history</li>
+<li>Collected place search results</li>
+</ul>
+<p>Collected items can be changed to an application mode or deleted later.<br>Saving the same source again updates it with the latest content, and unique collected items are not automatically deleted because of their count.</p>
+<h4 id="track-a-person">Track a person</h4>
+<p>Press <b>Track</b> in a person's details to check their later locations and movements in the notebook.<br><b>Where are they now?</b> reads recent RP and updates their location and activity. <b>Previous movements</b> opens the records you checked earlier.</p>
+<p>Press <b>Show tracked locations on map</b> to connect locations on the current map with tracking records.<br>Solid lines represent high-confidence recorded points; dashed lines include inferred connections.<br>This does not mean an actual road has been confirmed, and locations missing from the map are not connected.</p>
+<p><b>The current and previous maps are saved per chat.</b><br>Notebook and tracking information is saved in a character-shared JSON file for each server user (<code>files/map-notebook-&lt;hash&gt;.json</code>), so it carries over to other chats with the same character and across PCs and phones.</p>
+<p>The old shared notebook in settings.json is only cleaned up after the new file and recovery backup have been verified.<br>Saving stops if a file is missing, an older version conflicts, or a save error occurs.<br>If you save almost simultaneously on two devices, the last change may appear in the current notebook, while each change remains in its recovery copy.<br>If you changed the notebook on another device, reload the page before using it.</p>
+<hr>
+<h3 id="9-refresh-or-restore-when-needed">9. Refresh or restore when needed</h3>
+<p><strong>Continue and refresh (top button)</strong></p>
+<p>Reads recent RP and the existing map to update the world continuously.</p>
+<p><strong>Generate a fresh map</strong></p>
+<p>After confirmation, generates a new map separately from the existing one.<br>The notebook and RP application information remain intact.</p>
+<p><strong>🔄 on a location card</strong></p>
+<p>Refreshes only the selected location.</p>
+<p><strong>↩️</strong></p>
+<p>Restores the state immediately before the last refresh of the whole map or a single location.</p>
+<p>Only one previous map is kept in the current chat.<br>Using Restore consumes that recovery record.</p>
+<p><b>Clean up shared map data</b> is also available in Extension Management.<br>Select a character to delete that character's <b>notebook and applied information, footprint details, tracked people and previous movements, place recommendations, and person search history</b>.<br>The current map, previous map, and discovery markers saved in each chat stay intact, as do the map theme and API connection settings.<br>The current character's applied RP information is also removed from the context used for the next response immediately after cleanup.</p>
+<hr>
+<h3 id="when-ai-is-called">When AI is called</h3>
+<ul>
+<li><b>Uses AI:</b> Generate a new map, continue and refresh the map, refresh a location, find a person not on the map, find a place, explore, and refresh a tracked person</li>
+<li><b>Uses AI when details are missing or no longer match the current location signal:</b> Footprint details</li>
+<li><b>Does not use AI:</b> Reopen saved maps, locations, or person information, and change application or collection modes</li>
+</ul>
+<h3 id="the-end">The end</h3>
+<ul>
+<li>The map is generated from the current RP and character information, but nearby information not directly mentioned in the RP may be inferred or newly suggested by AI.</li>
+<li>Generated locations and quests are not established canon.<br>Choose and apply only what you like.</li>
+<li>If no response is generated, first check whether your selected connection profile still exists and whether the connection is working.</li>
+<li>If a new map is generated while person information is being read, a late result based on the previous map is not saved to the current map.</li>
+</ul>
+</article><div class="doc-end"><a href="index.html">← All guides</a><a href="#main">↑ Back to top</a></div></main><aside class="toc"><details open id="toc-details"><summary>On this page</summary><nav aria-label="Table of contents"><a class="h2" href="#who-is-this-extension-for-">Who is this extension for? ✍️(◔◡◔)</a><a class="h2" href="#-quick-start">⚡ Quick start</a><a class="h2" href="#-user-guide">📖 User guide</a><a class="h3" href="#1-set-up-the-extension-first">1. Set up the extension first</a><a class="h3" href="#2-open-the-map">2. Open the map</a><a class="h3" href="#3-look-around-the-map-board">3. Look around the map board</a><a class="h3" href="#4-check-locations-people-and-quests-on-the-mini-map">4. Check locations, people, and quests on the mini-map</a><a class="h3" href="#5-decide-whether-to-apply-information-or-just-collect-it">5. Decide whether to apply information or just collect it</a><a class="h3" href="#6-explore-when-you-want-to-find-more">6. Explore when you want to find more</a><a class="h3" href="#7-search-for-a-person-or-place">7. Search for a person or place</a><a class="h3" href="#8-manage-the-notebook-and-tracking-list">8. Manage the notebook and tracking list</a><a class="h3" href="#9-refresh-or-restore-when-needed">9. Refresh or restore when needed</a><a class="h3" href="#when-ai-is-called">When AI is called</a><a class="h3" href="#the-end">The end</a></nav></details><a class="back-top" href="#main">↑ Back to top</a></aside></div><footer>Copyright © 2026 AmbasaS2 <span>·</span> <a href="https://github.com/AmbasaS2">GitHub</a></footer><dialog id="search-dialog" class="search-dialog"><form method="dialog" class="dialog-head"><strong>Search guides</strong><button aria-label="Close">×</button></form><input id="search-input" type="search" placeholder="Search by extension or feature" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog><dialog id="zoom-dialog" class="zoom-dialog"><div class="zoom-toolbar"><button id="zoom-minus" aria-label="Zoom out">−</button><button id="zoom-fit" aria-label="Fit image">100%</button><button id="zoom-plus" aria-label="Zoom in">+</button><form method="dialog"><button aria-label="Close">×</button></form></div><div id="zoom-scroll"><img id="zoom-image" alt=""></div><p id="zoom-caption"></p></dialog></body></html>

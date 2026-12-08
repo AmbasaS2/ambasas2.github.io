@@ -1,0 +1,441 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Translate, collect phrases and practice languages."><title>Phrase Desk | Anon’s Share Channel</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><script src="../assets/theme-init.js"></script><script defer src="../assets/app.js"></script></head><body data-lang="en" data-page="phrase-desk"><a href="#main" class="skip">Skip to content</a><header class="top"><div class="top-inner"><button class="soft-key menu-btn" id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="brand-icon">a.</span><span><strong>Anon’s</strong><small>Share Channel</small></span></a><div class="top-tools"><button id="search-open" class="soft-key search-key" aria-label="Search guides">⌕ <span>Search</span><kbd>/</kbd></button><a class="soft-key lang" href="../ko/phrase-desk.html" hreflang="ko" lang="ko">한국어</a><button class="soft-key theme-key" id="theme" aria-label="Switch theme" title="Fig Campagne / Ravenclaw">◐</button></div></div></header><div class="layout "><nav class="sidebar" id="sidebar" aria-label="All guides"><a href="index.html" class="nav-home ">⌂ Home</a><div class="nav-group"><div class="nav-label">Extensions</div><a class="nav-link " href="konggomul-talk.html" ><span class="nav-icon">🐕</span><span>Konggomul Talk</span></a><a class="nav-link " href="map.html" ><span class="nav-icon">🗺️</span><span>Map</span></a><a class="nav-link active" href="phrase-desk.html" aria-current="page"><span class="nav-icon">🔤</span><span>Phrase Desk</span></a><a class="nav-link " href="folio.html" ><span class="nav-icon">🗂️</span><span>Folio</span></a></div><div class="nav-group"><div class="nav-label">Sloth memory suite</div><a class="nav-link " href="sloth-guide.html" ><span class="nav-icon">🦥</span><span>Four Sloth extensions</span></a><a class="nav-link " href="memory-books.html" ><span class="nav-icon">📕</span><span>Memory Books (Sloth)</span></a><a class="nav-link " href="lorebook-ordering.html" ><span class="nav-icon">⚖️</span><span>Lorebook Ordering (Sloth)</span></a><a class="nav-link " href="worldinfo-info.html" ><span class="nav-icon">📚</span><span>WorldInfo Info (Sloth)</span></a><a class="nav-link " href="lore-manager.html" ><span class="nav-icon">🦦</span><span>Lorebook Manager (Sloth)</span></a></div><div class="nav-group"><div class="nav-label">Themes</div><a class="nav-link " href="iriver-theme.html" ><span class="nav-icon">🎧</span><span>iRiver Theme</span></a></div><a class="nav-github" href="https://github.com/AmbasaS2">GitHub ↗</a></nav><main id="main"><div class="article-head"><a class="breadcrumb" href="index.html">Home</a><span> / </span><span>Extensions</span><div class="article-title"><span class="project-icon">🔤</span><div><h1>Phrase Desk</h1><p>Translate, collect phrases and practice languages.</p></div></div><div class="action-row"><a class="primary" href="https://github.com/AmbasaS2/phrase-desk">GitHub ↗</a><button class="soft-key copy-install" data-copy="https://github.com/AmbasaS2/phrase-desk">Copy install URL</button></div></div><article class="doc"><p><strong>Install Phrase Desk</strong></p>
+<p>In SillyTavern, select <strong>Install extension</strong> in extension management, paste the address below, install, and reload.</p>
+<div class="code-wrap"><pre><code class="language-txt">https://github.com/AmbasaS2/phrase-desk
+</code></pre></div>
+<h2 id="who-is-this-extension-for-">Who is this extension for? ✍️(◔◡◔)</h2>
+<ul>
+<li>🌐 Anyone who wants to read foreign-language RP in translation</li>
+<li>📝 Anyone who wants to study with translations that preserve the character's voice, or with the original and translation side by side</li>
+<li>📚 Anyone who wants to collect favorite expressions and use them in quizzes or answer practice</li>
+</ul>
+<p><strong>Translate foreign-language RP, collect your favorite expressions, and make your very own study sheets!</strong></p>
+<p>Phrase Desk comes with a bunch of tools for language learning.<br>
+Message and paragraph translation, numbered translation notes, blurred meanings, input correction, a phrase notebook, quizzes, AI answer practice, and more...</p>
+<h2 id="-quick-start">⚡ Quick start</h2>
+<p><strong>Just once:</strong> Extension management → Phrase Desk → Translation settings → Choose an engine, study language, translation language, and display mode</p>
+<p><strong>Everyday use:</strong> Roleplay → 🌐 beside a message → Read the translation<br>
+That's all you need if you only want translations!</p>
+<p><strong>When you feel like studying:</strong> Select an original expression → Aa → Save expression → Phrase Notebook → Quiz or AI answer practice</p>
+<a class="image-link" href="../assets/github/053-n01.webp"><img src="../assets/github/053-n01.webp" alt="Translation and study at a glance" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<hr>
+<blockquote>
+<p>Screenshots show the English interface with sample data, using French source text and English translations.</p>
+</blockquote>
+<h2 id="-user-guide">📖 User guide</h2>
+<h2 id="1-how-do-you-want-to-use-it">1. How do you want to use it?</h2>
+<p><strong>Who cares about translation quality? Just make it fast!</strong></p>
+<p>Quick Google Translation + auto-translate character messages only + Translation only</p>
+<p><strong>Gotta keep that character's voice!</strong></p>
+<p>Connection profile + Dialogue bilingual + blur meanings or numbered notes</p>
+<p><strong>I want to read the original alongside every translation!</strong></p>
+<p>Connection profile + Full bilingual + blur meanings or numbered notes</p>
+<blockquote>
+<p>These combinations are starting points for translation and study.<br>
+You can set the <strong>Study Language</strong> (saving expressions, answer practice, composer translation, input correction) separately from the <strong>Translation / Explanation Language</strong> (message translation, meanings, explanations).<br>
+The translation and explanation language follows SillyTavern's language by default, but you can choose another language.<br>
+The interface automatically follows SillyTavern's UI language.<br>
+You can choose languages other than English, too. Translation quality depends on the languages supported by the selected model or Google Translation.</p>
+</blockquote>
+<hr>
+<h2 id="2-translation-engine-and-automatic-translation">2. Translation engine and automatic translation</h2>
+<p>The connection profile, translation engine, automatic translation, display mode, token limit, and language options are grouped under <strong>Translation settings</strong>.<br>
+This section opens when the page loads, and you can collapse or expand it while using the extension.</p>
+<p>Blur, notes, input correction, the composer Aa button, and reasoning block translation are in <strong>Advanced settings</strong>.<br>
+The three translation prompts and chat translation cache controls are in the same section.<br>
+Advanced settings is collapsed by default.</p>
+<a class="image-link" href="../assets/github/054-n02-v1648.svg"><img src="../assets/github/054-n02-v1648.svg" alt="Translation settings layout example" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<h4 id="translation-engine">Translation engine</h4>
+<p><strong>Connection profile</strong></p>
+<p>Uses your selected connection and model.<br>
+It can take recent context, character voice, and translation prompts into account, so it works well for RP translation.</p>
+<p>When the reference budget is full, it distributes character information across description, personality, scenario, and dialogue examples, and prioritizes the latest user message and recent replies. The total reference limits and translation instructions stay the same.</p>
+<p>If a new translation response contains extreme repeated letters not supported by the source, Phrase Desk warns and keeps the previous display instead of saving the broken response. It does not retry automatically. Previously saved translations remain unchanged.</p>
+<p>Pros: You can get a more natural, idiomatic translation.<br>
+Cons: Translation takes time. And money.</p>
+<p><strong>Quick Google Translation</strong></p>
+<p>Quickly look up the meaning without a model API.<br>
+Translation prompts do not apply.</p>
+<p>Quick Google Translation does not send ordinary messages one sentence at a time.<br>
+Very long text is split into larger chunks based on request size, then joined for display.<br>
+With a connection profile, very long chat messages can also be translated in chunks while preserving translation units.<br>
+That may require multiple API requests.</p>
+<p>Pros: Free.<br>
+Fast.<br>
+Great for checking literal meanings.<br>
+Cons: Wait, what does that even mean?</p>
+<h4 id="reasoning-block-translation-optional">Reasoning block translation (optional)</h4>
+<p>Enable <strong>Reasoning block translation</strong> at the bottom of the checkbox list in Advanced settings.<br>
+It is off by default. Turning it on does not automatically translate older messages.</p>
+<ul>
+<li>The message body is translated and displayed first. Phrase Desk then translates the available reasoning block separately, even if the block is collapsed.</li>
+<li>The reasoning block uses the selected translation engine and target language. Connection-profile translation uses a short dedicated prompt and the configured maximum output tokens. It does not send the body translation prompts or character reference data.</li>
+<li>Reasoning translations are cached per swipe, source text, and language. Toggle an existing message back to its translated view to translate its uncached reasoning block, or long-press its globe to retranslate both.</li>
+<li>The composer Aa switches saved reasoning translations without a new API request. The original reasoning and expanded/collapsed state are preserved.</li>
+</ul>
+<blockquote>
+<p>A separate reasoning translation request can increase token usage.<br>
+A reasoning translation failure does not undo the body translation.</p>
+</blockquote>
+<h4 id="automatic-translation">Automatic translation</h4>
+<p><strong>Off</strong></p>
+<p>Translate manually whenever you want.</p>
+<p><strong>Character only</strong></p>
+<p>Automatically translate new character messages.</p>
+<p><strong>User only</strong></p>
+<p>Automatically translate new user messages.</p>
+<p><strong>Both</strong></p>
+<p>Automatically translate new user and character messages.</p>
+<blockquote>
+<p>When automatic translation is enabled with a connection profile, every applicable new message triggers a model API request.</p>
+</blockquote>
+<hr>
+<h2 id="3-choose-how-translations-are-displayed">3. Choose how translations are displayed</h2>
+<p><strong>Translation only</strong></p>
+<p>Displays the entire message in your chosen translation language.</p>
+<a class="image-link" href="../assets/github/055-n03.webp"><img src="../assets/github/055-n03.webp" alt="Translation only" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p><strong>Full bilingual</strong></p>
+<p>Displays the original and its translation together.</p>
+<a class="image-link" href="../assets/github/056-n04.webp"><img src="../assets/github/056-n04.webp" alt="Full bilingual" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p><strong>Dialogue bilingual</strong></p>
+<p>Translates the narration and displays only quoted dialogue in both the original and the translation.</p>
+<a class="image-link" href="../assets/github/057-n05.webp"><img src="../assets/github/057-n05.webp" alt="Dialogue bilingual" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p>With <strong>Full bilingual</strong>, you can also choose how the original and translation are paired.</p>
+<ul>
+<li>Sentence by sentence, side by side</li>
+<li>Sentence by sentence, one below the other</li>
+<li>Line by line</li>
+<li>Paragraph by paragraph</li>
+<li>The full original separately after the translation</li>
+</ul>
+<blockquote>
+<p>Dialogue bilingual mode uses quotation marks in the original.<br>
+Translated text uses straight double quotation marks (<code>"</code>) in place of curly double quotation marks; the stored original remains unchanged.<br>
+Explicit bracketed fields in custom information panels keep their source labels and delimiters while readable values are translated.<br>
+Phrase Desk aligns the original and translation as accurately as possible.<br>
+If an accurate match is not possible, it may display a cleaned-up translation instead.</p>
+</blockquote>
+<hr>
+<h2 id="4-translate-messages">4. Translate messages</h2>
+<a class="image-link" href="../assets/github/058-n06.webp"><img src="../assets/github/058-n06.webp" alt="Message translation button" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p><strong>🌐 Tap once</strong></p>
+<p>Translates the message.<br>
+If it has already been translated, switches between the original and the translation.</p>
+<p><strong>🌐 Long-press</strong></p>
+<p>Translates again from the preserved original instead of using the saved translation.<br>
+Tap the globe again during translation to cancel.<br>
+Your previous translation is retained if the new request fails or is canceled.</p>
+<p>The translation is saved to <strong>the message's current swipe</strong>.<br>
+If you switch to another reply and then return, the translation saved for that reply reappears.</p>
+<p>Editing the original clears the existing translation for that reply.<br>
+Retranslation always starts from the preserved original, not the translation displayed on screen.</p>
+<h4 id="quick-reply-commands">Quick Reply commands</h4>
+<p><code>/pd-translate-last</code></p>
+<p>Translates the last message in the current chat.<br>
+If a translation already exists for the current engine and mode, translates it again.</p>
+<p><code>/pd-translate-all</code></p>
+<p>Translates the messages currently loaded on screen, in order.</p>
+<p><code>/pd-translate-all force=true</code></p>
+<p>Retranslates all currently loaded messages without using saved translations.</p>
+<blockquote>
+<p>Translate all works on <strong>messages currently loaded on screen</strong>.<br>
+Messages hidden from the prompt are included so you can see their translations when you unhide them, but older messages that have not yet been loaded are not included.</p>
+</blockquote>
+<hr>
+<h2 id="5-study-with-blurred-meanings-and-numbered-notes">5. Study with blurred meanings and numbered notes</h2>
+<a class="image-link" href="../assets/github/059-n07.webp"><img src="../assets/github/059-n07.webp" alt="Reading tools" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p>When using Full bilingual for studying, you can choose the following tools.<br>
+Turn them on or off in Advanced settings.</p>
+<p><strong>🙈 Blur meanings</strong></p>
+<p>Blurs the translations.<br>
+Tap to reveal a meaning, then tap again to hide it.</p>
+<a class="image-link" href="../assets/github/060-n08.webp"><img src="../assets/github/060-n08.webp" alt="Blurred meanings" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p><strong>Numbered notes</strong></p>
+<p>Leaves only the numbers in the text and collects the meanings in a list below.<br>
+Tap a number to open its meaning in a popup.</p>
+<a class="image-link" href="../assets/github/061-n09.webp"><img src="../assets/github/061-n09.webp" alt="Numbered note popup" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<a class="image-link" href="../assets/github/062-n10.webp"><img src="../assets/github/062-n10.webp" alt="Notes collapsed" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p><em>Notes collapsed</em></p>
+<a class="image-link" href="../assets/github/063-n11.webp"><img src="../assets/github/063-n11.webp" alt="Notes expanded" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p><em>Notes expanded</em></p>
+<p>Hover over a note number to preview the meaning.<br>
+The notes list below can be collapsed or expanded.</p>
+<p>When both blur and notes are enabled, the meanings in the notes are blurred too.</p>
+<hr>
+<h2 id="6-composer-translation-and-correction">6. Composer translation and correction</h2>
+<a class="image-link" href="../assets/github/064-n12.webp"><img src="../assets/github/064-n12.webp" alt="Composer translation and Aa" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p>The <code>🌐</code> next to the composer works separately from the globe beside a chat message.</p>
+<p><strong>Tap once</strong></p>
+<p>Translates the original text in the composer into the selected study language.</p>
+<p><strong>Tap again</strong></p>
+<p>Switches between the original composer text and its translation.</p>
+<p><strong>Long-press</strong></p>
+<p>Retranslates the current input from the beginning.</p>
+<p>Composer translation uses its own input translation prompt, separate from chat translation, and returns text in the chosen study language.<br>
+Quick Google Translation does not use prompts.</p>
+<h4 id="correct-input-before-sending">Correct input before sending</h4>
+<a class="image-link" href="../assets/github/065-n13-v1648.svg"><img src="../assets/github/065-n13-v1648.svg" alt="Enable input correction in Advanced settings" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p>Turn this on in Advanced settings to open a window with the following information before sending a message written in your study language.</p>
+<ul>
+<li>Your original text</li>
+<li>A more natural suggested version</li>
+<li>A short explanation of what was changed, in your chosen translation and explanation language</li>
+</ul>
+<a class="image-link" href="../assets/github/066-n14.webp"><img src="../assets/github/066-n14.webp" alt="Input correction" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p><strong>Send original</strong></p>
+<p>Sends the sentence as you wrote it.</p>
+<p><strong>Send suggestion</strong></p>
+<p>Replaces your sentence with the corrected version and sends it.</p>
+<p><strong>Save expression</strong></p>
+<p>Adds the suggested sentence to your Phrase Notebook.<br>
+Your original text is saved as context, and the correction reason is saved as an explanation.</p>
+<p><strong>Cancel</strong></p>
+<p>Returns to the composer without sending anything.</p>
+<p>Short greetings, slash commands, and sentences containing many characters outside the study language's script may skip correction.<br>
+Saving a correction to your notebook does not make another API request.</p>
+<hr>
+<h2 id="7-translation-prompt-settings">7. Translation prompt settings</h2>
+<p>When translating with a connection profile, open <strong>Advanced settings</strong> to set separate prompts for input translation, output translation, and the current character.</p>
+<a class="image-link" href="../assets/github/067-n15-v1648.svg"><img src="../assets/github/067-n15-v1648.svg" alt="Advanced settings with reasoning block translation, cache deletion and debug logs" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p><strong>Input translation prompt</strong></p>
+<p>Rules for translating the text you write in the composer into your study language.<br>
+It is managed independently of the output translation prompt.</p>
+<p><strong>Output translation prompt</strong></p>
+<p>Common rules for translating chat messages into your chosen translation language.<br>
+Save your preferred writing style or translation rules as a custom prompt.</p>
+<p><strong>Current character prompt</strong></p>
+<p>Write rules for names, gender, forms of address, voice, and proper nouns that apply only to the current character.<br>
+These rules apply to both input and output translation and take precedence over conflicting reference terminology.<br>
+If the character has an original work, you could even ask the translator to keep that work's particular flavor.</p>
+<blockquote>
+<p>All three prompts apply <strong>only to connection-profile translation</strong>.<br>
+Quick Google Translation does not use them.</p>
+</blockquote>
+<p><strong>Managing input and output prompts</strong></p>
+<ul>
+<li>Input and output each have one read-only default prompt and a separate list of custom prompts.<br>If you want to change the default prompt, save it as a new prompt, give it a name, and edit it.</li>
+<li>Selecting a prompt in the dropdown or editing its text alone does not apply it to translation.<br>Use the disk-shaped save button to save the selected prompt and its contents.</li>
+<li>You can rename or delete custom prompts, and export or import them as JSON.<br>Input and output use separate JSON formats.</li>
+<li>Click the expand icon for any of the three prompts to edit it in a larger SillyTavern popup.<br>The same save rules apply in the expanded view.</li>
+</ul>
+<p>Input and output remember their last saved selections independently.<br>
+Changing a prompt does not erase existing translations.<br>
+Long-press the <code>🌐</code> beside a message to translate it again with the new rules.</p>
+<p>The current character prompt is <strong>saved automatically</strong>, by <strong>character name</strong> rather than by chat room.</p>
+<blockquote>
+<p>Character cards with exactly the same name share the same character prompt.<br>
+If you rename a character, the prompt field for the new name may appear empty.</p>
+</blockquote>
+<hr>
+<p><strong>Ready to really get studying? 📚</strong></p>
+<p>Collect expressions you love from your RP and make your own Phrase Notebook!<br>
+Use your saved expressions for quizzes or AI answer practice.</p>
+<h2 id="8-saving-expressions-and-using-the-phrase-notebook">8. Saving expressions and using the Phrase Notebook</h2>
+<a class="image-link" href="../assets/github/068-n16-v1648.svg"><img src="../assets/github/068-n16-v1648.svg" alt="Selection Aa aligned below the selected phrase" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p>Select an original expression in the chat, and a compact theme-colored <code>Aa</code> appears below the last selected line, with its right edge aligned to the selection where space allows.<br>Tap it to open expression actions and dismiss the system selection menu.<br>
+Choose <strong>Save expression</strong> or <strong>Explore expression</strong>.</p>
+<p>Saving an expression does not call the model API.</p>
+<p>Explore expression sends one request to the AI in your selected connection profile for the contextual meaning, nuance, and grammar.<br>
+Review the explanation and edit what you want to keep. Saving it does not send another model request.</p>
+<p>Tap the <code>Aa</code> next to the composer to temporarily show the originals of translated messages currently loaded on screen.<br>
+Tap again to restore their previous translations without another API request.</p>
+<p>When an exact saved sentence correspondence is available, Phrase Desk keeps your reading position near that sentence.<br>
+Otherwise, it restores the paragraph or relative message position.</p>
+<p>Hold the composer <code>Aa</code> to open the quick menu.</p>
+<p><strong>Quick menu</strong></p>
+<a class="image-link" href="../assets/github/069-n17-v1648.svg"><img src="../assets/github/069-n17-v1648.svg" alt="Quick menu opened by holding the composer Aa" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<ul>
+<li>Open Phrase Desk</li>
+<li>Save expression</li>
+<li>Find repeated expressions</li>
+<li>Vocabulary quiz</li>
+<li>AI answer practice</li>
+<li>Study history</li>
+</ul>
+<h4 id="ways-to-save-expressions">Ways to save expressions</h4>
+<p><strong>Select and save</strong></p>
+<p>Adds the selected expression and its current context.</p>
+<p><strong>Add vocabulary manually</strong></p>
+<p>Adds the expression, meaning, context, tags, and memo you enter yourself.</p>
+<p><strong>Save from input correction</strong></p>
+<p>Adds the suggested sentence, original context, and correction explanation.</p>
+<p><strong>Save from recurring expressions</strong></p>
+<p>Adds the selected candidates and the learning information prepared by the AI.</p>
+<h4 id="phrase-notebook">Phrase Notebook</h4>
+<a class="image-link" href="../assets/github/070-n18.webp"><img src="../assets/github/070-n18.webp" alt="Phrase Notebook" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p><em>Phrase Notebook</em></p>
+<a class="image-link" href="../assets/github/071-note-card-detail.webp"><img src="../assets/github/071-note-card-detail.webp" alt="Close-up of an expression card and its controls" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p><em>Expression card and search/menu close-up</em></p>
+<p>Each saved card can contain an <strong>expression, meaning, context, context translation, tags, memo, and source character</strong>.<br>
+You can also favorite, search, edit, copy, and delete cards.</p>
+<p>Click the three-line button next to the search field to open a menu directly below it without pushing the list down.<br>
+It includes manual vocabulary entry, AI vocabulary enrichment, recurring expression search, quizzes, AI answer practice, and study history.</p>
+<p>On wider screens, select an expression status on the left. On narrow screens, choose a status or favorites below the search field.<br>
+You can also filter by language, and each page displays up to 50 cards.<br>
+Search and counts use the entire notebook.</p>
+<p>Click <strong>Context</strong> on a card to open it individually, or <strong>Expand all contexts</strong> to view all contexts on the current page together.<br>
+Click again to collapse them.</p>
+<p>Context and Details sit on one line when collapsed.<br>
+Narrow screens use the available height without omitting saved meanings or details.<br>
+Use the slider-shaped settings button next to the calendar at the top right to set the app font size (11 to 18 px), expression collection level, quiz difficulty, and question count.</p>
+<p><strong>○ New</strong></p>
+<p>Expressions whose learning status has not been changed yet.</p>
+<p><strong>◐ Learning</strong></p>
+<p>Expressions you are currently learning.</p>
+<p><strong>◆ Difficult</strong></p>
+<p>Expressions marked for another look.</p>
+<p><strong>● Mastered</strong></p>
+<p>Expressions you have finished learning.</p>
+<p>Explanations, alternative expressions, grammar, and vocabulary are tucked into <strong>Details</strong> on each card.</p>
+<p>The expression language and the language used for its meaning and explanations are saved on the card, but are not repeated in the list.<br>
+You can view or change them in the save or edit window, and the notebook's language filter remains available.<br>
+Changing language information alone does not automatically translate the content.<br>
+Quizzes, AI answer practice, and AI vocabulary enrichment use cards that match the selected study and translation language combination.</p>
+<hr>
+<h2 id="9-ai-vocabulary-enrichment-and-recurring-expressions">9. AI vocabulary enrichment and recurring expressions</h2>
+<a class="image-link" href="../assets/github/072-n19.webp"><img src="../assets/github/072-n19.webp" alt="AI vocabulary enrichment" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<a class="image-link" href="../assets/github/073-n20.webp"><img src="../assets/github/073-n20.webp" alt="Find repeated expressions" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p><strong>AI vocabulary enrichment</strong></p>
+<p>Looks at up to 20 cards at a time and fills only missing <strong>meanings, tags, context translations, explanations, alternative expressions, grammar, and vocabulary</strong>.<br><br>
+It does not overwrite existing contents or user-written memos.<br>
+If there are no empty fields to fill, it does not send an API request.</p>
+<p><strong>Find repeated expressions</strong></p>
+<p>Looks at the 10 most recent character messages in the current chat and finds up to 10 expressions worth saving in your selected study language.<br><br>
+Choose from absolute beginner, easy, intermediate, hard, and expert.<br>
+Once the candidates appear, select only the rows you want to save to the notebook.</p>
+<blockquote>
+<p>Recurring expression search is not a tool for analyzing a single selected sentence.<br>
+It looks for recurring expression habits, grammar, and chunks of idioms in recent character messages.</p>
+</blockquote>
+<hr>
+<h2 id="10-vocabulary-quizzes-and-ai-answer-practice">10. Vocabulary quizzes and AI answer practice</h2>
+<a class="image-link" href="../assets/github/074-n21.webp"><img src="../assets/github/074-n21.webp" alt="Study menu" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<h4 id="vocabulary-quiz">Vocabulary quiz</h4>
+<a class="image-link" href="../assets/github/075-n22.webp"><img src="../assets/github/075-n22.webp" alt="Vocabulary quiz" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p>Choose the difficulty and number of questions to make a quiz from your saved expressions.<br>
+Choose 5, 10, 15, 20, or 30 questions. The quiz never contains more questions than you have saved expressions.</p>
+<p><strong>Absolute beginner</strong></p>
+<p>Choose a saved expression's meaning from two options.</p>
+<p><strong>Easy</strong></p>
+<p>Choose the expression or its meaning from three options, in both directions.</p>
+<p><strong>Intermediate</strong></p>
+<p>Answer four-choice questions on meaning, expression recall, and blanks in saved contexts.</p>
+<p><strong>Hard</strong></p>
+<p>Complete four-choice context blanks and reorder expressions of 3 to 6 words.<br>
+Reordering questions include a meaning hint.</p>
+<p><strong>Expert</strong></p>
+<p>Reorder expressions of 4 to 8 words to fill blanks in saved contexts.<br>
+There is no meaning hint.</p>
+<p>Quizzes are generated and graded from saved expressions without a model API.<br>
+The number of choices and question types depend on the selected difficulty.<br>
+If you do not have enough expressions or contexts, Phrase Desk tells you what is missing instead of forcing incomplete questions.</p>
+<h4 id="ai-answer-practice">AI answer practice</h4>
+<a class="image-link" href="../assets/github/076-n23.webp"><img src="../assets/github/076-n23.webp" alt="AI answer practice" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<ol>
+<li>Pick one target expression from your saved expressions.</li>
+<li>The current character asks a question in your chosen study language that gives you a chance to use the target expression in your answer.</li>
+<li>Answer in one or two sentences using the target expression.</li>
+<li>The AI checks whether you used the expression, as well as your grammar and naturalness.</li>
+<li>If you forgot the expression or the sentence sounds awkward, answer the same question again.</li>
+</ol>
+<blockquote>
+<p><strong>Study history</strong> contains quiz records, incorrect-answer notes, and answer practice records.<br>
+You can retry only incorrect answers or delete individual records.</p>
+</blockquote>
+<hr>
+<h2 id="11-learning-calendar">11. Learning calendar</h2>
+<p>See how consistently you have studied in the learning calendar.<br>
+Click the calendar button at the top of your Phrase Notebook.</p>
+<a class="image-link" href="../assets/github/077-n24.webp"><img src="../assets/github/077-n24.webp" alt="Learning calendar" loading="lazy" decoding="async" data-original-width="640"></a>
+
+<p><em>It's just a sample screenshot. I promise I study more regularly than this...</em></p>
+<hr>
+<h2 id="when-does-phrase-desk-use-the-api">When does Phrase Desk use the API?</h2>
+<p><strong>Uses the model API</strong></p>
+<ul>
+<li>Message and composer translation with a connection profile</li>
+<li>Reasoning block translation with a connection profile (only when enabled and a new translation is needed)</li>
+<li>Input correction before sending</li>
+<li>Explore expression (one request per selected expression, none when saving)</li>
+<li>AI vocabulary enrichment</li>
+<li>Generating candidates for recurring expressions (one request)</li>
+<li>Generating questions and checking answers for AI answer practice</li>
+</ul>
+<p><strong>Does not use the model API</strong></p>
+<ul>
+<li>Quick Google Translation</li>
+<li>Switching saved translations with Aa</li>
+<li>Saving expressions manually</li>
+<li>Saving correction results</li>
+<li>Submitting, taking, and grading vocabulary quizzes</li>
+</ul>
+<hr>
+<h2 id="storage-and-backup">Storage and backup</h2>
+<p><strong>Message translations</strong></p>
+<p>Saved to the current swipe of each chat message.<br>
+Reasoning block translations are stored separately from the body translation.<br>
+They do not expire automatically.<br>
+If the chat is deleted, its translations are deleted along with it.</p>
+<p><strong>Input, output, and character prompts</strong></p>
+<p>Saved in Phrase Desk's extension settings.<br>
+Input and output each keep multiple custom prompts and their last saved selection. The current character prompt is saved automatically by name.</p>
+<p><strong>Phrase Notebook, quiz, and practice records</strong></p>
+<p>Available across the same server and user account.<br>
+You see the same notebook even if you change characters.<br>
+Learning data is stored separately in the server's per-user <code>files/phrase-desk-learning-v1.json</code>.<br>
+Existing learning data is migrated after backup and verification.<br>
+The learning file is loaded when you first open the Phrase Notebook or use a learning feature that needs saved expressions.<br>
+You can use the same data on PC and mobile with the same account, and reload to see changes made on another device.<br>
+Concurrent edits are not merged automatically; save conflicts are checked.</p>
+<blockquote>
+<p>🐞 If you encounter an error, open <strong>Debug logs</strong> at the bottom of Advanced settings, copy the log and send it to me.</p>
+</blockquote>
+<p>Phrase Desk does not create separate translation copies in browser local storage or IndexedDB.<br>
+The server learning-data file is separate from the translation cache.<br>
+Avoid editing on multiple devices at the same time.<br>
+SillyTavern's file API does not provide atomic conditional saves across devices.<br>
+If browser storage is available, a per-browser recovery file named <code>phrase-desk-learning-recovery-&lt;browser-id&gt;.json</code> is retained on the server. If a save is overwritten, you can recover it by importing the notebook file.</p>
+<h4 id="backup-and-deletion">Backup and deletion</h4>
+<ul>
+<li><strong>Export notebook:</strong> Save your Phrase Notebook, quiz, and practice records as JSON.</li>
+<li><strong>Import notebook:</strong> Load exported learning materials again.</li>
+<li><strong>Clear this chat's translation cache</strong> (Advanced settings): Deletes the saved body and reasoning block translations for all swipes in the current chat.</li>
+<li><strong>Reset Phrase Desk:</strong> Deletes the Phrase Notebook, quizzes, incorrect-answer notes, practice records, and learning calendar.<br>Translation settings, prompts, and message translations remain.</li>
+</ul>
+<blockquote>
+<p><strong>The notebook export does not contain translation settings, translation prompts, or message translation caches.</strong><br>
+It backs up learning materials only.</p>
+</blockquote>
+<hr>
+<details>
+<summary>Things to check if something goes wrong</summary>
+
+<ul>
+<li>If you do not like a translation, long-press the <code>🌐</code> beside the message or composer to translate again from the original.</li>
+<li>If input, output, or character prompts do not apply, check whether <strong>Connection profile</strong> is selected as the translation engine and whether the input and output prompt selections and contents have been saved with the disk button.<br>Quick Google Translation does not use prompts.</li>
+<li>If a connection-profile translation does not start, check that the selected profile still exists.</li>
+</ul>
+</details></article><div class="doc-end"><a href="index.html">← All guides</a><a href="#main">↑ Back to top</a></div></main><aside class="toc"><details open id="toc-details"><summary>On this page</summary><nav aria-label="Table of contents"><a class="h2" href="#who-is-this-extension-for-">Who is this extension for? ✍️(◔◡◔)</a><a class="h2" href="#-quick-start">⚡ Quick start</a><a class="h2" href="#-user-guide">📖 User guide</a><a class="h2" href="#1-how-do-you-want-to-use-it">1. How do you want to use it?</a><a class="h2" href="#2-translation-engine-and-automatic-translation">2. Translation engine and automatic translation</a><a class="h2" href="#3-choose-how-translations-are-displayed">3. Choose how translations are displayed</a><a class="h2" href="#4-translate-messages">4. Translate messages</a><a class="h2" href="#5-study-with-blurred-meanings-and-numbered-notes">5. Study with blurred meanings and numbered notes</a><a class="h2" href="#6-composer-translation-and-correction">6. Composer translation and correction</a><a class="h2" href="#7-translation-prompt-settings">7. Translation prompt settings</a><a class="h2" href="#8-saving-expressions-and-using-the-phrase-notebook">8. Saving expressions and using the Phrase Notebook</a><a class="h2" href="#9-ai-vocabulary-enrichment-and-recurring-expressions">9. AI vocabulary enrichment and recurring expressions</a><a class="h2" href="#10-vocabulary-quizzes-and-ai-answer-practice">10. Vocabulary quizzes and AI answer practice</a><a class="h2" href="#11-learning-calendar">11. Learning calendar</a><a class="h2" href="#when-does-phrase-desk-use-the-api">When does Phrase Desk use the API?</a><a class="h2" href="#storage-and-backup">Storage and backup</a></nav></details><a class="back-top" href="#main">↑ Back to top</a></aside></div><footer>Copyright © 2026 AmbasaS2 <span>·</span> <a href="https://github.com/AmbasaS2">GitHub</a></footer><dialog id="search-dialog" class="search-dialog"><form method="dialog" class="dialog-head"><strong>Search guides</strong><button aria-label="Close">×</button></form><input id="search-input" type="search" placeholder="Search by extension or feature" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog><dialog id="zoom-dialog" class="zoom-dialog"><div class="zoom-toolbar"><button id="zoom-minus" aria-label="Zoom out">−</button><button id="zoom-fit" aria-label="Fit image">100%</button><button id="zoom-plus" aria-label="Zoom in">+</button><form method="dialog"><button aria-label="Close">×</button></form></div><div id="zoom-scroll"><img id="zoom-image" alt=""></div><p id="zoom-caption"></p></dialog></body></html>

@@ -1,0 +1,479 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Per-book token budgets and optional AI selection."><title>Lorebook Ordering (Sloth) | Anon’s Share Channel</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><script src="../assets/theme-init.js"></script><script defer src="../assets/app.js"></script></head><body data-lang="en" data-page="lorebook-ordering"><a href="#main" class="skip">Skip to content</a><header class="top"><div class="top-inner"><button class="soft-key menu-btn" id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="brand-icon">a.</span><span><strong>Anon’s</strong><small>Share Channel</small></span></a><div class="top-tools"><button id="search-open" class="soft-key search-key" aria-label="Search guides">⌕ <span>Search</span><kbd>/</kbd></button><a class="soft-key lang" href="../ko/lorebook-ordering.html" hreflang="ko" lang="ko">한국어</a><button class="soft-key theme-key" id="theme" aria-label="Switch theme" title="Fig Campagne / Ravenclaw">◐</button></div></div></header><div class="layout "><nav class="sidebar" id="sidebar" aria-label="All guides"><a href="index.html" class="nav-home ">⌂ Home</a><div class="nav-group"><div class="nav-label">Extensions</div><a class="nav-link " href="konggomul-talk.html" ><span class="nav-icon">🐕</span><span>Konggomul Talk</span></a><a class="nav-link " href="map.html" ><span class="nav-icon">🗺️</span><span>Map</span></a><a class="nav-link " href="phrase-desk.html" ><span class="nav-icon">🔤</span><span>Phrase Desk</span></a><a class="nav-link " href="folio.html" ><span class="nav-icon">🗂️</span><span>Folio</span></a></div><div class="nav-group"><div class="nav-label">Sloth memory suite</div><a class="nav-link " href="sloth-guide.html" ><span class="nav-icon">🦥</span><span>Four Sloth extensions</span></a><a class="nav-link " href="memory-books.html" ><span class="nav-icon">📕</span><span>Memory Books (Sloth)</span></a><a class="nav-link active" href="lorebook-ordering.html" aria-current="page"><span class="nav-icon">⚖️</span><span>Lorebook Ordering (Sloth)</span></a><a class="nav-link " href="worldinfo-info.html" ><span class="nav-icon">📚</span><span>WorldInfo Info (Sloth)</span></a><a class="nav-link " href="lore-manager.html" ><span class="nav-icon">🦦</span><span>Lorebook Manager (Sloth)</span></a></div><div class="nav-group"><div class="nav-label">Themes</div><a class="nav-link " href="iriver-theme.html" ><span class="nav-icon">🎧</span><span>iRiver Theme</span></a></div><a class="nav-github" href="https://github.com/AmbasaS2">GitHub ↗</a></nav><main id="main"><div class="article-head"><a class="breadcrumb" href="index.html">Home</a><span> / </span><span>Sloth memory suite</span><div class="article-title"><span class="project-icon">⚖️</span><div><h1>Lorebook Ordering (Sloth)</h1><p>Per-book token budgets and optional AI selection.</p></div></div><div class="action-row"><a class="primary" href="https://github.com/AmbasaS2/SillyTavern-LorebookOrdering">GitHub ↗</a><button class="soft-key copy-install" data-copy="https://github.com/AmbasaS2/SillyTavern-LorebookOrdering">Copy install URL</button><a class="soft-key" href="sloth-guide.html">Four-extension guide</a></div></div><article class="doc"><p><a name="english"></a></p>
+<p><a href="../en/lorebook-ordering.html">English</a> / <a href="../ko/lorebook-ordering.html">한국어</a> | <a href="../en/sloth-guide.html">Four-extension guide / 4종 연동 설명서</a></p>
+<h2 id="-install-lorebook-ordering">⬇️ Install Lorebook Ordering</h2>
+<p><a href="https://github.com/AmbasaS2/SillyTavern-LorebookOrdering">Download on GitHub</a></p>
+<div class="code-wrap"><pre><code class="language-txt">https://github.com/AmbasaS2/SillyTavern-LorebookOrdering
+</code></pre></div>
+<p>This fork uses the same internal identifier as upstream STLO.<br>Please remove the original extension before installing this one.<br>(Do not run them at the same time!)</p>
+<h2 id="who-is-this-extension-for-">Who is this extension for? ✍️(◔◡◔)</h2>
+<ul>
+<li>📚 Anyone frustrated that character settings, world lore and memory lorebooks compete for the same token budget</li>
+<li>🧮 Anyone who wants to set per-book priorities and token limits so the important books are considered first</li>
+<li>🔵 Anyone who hates losing recent memories or essential always-on entries</li>
+<li>🔮 Anyone who wants the right past event or promise recalled without needing an exact keyword match</li>
+<li>🎁 Anyone who would enjoy an unexpected callback now and then</li>
+<li>🔍 Anyone who wants to set a different vector search sensitivity for each lorebook</li>
+<li>🎭 Anyone who wants different lorebook settings depending on the speaking character in group chats</li>
+<li>📊 Anyone who wants to see how much budget each book uses and which lore entries activated</li>
+</ul>
+<h2 id="-quick-start">⚡ Quick start</h2>
+<p><strong>Just using budget management?</strong><br>
+Extensions menu to the left of the input box → Lorebook Budget Management → Budget.<br>Raise the priority score of important books, limit books that use too many tokens, and save.</p>
+<p><strong>Want to use Jev too?</strong><br>
+Jev recall → enable the current character → set the connection method and total injection budget → Save Settings.<br>Leave the remaining options at their defaults and try RP. Budget management also works without Jev.</p>
+<p><a class="image-link" href="../assets/github/138-menu.svg"><img src="../assets/github/138-menu.svg" alt="Extensions menu" loading="lazy" decoding="async" data-original-width="480"></a><br><sub>Select <b>Lorebook Budget Management</b> from the Extensions menu</sub></p>
+
+<h2 id="-how-to-use">📖 How to use</h2>
+<p>Use three tabs in one manager:</p>
+<ul>
+<li><strong>Budget:</strong> which books to prioritize and how much to include.</li>
+<li><strong>Jev recall:</strong> let AI choose lore that fits the scene.</li>
+<li><strong>Search results:</strong> see what was selected and how much budget was used.</li>
+</ul>
+<h3 id="①-set-a-budget-for-each-lorebook-no-jev-required">① Set a budget for each lorebook (no Jev required!)</h3>
+<p>Extensions menu → <strong>Lorebook Budget Management → Budget</strong> → Linked books appear automatically; add others if needed</p>
+<p>Linked books for the current character appear automatically. Add other books at the bottom if needed.<br>
+Edit the priority score and maximum injection below each book name, then save.</p>
+<details>
+<summary>💡 Managing the book list</summary>
+
+<ul>
+<li>Group chats automatically show linked books of their members. Lists saved for other characters and the selected World Info editor book do not carry over.</li>
+<li>The add picker defaults to active global, chat and persona books. Show all lorebooks expands only the picker.</li>
+<li>Manually added books remain in the current character's or group's list after saving. Linked books cannot be removed or reset.</li>
+<li>X resets and removes a manually added, non-linked book from this list. The original lore, links and shared Jev settings remain.</li>
+<li>Drag ≡ to change only the displayed list order, not the priority score or actual injection order.</li>
+</ul>
+</details>
+
+<p><a class="image-link" href="../assets/github/139-budget-manager.svg"><img src="../assets/github/139-budget-manager.svg" alt="Lorebook budget management" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p><strong>Priority score:</strong> Higher scores are processed first (5 highest, 1 lowest; default 3); see i for help.<br>Edit priority score and maximum injection directly below the lorebook name.</p>
+<p><strong>Injection budget:</strong> The maximum number of tokens allowed for one book.<br>Choose No individual limit or Ignore budget to hide the number field.<br>Percentage modes show the converted token amount.</p>
+<p><strong>Always-on entry management:</strong> Set independently for each lorebook under Advanced settings.</p>
+<p><strong>🔵 Want to keep recent memories and key facts from being dropped?</strong></p>
+<p>Blue-light entries are set to be always active, such as Core, Current and the latest completed Scenes in Memory Books by default.</p>
+<p>Budget → Advanced settings for a book → Always-on entries</p>
+<p><a class="image-link" href="../assets/github/140-always-on-settings.svg"><img src="../assets/github/140-always-on-settings.svg" alt="Always-on entry settings" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p>Choose one option. <strong>Default (no extra protection)</strong> preserves native behavior. Books previously using the enabled global default retain protection until changed individually.</p>
+<p><strong>🔵 Protect first</strong></p>
+<p>Give always-on entries priority within the budget.<br>
+They can still be dropped if the budget is too small.</p>
+<p>Use this when you want to stay within the budget.</p>
+<p><strong>🔵 Guarantee injection</strong></p>
+<p>Keep eligible always-on entries even if the budget is exceeded.<br>
+Their tokens still count toward the budget.</p>
+<p>Use this when preserving important memories matters more than adding optional lore.</p>
+<p><strong>🔵 Exclude from budget</strong></p>
+<p>Keep eligible always-on entries without deducting their tokens from the World Info or book budget.<br>
+The regular lore budget remains available.</p>
+<p>Use this when you want to preserve recent memories and still recall older ones.</p>
+<p><strong>💡 What if the book budget is 5,000 and always-on lore totals 6,000 tokens?</strong></p>
+<p><a class="image-link" href="../assets/github/141-always-on-budget.svg"><img src="../assets/github/141-always-on-budget.svg" alt="Always-on budget comparison" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p>Protect first uses available space for whole always-on entries first.<br>
+Guarantee injection keeps 6,000 always-on tokens.<br>
+Exclude from budget keeps those 6,000 and allows up to 5,000 ordinary tokens, provided the shared budget, Jev and model limits allow it.</p>
+<details>
+<summary>💡 Budget details</summary>
+
+<p>Whole-book Ignore budget takes precedence.<br>
+Original entry-level Ignore budget flags and activation conditions remain unchanged.<br>
+Jev's separate cap still applies to its managed entries, except Outlets.<br>
+Switching policies can cause sticky/cooldown effects to be re-evaluated once.</p>
+</details>
+
+<p><strong>What if the total World Info budget is 8,000 tokens?</strong></p>
+<ul>
+<li><strong>👤 Character settings:</strong> Priority score 5 / shared total budget</li>
+<li><strong>🌍 World lore:</strong> Priority score 4 / shared total budget</li>
+<li><strong>📕 Memory book:</strong> Priority score 3 / maximum 2,000</li>
+</ul>
+<p>These settings consider important books first. The 2,000 tokens are a <strong>maximum</strong>, not a guaranteed allocation.<br>Start with no individual limit and priority 3 if you like. Limit a book only if it consumes too much of the budget.</p>
+<p><strong>Does one book consume too many tokens?</strong></p>
+<p>Set a maximum directly or as a percentage of the total budget. If a separate limit isn't needed, choose No individual limit.</p>
+<p><a class="image-link" href="../assets/github/142-budget-modes.svg"><img src="../assets/github/142-budget-modes.svg" alt="Maximum injection options" loading="lazy" decoding="async" data-original-width="480"></a><br><sub>Close-up of the maximum injection options</sub></p>
+
+<ul>
+<li><strong>No individual limit:</strong> Share the total budget with the other books</li>
+<li><strong>Lorebook budget %:</strong> Set maximum injection as n% of the total lorebook budget shown above.<br>For example, if the total budget is 8,000 tokens, 25% allows at most 2,000 tokens.</li>
+<li><strong>Max context %:</strong> Set maximum injection as n% of the model's maximum context size.</li>
+<li><strong>Tokens:</strong> Enter the desired maximum number of tokens directly</li>
+<li><strong>Ignore budget:</strong> Exempt the book from the shared World Info budget and its individual cap. Only normally activated entries can be injected; Jev-managed entries still count toward the Jev budget (except Outlets). Requires World Info scan support.</li>
+</ul>
+<blockquote>
+<p>[!IMPORTANT]</p>
+<ol>
+<li>Always-on entries normally need to fit within the total and per-book budgets.<br>Protection does not mean ignoring the budget.</li>
+<li>Existing "Ignore budget" entries remain exempt from the total and per-book budgets.<br>In Jev-managed books they count toward the Jev total budget; Outlet entries are excluded from that total.</li>
+<li>I treat the combined memory-book budget for Nexus and Memory as 100%, and allocate about 50% to the Memory lorebook.<br>If you use lore beyond your memory books, adjust the allocations separately.</li>
+</ol>
+</blockquote>
+<details>
+<summary>💡 Want to know more about budget settings?</summary>
+
+<p>Percentages range from 1 to 100%; fixed token amounts must be positive integers.<br>Always-on management is set per book.<br>See ⑤ for order adjustment, random trimming and group settings.<br>If you don't use Jev, normal keyword/vector activation remains in use. Ignore budget changes only STLO settings and scan-local copies, not the saved entry flags. It does not expand the model context. Switching this mode can cause the host to re-evaluate existing sticky/cooldown effects once because its scan-entry hashes change.</p>
+</details>
+
+<hr>
+<h3 id="②-connect-jev-skip-this-if-you-only-use-budget-management">② Connect Jev (skip this if you only use budget management)</h3>
+<blockquote>
+<p>Past: “I won't make important decisions on my own again.”</p>
+<p>Now: “You promised me back then. Why did you hide it from me again?”</p>
+</blockquote>
+<p>Even without an exact keyword match, Jev can judge whether that promise matters in the current scene.</p>
+<blockquote>
+<p>[!NOTE]
+<strong>Choose your Jev connection method</strong><br><strong>Connection profile:</strong> select a saved NanoGPT (subscription or pay-as-you-go) or TypeSafe Custom profile.<br><strong>TypeSafe direct:</strong> enter your Jev API key → Save key → Test direct connection (optional) → Save settings. The key is kept in SillyTavern's secret store. No separate server plugin is required.</p>
+</blockquote>
+<h4 id="1-enable-jev-for-the-current-character">1. Enable Jev for the current character</h4>
+<p>Extensions menu → <strong>Lorebook Budget Management → Jev recall</strong></p>
+<p><a class="image-link" href="../assets/github/143-jev-settings.svg"><img src="../assets/github/143-jev-settings.svg" alt="Jev recall settings" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<ul>
+<li>Turn on the Jev switch to the right of the current character's name. (Off by default for new characters)</li>
+<li>Open Jev connection settings and select the connection method</li>
+<li>Open Jev injection settings and set the total injection budget (tokens) → Save Settings</li>
+</ul>
+<p><a class="image-link" href="../assets/github/144-jev-connection-methods.svg"><img src="../assets/github/144-jev-connection-methods.svg" alt="Jev connection profile and direct TypeSafe key entry" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p><strong>You can leave everything else at its default to start!</strong></p>
+<details>
+<summary>💡 Prepare a NanoGPT connection profile (skip for direct TypeSafe or if you already have one)</summary>
+
+<p>If you already use a supported NanoGPT Custom profile or a native NanoGPT profile with a saved key on a compatible SillyTavern build, just select it.</p>
+<ul>
+<li>SillyTavern API connection → Chat Completion → Custom (OpenAI-compatible)</li>
+<li>Choose one of the following base URLs and use the corresponding NanoGPT API key → Save the connection profile</li>
+</ul>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Billing</th>
+<th>Base URL</th>
+<th>Key setting</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Subscription only</td>
+<td><code>https://nano-gpt.com/api/subscription/v1</code></td>
+<td>Billing: Subscription only</td>
+</tr>
+<tr>
+<td>Standard API (balance may be charged)</td>
+<td><code>https://api.nano-gpt.com/api/v1</code> (legacy: <code>https://nano-gpt.com/api/v1</code>)</td>
+<td>Billing must allow balance spending for pay-as-you-go</td>
+</tr>
+</tbody></table></div>
+<p>STLO shows which endpoint type each profile uses and does not switch endpoints automatically. Standard API billing depends on NanoGPT key and account settings; set a spending limit if needed.</p>
+<p>Native NanoGPT profiles use the standard API and their own saved key; RP provider and forced pay-as-you-go settings are not inherited. On older SillyTavern builds without managed Custom credentials, use a Custom profile.<br>There is no need to change your main RP model.</p>
+</details>
+
+<details>
+<summary>💡 Does this apply separately to each character?</summary>
+
+<p>In one-to-one chats, Jev can be enabled or disabled for each character.<br>The connection profile, total budget, review scope and advanced settings are shared.<br>In group chats, Jev is configured per book.<br>To keep the regular search method for a particular book, open its Advanced settings in the Budget tab and select Exclude from Jev.</p>
+</details>
+
+<h4 id="2-does-recall-work-well-with-the-defaults">2. Does recall work well with the defaults?</h4>
+<p>If so, leave these settings alone!</p>
+<ul>
+<li>Too much reading time or cost → review scope and reading method</li>
+<li>Too few or too many relevant entries → selection style (⑥)</li>
+<li>Want unexpected but entertaining lore too? → Bonus</li>
+</ul>
+<details>
+<summary>💡 Adjust how much lore Jev reads</summary>
+
+<ul>
+<li><strong>All entries (default):</strong> Also assesses memories that normal search missed (uses the most input tokens)</li>
+<li><strong>Vector / keyword search candidates:</strong> Only assesses memories found by normal search (vector search may incur costs, but Jev uses fewer input tokens)</li>
+<li><strong>Switch by input size:</strong> Assess all entries at or below an estimated 56,000 input tokens. Above that, supplement search hits with cues such as long-term memories before assessment (assess all entries if vector search is unavailable or there are no candidates)</li>
+</ul>
+<p><strong>Reading method</strong> (shared; overridable in each book's Advanced settings):</p>
+<ul>
+<li><strong>Full text (default):</strong> Read candidate originals.</li>
+<li><strong>Summary:</strong> Read titles and existing Summary/Result sections; use full text if absent.</li>
+<li><strong>Summary, then full text:</strong> Broadly shortlist summaries, then assess shortlisted originals. Native search hits and entries without summaries receive full assessment directly.</li>
+</ul>
+<p>Original text remains the basis for injection and budgets. Summary modes may miss details; the automatic switching estimate covers the first pass, and a second pass may add requests.</p>
+<p><strong>Jev request method</strong> (in Jev injection settings):</p>
+<ul>
+<li><strong>Automatic splitting (default):</strong> Split requests at the 56K-token threshold.</li>
+<li><strong>Prefer a single request:</strong> Reduce repeated context; use long context only when needed (230K estimated tokens). Longer contexts may be slower or less accurate. TypeSafe direct only; NanoGPT uses automatic splitting.</li>
+</ul>
+</details>
+
+<blockquote>
+<p>[!IMPORTANT]
+<strong>The Jev total injection budget limits the tokens of the selected lore that can be injected, not how much lore Jev reads.</strong><br>It includes always-on entries in Jev-managed books, and the total World Info and per-book budgets still apply.</p>
+</blockquote>
+<details>
+<summary>🧮 How are budgets applied?</summary>
+
+<p>World Info and per-book limits apply except for explicitly guaranteed or exempt entries. Jev's total budget always applies to its managed entries (except Outlets).<br>Individual book caps serve as preferred allocation targets, and unused space is shared.</p>
+<p>For example, if Memory has a maximum of 3,000 tokens and blue-light entries use 2,000, additional memories can use at most 1,000 tokens.<br>The total and Jev budgets must still be met.<br>Full text is injected by default; even with partial injection, budgeting still uses the full original text.</p>
+<p>When there are too many candidates to fit the model or input limit, requests are split into batches.<br>Selected lore must still pass actual activation and injection conditions before entering the RP model.</p>
+</details>
+
+<h4 id="-bonus-switch-optional">🎁 Bonus switch (optional)</h4>
+<p>Wouldn't it be fun if an old joke, nickname or shared memory popped up unexpectedly, alongside the memories needed for the current scene?<br>That's why I added this.</p>
+<p>Jev recall → <strong>Advanced Jev settings</strong> → Turn on the switch in the 🎁 <strong>Bonus</strong> row → Save Settings.</p>
+<p><a class="image-link" href="../assets/github/145-bonus.svg"><img src="../assets/github/145-bonus.svg" alt="Bonus settings" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p><strong>Jev also looks for distinctive lore that could be fun to introduce or recall now, even if unrelated to the current scene.</strong></p>
+<ul>
+<li>Off by default.<br>Turn it on if you like!</li>
+<li>Considers any lore, such as unusual customs, curious objects, old nicknames or inside jokes, that could make the scene more fun.</li>
+<li>Picks memories that fit the characters and situation.</li>
+</ul>
+<p>It is not a random draw or a separate bonus slot.<br>The bonus criterion is independent of Strict, Balanced and Generous. A lore entry can pass either the ordinary criterion or the bonus criterion. The same candidate scope and budget rules still apply.</p>
+<hr>
+<h3 id="③-back-to-rp-check-recall-results-only-when-youre-curious-for-control-freaks">③ Back to RP! Check recall results only when you're curious (for control freaks)</h3>
+<p><strong>Lorebook Budget Management → Search results</strong><br>
+The ⚖️ shortcut is also available on a compatible Chat Top Bar when WorldInfo Info is not docked there.</p>
+<p><strong>Using Jev?</strong></p>
+<p><a class="image-link" href="../assets/github/146-jev-report-mobile.svg"><img src="../assets/github/146-jev-report-mobile.svg" alt="Jev search results example" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<ul>
+<li><strong>Memory search results:</strong> Check the number of entries at each stage: Assessed, Jev selected, Within budget, Activated.</li>
+<li><strong>Jev injection budget usage:</strong> Check how many tokens of the configured injection budget were used and how many remain. (Full-text estimate)</li>
+<li><strong>Jev AI usage:</strong> Expand the details to see input and output tokens, request count and time spent assessing memories.</li>
+<li><strong>Actual RP injection:</strong> Shows whether activated Jev entries made it into this RP prompt, were excluded or could not be verified.</li>
+<li><strong>Activated memories:</strong> Check each entry's title, lorebook and measured token count, and open its current saved text.<br>If the text was edited after the run, it may differ from the text at the time.<br>This list includes all activated entries, including always-on entries, so its count can differ from the Jev counts above.</li>
+</ul>
+<p><strong>Not using Jev?</strong></p>
+<p><a class="image-link" href="../assets/github/147-budget-report-mobile.svg"><img src="../assets/github/147-budget-report-mobile.svg" alt="Book budgets example" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p>The Search results tab opens the latest lorebook budget report.<br>
+The summary shows total activations, additional activations and scan budget exclusions.<br>
+Always-on and additional lore appear in separate groups.<br>
+Unmeasured tokens are not displayed as zero.<br>
+Expand Book budgets and Recent runs for details.<br>
+Each book card shows budget tokens used, activations and exclusions.<br>
+Unused books are also visible.<br>
+Individual limits, remaining tokens and budget exemptions are shown when applicable.<br>
+A budget-check record must exist.</p>
+<p><strong>Want to see what actually made it into this RP request?</strong></p>
+<p>Use <a href="https://github.com/AmbasaS2/SillyTavern-WorldInfoInfo">WorldInfo Info (Sloth)</a> alongside it.<br>
+They share injection evidence and token measurements for the same text.<br>
+STLO keeps budget statistics, Jev AI usage and recent runs in Search results.<br>
+When WorldInfo Info is active, the overlapping lore list and actual-injection details are collapsed by default.<br>
+Docking its book in Chat Top Bar removes only the redundant STLO shortcut.<br>
+STLO's own menu and report remain available.</p>
+<details>
+<summary>💡 Want to read the report in more detail?</summary>
+
+<p>Expand the details to see per-book full-text limits, usage, remaining budget, activated and scan-excluded counts, the last eight completed/cancelled runs, candidate and budget decisions, partial injection details (when used), requests, usage and timing.</p>
+<p>Without Jev, the ordinary budget-check report opens.<br>It does not show Jev usage or final RP injection totals.</p>
+<p>Jev's input, the full-text budget and individual text tokens actually injected into RP are different numbers.<br>Provider-reported usage and host estimates differ, and cache tokens are not counted twice.<br>Unmeasured does not mean zero, and it does not establish the final bill.<br>Opening the report makes no new AI request.</p>
+<p>Special activation rules stay in place and disabled entries are not assessed.<br>Saved lore and activation settings are not changed.</p>
+</details>
+
+<hr>
+<h3 id="④-set-vector-search-sensitivity-for-each-book-optional">④ Set vector-search sensitivity for each book (optional)</h3>
+<p>Lorebook Budget Management → Budget → the lorebook's <strong>Advanced settings → Vector similarity threshold</strong>.</p>
+<p><a class="image-link" href="../assets/github/148-advanced.svg"><img src="../assets/github/148-advanced.svg" alt="Advanced book settings" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p>Advanced settings are grouped into Order and budget, Always-on entries, Jev settings, Vector similarity threshold and Group Chat Overrides. Book-specific reading and always-on choices use standard radio buttons.</p>
+<p><strong>Threshold settings</strong></p>
+<ul>
+<li><strong>Lower:</strong> Broader search</li>
+<li><strong>Higher:</strong> More similar results only</li>
+<li><strong>Blank:</strong> Use SillyTavern's global setting</li>
+</ul>
+<p>Enter a value from 0 to 1 and save.<br>SillyTavern's Vector Storage must be configured.</p>
+<details>
+<summary>💡 What if different books use different values?</summary>
+
+<p>Books with the same threshold are processed in one vector search.<br>Different thresholds split the search, remove duplicates and merge results in alternating order.<br>The global maximum number of search results is still shared.<br>There is no separate vector token budget, and more requests can increase cost and latency.</p>
+</details>
+
+<hr>
+<h3 id="⑤-order-adjustment-random-trimming-and-group-chats-optional">⑤ Order adjustment, random trimming and group chats (optional)</h3>
+<p>Get comfortable with the basic budget settings first, and use these only if needed!</p>
+<h4 id="-want-more-control-over-book-order">🎛️ Want more control over book order?</h4>
+<p>Budget → the lorebook's Advanced settings → Order and budget → Enable Order Adjustment</p>
+<p>-10,000 to +10,000<br>Positive values are processed earlier; negative values later.<br>A large adjustment can cross priority score bands, so start small.<br>You can also choose to apply it only in group chats.</p>
+<h4 id="-keep-getting-the-same-entries">🎲 Keep getting the same entries?</h4>
+<p>Budget → Select a numeric budget mode in the book's row → Open Advanced settings → Enable <strong>Random trim (drop random entries when over budget)</strong>.</p>
+<p>Random trimming shuffles the budget-processing order of already activated entries.</p>
+<p>When no always-on protection is enabled and Jev does not apply to the book, blue-light entries can also be randomly trimmed.</p>
+<p>When a book has an active always-on protection policy or Jev applies to the book, blue-light entries keep their order, and only ordinary entries activated through the normal method are shuffled.<br>Jev-selected entries retain their assessment order.</p>
+<h4 id="-different-settings-for-each-speaking-character-in-a-group-chat">🎭 Different settings for each speaking character in a group chat</h4>
+<p>Book row → Advanced settings → Group Chat Overrides → Add character → Set priority score and order<br>You can also check the option to use the book only when an assigned character is speaking.</p>
+<p>Unassigned characters use the book's default settings.<br>If the speaking-character restriction is enabled and no character is assigned, the book is excluded from group replies. One-to-one chats use the ordinary settings.</p>
+<p>The saved lore's insertion position and activation conditions are not changed.<br>However, the processing and injection order for the current generation may change.</p>
+<hr>
+<h3 id="⑥-advanced-jev-settings-and-how-decisions-actually-work-for-those-who-really-want-to-study-it">⑥ Advanced Jev settings and how decisions actually work (for those who really want to study it)</h3>
+<h4 id="1-jev-defaults-leave-them-alone-if-everything-works">1. Jev defaults (leave them alone if everything works!)</h4>
+<p>Knowing the defaults makes the advanced options easier to understand.</p>
+<ul>
+<li><strong>Model:</strong> TypeSafe Jev 1.14</li>
+<li><strong>Recent messages:</strong> 20, excluding system messages</li>
+<li><strong>Message/lore reading limits:</strong> 0 (read the full original text)</li>
+<li><strong>Total Jev injection budget:</strong> 10,000 tokens</li>
+<li><strong>Jev candidate source:</strong> All lorebook entries</li>
+<li><strong>Default selection style:</strong> Balanced</li>
+<li><strong>🎁 Bonus:</strong> Off</li>
+<li><strong>Partial injection (experimental):</strong> Off</li>
+</ul>
+<p>Choose Strict, Balanced or Generous, or use a custom prompt.<br>Prompts can be named, saved, duplicated, imported and exported.</p>
+<p>All three styles apply to eligible World Info entries of any kind, including worldbuilding, characters, locations, rules, objects and past events.<br>Imagine two characters looking for a restaurant in a village they have never visited:</p>
+<ul>
+<li><strong>Strict:</strong> Only essential lore, such as a rule required to enter the restaurant.</li>
+<li><strong>Balanced (default):</strong> Also lore that concretely helps the current scene, such as local menus or dining customs.</li>
+<li><strong>Generous:</strong> Also lore with plausible uses in the natural next scene, such as a nearby market or an interesting local custom.</li>
+</ul>
+<p>Bonus applies the same independent criterion in every selection style. It can select unrelated lore if introducing or recalling it now could be entertaining. No fixed recall count is imposed. The existing injection budgets still apply.</p>
+<h4 id="2-what-does-jev-read-and-how-does-it-choose-memories">2. What does Jev read, and how does it choose memories?</h4>
+<p><strong>① First, it reads.</strong><br>Recent dialogue + always-on background + candidate lore in the selected reading mode are sent to Jev.<br>Only eligible entries in active lorebooks are considered; disabled entries are excluded.</p>
+<p><strong>② It picks the lore needed now.</strong><br>Jev assesses each candidate individually for inclusion or exclusion in the current scene.<br>The relevance scores of selected entries are also considered.</p>
+<p><strong>③ It fits them into the budgets.</strong><br>Always-on entry tokens are calculated first, then remaining budget is allocated according to relevance.<br>SillyTavern's total World Info budget, per-book budgets and the total Jev injection budget all apply.</p>
+<blockquote>
+<p>[!IMPORTANT]
+<strong>How much Jev reads and how much is actually injected are separate things!</strong></p>
+<p>Even if a character limit only shows Jev part of an entry, budgeting uses the selected entry's full original text.<br>Full text is injected by default, and excerpts are possible only when partial injection is enabled.</p>
+</blockquote>
+<h4 id="3-lorebooks-getting-too-largejev-candidate-sources-and-vector-search">3. Lorebooks getting too large?<br>Jev candidate sources and vector search</h4>
+<p><strong>All entries (default)</strong><br>Replaces ordinary World Info vector search for Jev-managed books and assesses every eligible entry.<br>It can also see memories missed by normal search.</p>
+<p><strong>Vector / keyword search candidates</strong><br>Jev assesses only entries found by normal search.<br>One additional local scan narrows the candidates, but vector search is not repeated.</p>
+<p><strong>Switch by input size</strong><br>When selected as the Jev candidate source, Jev automatically decides whether to read all entries or supplement the search candidates.</p>
+<p><a class="image-link" href="../assets/github/149-auto-threshold.svg"><img src="../assets/github/149-auto-threshold.svg" alt="Switching threshold" loading="lazy" decoding="async" data-original-width="480"></a></p>
+
+<p>The default switching threshold (estimated input tokens) is <strong>56,000</strong>.</p>
+<ul>
+<li>At or below the threshold: Assess all lorebook entries</li>
+<li>Above the threshold: Assess search candidates plus memories that may have been missed</li>
+<li>If vector search is unavailable or there are no eligible candidates: Assess all entries</li>
+</ul>
+<details>
+<summary>💡 How are missed memories added to the candidate list?</summary>
+
+<p>Memories with cues such as old promises, habits or secrets, and concise records are added.<br>Explicit long-term (LT) / NPC records, entries with matching specific titles or keywords, and up to three recent memories with comparable source positions in the same chat are also considered.</p>
+<p>UIDs or list order alone are not treated as evidence of recency.</p>
+<p>Supplementary candidates undergo the same Jev assessment and three budget limits.<br>No separate AI assessment stage or extra vector search is added.<br>If all eligible entries become candidates, the report shows full assessment.</p>
+<p>Long memories without cues may still be missed, and a large number of short records can cost about as much as full assessment.<br>The automatic switching threshold refers to estimated input, not the injection budget.</p>
+</details>
+
+<details>
+<summary>💡 Does this replace all existing vector searches?</summary>
+
+<p>No!<br>Jev-excluded books and chat/data-bank/file vectors keep their existing settings.<br>Books containing special vector entries that need native search may also retain that search.</p>
+</details>
+
+<h4 id="4-long-memories-too-heavy-to-inject-in-fullpartial-injection-experimental-feature">4. Long memories too heavy to inject in full?<br>Partial injection (experimental feature)</h4>
+<p>This selects the needed original paragraphs from a long event record.<br>It does not create and save a new summary or modify the existing lore.</p>
+<p>Jev recall → Advanced Jev settings → Turn on <strong>Partial injection (experimental)</strong> (off by default)</p>
+<details>
+<summary>💡 Which memories qualify?</summary>
+
+<p>Only long memories meeting all of the following conditions:</p>
+<ul>
+<li>Built-in selection prompt</li>
+<li>No message/lore reading limits</li>
+<li>An eligible memory with a clear Timeline/Scene/Result structure</li>
+</ul>
+<p>Within the existing Jev request, full text and safe paragraph excerpts are offered as choices.<br>Full text is always an option and no new AI request is added.</p>
+<p>If assessment is uncertain, the original text has changed or the selection is invalid, the full text is retained.<br>When excerpts are used, original paragraphs are selected and omitted sections are marked.</p>
+</details>
+
+<details>
+<summary>💡 Does the space saved by an excerpt let more memories in?</summary>
+
+<p>No.<br>Activation, recursion and budget checks finish using the full original text first.<br>Even if an excerpt frees up space, additional lore is not inserted.<br>The saved original text is also unchanged.</p>
+<p>Only excerpts meeting the extension's estimated savings and request-size requirements are offered.<br>The report's removed-character count is not actual token savings.</p>
+</details>
+
+<blockquote>
+<p>[!IMPORTANT]
+<strong>Token savings are not guaranteed.</strong></p>
+<p>Jev reads extra information to decide on an excerpt, and may ultimately choose not to excerpt.<br>Leave this off if the quality of important memories matters most.</p>
+</blockquote>
+<h4 id="5-other-useful-things-to-know">5. Other useful things to know</h4>
+<details>
+<summary>What happens to special activation rules?</summary>
+
+<p>These rules stay in place:</p>
+<ul>
+<li>Always-on entries (blue lights)</li>
+<li>Outlet, side prompts and explicit activation instructions</li>
+<li>Sticky, Cooldown, Delay and recursion-only entries</li>
+<li>Character and generation-type restrictions</li>
+</ul>
+<p>An entry that already activated another entry during recursive scanning may later be excluded from the final budget; those earlier activation effects are not necessarily undone.</p>
+</details>
+
+<details>
+<summary>What if there is too much lore or an error occurs?</summary>
+
+<p><strong>Too many candidates:</strong> Assess them in multiple requests (batches) sharing common context such as recent dialogue and background, then combine results to determine the final injection amount.</p>
+<p><strong>Shared context too large:</strong> If even one candidate won't fit, reduce the reading range and try again.</p>
+<p><strong>Zero candidates:</strong> This can be a normal result.</p>
+<p><strong>Token-counting preview:</strong> Jev is not called.</p>
+<p><strong>Retry:</strong> Only the failed batch is requested again.</p>
+<p><strong>Cancel reply:</strong> If you cancel or an unrecoverable error occurs, the RP reply is not generated either.<br>The extension does not automatically fall back to ordinary keyword recall.</p>
+</details>
+
+<details>
+<summary>More information in the Search results details</summary>
+
+<ul>
+<li><strong>Assessment and activation:</strong> Candidate count, unassessed count, Jev selections, selections within budget, actual activations, budget exclusions</li>
+<li><strong>Automatic switching:</strong> Estimated input, candidate route, supplementary memory count (when used)</li>
+<li><strong>Partial injection:</strong> Excerpt questions, selected and applied excerpts, removed characters (when used; not tokens)</li>
+<li><strong>AI usage:</strong> Request batch count, attempted input estimates, provider-reported input/output/cache-read/cache-write tokens (when available)</li>
+<li><strong>Other:</strong> Whether reading limits were applied and elapsed time</li>
+</ul>
+</details>
+
+<hr>
+<h2 id="-works-well-with">🧩 Works well with</h2>
+<h4 id="memory-books-sloth"><a href="https://github.com/AmbasaS2/SillyTavern-MemoryBooks">Memory Books (Sloth)</a></h4>
+<p>Collects memories into <strong>two lorebooks, Nexus and Memory</strong>.<br>Optimized for lazy people.</p>
+<p><strong>How does it work with Lorebook Ordering?</strong><br>Set per-book budgets and priorities for the memory lorebooks saved by Memory Books.<br>With Jev, you can choose past events that matter in the current scene.</p>
+<h4 id="worldinfo-info-sloth"><a href="https://github.com/AmbasaS2/SillyTavern-WorldInfoInfo">WorldInfo Info (Sloth)</a></h4>
+<p>Use the floating book button in chat to check <strong>lore actually injected for this reply and why it activated</strong>.<br>Lore Insight also shows per-book tokens and confirmed exclusion reasons.</p>
+<p><strong>How does it work with Lorebook Ordering?</strong><br>WorldInfo Info marks Jev-selected entries whose injection was verified with 🔮.<br>Lore Insight shows selection scores, candidate routes and budget admission, and passes matching per-entry token measurements and actual injection evidence to the STLO report.</p>
+<h4 id="lorebook-manager-sloth"><a href="https://github.com/AmbasaS2/lore-manager">Lorebook Manager (Sloth)</a></h4>
+<p>Read and manage lorebooks in a separate <strong>floating window</strong> that's easy to read.<br>Find lore entries easily on mobile, too.</p>
+<p><strong>How does it work with Lorebook Ordering?</strong><br>Lorebook Ordering decides which lore to inject and how much; Lorebook Manager handles reading and managing the stored contents.</p>
+<h4 id="four-extension-memory-integration-guide"><a href="../en/sloth-guide.html">Four-extension memory integration guide</a></h4>
+<p>All integrations are <strong>optional</strong>, and Lorebook Ordering also works on its own!</p>
+<hr>
+<h4 id="-original-work-and-license">📋 Original work and license</h4>
+<p>Original: <a href="https://github.com/aikohanasaki/SillyTavern-LorebookOrdering">Upstream STLO repository</a>. <a href="https://github.com/AmbasaS2/SillyTavern-LorebookOrdering/blob/main/LICENSE">AGPL-3.0 license</a>.</p>
+<p>Copyright © 2026 AmbasaS2<br>Licensed under the GNU Affero General Public License v3.0.</p>
+<hr>
+<details>
+<summary>📌 Compatibility, storage and technical reference</summary>
+
+<p><strong>Tested together (2026-11-30):</strong> SillyTavern 1.19.1 / Chromium (desktop and 390px mobile width), STLO 2.2.4-ambasa.13, WorldInfo Info 1.7.1-ambasa.22, Lorebook Manager 1.4.85-ambasa.103. <a href="https://github.com/AmbasaS2/lore-manager/blob/main/docs/sloth-suite-stability-20261130.md">Joint stability evidence and limits</a>. The STLO and Manager checkpoint version commits follow the verified runtime fixes. The tests use deterministic provider/vector fixtures, not live services; real-device Safari/Termux and cross-device atomic writes are not certified. The subsequent STLO .14 localization update was checked using static and isolated JavaScript tests; it was not part of that joint runtime test (<a href="https://github.com/AmbasaS2/SillyTavern-LorebookOrdering/pull/15">PR #15</a>).</p>
+<ul>
+<li><p>Jev and per-lorebook trimming require <code>WORLDINFO_SCAN_DONE</code>. The fork does not perform final-prompt substring trimming as a fallback on older SillyTavern versions. On older hosts, no unsafe pre-scan budget fallback is used; native activation and budgeting remain in control.</p>
+</li>
+<li><p>STLO 2.x no longer requires the older “evenly” insertion strategy check; the inherited older README and guides may describe earlier behavior. This fork does not enforce that check.</p>
+</li>
+<li><p>Book settings are stored in the lorebook's existing <code>stlo</code> data; managed book names, character-specific Jev switches, the shared Jev budget and connection profile ID are stored in extension settings. Settings are applied with the Save button. If a previously configured book unexpectedly opens with default values, load it in the World Info editor first and reopen the settings before saving.</p>
+</li>
+<li><p>Do not enable upstream and this fork simultaneously. Back up your lorebook files before switching. To return to upstream, disable/remove this fork and enable only upstream.</p>
+</li>
+<li><p>The original <code>/stlo &lt;lorebook name&gt;</code> command remains available. The character-linked picker and Show all lorebooks only change the add list, not book connections.</p>
+</li>
+<li><p>Jev is opt-in and does not create or save memories. Recent dialogue, eligible background and candidate text are sent to the selected provider (NanoGPT or TypeSafe); its usage charges and limits apply (<a href="https://nano-gpt.com/support">NanoGPT support</a>).</p>
+</li>
+<li><p>Request planning defaults to 56K estimated tokens per batch and 28K per shared context + question. In Jev injection settings, <strong>Prefer a single request</strong> uses up to 230K estimated tokens per request/question with TypeSafe direct, enabling long context only when necessary; NanoGPT stays on automatic splitting. Long contexts can be slower or less accurate. Only explicit input-size rejection splits a failed batch; ordinary errors need user-approved retry.</p>
+</li>
+<li><p>Additional technical references: <a href="https://github.com/AmbasaS2/SillyTavern-LorebookOrdering/blob/main/docs/jev-adaptive-coverage.md">adaptive coverage</a>, <a href="https://github.com/AmbasaS2/SillyTavern-LorebookOrdering/blob/main/docs/jev-partial-injection.md">partial injection</a>, <a href="https://github.com/AmbasaS2/SillyTavern-LorebookOrdering/blob/main/docs/memory-metrics-contract-v1.md">measurement contract</a>, <a href="https://github.com/AmbasaS2/SillyTavern-LorebookOrdering/blob/main/guides/">original guides</a>.</p>
+</li>
+<li><p><a href="https://github.com/AmbasaS2/SillyTavern-LorebookOrdering/compare/c593986c315c60292f8f4b888d1fdda65517ba6c...3ca62a5f98168cad03a6080104cb9f3a45345958">Historical comparison: upstream and fork snapshot</a>.</p>
+</li>
+</ul>
+</details>
+
+<hr>
+<blockquote>
+<p>🐞 If you encounter an error, open <strong>Debug logs</strong> at the bottom right of the shared settings window, copy the log and send it to me.</p>
+</blockquote>
+</article><div class="doc-end"><a href="index.html">← All guides</a><a href="#main">↑ Back to top</a></div></main><aside class="toc"><details open id="toc-details"><summary>On this page</summary><nav aria-label="Table of contents"><a class="h2" href="#-install-lorebook-ordering">⬇️ Install Lorebook Ordering</a><a class="h2" href="#who-is-this-extension-for-">Who is this extension for? ✍️(◔◡◔)</a><a class="h2" href="#-quick-start">⚡ Quick start</a><a class="h2" href="#-how-to-use">📖 How to use</a><a class="h3" href="#①-set-a-budget-for-each-lorebook-no-jev-required">① Set a budget for each lorebook (no Jev required!)</a><a class="h3" href="#②-connect-jev-skip-this-if-you-only-use-budget-management">② Connect Jev (skip this if you only use budget management)</a><a class="h3" href="#③-back-to-rp-check-recall-results-only-when-youre-curious-for-control-freaks">③ Back to RP! Check recall results only when you&#39;re curious (for control freaks)</a><a class="h3" href="#④-set-vector-search-sensitivity-for-each-book-optional">④ Set vector-search sensitivity for each book (optional)</a><a class="h3" href="#⑤-order-adjustment-random-trimming-and-group-chats-optional">⑤ Order adjustment, random trimming and group chats (optional)</a><a class="h3" href="#⑥-advanced-jev-settings-and-how-decisions-actually-work-for-those-who-really-want-to-study-it">⑥ Advanced Jev settings and how decisions actually work (for those who really want to study it)</a><a class="h2" href="#-works-well-with">🧩 Works well with</a></nav></details><a class="back-top" href="#main">↑ Back to top</a></aside></div><footer>Copyright © 2026 AmbasaS2 <span>·</span> <a href="https://github.com/AmbasaS2">GitHub</a></footer><dialog id="search-dialog" class="search-dialog"><form method="dialog" class="dialog-head"><strong>Search guides</strong><button aria-label="Close">×</button></form><input id="search-input" type="search" placeholder="Search by extension or feature" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog><dialog id="zoom-dialog" class="zoom-dialog"><div class="zoom-toolbar"><button id="zoom-minus" aria-label="Zoom out">−</button><button id="zoom-fit" aria-label="Fit image">100%</button><button id="zoom-plus" aria-label="Zoom in">+</button><form method="dialog"><button aria-label="Close">×</button></form></div><div id="zoom-scroll"><img id="zoom-image" alt=""></div><p id="zoom-caption"></p></dialog></body></html>

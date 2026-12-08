@@ -1,0 +1,305 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="A character-first home screen and chat library."><title>Folio | Anon’s Share Channel</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><script src="../assets/theme-init.js"></script><script defer src="../assets/app.js"></script></head><body data-lang="en" data-page="folio"><a href="#main" class="skip">Skip to content</a><header class="top"><div class="top-inner"><button class="soft-key menu-btn" id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="brand-icon">a.</span><span><strong>Anon’s</strong><small>Share Channel</small></span></a><div class="top-tools"><button id="search-open" class="soft-key search-key" aria-label="Search guides">⌕ <span>Search</span><kbd>/</kbd></button><a class="soft-key lang" href="../ko/folio.html" hreflang="ko" lang="ko">한국어</a><button class="soft-key theme-key" id="theme" aria-label="Switch theme" title="Fig Campagne / Ravenclaw">◐</button></div></div></header><div class="layout "><nav class="sidebar" id="sidebar" aria-label="All guides"><a href="index.html" class="nav-home ">⌂ Home</a><div class="nav-group"><div class="nav-label">Extensions</div><a class="nav-link " href="konggomul-talk.html" ><span class="nav-icon">🐕</span><span>Konggomul Talk</span></a><a class="nav-link " href="map.html" ><span class="nav-icon">🗺️</span><span>Map</span></a><a class="nav-link " href="phrase-desk.html" ><span class="nav-icon">🔤</span><span>Phrase Desk</span></a><a class="nav-link active" href="folio.html" aria-current="page"><span class="nav-icon">🗂️</span><span>Folio</span></a></div><div class="nav-group"><div class="nav-label">Sloth memory suite</div><a class="nav-link " href="sloth-guide.html" ><span class="nav-icon">🦥</span><span>Four Sloth extensions</span></a><a class="nav-link " href="memory-books.html" ><span class="nav-icon">📕</span><span>Memory Books (Sloth)</span></a><a class="nav-link " href="lorebook-ordering.html" ><span class="nav-icon">⚖️</span><span>Lorebook Ordering (Sloth)</span></a><a class="nav-link " href="worldinfo-info.html" ><span class="nav-icon">📚</span><span>WorldInfo Info (Sloth)</span></a><a class="nav-link " href="lore-manager.html" ><span class="nav-icon">🦦</span><span>Lorebook Manager (Sloth)</span></a></div><div class="nav-group"><div class="nav-label">Themes</div><a class="nav-link " href="iriver-theme.html" ><span class="nav-icon">🎧</span><span>iRiver Theme</span></a></div><a class="nav-github" href="https://github.com/AmbasaS2">GitHub ↗</a></nav><main id="main"><div class="article-head"><a class="breadcrumb" href="index.html">Home</a><span> / </span><span>Extensions</span><div class="article-title"><span class="project-icon">🗂️</span><div><h1>Folio</h1><p>A character-first home screen and chat library.</p></div></div><div class="action-row"><a class="primary" href="https://github.com/AmbasaS2/folio">GitHub ↗</a><button class="soft-key copy-install" data-copy="https://github.com/AmbasaS2/folio">Copy install URL</button></div></div><article class="doc"><p><a name="english"></a></p>
+<h2 id="-install-folio">⬇️ Install Folio</h2>
+<p><a href="https://github.com/AmbasaS2/folio">Download on GitHub</a></p>
+<div class="code-wrap"><pre><code class="language-txt">https://github.com/AmbasaS2/folio
+</code></pre></div>
+<h2 id="who-is-this-extension-for-">Who is this extension for? ✍️(◔◡◔)</h2>
+<ul>
+<li>🗂️ Anyone who wants to give the SillyTavern welcome screen a platform-like look centered on character portraits</li>
+<li>🔎 Anyone who wants to find characters and existing chats easily with search, tags, and sorting</li>
+<li>📌 Anyone who wants to pin frequently used characters and manage notes and chats in one place</li>
+</ul>
+<blockquote>
+<p><strong>Let's turn the welcome screen into a platform!</strong></p>
+<p>Folio is an extension that transforms the SillyTavern welcome screen into a platform-like interface centered on character portraits.</p>
+</blockquote>
+<h2 id="-quick-start">⚡ Quick start</h2>
+<blockquote>
+<p><strong>Welcome screen → Find a character in Folio → Click their portrait or name → Open an existing chat or start a new one</strong></p>
+<p>Reducing both Recent Chats display counts to 1 is optional. Only do this if you want to reduce the loading burden on the welcome screen.</p>
+</blockquote>
+<p>
+  <a href="../assets/github/078-01-character-shelf.png" class="image-link"><img src="../assets/github/078-01-character-shelf.png" alt="Mobile two-column example You can set how many characters appear per row separately for desktop and mobile! I've set mine to three per row on mobile." loading="lazy" decoding="async" data-original-width="400"></a><br>
+  Mobile two-column example<br>You can set how many characters appear per row separately for desktop and mobile!<br>I've set mine to three per row on mobile.
+</p>
+
+<hr>
+<h2 id="what-is-folio">What is Folio?</h2>
+<p><strong>Folio</strong> was made for two reasons:</p>
+<ol>
+<li>To keep SillyTavern convenient to use even after adjusting the settings to address slow welcome screen loading caused by recent chats</li>
+<li>To give the welcome screen a platform-like interface</li>
+</ol>
+<blockquote>
+<p><strong>Important: Folio itself does not have a feature that speeds up SillyTavern loading.</strong></p>
+<p>First, configure Recent Chats so it doesn't read a large number of chats. Folio then restores convenient access to the chats that no longer appear on the welcome screen.</p>
+<p>If loading is slow for other reasons... you'll need to fix those some other way.</p>
+</blockquote>
+<hr>
+<h2 id="optional-if-the-welcome-screen-loads-slowly-lighten-recent-chats">Optional: If the welcome screen loads slowly, lighten Recent Chats</h2>
+<p>If heavy chats are slowing down the welcome screen, the following steps can help.</p>
+<ol>
+<li>On the welcome screen, click the <strong>gear on the right side of Recent Chats</strong>.</li>
+<li>Set <strong>both numbers in Recent Chats Settings to 1</strong>.</li>
+<li>Save!</li>
+</ol>
+<p>
+  <a href="../assets/github/079-02-recent-chats.png" class="image-link"><img src="../assets/github/079-02-recent-chats.png" alt="You can use Folio without changing these settings. This guide is for reducing slow loading caused by heavy chats." loading="lazy" decoding="async" data-original-width="400"></a><br>
+  You can use Folio without changing these settings.<br>This guide is for reducing slow loading caused by heavy chats.
+</p>
+
+<p>This reduces chat loading on the welcome screen because only the most recent chat is loaded.<br>
+(If that chat is heavy, it may still be slow...) However, Recent Chats will now show only that one chat, and the rest will no longer be visible.<br>
+You can no longer open those other recent chats directly from the welcome screen.</p>
+<p>That's where Folio comes in.<br>
+Click the character you want in Folio to see the names of that character's saved chats again.</p>
+<hr>
+<h2 id="-user-guide">📖 User guide</h2>
+<h3 id="1-the-welcome-screen-changes-automatically-after-installation">1. The welcome screen changes automatically after installation</h3>
+<p>Once you install and enable the extension, character portraits appear on the welcome screen when no chat is selected.</p>
+<ul>
+<li>Search for characters by name.</li>
+<li>View the tags you've already assigned in SillyTavern on each card.<br>If tags are hidden, enable them in the extension settings.</li>
+<li>Browse characters by switching pages.</li>
+<li>Click the <strong>sort</strong> button next to Search to change the character sort order.</li>
+<li>Use the buttons beside it to switch between <strong>Grid</strong> and <strong>List</strong> views.</li>
+</ul>
+<p>
+  <a href="../assets/github/080-03-list-view.png" class="image-link"><img src="../assets/github/080-03-list-view.png" alt="List view" loading="lazy" decoding="async" data-original-width="400"></a><br>
+  List view
+</p>
+
+<p>
+  <a href="../assets/github/081-04-character-sort.png" class="image-link"><img src="../assets/github/081-04-character-sort.png" alt="Character sort menu" loading="lazy" decoding="async" data-original-width="400"></a><br>
+  Character sort menu
+</p>
+
+<hr>
+<h3 id="2-find-characters-with-search-tags-and-sorting">2. Find characters with search, tags, and sorting</h3>
+<h4 id="-search">🔎 Search</h4>
+<p>Search by character name.<br>
+Your search text is retained when you leave a chat and return to the welcome screen.<br>
+You'll need to search again when you reopen SillyTavern.</p>
+<h4 id="-tags">🏷️ Tags</h4>
+<p>Select multiple existing SillyTavern tags.<br>
+If you select several tags, <strong>only characters with all the selected tags</strong> are displayed.<br>
+Click <strong>All</strong> at the top to clear the selection and return to all characters.</p>
+<h4 id="-character-sorting">↕️ Character sorting</h4>
+<p>Recently chatted / Name (A–Z) / Name (Z–A) / Most chat data / Random order are supported.<br>
+Selecting Random order again reshuffles the characters, while switching pages or changing filters preserves the order.</p>
+<p>Chat volume is based on the chat size information SillyTavern has already included in its character list, not the number of chat rooms.</p>
+<hr>
+<h3 id="3-click-a-portrait-to-open-the-chat-drawer">3. Click a portrait to open the chat drawer</h3>
+<p>Clicking a character's portrait or name opens a drawer at the bottom of the chat area on both desktop and mobile.<br>
+On desktop, it matches the width of the chat area.</p>
+<ul>
+<li>Click a chat title to enter that chat.<br>The last opened chat has a subtle theme-colored background and a small <strong>clock icon</strong> at the right end of its title.</li>
+<li>Click the <strong>→ Resume</strong> button on the right side of the character information area to go directly to the confirmed last chat.<br>If the last chat is missing, only the remaining chats are shown.<br>Close the drawer with the <strong>×</strong> at the top right.</li>
+<li><strong>Search chat titles</strong> searches only the saved chat titles of the selected character.<br>It does not read chat contents.</li>
+<li>Click the <strong>sort</strong> button at the top of the drawer to sort titles in ascending or descending order.<br>Pinned chats appear at the top.</li>
+<li>Change the number of chats per page in the extension settings.</li>
+<li>Switch pages at the bottom left of the list, or use <strong>Start new chat</strong> at the bottom right to create a new chat.<br>If there are many chats, only the list scrolls and the buttons stay at the bottom of the drawer.</li>
+</ul>
+<p>
+  <a href="../assets/github/082-05-chat-drawer.png" class="image-link"><img src="../assets/github/082-05-chat-drawer.png" alt="Example chat drawer. A clock appears to the right of the last opened chat's title." loading="lazy" decoding="async" data-original-width="400"></a><br>
+  Example chat drawer.<br>A clock appears to the right of the last opened chat's title.
+</p>
+
+<h4 id="-rename-and-delete-on-desktop">🖱️ Rename and delete on desktop</h4>
+<p><strong>Right-click</strong> a chat title to open a small action menu.<br>
+From there, you can pin or unpin a chat, rename it, or delete it.</p>
+<p>To rename or delete a chat quickly, hover over its title or move keyboard focus to it and click the pencil or trash-can button that appears on the right.</p>
+<h4 id="-rename-and-delete-on-mobile">📱 Rename and delete on mobile</h4>
+<p><strong>Long-press</strong> a chat title or tap the <strong>⋯</strong> button on the right to open a small action menu.<br>
+From there, you can pin or unpin a chat, rename it, or delete it.</p>
+<p>
+  <a href="../assets/github/083-06-chat-sort.png" class="image-link"><img src="../assets/github/083-06-chat-sort.png" alt="Sorting the chat list" loading="lazy" decoding="async" data-original-width="400"></a><br>
+  Sorting the chat list
+</p>
+
+<p>
+  <a href="../assets/github/084-07-chat-actions.png" class="image-link"><img src="../assets/github/084-07-chat-actions.png" alt="Pinning, renaming, and deleting chats" loading="lazy" decoding="async" data-original-width="400"></a><br>
+  Pinning, renaming, and deleting chats
+</p>
+
+<hr>
+<h3 id="4-leave-notes-and-pin-frequently-used-characters">4. Leave notes and pin frequently used characters</h3>
+<h4 id="-notes">✍️ Notes</h4>
+<p>The information area blends the theme UI background with 20% of the theme border color and joins the rounded portrait in grid view.<br>
+The note area uses a distinct, stronger theme tint; the Folio heading sits separately from the grouped search, tags, sort and view controls.<br>
+Tag backgrounds blend that information surface with the theme underline color, and tag text uses a softened theme body color.<br>
+Click the note area to leave a short note of up to 100 characters.<br>
+Line breaks entered in notes are saved.<br>
+Basic and Portrait cards show up to two lines, while Minimal cards and List view show one line.</p>
+<p>Great for noting a character's version or AU, or leaving a quick note to tell characters apart.</p>
+<h4 id="-pinning">📌 Pinning</h4>
+<p>Right-click a portrait on desktop or long-press it on mobile to pin the character to the top or unpin them.</p>
+<p>Pinned characters appear first among the characters that match the search and tag filters.<br>
+Only pinned characters have a small pin outside the portrait.</p>
+<p>
+  <a href="../assets/github/085-08-portrait-and-memo.png" class="image-link"><img src="../assets/github/085-08-portrait-and-memo.png" alt="Portrait style with pin indicators and theme-colored information areas" loading="lazy" decoding="async" data-original-width="400"></a><br>
+  Portrait style with pin indicators and theme-colored information areas
+</p>
+
+<hr>
+<h3 id="5-adjust-the-display-in-the-extension-settings">5. Adjust the display in the extension settings</h3>
+<p>Folio automatically follows the SillyTavern UI language.</p>
+<p>The extension settings have three sections:</p>
+<ul>
+<li><strong>Shared settings:</strong> Enable Folio and clean up saved data. Click the info icon beside cleanup to check what it removes.</li>
+<li><strong>Desktop / Mobile:</strong> Expand either section to customize that device. The current device starts expanded, with font size at the top.</li>
+<li>All display preferences are remembered separately for each device. Previous shared values remain in use until you change them.</li>
+</ul>
+<h4 id="-portraits">🖼️ Portraits</h4>
+<ul>
+<li>Quality: Low-resolution thumbnail / High-resolution original (default: High-resolution original)</li>
+<li>Ratio: Portrait / Square (default: Portrait).<br>Portraits are displayed at 2:3 in Basic and Portrait styles, and at 4:5 in Minimal style.<br>Square uses a 1:1 ratio.</li>
+</ul>
+<h4 id="-desktop-and-mobile-layout">🗂️ Desktop and mobile layout</h4>
+<ul>
+<li>Choose a <strong>card style</strong>: Basic / Minimal / Portrait.<br>Basic shows information below the portrait, while Minimal arranges the portrait and information more compactly.<br>In Grid view, Portrait style places a name badge in the bottom right of the image.</li>
+<li>Choose 2 to 7 items across on desktop and 1 to 5 on mobile.<br>Recommended desktop/mobile counts: Basic 4/2, Minimal 5/3, Portrait 3/2.<br>Your previously saved horizontal counts carry over to Basic style.</li>
+<li>Vertical rows: 1 to 8 (default: 4)</li>
+<li>The number of characters shown per page is calculated automatically by multiplying the horizontal count by the number of vertical rows.</li>
+<li>The visibility of notes, tags, the Resume button, and recently chatted characters, as well as the horizontal count, is remembered separately for each device and style.<br><strong>Show recently chatted characters</strong> is off by default.</li>
+<li>The selected Grid or List view on the welcome screen is remembered separately for desktop and mobile. Folio selects device profiles from browser device information, not window width; narrow-screen controls still adapt to the viewport.</li>
+<li>Chats per page: choose 5 / 10 / 15 / 20 in each device's dropdown (default: 5).</li>
+</ul>
+<h4 id="-font-size-and-corners">📄 Font size and corners</h4>
+<ul>
+<li>Font size: 60% to 150% in 10% steps, independently for PC and mobile (default: 100%; existing shared values are retained as each device's fallback).</li>
+<li>Corners: Sharp / Rounded (default: Rounded)</li>
+<li>Font size applies to card information, notes, recent character shortcuts, shelf search text, the chat drawer, and menus.<br>The Folio title and extension settings themselves do not get larger.</li>
+</ul>
+<p>
+  <a href="../assets/github/086-09-device-settings-v1622.svg" class="image-link"><img src="../assets/github/086-09-device-settings-v1622.svg" alt="Mobile device settings expanded (illustration)" loading="lazy" decoding="async" data-original-width="400"></a><br>
+  Mobile device settings expanded (illustration)
+</p>
+
+<p>
+  <a href="../assets/github/087-10-common-settings-v1622.svg" class="image-link"><img src="../assets/github/087-10-common-settings-v1622.svg" alt="Shared settings with cleanup help expanded (illustration)" loading="lazy" decoding="async" data-original-width="400"></a><br>
+  Shared settings with cleanup help expanded (illustration)
+</p>
+
+<h4 id="to-completely-clear-folios-saved-data">To completely clear Folio's saved data</h4>
+<p>Even if you uninstall or reinstall Folio, Folio's data saved in SillyTavern's extension settings may remain.<br>
+Follow these steps to reset it completely.</p>
+<ol>
+<li>Expand <strong>Extension management → Folio</strong>.</li>
+<li>In Shared settings, click <strong>Clean up saved data</strong>. The information icon beside the button explains what is cleared and what is retained.</li>
+<li>Review what will be cleared in the confirmation dialog, then proceed.</li>
+</ol>
+<blockquote>
+<p><strong>What gets cleared:</strong> Portrait quality and ratio, card style, view, horizontal count and display options for each device, device-specific vertical row count, chats per page, font size, corners, character and chat sorting, pinned items, and notes</p>
+<p><strong>What stays:</strong> Your existing SillyTavern data, including characters, chats, tags, and portraits</p>
+</blockquote>
+<hr>
+<h2 id="how-can-folio-overhaul-the-welcome-screen-and-still-keep-loading-lightweight">How can Folio overhaul the welcome screen and still keep loading lightweight?</h2>
+<p>Folio builds its initial screen using only the character list, tag information, and lightweight sorting metadata that SillyTavern has already loaded when opening the welcome screen.</p>
+<h3 id="-welcome-screen">🏠 Welcome screen</h3>
+<p>The initial screen does not call the chat list API or read JSONL contents.<br>
+Only the character cards for the current page are created, and portraits are loaded lazily as they approach the visible area.<br>
+Cards on the next page are not created until you switch pages.</p>
+<h3 id="-when-you-click-a-character">🚪 When you click a character</h3>
+<p>When opening the drawer or using Resume, Folio requests only that character's list of chat filenames, once.<br>
+Closing and reopening the drawer makes one new request to check for an updated list.<br>
+Sorting titles and changing pages use the existing list, so no additional request is needed.<br>
+After a successful rename or deletion, Folio checks that same lightweight filename list once more to reflect the result.</p>
+<h3 id="-what-folio-saves">💾 What Folio saves</h3>
+<p>Notes, pinned items, character and chat sorting preferences, and extension settings (device-specific styles and views, quality, pagination, font size, corners, etc.) are saved in SillyTavern's extension settings.<br>
+Nothing is saved just to display the initial defaults.</p>
+<h3 id="-what-folio-does-not-save">🪶 What Folio does not save</h3>
+<p>Search text, selected tags, current page number, chat filename lists, image copies, and chat JSONL contents are not saved.<br>
+When you leave a chat and return to the welcome screen in the same session, your search, tags, sort order, and page are retained.</p>
+<blockquote>
+<p>Folio does not read chat contents, the last message, message counts, file sizes, or modification times just to display the chat list.<br>
+The recently chatted characters area also uses character information SillyTavern has already loaded.<br>
+When you click a chat title or Resume to actually enter a chat, of course SillyTavern opens the selected chat JSONL.</p>
+</blockquote>
+<hr>
+<h2 id="read-before-installing">Read before installing!</h2>
+<blockquote>
+<p><strong>The first time you run the extension, there is no image cache, so images may take some time to load.</strong></p>
+<p>They may appear faster afterward thanks to the browser's normal image cache.</p>
+<p>I set the default to original images to avoid pixelated portraits.<br>
+As a result, the loading cost is not exactly the same as running without Folio.<br>
+But it's nowhere near the bottleneck of reading multiple chat JSONL files.<br>
+The card UI is created first, and images are loaded as they approach the visible area.</p>
+</blockquote>
+<blockquote>
+<p>If your device is low-powered and you'd like lighter image loading,<br>choose <strong>Extension management → Folio → Desktop or Mobile → Portrait quality → Low-resolution thumbnail</strong>!<br>They look decent enough on mobile.</p>
+<p>Reducing the desktop or mobile horizontal count and the device-specific vertical row count to show fewer characters per page also helps.</p>
+</blockquote>
+<blockquote>
+<p>Notes, pinned items, and settings add a really, really tiny amount of data to SillyTavern's settings file.<br>Folio does not accumulate chat lists or image copies.</p>
+</blockquote>
+<hr>
+<h2 id="features-that-will-not-be-implemented-in-the-future">Features that will not be implemented in the future</h2>
+<ol>
+<li><p><strong>Sorting characters by the number of chat rooms</strong></p>
+<p>This would require checking the chat list of every character individually, so I left it out.<br>(Sorting by chat volume using information already in memory is supported.)</p>
+</li>
+<li><p><strong>Sorting chat rooms by actual recent chat activity</strong></p>
+<p>The lightweight filename list does not include modification times.<br>Reading more chat information to get dates would defeat the purpose of Folio, so only ascending/descending title sorting is supported.</p>
+</li>
+<li><p><strong>Showing character information and greetings first when clicking a character</strong></p>
+<p>This adds another step before entering a chat.<br>Doing it properly would mean adding translation or bringing over almost all the features of the character tab, which goes against the purpose of Folio: making the welcome screen intuitive and lightweight.<br><del>Edit characters in the character tab!</del></p>
+</li>
+<li><p><strong>Searching chats across all characters at once</strong></p>
+<p>Folio already supports <strong>searching chat titles for the selected character</strong>.<br>However, it does not collect all characters' chats onto one screen for a combined search.<br>If you prefer chat-first management, I recommend the ChatList extension.<br>Both extensions change the welcome screen, so using them together may cause conflicts.</p>
+<p>If you'd rather see chats instead of characters arranged intuitively on the welcome screen, I recommend ChatList!</p>
+</li>
+<li><p><strong>A separate Folio theme</strong></p>
+<p>Apart from corner styling, Folio follows SillyTavern's theme fonts and color variables.<br>I won't add separate theme features that could slow down loading.<br>(A little more CSS won't necessarily make things slower, but this is a choice to minimize potential conflicts in the first place.)</p>
+</li>
+</ol>
+<p><strong>Folio builds its initial screen with information SillyTavern has already loaded when opening the welcome screen whenever possible, so I have no plans to add features that require reading chats in advance.</strong></p>
+<hr>
+<h2 id="anticipated-qa">Anticipated Q&amp;A</h2>
+<details>
+<summary>1. SillyTavern got slower after installing Folio. What should I do?</summary>
+
+<p>Liar!<br>
+Just kidding. Disable Folio, reopen SillyTavern, and check whether it is noticeably faster.</p>
+<p>If it really is faster, your device may be struggling with image rendering.<br>
+Lower the portrait quality to low-resolution thumbnails and reduce the horizontal count or number of vertical rows.</p>
+<p>It might also slow down when searching or selecting tags.<br>
+This won't normally happen, but if you've downloaded something close to thousands... of characters, searching through memory can take a moment.</p>
+<p>In short:<br>
+Possibility 1) It may already be slow without Folio...<br>
+Possibility 2) Your server may be struggling to handle original portrait rendering...<br>
+Possibility 3) You may have so many characters (thousands) that things briefly stutter <strong>while searching</strong>...</p>
+</details>
+
+<details>
+<summary>2. The layout breaks with a certain theme. What should I do?</summary>
+
+<p>I've confirmed it works with the default SillyTavern theme.<br>
+However, if you have several layers of CSS on the welcome screen or use another extension that significantly changes it, naturally the layout can break.</p>
+<p>Every possible custom combination is... beyond my power...</p>
+</details>
+
+<details>
+<summary>3. Can I change the colors or design with CSS?</summary>
+
+<p>I made Folio inherit the existing theme to keep it as lightweight and compatible as possible. You're welcome to customize it to your taste.<br>
+In fact, I already use CSS that hides everything on the welcome screen except Folio.<br>
+If you come up with something good, share it with me too.</p>
+</details>
+
+<details>
+<summary>4. I want to show only Folio without Recent Chats, like in the example images.</summary>
+
+<div class="code-wrap"><pre><code class="language-css">/* Hide the entire native Recent Chats panel on the welcome screen */
+#chat &gt; .welcomePanel {
+    display: none !important;
+}
+</code></pre></div>
+<p>Make sure to configure the gear settings before hiding it!</p>
+</details>
+
+<hr>
+<blockquote>
+<p>🐞 If you encounter an error, open <strong>Debug logs</strong> at the bottom of extension settings, copy the log and send it to me.</p>
+</blockquote>
+</article><div class="doc-end"><a href="index.html">← All guides</a><a href="#main">↑ Back to top</a></div></main><aside class="toc"><details open id="toc-details"><summary>On this page</summary><nav aria-label="Table of contents"><a class="h2" href="#-install-folio">⬇️ Install Folio</a><a class="h2" href="#who-is-this-extension-for-">Who is this extension for? ✍️(◔◡◔)</a><a class="h2" href="#-quick-start">⚡ Quick start</a><a class="h2" href="#what-is-folio">What is Folio?</a><a class="h2" href="#optional-if-the-welcome-screen-loads-slowly-lighten-recent-chats">Optional: If the welcome screen loads slowly, lighten Recent Chats</a><a class="h2" href="#-user-guide">📖 User guide</a><a class="h3" href="#1-the-welcome-screen-changes-automatically-after-installation">1. The welcome screen changes automatically after installation</a><a class="h3" href="#2-find-characters-with-search-tags-and-sorting">2. Find characters with search, tags, and sorting</a><a class="h3" href="#3-click-a-portrait-to-open-the-chat-drawer">3. Click a portrait to open the chat drawer</a><a class="h3" href="#4-leave-notes-and-pin-frequently-used-characters">4. Leave notes and pin frequently used characters</a><a class="h3" href="#5-adjust-the-display-in-the-extension-settings">5. Adjust the display in the extension settings</a><a class="h2" href="#how-can-folio-overhaul-the-welcome-screen-and-still-keep-loading-lightweight">How can Folio overhaul the welcome screen and still keep loading lightweight?</a><a class="h3" href="#-welcome-screen">🏠 Welcome screen</a><a class="h3" href="#-when-you-click-a-character">🚪 When you click a character</a><a class="h3" href="#-what-folio-saves">💾 What Folio saves</a><a class="h3" href="#-what-folio-does-not-save">🪶 What Folio does not save</a><a class="h2" href="#read-before-installing">Read before installing!</a><a class="h2" href="#features-that-will-not-be-implemented-in-the-future">Features that will not be implemented in the future</a><a class="h2" href="#anticipated-qa">Anticipated Q&amp;A</a></nav></details><a class="back-top" href="#main">↑ Back to top</a></aside></div><footer>Copyright © 2026 AmbasaS2 <span>·</span> <a href="https://github.com/AmbasaS2">GitHub</a></footer><dialog id="search-dialog" class="search-dialog"><form method="dialog" class="dialog-head"><strong>Search guides</strong><button aria-label="Close">×</button></form><input id="search-input" type="search" placeholder="Search by extension or feature" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog><dialog id="zoom-dialog" class="zoom-dialog"><div class="zoom-toolbar"><button id="zoom-minus" aria-label="Zoom out">−</button><button id="zoom-fit" aria-label="Fit image">100%</button><button id="zoom-plus" aria-label="Zoom in">+</button><form method="dialog"><button aria-label="Close">×</button></form></div><div id="zoom-scroll"><img id="zoom-image" alt=""></div><p id="zoom-caption"></p></dialog></body></html>

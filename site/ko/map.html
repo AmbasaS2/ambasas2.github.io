@@ -1,0 +1,497 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="마법 지도, 위치 추적, 이벤트와 퀘스트."><title>지도 | Anon’s Share Channel</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><script src="../assets/theme-init.js"></script><script defer src="../assets/app.js"></script></head><body data-lang="ko" data-page="map"><a href="#main" class="skip">본문 바로가기</a><header class="top"><div class="top-inner"><button class="soft-key menu-btn" id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="메뉴">☰</button><a class="brand" href="index.html"><span class="brand-icon">a.</span><span><strong>Anon’s</strong><small>Share Channel</small></span></a><div class="top-tools"><button id="search-open" class="soft-key search-key" aria-label="설명서 검색">⌕ <span>검색</span><kbd>/</kbd></button><a class="soft-key lang" href="../en/map.html" hreflang="en" lang="en">EN</a><button class="soft-key theme-key" id="theme" aria-label="화면 테마 전환" title="Fig Campagne / Ravenclaw">◐</button></div></div></header><div class="layout "><nav class="sidebar" id="sidebar" aria-label="전체 메뉴"><a href="index.html" class="nav-home ">⌂ 처음으로</a><div class="nav-group"><div class="nav-label">확장 프로그램</div><a class="nav-link " href="konggomul-talk.html" ><span class="nav-icon">🐕</span><span>콩고물 톡</span></a><a class="nav-link active" href="map.html" aria-current="page"><span class="nav-icon">🗺️</span><span>지도</span></a><a class="nav-link " href="phrase-desk.html" ><span class="nav-icon">🔤</span><span>프레이즈 데스크</span></a><a class="nav-link " href="folio.html" ><span class="nav-icon">🗂️</span><span>폴리오</span></a></div><div class="nav-group"><div class="nav-label">게으름뱅이 기억 4종</div><a class="nav-link " href="sloth-guide.html" ><span class="nav-icon">🦥</span><span>기억 4종 연동 가이드</span></a><a class="nav-link " href="memory-books.html" ><span class="nav-icon">📕</span><span>게으름뱅이 메모리북</span></a><a class="nav-link " href="lorebook-ordering.html" ><span class="nav-icon">⚖️</span><span>게으름뱅이 로어북 예산 관리기</span></a><a class="nav-link " href="worldinfo-info.html" ><span class="nav-icon">📚</span><span>게으름뱅이 월드인포인포</span></a><a class="nav-link " href="lore-manager.html" ><span class="nav-icon">🦦</span><span>게으름뱅이 로어북 매니저</span></a></div><div class="nav-group"><div class="nav-label">테마</div><a class="nav-link " href="iriver-theme.html" ><span class="nav-icon">🎧</span><span>아이리버 테마</span></a></div><a class="nav-github" href="https://github.com/AmbasaS2">GitHub ↗</a></nav><main id="main"><div class="article-head"><a class="breadcrumb" href="index.html">홈</a><span> / </span><span>확장 프로그램</span><div class="article-title"><span class="project-icon">🗺️</span><div><h1>지도</h1><p>마법 지도, 위치 추적, 이벤트와 퀘스트.</p></div></div><div class="action-row"><a class="primary" href="https://github.com/AmbasaS2/map">GitHub ↗</a><button class="soft-key copy-install" data-copy="https://github.com/AmbasaS2/map">설치 주소 복사</button></div></div><article class="doc"><aside class="callout blue_bg">
+
+
+<p><b>지도 설치하기</b></p>
+<p><a href="https://github.com/AmbasaS2/map">GitHub 다운로드</a></p>
+<div class="code-wrap"><pre><code class="language-txt">https://github.com/AmbasaS2/map
+</code></pre></div>
+</aside>
+
+
+
+
+
+<aside class="callout yellow_bg">
+
+
+<h2 id="이-확장-누가-쓰면-좋을까-">이 확장, 누가 쓰면 좋을까? ✍️(◔◡◔)</h2>
+<ul>
+<li>🗺️ 현재 RP 장면의 주변 장소와 인물 위치를 지도처럼 확인하고 싶은 사람</li>
+<li>✨ 주변에서 벌어지는 사건이나 퀘스트를 발견하고 싶은 사람</li>
+<li>📓 마음에 드는 정보만 RP에 반영하거나 수첩에 모아 두고 싶은 사람</li>
+</ul>
+</aside>
+
+
+
+
+
+<aside class="callout gray_bg">
+
+
+<p><b>캐릭터와 페르소나가 있는 현재 위치를 바탕으로 주변 장소와 인물 정보를 생성합니다.</b><br>같은 시각 주변 장소에서 무슨 일이 벌어지는지,<br>인물은 어디에 있고 왜 그곳에 있는지,<br>어떤 사건에 참여할 수 있는지를 한 번에 펼쳐 봅니다.</p>
+<p><b>생성된 퀘스트와 사건 등의 정보를 RP에 반영할 수 있습니다.<br>직접 반영한 항목만 RP에 들어갑니다.</b></p>
+</aside>
+
+
+
+<h2 id="-간단-사용-설명">⚡ 간단 사용 설명</h2>
+<aside class="callout brown_bg">
+
+
+<p><b>처음 한 번:</b> 확장 관리 → 지도<br>연결 프로필(메인 API 또는 별도 프로필), 테마, 출력 모드 선택</p>
+<p><b>평소에는:</b> 롤플 → 지도 열기 또는 생성<br>장소, 인물, 퀘스트를 확인하고 마음에 드는 정보만 반영하거나 수첩에 수집합니다.</p>
+<p>탐색, 검색, 추적은 필요할 때! 수첩에만 저장한 정보는 RP에 들어가지 않습니다.</p>
+</aside>
+
+
+
+
+
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-001-map-guide-560-mobile-map-intro.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-001-map-guide-560-mobile-map-intro.svg" alt="지도 화면"></a></figure>
+
+
+
+<p><a href="https://raw.githubusercontent.com/AmbasaS2/map/e5c52dbd512aaa45656cb21149573819aaa44195/assets/readme/guides/v3.2.26/preview.jpg">원본 화면 보기</a></p>
+<hr>
+<h2 id="-사용-설명서">📖 사용 설명서</h2>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-002-map-guide-560-map-guide-n02.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-002-map-guide-560-map-guide-n02.svg" alt="지도 화면"></a></figure>
+
+
+
+
+
+<section class="guide-section">
+
+
+<h2 id="1-확장-관리에서-먼저-설정">1. 확장 관리에서 먼저 설정</h2>
+<p>지도를 열기 전에 <b>확장 관리 → 지도</b>에서 연결 프로필, 테마, 출력 모드부터 선택!</p>
+<p>글씨 크기는 필요할 때 바꾸세요.<br>아래 설명은 실제 설정 화면 순서와 같습니다.</p>
+<p>지도 UI는 별도의 언어 선택 없이 <b>SillyTavern의 화면 언어</b>를 따릅니다.</p>
+<aside class="callout brown_bg">
+
+
+<h4 id="연결-프로필">연결 프로필</h4>
+<p><b>메인 API</b>를 고르면 현재 연결을 사용합니다.<br>별도 프로필을 고르면 지도 관련 요청만 그 연결로 처리합니다.</p>
+</aside>
+
+
+
+<h4 id="지도-테마">지도 테마</h4>
+<p><b>Marauder’s Map (HP AU)</b></p>
+<p>접힌 양피지, 섬세한 잉크 장식과 리본형 장소명, 발자국이 어우러지는 마법 지도입니다.</p>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-003-map-guide-560-mobile-map-marauders.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-003-map-guide-560-mobile-map-marauders.svg" alt="지도 화면"></a></figure>
+
+
+
+<p><a href="https://raw.githubusercontent.com/AmbasaS2/map/e5c52dbd512aaa45656cb21149573819aaa44195/assets/readme/guides/v3.2.26/preview.jpg">전체 화면 보기</a></p>
+<p><b>S.H.I.E.L.D. (MCU AU)</b></p>
+<p>어두운 관제 단말의 격자와 레이더, 청록색 신호로 장소와 인물의 위치를 확인합니다.</p>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-004-map-guide-560-mobile-map-shield.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-004-map-guide-560-mobile-map-shield.svg" alt="지도 화면"></a></figure>
+
+
+
+<p><a href="https://raw.githubusercontent.com/AmbasaS2/map/e5c52dbd512aaa45656cb21149573819aaa44195/assets/readme/guides/v3.2.26/shield.jpg">전체 화면 보기</a></p>
+<p><b>Around</b></p>
+<p>밝은 배경과 깔끔한 장소 표식, 파란색 현재 위치가 있는 내비게이션 스타일입니다.<br>기존 Bonbon Board 설정은 Around로 이전됩니다.<br>지도, 수첩, 추적 기록은 그대로 이어집니다.<br></p>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-005-map-guide-560-mobile-map-around.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-005-map-guide-560-mobile-map-around.svg" alt="지도 화면"></a></figure>
+
+
+
+<p><a href="https://raw.githubusercontent.com/AmbasaS2/map/e5c52dbd512aaa45656cb21149573819aaa44195/assets/readme/guides/v3.2.26/around.jpg">전체 화면 보기</a></p>
+<aside class="callout brown_bg">
+
+
+<p>각 테마는 고유한 기본 지도판을 사용합니다.<br>지도에 놓이는 장소 이모지는 모델이 생성합니다.</p>
+<p>어느 테마를 골라도 지도 내용은 현재 RP의 세계와 시대를 따릅니다.</p>
+</aside>
+
+
+
+
+
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-006-map-guide-560-mobile-map-settings.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-006-map-guide-560-mobile-map-settings.svg" alt="지도 화면"></a></figure>
+
+
+
+<p><a href="https://raw.githubusercontent.com/AmbasaS2/map/e5c52dbd512aaa45656cb21149573819aaa44195/assets/readme/guides/v3.2.26/settings.jpg">원본 화면 보기</a></p>
+<h4 id="출력-모드">출력 모드</h4>
+<ul>
+<li><b>기본</b><br>장소 6~9개와 퀘스트 3~5개를 충분한 설명과 함께 만듭니다.<br>전체 지도 최대 출력 한도는 8,000토큰입니다.<br>+ Revelio, 주변 상황 탐색, 주변 탐색: 최대 5,000토큰<br>인물 찾기: 최대 2,500토큰<br><br>이는 요청별 최대 출력 한도이며, 실제 사용량은 장면과 모델에 따라 달라집니다.</li>
+<li><b>절약</b><br>장소 4~7개와 퀘스트 2~3개로 줄이고 장소 설명을 압축합니다.<br>전체 지도 최대 출력 한도는 4,000토큰입니다.<br>+ Revelio, 주변 상황 탐색, 주변 탐색: 최대 2,500토큰<br>인물 찾기: 최대 1,500토큰<br><br>이는 요청별 최대 출력 한도이며, <br>실제 사용량은 장면과 모델에 따라 달라집니다.</li>
+</ul>
+<p>절약 모드도 장소별 인물과 발자국은 같은 기준으로 생성합니다.<br>출력이 길거나 비용이 부담스럽다면 절약으로 시작하세요!</p>
+<aside class="callout yellow_bg">
+
+
+<p><b>지도 출력량이 큰 이유?</b></p>
+<p>
+이 확장은 여러 장소와 인물을 따로 만들지 않고 한 번에 구성합니다.<br>그래야 각 인물이 어디에 있고 왜 그곳에 있는지, 같은 시각 각 장소에서 무슨 일이 벌어지는지 논리적으로 구성됩니다. 
+</p>
+
+<p>표시된 토큰 수는 실제 사용량이 아니라 <b>요청별 최대 출력 한도</b>입니다.<br>실제 출력량은 RP 길이, 등장인물 수, 장면의 복잡도와 사용하는 모델에 따라 달라집니다.</p>
+</aside>
+
+
+
+
+
+<aside class="callout brown_bg">
+
+
+<h4 id="지도-글씨-크기">지도 글씨 크기</h4>
+<p>지도 안의 글씨를 10~24px 범위에서 조절합니다.<br>기본값은 13px이며 세 테마에 같은 배율이 적용됩니다.<br>일반 글씨는 현재 실리태번의 글꼴을 상속합니다.<br>마루더즈 맵의 제목, 주문, 닫기 버튼은 고유 세리프체를 유지합니다.</p>
+</aside>
+
+
+
+
+
+<aside class="callout gray_bg">
+
+
+<p>오류가 생기면 확장 설정 맨 아래의 <b>디버그 로그</b> 버튼에서 로그를 복사해 제보해 주세요.</p>
+</aside>
+
+
+
+
+</section>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+<h2 id="2-지도를-엽니다">2. 지도를 엽니다</h2>
+<p>확장 메뉴에서 <b>지도</b>를 누릅니다.<br>시작 화면이 열리면 선택한 테마의 버튼을 누릅니다.</p>
+<ul>
+<li><b>Marauder’s Map</b><br>주문을 눌러 지도를 펼칩니다.</li>
+<li><b>S.H.I.E.L.D. Field Locator</b><br>새 지도는 <b>보안 인증 후 신호망 접속</b>, 저장된 지도는 <b>보안 인증 후 기록 복원</b>을 누릅니다.</li>
+<li><b>Around</b><br><b>지도 열기</b>를 누릅니다.</li>
+<li>현재 채팅에 저장된 지도가 있으면 그대로 다시 엽니다.</li>
+<li>저장된 지도가 없을 때만 최근 RP를 읽어 새 지도를 만듭니다.</li>
+<li>지도 창을 닫아도 진행 중인 생성은 계속됩니다.</li>
+<li>생성 중 다른 채팅으로 이동하거나 확장을 끄면, 늦게 도착한 결과가 다른 채팅에 저장되지 않도록 취소됩니다.</li>
+</ul>
+</section>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+<h2 id="3-지도판-확인">3. 지도판 확인</h2>
+<p>지도 위쪽에는 현재 구역, 시간대와 장면 요약이 표시됩니다.<br>S.H.I.E.L.D.에서는 마지막 확인 시각도 함께 표시됩니다.<br>넓은 데스크톱 창에서는 지도판 옆에, 좁거나 낮은 창과 태블릿과 모바일에서는 지도판 아래에 상세 정보가 열립니다.</p>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-007-map-guide-560-mobile-map-wide.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-007-map-guide-560-mobile-map-wide.svg" alt="지도 화면"></a></figure>
+
+
+
+<p><a href="https://raw.githubusercontent.com/AmbasaS2/map/e5c52dbd512aaa45656cb21149573819aaa44195/assets/readme/guides/v3.2.26/wide.jpg">원본 화면 보기</a></p>
+<ul>
+<li><b>장소</b><br>누르면 현재 상황, 주변 인물과 퀘스트가 열립니다.<br>장소 옆 숫자는 그곳에서 확인할 수 있는 퀘스트 수입니다.</li>
+<li><b>현재 위치와 선택한 장소</b><br>현재 위치는 주인공 두 사람이 실제로 있는 장소입니다.<br>선택한 장소는 사용자가 지금 열어 본 곳이며, 다른 장소를 확인해도 실제 현재 위치는 바뀌지 않습니다.<br>지도판 아래 <b>현재 위치</b>를 누르면 해당 장소를 다시 확인할 수 있습니다.<br>RP 속 실제 위치는 바뀌지 않습니다.</li>
+<li><b>발자국, 위치 신호, 인물 표식</b><br>지도에 잡힌 인물의 위치와 상태를 엽니다.</li>
+<li><b>떠 있는 이모지</b><br>탐색으로 발견한 동물, 물건, 편지, 문과 소포 등을 엽니다.</li>
+<li><b>지도판 아래 손잡이</b><br>위아래로 끌어 지도판 높이를 조절합니다.</li>
+</ul>
+<aside class="callout brown_bg">
+
+
+<p>지도판 아래 <b>인물</b>과 <b>발견</b> 버튼으로 각 표식을 켜거나 끌 수 있습니다.<br>표시만 바뀌며 AI 호출이나 데이터 저장은 발생하지 않습니다.<br>수첩과 RP 반영 정보도 그대로 남습니다.<br>인물과 발견 표식은 원래 지도 위치 흐름에 맞춰 개별적으로 표시합니다.<br>화면이 매우 좁거나 표식이 밀집해 모두 놓기 어려운 경우 지도판 아래 <b>표식 목록</b>에서 나머지도 열어 볼 수 있습니다.</p>
+</aside>
+
+
+
+<h4 id="상단-버튼">상단 버튼</h4>
+<p>조작 버튼은 장면 설명 아래, 지도판 바로 위 오른쪽에 있습니다.<br>아래는 표시 순서에 따른 기능입니다.</p>
+<ul>
+<li><b>이어서 갱신 (순환 화살표)</b><br>최근 RP와 기존 지도를 함께 읽어 세계를 이어 갱신합니다.<br>이름이 일치하는 장소, 인물, 퀘스트의 식별 정보를 유지하며, 지도에서 제안한 사건을 자동으로 확정하지 않습니다.</li>
+<li><b>새 지도 생성 (＋가 붙은 문서)</b><br>확인 후 기존 지도와 별도로 새 지도를 생성합니다.<br>수첩과 이미 반영한 정보는 유지되며 직전 지도는 한 번 복원할 수 있습니다.</li>
+<li><b>직전 지도 복구 (되돌리기 화살표)</b><br>전체 지도 또는 장소 하나를 새로고침하기 직전 상태로 되돌립니다.</li>
+<li><b>검색 (돋보기)</b><br>인물의 위치를 찾거나 현재 RP에 어울리는 장소를 검색합니다.</li>
+<li><b>수첩 (책)</b><br>반영하거나 수집한 정보와 추적 중인 인물을 관리합니다.</li>
+<li><b>지도 메모리 (뇌)</b><br>현재 지도에 저장된 장소, 퀘스트와 반영 상태를 요약해서 봅니다.</li>
+</ul>
+</section>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+<h2 id="4-미니맵의-장소-인물-퀘스트-확인">4. 미니맵의 장소, 인물, 퀘스트 확인</h2>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-008-map-guide-560-mobile-map-location.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-008-map-guide-560-mobile-map-location.svg" alt="지도 화면"></a></figure>
+
+
+
+<p><a href="https://raw.githubusercontent.com/AmbasaS2/map/e5c52dbd512aaa45656cb21149573819aaa44195/assets/readme/guides/v3.2.26/board.jpg">원본 화면 보기</a></p>
+<aside class="callout brown_bg">
+
+
+<h4 id="장소">장소</h4>
+<p>장소를 누르면 그곳의 <b>현재 상황, 주변 인물, 퀘스트</b>가 열립니다.<br>장소 카드 안의 <code>🔄</code>는 선택한 장소 하나만 다시 확인합니다.<br>상단의 전체 지도 새로고침과는 다릅니다.</p>
+</aside>
+
+
+
+
+
+<aside class="callout brown_bg">
+
+
+<h4 id="인물">인물</h4>
+<p>발자국, 위치 신호, 인물 표식을 누르면 현재 위치와 행동, 관계, 소지품과 이어갈 만한 단서를 확인할 수 있습니다.<br>이름과 위치만 저장된 인물은 처음 열 때 상세 정보를 생성해 저장합니다.<br>현재 지도 신호와 상세 정보가 더 이상 일치하지 않으면 다시 생성할 수 있습니다.</p>
+</aside>
+
+
+
+
+
+<aside class="callout brown_bg">
+
+
+<h4 id="퀘스트">퀘스트</h4>
+<p>주인공 두 사람이 지금 하는 일을 다시 적기보다, 같은 시각 다른 장소에서 이미 진행 중인 사건을 중심으로 제안합니다.<br>현재 상황, 참여할 수 있는 지점과 물건, 장비, 출입 권한, 약속, 도움, 정보 등의 예상 보상이 함께 표시됩니다.<br>지도판 아래 <b>퀘스트</b>를 누르면 모든 장소의 퀘스트와 반영 상태를 한꺼번에 확인할 수 있습니다.<br>목록에서 장소 이름을 누르면 그곳으로 이동합니다.<br>장소 상세와 전체 퀘스트 목록에서 원하는 퀘스트의 반영 방식을 개별적으로 선택할 수 있습니다.</p>
+</aside>
+
+
+
+
+
+<aside class="callout yellow_bg">
+
+
+<p><b>읽기만 했을 때 RP에 들어가지는 않습니다.</b><br>필요한 항목의 반영 방식을 직접 선택해야 합니다.</p>
+</aside>
+
+
+
+
+</section>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+<h2 id="5-반영할지-수첩에만-넣을지-정하기">5. 반영할지, 수첩에만 넣을지 정하기</h2>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-009-map-guide-560-mobile-map-apply.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-009-map-guide-560-mobile-map-apply.svg" alt="지도 화면"></a></figure>
+
+
+
+<p><a href="https://raw.githubusercontent.com/AmbasaS2/map/e5c52dbd512aaa45656cb21149573819aaa44195/assets/readme/guides/v3.2.26/location-apply.jpg">원본 화면 보기</a></p>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-010-map-guide-560-mobile-map-quests.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-010-map-guide-560-mobile-map-quests.svg" alt="지도 화면"></a></figure>
+
+
+
+<p><a href="https://raw.githubusercontent.com/AmbasaS2/map/e5c52dbd512aaa45656cb21149573819aaa44195/assets/readme/guides/v3.2.26/quest-overview.jpg">원본 화면 보기</a></p>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-011-map-guide-560-mobile-map-notebook.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-011-map-guide-560-mobile-map-notebook.svg" alt="지도 화면"></a></figure>
+
+
+
+<p><a href="https://raw.githubusercontent.com/AmbasaS2/map/e5c52dbd512aaa45656cb21149573819aaa44195/assets/readme/guides/v3.2.26/notebook-confirm.jpg">전체 화면 보기</a></p>
+<ul>
+<li><b>🪄 배경 반영</b><br>선택한 정보를 이후 RP의 배경으로 전달합니다.</li>
+<li><b>👤 캐릭터에게 반영</b><br>캐릭터가 해당 정보를 먼저 알아차리도록 전달합니다.</li>
+<li><b>🧍 유저에게 반영</b><br>유저가 해당 정보를 먼저 알아차릴 수 있도록 전달합니다.</li>
+<li><b>📓 수첩에만 수집</b><br>RP에는 넣지 않고 보관만 합니다.<br>연결 퀘스트가 있는 장소를 수집할 때는 장소만 수집할지, 장소와 퀘스트를 함께 수집할지 선택할 수 있습니다.</li>
+<li><b>🗑️ 반영 해제</b><br>반영 설정을 풉니다.<br>지도 원본 항목은 남습니다.</li>
+</ul>
+<aside class="callout yellow_bg">
+
+
+<p><b>직접 반영한 정보만 다음 RP에 들어갑니다.</b><br>수첩에만 저장한 정보는 주입되지 않습니다.<br>반영 내용은 입력창에 붙지 않고, 다음 답변을 만들 때 확장 프롬프트의 배경 정보로 전달됩니다.</p>
+</aside>
+
+
+
+
+</section>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+<h2 id="6-더-찾고-싶을-때-탐색">6. 더 찾고 싶을 때 탐색</h2>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-012-map-guide-560-mobile-map-discover.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-012-map-guide-560-mobile-map-discover.svg" alt="지도 화면"></a></figure>
+
+
+
+<p><a href="https://raw.githubusercontent.com/AmbasaS2/map/e5c52dbd512aaa45656cb21149573819aaa44195/assets/readme/guides/v3.2.26/discover-trigger.jpg">전체 화면 보기</a></p>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-013-map-guide-560-mobile-map-discovery.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-013-map-guide-560-mobile-map-discovery.svg" alt="지도 화면"></a></figure>
+
+
+
+<p><a href="https://raw.githubusercontent.com/AmbasaS2/map/e5c52dbd512aaa45656cb21149573819aaa44195/assets/readme/guides/v3.2.26/discovery-detail.jpg">원본 화면 보기</a></p>
+<p>
+지도판 오른쪽 위의 버튼을 누르면 현재 지도에 아직 표시되지 않은 구체적인 대상과 변화를 별도 요청으로 찾습니다. 
+</p>
+
+<p>테마에 따라 🪄 Revelio, 📡 주변 상황 탐색, 🔎 주변 탐색으로 표시됩니다.</p>
+<aside class="callout neutral">
+
+
+<p>기본 모드는 5~7개, 절약 모드는 3~5개의 발견을 목표로 만듭니다.<br>중복이나 형식 오류가 있으면 실제 개수는 더 적을 수 있습니다.<br>각 항목에는 무엇을 발견했는지, 지금 어떤 상태인지, 그대로 두면 무엇이 달라지는지와 해볼 수 있는 행동이 표시됩니다.</p>
+<p>새로운 발견물은 <b>RP에서 확인 / 추정 / 소문</b>으로 근거 수준을 표시합니다.<br>직접 RP에서 확인한 내용과 연결되는 경우에만 확인으로 분류하고, 이전 AI 지도 설명만으로 사실을 확정하지 않습니다.<br>이 구분 역시 AI 판단이므로 사실을 보증하는 것은 아닙니다.<br>추정이나 소문을 반영하더라도 확정 사실로 취급하지 않도록 전달합니다.</p>
+<p>발견물은 실제 대상에 맞는 이모지로 지도 위에 놓입니다.<br>다시 탐색하면 아직 수집하지 않은 표식은 새 결과로 바뀌고, 이미 수집하거나 반영한 항목은 수첩에 남습니다.<br>발견 상세에서 현재 지도에서 숨기기를 선택하면 지도 표식만 치우며 수첩과 RP 반영 정보는 유지됩니다.</p>
+</aside>
+
+
+
+
+</section>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+<h2 id="7-필요한-인물이나-장소-검색">7. 필요한 인물이나 장소 검색</h2>
+<p>아래는 챱츄의 실제 RP 사용 예시입니다.</p>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-014-map-guide-560-map-guide-n13.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-014-map-guide-560-map-guide-n13.svg" alt="챱츄 후드리챱챱"></a><figcaption>챱츄 후드리챱챱</figcaption></figure>
+
+
+
+<p>상단의 <code>🔎</code>를 누르면 <b>인물 찾기</b>와 <b>장소 찾기</b>가 열립니다.</p>
+<p><b>인물 찾기</b></p>
+<p>현재 지도에 있는 인물부터 확인합니다.<br>상세 정보가 있으면 그대로 보여 주고, 이름이나 위치만 있으면 그 위치를 유지한 채 현재 행동과 소지품을 한 번 자세히 확인합니다.<br><br>지도에 없는 인물은 현재 RP의 세계, 시점, 역할과 동선을 바탕으로 찾습니다.<br><b>지도에 표시</b>를 누르면 검색된 장소에 위치 신호를 놓고, 그 장소가 지도에 없다면 검색 결과용 장소도 함께 추가합니다.</p>
+<ul>
+<li><b>장소 찾기</b><br><b>맛집, 데이트 명소, 요즘 핫플레이스, 산책 코스</b>를 빠르게 고르거나 원하는 조건을 직접 적습니다.<br><br>검색 결과에는 장소 소개, 유명한 이유, 시그니처와 가능한 장면이 표시될 수 있습니다.</li>
+</ul>
+<p>인물 검색 기록은 수첩에 자동으로 저장됩니다.<br><b>계속 추적</b>은 RP가 진행된 뒤 새 위치를 다시 확인할 때 사용합니다.<br>검색한 인물이나 장소도 자동으로 RP에 들어가지는 않습니다.</p>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-015-map-guide-560-map-guide-n14.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-015-map-guide-560-map-guide-n14.svg" alt="평화로운 DKU에서 볼드모트를 찾아보겠습니다"></a><figcaption>평화로운 DKU에서 볼드모트를 찾아보겠습니다</figcaption></figure>
+
+
+
+
+
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-016-map-guide-560-map-guide-n15.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-016-map-guide-560-map-guide-n15.svg" alt="중2병"></a><figcaption>중2병</figcaption></figure>
+
+
+
+
+
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-017-map-guide-560-map-guide-n16.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-017-map-guide-560-map-guide-n16.svg" alt="그래라"></a><figcaption>그래라</figcaption></figure>
+
+
+
+
+
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-018-map-guide-560-map-guide-n17.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-018-map-guide-560-map-guide-n17.svg" alt="검색된 인물을 ‘지도에 표시’를 누르면 기어이 지도 위로 나타나 버립니다…"></a><figcaption>검색된 인물을 ‘지도에 표시’를 누르면 기어이 지도 위로 나타나 버립니다…</figcaption></figure>
+
+
+
+
+</section>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+<h2 id="8-수첩과-추적-목록-관리">8. 수첩과 추적 목록 관리</h2>
+<p>앞서 검색한 인물을 수첩에서 확인하는 RP 사용 예시입니다.</p>
+<figure class="guide-image"><a class="image-link" href="../assets/notion/map-019-map-guide-560-map-guide-n18.svg"><img loading="lazy" decoding="async" src="../assets/notion/map-019-map-guide-560-map-guide-n18.svg" alt="수첩에 기록된 DKU의 볼드모트"></a><figcaption>수첩에 기록된 DKU의 볼드모트</figcaption></figure>
+
+
+
+
+
+<aside class="callout brown_bg">
+
+
+<h4 id="수첩에서-보는-것">수첩에서 보는 것</h4>
+<ul>
+<li>반영하거나 수집한 장소, 퀘스트, 발견물과 인물 정보</li>
+<li>추적 중인 인물과 이전 동선</li>
+<li>인물 검색 기록</li>
+<li>수집한 장소 검색 결과</li>
+</ul>
+</aside>
+
+
+
+<p>수집한 항목은 나중에 반영 방식으로 바꾸거나 삭제할 수 있습니다.<br>같은 원본을 다시 저장하면 최신 내용으로 갱신되며, 고유한 수집 항목이 개수 때문에 자동으로 삭제되지는 않습니다.</p>
+<aside class="callout brown_bg">
+
+
+<h4 id="인물-추적">인물 추적</h4>
+<p>인물 정보에서 <b>추적</b>을 누르면 수첩에서 이후 위치와 동선을 다시 확인할 수 있습니다.<br><b>지금 어디 있지?</b>는 최근 RP를 읽어 위치와 행동을 갱신하고, <b>이전 동선</b>에서는 앞서 확인한 기록을 펼쳐봅니다.</p>
+<p><b>동선 지도 보기</b>를 누르면 현재 지도에 있는 장소와 추적 기록을 대응해 연결합니다.<br>실선은 신뢰도가 높은 기록 지점, 점선은 추정이 포함된 연결을 나타냅니다.<br>실제 도로가 확인됐다는 뜻은 아니며 지도에 없는 장소는 이어 그리지 않습니다.</p>
+</aside>
+
+
+
+
+
+<aside class="callout yellow_bg">
+
+
+<p><b>현재 지도와 직전 지도는 채팅별로 저장됩니다.</b><br>수첩과 추적 정보는 서버 사용자별 캐릭터 공용 JSON 파일(<code>files/map-notebook-&lt;해시&gt;.json</code>)에 저장되어 같은 캐릭터의 다른 채팅과 PC와 모바일에서도 이어서 볼 수 있습니다.</p>
+<p>기존 settings.json의 공용 수첩은 새 파일과 복구 백업을 검증한 뒤에만 정리합니다.<br>파일이 누락됐거나 이전 버전과의 충돌이나 저장 오류가 확인되면 저장을 중단합니다.<br>다른 기기에서 거의 동시에 저장하면 마지막 변경이 현재 수첩에 표시될 수 있으며, 각 변경은 복구본에 남습니다.<br>다른 기기에서 수정했다면 새로고침 후 사용해 주세요.</p>
+</aside>
+
+
+
+
+</section>
+
+
+
+<hr>
+<section class="guide-section">
+
+
+<h2 id="9-필요할-때-새로고침하거나-되돌리기">9. 필요할 때 새로고침하거나 되돌리기</h2>
+<ul>
+<li><b>상단 지도 이어서 갱신</b><br>최근 RP와 기존 지도를 읽어 세계를 이어 갱신합니다.</li>
+<li><b>새 지도 생성</b><br>확인 후 기존 지도와 별도로 새 지도를 만듭니다.<br>수첩과 RP 반영 정보는 그대로 남습니다.</li>
+<li><b>장소 카드의 🔄</b><br>선택한 장소 하나만 다시 확인합니다.</li>
+<li><b>↩️</b><br>전체 지도 또는 장소 하나를 새로고침하기 직전 상태로 되돌립니다.</li>
+</ul>
+<p>직전 지도는 현재 채팅에 하나만 남습니다.<br>되돌리기를 사용하면 그 복구 기록은 사라집니다.</p>
+<p><b>캐릭터 공용 지도 데이터 정리</b>도 확장 관리에서 사용할 수 있습니다.<br>정리할 캐릭터를 선택하면 해당 캐릭터의 <b>수첩과 반영 정보, 발자국 상세, 추적 인물과 이전 동선, 장소 추천, 인물 검색 기록</b>을 지웁니다.<br>대신 각 채팅에 저장된 현재 지도, 직전 지도, 발견 표식은 그대로 두고, 지도 테마와 API 연결 설정도 유지합니다.<br>현재 캐릭터의 RP 반영 정보는 정리 직후 다음 답변의 참고 맥락에서도 빠집니다.</p>
+</section>
+
+
+
+<hr>
+<details class="guide-toggle"><summary>AI가 호출되는 순간</summary><div class="toggle-content">
+
+
+<ul>
+<li><b>AI를 사용함:</b> 새 지도 생성, 지도 이어서 갱신, 장소 새로고침, 지도에 없는 인물 찾기, 장소 찾기, 탐색, 추적 인물 갱신</li>
+<li><b>상세 정보가 없거나 현재 위치 신호와 맞지 않을 때 사용함:</b> 발자국의 상세 정보</li>
+<li><b>AI를 사용하지 않음:</b> 저장된 지도, 장소, 인물 정보 다시 열기, 반영 및 수집 방식 변경</li>
+</ul>
+</div></details>
+
+
+
+
+
+<section class="guide-section">
+
+
+<h2 id="끝">끝</h2>
+<ul>
+<li>지도는 현재 RP와 캐릭터 정보를 바탕으로 만들지만, 직접 나오지 않은 주변 정보는 AI가 추정하거나 새로 제안할 수 있습니다.</li>
+<li>생성된 장소와 퀘스트는 확정 설정이 아닙니다.<br>마음에 드는 것만 골라 반영하면 됩니다.</li>
+<li>답변이 생성되지 않으면 선택한 연결 프로필이 아직 존재하는지와 현재 연결 상태를 먼저 확인합니다.</li>
+<li>인물 정보를 읽는 동안 지도가 새로 생성되면, 이전 지도 기준으로 늦게 도착한 결과는 현재 지도에 저장되지 않습니다.</li>
+</ul>
+</section>
+
+
+
+<p>Copyright © 2026 AmbasaS2<br>Licensed under the GNU Affero General Public License v3.0.</p>
+</article><div class="doc-end"><a href="index.html">← 전체 목록</a><a href="#main">↑ 맨 위로</a></div></main><aside class="toc"><details open id="toc-details"><summary>이 페이지에서</summary><nav aria-label="목차"><a class="h2" href="#이-확장-누가-쓰면-좋을까-">이 확장, 누가 쓰면 좋을까? ✍️(◔◡◔)</a><a class="h2" href="#-간단-사용-설명">⚡ 간단 사용 설명</a><a class="h2" href="#-사용-설명서">📖 사용 설명서</a><a class="h2" href="#1-확장-관리에서-먼저-설정">1. 확장 관리에서 먼저 설정</a><a class="h2" href="#2-지도를-엽니다">2. 지도를 엽니다</a><a class="h2" href="#3-지도판-확인">3. 지도판 확인</a><a class="h2" href="#4-미니맵의-장소-인물-퀘스트-확인">4. 미니맵의 장소, 인물, 퀘스트 확인</a><a class="h2" href="#5-반영할지-수첩에만-넣을지-정하기">5. 반영할지, 수첩에만 넣을지 정하기</a><a class="h2" href="#6-더-찾고-싶을-때-탐색">6. 더 찾고 싶을 때 탐색</a><a class="h2" href="#7-필요한-인물이나-장소-검색">7. 필요한 인물이나 장소 검색</a><a class="h2" href="#8-수첩과-추적-목록-관리">8. 수첩과 추적 목록 관리</a><a class="h2" href="#9-필요할-때-새로고침하거나-되돌리기">9. 필요할 때 새로고침하거나 되돌리기</a><a class="h2" href="#끝">끝</a></nav></details><a class="back-top" href="#main">↑ 맨 위로</a></aside></div><footer>Copyright © 2026 AmbasaS2 <span>·</span> <a href="https://github.com/AmbasaS2">GitHub</a></footer><dialog id="search-dialog" class="search-dialog"><form method="dialog" class="dialog-head"><strong>설명서 검색</strong><button aria-label="닫기">×</button></form><input id="search-input" type="search" placeholder="확장 이름 또는 기능 검색" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog><dialog id="zoom-dialog" class="zoom-dialog"><div class="zoom-toolbar"><button id="zoom-minus" aria-label="Zoom out">−</button><button id="zoom-fit" aria-label="Fit image">100%</button><button id="zoom-plus" aria-label="Zoom in">+</button><form method="dialog"><button aria-label="닫기">×</button></form></div><div id="zoom-scroll"><img id="zoom-image" alt=""></div><p id="zoom-caption"></p></dialog></body></html>
