@@ -316,60 +316,7 @@ fs.mkdirSync(out,{recursive:true});
         const state=await ir.evaluate(el=>({palette:el.dataset.palette,variant:el.dataset.variant,actual:getComputedStyle(el.querySelector('.ir-stage')).getPropertyValue('--SmartThemeBodyColor').trim(),expected:window.iRiverPalettes[el.dataset.palette][el.dataset.variant].main_text_color,quote:getComputedStyle(el.querySelector('.mes_text q')).backgroundColor}));
         assert.equal(state.palette,palette);assert.equal(state.variant,variant);assert.equal(state.actual,state.expected);
         assert.equal(state.quote==='rgba(0, 0, 0, 0)',variant==='default');
-        assert.match(await page.locator('#ir-json-download').getAttribute('href'),new RegExp(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'\\.json
-    const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2,locale:'ko-KR'});
-    const m=await mobile.newPage();
-    m.on('pageerror',e=>errors.push(e.message));
-    const overflow=[];
-    for(const lang of ['ko','en']){
-      for(const slug of ['index',...slugs]){
-        const p=lang+'/'+slug+'.html';
-        let r=await m.goto(base+p,{waitUntil:'domcontentloaded'});
-        assert.equal(r.status(),200,p);
-        const n=await m.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
-        if(n>2)overflow.push(p+': '+n+'px');
-      }
-    }
-    assert.deepEqual(overflow,[],'mobile overflow');
-    await m.goto(base+'ko/index.html');await m.screenshot({path:out+'/mobile-home.png',fullPage:true});
-    await m.locator('#menu').click();
-    assert.equal(await m.locator('#sidebar').isVisible(),true);
-    await m.locator('#sidebar a[href="memory-books.html"]').click();
-    assert.match(m.url(),/\/ko\/memory-books\.html$/);
-    assert.equal(await m.locator('#toc-details').evaluate(e=>e.open),false);
-    await m.locator('#toc-details summary').click();
-    assert.equal(await m.locator('#toc-details').evaluate(e=>e.open),true);
-    await m.locator('#toc-details summary').click();
-    await m.screenshot({path:out+'/mobile-guide.png'});
-    await m.goto(base+'ko/konggomul-talk.html');
-    await m.locator('[data-showcase="kong"] [data-sc="new"]').click();
-    assert.equal(await m.locator('[data-showcase="kong"] .kt-modes button').count(),6);
-    await m.locator('[data-showcase="kong"]').screenshot({path:out+'/mobile-kong.png'});
-    await m.goto(base+'ko/map.html');
-    await m.locator('.mp-marker[data-sc="place:library"]').click();
-    assert.match(await m.locator('.mp-detail').innerText(),/도서관/);
-    await m.locator('[data-showcase="map"]').screenshot({path:out+'/mobile-map.png'});
-    await m.goto(base+'ko/folio.html');
-    await m.locator('[data-complete="folio-shelf"] .fo-portrait').first().click();
-    assert.ok(await m.locator('.fo-drawer').isVisible());
-    await m.locator('[data-complete="folio-shelf"]').screenshot({path:out+'/mobile-folio.png'});
-    await m.goto(base+'ko/phrase-desk.html');
-    await m.locator('[data-complete="pd-notebook"] [data-cp="filter:learning"]').click();
-    assert.equal(await m.locator('[data-complete="pd-notebook"] .pd-note-card').count(),1);
-    await m.locator('[data-complete="pd-notebook"]').screenshot({path:out+'/mobile-notebook.png'});
-    await m.locator('article.doc .image-link:visible').first().click();
-    await m.waitForFunction(()=>{const x=document.querySelector('#zoom-image');return x.complete&&x.naturalWidth>0&&x.style.width.endsWith('px')});
-    const mb=await m.locator('#zoom-image').evaluate(x=>x.getBoundingClientRect().width);
-    await m.locator('#zoom-plus').click();
-    const ma=await m.locator('#zoom-image').evaluate(x=>x.getBoundingClientRect().width);
-    assert.ok(ma>=mb*1.45,'mobile image zoom did not grow');
-    assert.ok(await m.locator('#zoom-scroll').evaluate(x=>x.scrollWidth>x.clientWidth),'mobile image cannot pan horizontally');
-    await m.screenshot({path:out+'/mobile-zoom.png'});
-    assert.deepEqual(errors,[],'browser JavaScript errors');
-    console.log('PASS: all eight extension guides, the integration guide, bilingual pages, interactive workflows, real zoom, navigation, mobile overflow and JavaScript errors.');
-  }finally{await browser.close()}
-})().catch(e=>{console.error(e);process.exitCode=1});
-));
+        assert.ok((await page.locator('#ir-json-download').getAttribute('href')).endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.json'));
       }
     }
     assert.equal(await page.locator('html').getAttribute('data-theme'),initialTheme,'preview theme changed the website');
@@ -421,6 +368,16 @@ fs.mkdirSync(out,{recursive:true});
     await m.locator('[data-complete="folio-shelf"] .fo-portrait').first().click();
     assert.ok(await m.locator('.fo-drawer').isVisible());
     await m.locator('[data-complete="folio-shelf"]').screenshot({path:out+'/mobile-folio.png'});
+    await m.goto(base+'ko/iriver-theme.html');
+    await m.locator('[data-ir-palette="Ravenclaw_Dark"]').click();
+    await m.locator('[data-ir-variant="highlighter"]').click();
+    assert.equal(await m.locator('#iriver-preview').getAttribute('data-palette'),'Ravenclaw_Dark');
+    await m.locator('.ir-topbar [data-ir-tab="user"]').click();
+    assert.equal(await m.locator('.ir-settings').getAttribute('data-panel'),'user');
+    await m.locator('.ir-topbar [data-ir-tab="chat"]').click();
+    assert.ok(await m.locator('.ir-chat').isVisible());
+    assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2),'mobile iRiver overflow');
+    await m.locator('.ir-gallery').screenshot({path:out+'/mobile-iriver.png'});
     await m.goto(base+'ko/phrase-desk.html');
     await m.locator('[data-complete="pd-notebook"] [data-cp="filter:learning"]').click();
     assert.equal(await m.locator('[data-complete="pd-notebook"] .pd-note-card').count(),1);
