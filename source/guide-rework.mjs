@@ -7,11 +7,19 @@ export function reworkGuide($,d,l){
   if(!h.length)return false;
   let target=h;
   if(/간단 사용 설명|Quick start/i.test(h.text())){const n=h.next();if(n.is('aside,blockquote,p,ol,ul'))target=n;}
-  target.after('<section class="guide-showcase" aria-label="'+esc(title)+'"><header class="showcase-title"><h3>'+esc(title)+'</h3><small>'+t('미리보기','Preview')+'</small></header><div data-showcase="'+id+'"></div><p class="showcase-note">'+esc(desc||t('예시 데이터로 작동합니다. 실리태번 설정과 기록은 변경되지 않습니다.','Uses sample data. SillyTavern settings and records remain unchanged.'))+'</p></section>');
+  target.after('<section class="guide-showcase" aria-label="'+esc(title)+'"><header class="showcase-title"><strong>'+esc(title)+'</strong><small>'+t('미리보기','Preview')+'</small></header><div data-showcase="'+id+'"></div><p class="showcase-note">'+esc(desc||t('예시 데이터로 작동합니다. 실리태번 설정과 기록은 변경되지 않습니다.','Uses sample data. SillyTavern settings and records remain unchanged.'))+'</p></section>');
   return true;
  }
- // Remove reference accordions globally. Previously replaced illustrations are redundant.
- $('.demo-reference').remove();
+ // No "view original illustration" accordions. Retain actual screenshots
+ // when the new preview does not cover their function; remove redundant illustrations.
+ $('.demo-reference').each((_,n)=>{
+   const q=$(n),src=(q.find('img').first().attr('src')||'');
+   const restore=d.slug==='konggomul-talk'&&/n1[1-5]\.|017-|01[89]-|02[01]-|dock-settings/i.test(src)
+     ||d.slug==='memory-books'&&/summary-presets|collection-ai|injection/i.test(src)
+     ||d.slug==='map'&&/map-settings|guide-n02|map-002-|map-006-/i.test(src)
+     ||d.slug==='lore-manager'&&/translation-settings|integrated-display/i.test(src);
+   if(restore){q.children('summary').remove();q.replaceWith(q.contents());}else q.remove();
+ });
  if(d.slug==='konggomul-talk'||d.slug==='map'){
   $('.settings-preview').remove();$('[data-demo="dock"]').remove();
   add(/간단 사용 설명|Quick start/i,d.slug==='map'?'map':'kong',d.slug==='map'?t('지도 열어보기','Open the map'):t('콩고물 톡 열어보기','Open Konggomul Talk'));
@@ -27,7 +35,7 @@ export function reworkGuide($,d,l){
   // Clear illustrative duplicates only after the replacement is attached.
   $('img').each((_,n)=>{
     const q=$(n),s=(q.attr('src')||'')+' '+(q.attr('alt')||'');
-    if(!/memory-books-0(?:0[7-9]|1[0-9]|2[0-9]|30)-|(?:06-mini-menu|07-mini-menu-working|08-collection|09-range|10-prepare|11-review|12-side|13-side|14-side|15-start|16-npc|17-npc|18-workshop|19-overview|20-nexus|21-retcon|22-retcon|23-retcon|24-scene|25-injection|26-injection|27-undo|28-skip|29-statistics)\.svg/i.test(s))return;
+    if(!/memory-books-0(?:0[7-9]|1[0-9]|2[0-9]|30)-|(?:06-mini-menu|07-mini-menu-working|08-collection-dialog|09-range-dialog|10-collection-progress|11-collection-result|12-mini-side-prompts|14-side-prompt-draft|15-collection-start|16-npc-link|17-npc-workshop|18-workshop|19-memory-overview|20-memory-review|21-revision-menu|22-revision-input|23-revision-review|24-register-ranges|25-statistics|27-shorten-event|28-bulk-recall|29-individual-recall|30-undo-workshop)\.svg/i.test(s))return;
     const f=q.closest('figure');if(f.length)f.remove();else {let a=q.closest('a.image-link');if(a.length)a.remove();else q.remove();}
   });
  }
