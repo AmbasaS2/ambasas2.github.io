@@ -30,13 +30,14 @@ const config={
  'folio':{
   example:'.fg-example',panel:'data-folio-preview',chapter:'.fg-guide-section',notes:'.fg-notes',hint:'.fg-hint',prefix:'folio-',
   nav:[
-   ['home','🗂️','메인 화면','Welcome screen'],['filter','🔍','캐릭터 찾기','Find characters'],['drawer','💬','채팅 열기','Open chats'],['memo','📝','메모와 고정','Notes and pins'],['character-manage','👤','캐릭터·페르소나 관리','Manage characters and personas'],['appearance','🎨','카드 꾸미기','Customize cards'],['settings','⚙️','공통·기기별 설정','Common and device settings'],['recent','⚡','Recent Chats 설정','Recent Chats settings']
+   ['home','🗂️','메인 화면','Welcome screen'],['filter','🔍','캐릭터 찾기','Find characters'],['drawer','💬','채팅 열기','Open chats'],['memo','📝','메모와 고정','Notes and pins'],['character-manage','👤','캐릭터·페르소나 관리','Manage characters and personas'],['shared-management','🌐','시트 공통 기능','Shared sheet features'],['appearance','🎨','카드 꾸미기','Customize cards'],['settings','⚙️','공통·기기별 설정','Common and device settings'],['recent','⚡','Recent Chats 설정','Recent Chats settings']
   ],
   chapters:[
    ['🗂️','채팅을 선택하지 않은 메인 화면에서 캐릭터를 고릅니다.','Choose a character from the welcome screen.'],
    ['🔎','검색과 태그로 목록을 좁힌 뒤 원하는 방식으로 정렬합니다.','Narrow the list with search and tags, then sort it.'],
    ['💬','초상화를 눌러 캐릭터의 채팅 목록을 엽니다.','Open the selected character’s chat drawer.'],
    ['📝','자주 쓰는 인물을 고정하고 시트와 태그를 관리합니다.','Pin frequently used people and manage their sheets and tags.'],
+   ['🧩','캐릭터 관리창과 페르소나 관리창 모두에서 원문·번역 전환과 멀티 아바타 연동을 사용할 수 있습니다. 멀티 아바타는 호환 확장을 설치한 경우에 이용할 수 있어요.','Both character and persona management support original/translation switching and Multi Avatar integration. Multi Avatar requires the compatible extension.'],
    ['🎨','PC와 모바일에 맞는 카드 모양과 글씨 크기를 정합니다.','Choose card layout and font size for each device.']
   ],
   flows:[
@@ -118,7 +119,7 @@ export function originalReading($,slug,lang){
  chapters.addClass('suite-chapter');
  $(c.notes).addClass('suite-reading-notes').children('div').filter((_,n)=>$(n).children('strong').length>0).addClass('suite-note-group');
  const links=c.nav.map(([id,icon,k,en])=>{
-  const target=example(id).attr('id');if(!target)throw Error(slug+' missing '+id);
+  const target=example(id).attr('id')||$(c.chapter).filter('[id="'+c.prefix+id+'"]').attr('id');if(!target)throw Error(slug+' missing '+id);
   return '<a href="#'+esc(target)+'"><span aria-hidden="true">'+icon+'</span><span>'+esc(t(k,en))+'</span><span aria-hidden="true" class="suite-jump-arrow">›</span></a>';
  });
  examples.first().before('<nav class="suite-jump" aria-label="'+t('필요한 기능으로 바로가기','Jump to a task')+'"><strong>'+t('필요한 기능으로 바로가기','Jump to a task')+'</strong><div>'+links.join('')+'</div></nav>');

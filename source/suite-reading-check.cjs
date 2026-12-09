@@ -9,7 +9,7 @@ async function checkReading(page,visit,mobile=false){
   const missing=await doc.locator('.suite-jump a').evaluateAll(xs=>xs.filter(x=>!document.getElementById(decodeURIComponent(x.hash.slice(1)))).map(x=>x.hash));
   assert.deepEqual(missing,[],slug+' navigation targets');
   if(['konggomul-talk','folio','map','phrase-desk'].includes(slug)){
-   const count={'konggomul-talk':8,folio:8,map:8,'phrase-desk':9}[slug];
+   const count={'konggomul-talk':8,folio:9,map:8,'phrase-desk':9}[slug];
    const features={'konggomul-talk':'data-kong-preview',folio:'data-folio-preview',map:'data-map-preview','phrase-desk':'data-phrase-preview'}[slug];
    assert.equal(await doc.locator('.suite-jump a').count(),count,slug+' jump links');
    await doc.locator('.suite-reading-feature ['+features+']').first().waitFor({state:'attached'});
@@ -19,12 +19,19 @@ async function checkReading(page,visit,mobile=false){
     assert.equal(await manage.count(),1,lang+' character/persona management shortcut');
     assert.match(await manage.innerText(),lang==='ko'?/캐릭터.*페르소나 관리/:/Manage characters and personas/);
     for(const id of ['character-manage','persona-manage'])assert.equal(await doc.locator('[data-folio-preview="'+id+'"]').count(),1,lang+' '+id+' preview');
-    const personaNotes=doc.locator('#folio-persona-manage + .fg-persona-notes');
-    assert.equal(await personaNotes.count(),1,lang+' persona guide notes');
-    assert.deepEqual(await personaNotes.locator('.suite-note-group').evaluateAll(xs=>xs.map(x=>x.querySelectorAll('.suite-option').length)),[6,5,4],lang+' persona guide option groups');
-    assert.equal(await personaNotes.locator('.suite-option').first().evaluate(x=>getComputedStyle(x).display),mobile?'block':'grid',lang+' persona guide responsive layout');
-    assert.match(await personaNotes.innerText(),lang==='ko'?/자동 원문 반영 OFF/:/Original sync OFF/);
-    assert.match(await personaNotes.innerText(),/1\.4\.0/);
+    const personaNotes=doc.locator('#folio-persona-manage + .fg-management-notes'),shared=doc.locator('#folio-shared-management');
+    assert.equal(await personaNotes.count(),1,lang+' persona-specific guide notes');
+    assert.deepEqual(await personaNotes.locator('.suite-note-group').evaluateAll(xs=>xs.map(x=>x.querySelectorAll('.suite-option').length)),[6],lang+' persona-specific options');
+    assert.equal(await shared.count(),1,lang+' separate shared feature chapter');
+    assert.equal(await doc.locator('.suite-jump a[href="#folio-shared-management"]').count(),1,lang+' shared feature shortcut');
+    assert.match(await shared.locator('h3').innerText(),lang==='ko'?/캐릭터·페르소나 공통 기능/:/Shared character and persona features/);
+    assert.match(await shared.locator('.suite-chapter-intro').innerText(),lang==='ko'?/캐릭터 관리창과 페르소나 관리창 모두/:/Both character and persona management/);
+    assert.equal(await shared.evaluate(x=>!x.contains(document.querySelector('#folio-persona-manage'))&&!x.contains(document.querySelector('#folio-character-manage'))),true,lang+' shared chapter is independent of both editors');
+    assert.deepEqual(await shared.locator('.suite-note-group').evaluateAll(xs=>xs.map(x=>x.querySelectorAll('.suite-option').length)),[5,4],lang+' translation and Multi Avatar option groups');
+    for(const group of [personaNotes,shared])assert.equal(await group.locator('.suite-option').first().evaluate(x=>getComputedStyle(x).display),mobile?'block':'grid',lang+' responsive notes');
+    assert.doesNotMatch(await personaNotes.innerText(),lang==='ko'?/자동 원문 반영|멀티 아바타/:/Original sync|Multi Avatar/);
+    assert.match(await shared.innerText(),lang==='ko'?/자동 원문 반영 OFF/:/Original sync OFF/);
+    assert.match(await shared.innerText(),/1\.4\.0/);
     await doc.locator('[data-folio-preview="quick"] .folio-grid').waitFor();
     assert.equal(await doc.locator('[data-folio-common]').count(),1);
     assert.equal(await doc.locator('[data-folio-preview="quick"] .folio-grid').evaluate(x=>getComputedStyle(x).gridTemplateColumns.split(' ').length),3);
