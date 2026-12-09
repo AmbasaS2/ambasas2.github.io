@@ -151,8 +151,7 @@ function preview(root){
   const focused=document.activeElement,focusField=root.contains(focused)&&focused.matches('textarea,input:not([type=checkbox],[type=range])')?focused.dataset.scField:null,caret=focusField?focused.selectionStart:null;
   const wasModal=!!root.querySelector('.kg-modal');
   const showGlobal=id==='dock'||id==='cleanup'||s.screen==='global';
-  root.innerHTML='<div class="kg-workspace">'+(showGlobal?globalSettings():'')+noticeBox()+stage()+(s.modal?'<div class="kg-modal-wrap">'+modalContent()+'</div>':'')+'</div>';
-  if(s.screen==='global'){const frame=root.querySelector('.kg-stage');if(frame)frame.hidden=true;}
+  root.innerHTML='<div class="kg-workspace">'+(showGlobal?globalSettings():'')+noticeBox()+(s.screen==='global'?'':stage())+(s.modal?'<div class="kg-modal-wrap">'+modalContent()+'</div>':'')+'</div>';
   if(id==='dock')root.querySelector('.kg-stage')?.classList.add('kg-dock-demo');
   const content=root.querySelector('.kg-content');if(content&&same)content.scrollTop=contentTop;
   const msgs=root.querySelector('.kg-messages');if(msgs)msgs.scrollTop=scroll?msgs.scrollHeight:scrollTop;

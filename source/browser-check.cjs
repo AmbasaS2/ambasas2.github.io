@@ -358,6 +358,7 @@ fs.mkdirSync(out,{recursive:true});
     await backup.locator('[data-sc="modal-confirm"]').click();
     assert.match(await backup.locator('.kg-feedback').innerText(),/예시 데이터만/);
     const clean=kg('cleanup');
+    assert.equal(await clean.locator('[data-sc="cleanup-menu"]').count(),1);
     await clean.locator('[data-sc="cleanup-menu"]').click();
     await clean.locator('[data-sc="cleanup:all"]').click();
     assert.match(await clean.locator('.kg-warning').innerText(),/새 초기화 백업은 생성되지 않습니다/);
