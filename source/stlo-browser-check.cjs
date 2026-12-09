@@ -1,0 +1,44 @@
+const assert=require('node:assert/strict');
+const ids=['quick','budget','list','cap','protection','connection','injection','book-jev','report-jev','report-budget','vector','order','group','tendency','advanced','prompts','adaptive','partial','debug'];
+async function checkSTLO(page,visit,out){
+ for(const lang of ['ko','en']){
+  await visit(lang+'/lorebook-ordering.html');
+  assert.equal(await page.locator('[data-stlo-preview]').count(),ids.length);
+  for(const id of ids){const p=page.locator('[data-stlo-preview="'+id+'"]');assert.equal(await p.count(),1,lang+'/'+id);assert.ok((await p.innerText()).trim().length>10,lang+'/'+id+' empty');}
+  assert.equal(await page.locator('article.doc img').count(),0);
+  assert.equal(await page.locator('.guide-showcase,.settings-fold').count(),0);
+ }
+ await visit('ko/lorebook-ordering.html');
+ const p=id=>page.locator('[data-stlo-preview="'+id+'"]');
+ const b=(q,a)=>q.locator('[data-st="'+a+'"]');
+ const f=(q,a)=>q.locator('[data-sf="'+a+'"]');
+ const d=(q,a)=>q.locator('details[data-fold="'+a+'"]>summary');
+ await b(p('quick'),'open').click();assert.equal(await p('quick').locator('[role=tab]').count(),3);
+ await b(p('quick'),'tab:jev').click();assert.match(await p('quick').innerText(),/리무스 루핀/);
+ await b(p('quick'),'tab:report').click();assert.match(await p('quick').innerText(),/예산 보고서/);
+ const cap=p('cap');await f(cap,'b:Memory:mode').selectOption('percent');assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/2,000/);
+ await f(cap,'b:Memory:cap').fill('50');assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/4,000/);
+ await f(cap,'b:Memory:mode').selectOption('context');assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/8,000/);
+ await f(cap,'b:Memory:mode').selectOption('ignore');assert.equal(await f(cap,'b:Memory:cap').count(),0);
+ assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/제외/);
+ const list=p('list');assert.ok(await b(list,'remove:Nexus').isDisabled());
+ await b(list,'remove:NPC').click();assert.equal(await list.locator('[data-book=NPC]').count(),0);
+ await f(list,'all').check();await f(list,'add').selectOption('Weave');await b(list,'add').click();assert.equal(await list.locator('[data-book=Weave]').count(),1);
+ await b(list,'reorder:Weave').click();assert.equal(await list.locator('[data-book]').nth(2).getAttribute('data-book'),'Weave');
+ const protect=p('protection');await protect.locator('[data-sf="b:Memory:protect"][value=exempt]').check();assert.match(await protect.locator('.sg-comparison').innerText(),/6,000 t/);assert.match(await protect.locator('.sg-comparison').innerText(),/5,000 t/);
+ const conn=p('connection');await f(conn,'j:on').check();await f(conn,'j:connection').selectOption('direct');await b(conn,'key-save').click();await b(conn,'key-test').click();assert.match(await conn.locator('.sg-view').innerText(),/연결 테스트 결과/);await b(conn,'save').click();assert.match(await conn.locator('.sg-view').innerText(),/저장 완료/);
+ const inject=p('injection');await inject.locator('[data-sf="j:scope"][value=adaptive]').check();assert.equal(await f(inject,'j:threshold').inputValue(),'56000');
+ const vector=p('vector');await f(vector,'b:Memory:threshold').fill('0.8');await f(vector,'b:Memory:threshold').press('Tab');assert.equal(await vector.locator('.sg-comparison .sg-proof.yes').count(),1);
+ const group=p('group');await b(group,'group-add:Memory').click();await f(group,'b:Memory:groupId:0').selectOption('sirius');await f(group,'b:Memory:groupPriority:0').selectOption('5');await f(group,'speaker').selectOption('sirius');assert.match(await group.locator('.sg-comparison').innerText(),/적용 우선 점수: 5/);await f(group,'b:Memory:only').check();await f(group,'speaker').selectOption('peter');assert.match(await group.locator('.sg-comparison').innerText(),/Memory 제외/);
+ const tendency=p('tendency');await f(tendency,'j:tendency').selectOption('strict');assert.equal(await tendency.locator('.sg-comparison .sg-proof.yes').count(),1);await f(tendency,'j:bonus').check();assert.equal(await tendency.locator('.sg-comparison .sg-proof.yes').count(),2);
+ const adaptive=p('adaptive');assert.match(await adaptive.locator('.sg-comparison').innerText(),/검색 후보 \+ 기억 단서/);await f(adaptive,'j:vectors').uncheck();assert.match(await adaptive.locator('.sg-comparison').innerText(),/전체 적격 항목 판정/);
+ const partial=p('partial');await f(partial,'j:partial').check();assert.match(await partial.locator('.sg-comparison').innerText(),/필요한 원문 문단/);await f(partial,'j:loreLimit').fill('500');await f(partial,'j:loreLimit').press('Tab');assert.match(await partial.locator('.sg-comparison').innerText(),/원문 전체/);
+ const prompts=p('prompts');await b(prompts,'prompt-save-as').click();await f(prompts,'j:promptName').fill('Marauders');await f(prompts,'j:promptBody').fill('Select memories related to promises.');await b(prompts,'prompt-confirm').click();assert.match(await f(prompts,'j:prompt').locator('option:checked').innerText(),/Marauders/);await b(prompts,'prompt-delete').click();await b(prompts,'prompt-confirm').click();assert.equal(await f(prompts,'j:prompt').inputValue(),'builtin');
+ const report=p('report-jev');await b(report,'entry:promise').click();assert.match(await report.locator('.sg-reader').innerText(),/Timeline/);await d(report,'ai').click();assert.match(await report.innerText(),/18,200/);
+ const debug=p('debug');await b(debug,'debug').click();assert.match(await debug.locator('.sg-debug pre').innerText(),/STLO/);
+ assert.equal(await p('budget').locator('[data-conversion=Memory]').innerText(),'2,000 토큰','panel state leaked');
+ if(out){await p('cap').screenshot({path:out+'/stlo-budget.png'});await p('connection').screenshot({path:out+'/stlo-jev.png'});await p('report-jev').screenshot({path:out+'/stlo-report.png'});}
+ console.log('STLO PASS: 19 independent bilingual panels, budget, linked books, protection, Jev, groups, vector, prompt, adaptive, partial, report and debug');
+}
+module.exports={checkSTLO};
+if(require.main===module){(async()=>{const {chromium}=require('playwright'),fs=require('node:fs');const out='qa-screenshots';fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{}),args:['--no-sandbox']});try{const base=process.env.SITE_URL||'http://localhost:8765/';const ctx=await browser.newContext({viewport:{width:1440,height:900}}),page=await ctx.newPage(),errors=[];page.on('pageerror',err=>errors.push(err.message));const visit=async path=>{const r=await page.goto(base+path,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200);await page.locator('[data-stlo-preview] .sg-window').first().waitFor()};await checkSTLO(page,visit,out);await page.setViewportSize({width:390,height:844});await visit('ko/lorebook-ordering.html');assert.equal(await page.locator('[data-stlo-preview]').evaluateAll(xs=>xs.filter(x=>x.scrollWidth>x.clientWidth+3).length),0,'mobile overflow');await page.locator('[data-stlo-preview=budget]').screenshot({path:out+'/stlo-mobile.png'});assert.deepEqual(errors,[],'browser errors');}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});}

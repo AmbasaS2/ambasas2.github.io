@@ -34,7 +34,7 @@ fs.mkdirSync(out,{recursive:true});
         assert.equal(await page.locator('.demo-reference').count(),0,lang+'/'+slug+' obsolete image disclosure');
         assert.equal(await page.locator('#zoom-original').count(),0,lang+'/'+slug+' original image button');
         assert.equal(await page.locator('article.doc a').filter({hasText:/^(?:원본 화면 보기|전체 화면 보기|원래 설명 이미지 보기|View original screen|View full screen|View original illustration)$/i}).count(),0,lang+'/'+slug+' duplicate original link');
-        const maxImages={'konggomul-talk':0,'map':0,'phrase-desk':3,'folio':0,'memory-books':3,'lorebook-ordering':3,'worldinfo-info':0,'lore-manager':2,'sloth-guide':0};
+        const maxImages={'konggomul-talk':0,'map':0,'phrase-desk':3,'folio':0,'memory-books':3,'lorebook-ordering':0,'worldinfo-info':0,'lore-manager':2,'sloth-guide':0};
         if(slug in maxImages){const n=await page.locator('article.doc img[src*="/assets/notion/"],article.doc img[src*="/assets/github/"]').count();assert.ok(n<=maxImages[slug],lang+'/'+slug+' redundant images: '+n);console.log('IMAGE_AUDIT '+lang+'/'+slug+' '+n);}
         const broken=await page.locator('article.doc img').evaluateAll(async imgs=>{
           const first=imgs[0];if(!first)return [];
@@ -107,7 +107,6 @@ fs.mkdirSync(out,{recursive:true});
     await page.keyboard.press('Escape');
     const expected={
       'phrase-desk':['pd-chat','pd-composer','pd-notebook','pd-vocabulary','pd-study','pd-calendar'],
-      'lorebook-ordering':['stlo-budget','stlo-jev','stlo-report','stlo-tendency'],
       'worldinfo-info':['wii-reader','wii-insight'],
       'lore-manager':['library-shelf','library-reading','library-theme','library-bulk','library-backup'],
       'sloth-guide':['sloth-workflow','sloth-metrics']
@@ -159,27 +158,7 @@ fs.mkdirSync(out,{recursive:true});
     const debugF=fg('debug');await debugF.locator('[data-cp="debug"]').click();assert.ok(await debugF.locator('.fg-log').isVisible());
     const recentF=fg('recent');await recentF.locator('[data-cp="recent-settings"]').click();await recentF.locator('[data-cpf="recentA"]').fill('1');await recentF.locator('[data-cpf="recentB"]').fill('1');await recentF.locator('[data-cp="recent-save"]').click();assert.equal(await recentF.locator('.fg-recent-list .cp-line').count(),1);
     console.log('FOLIO PASS: all contextual panels, search, paging, chat rename, independent device settings, notes, pins, cleanup and Recent Chats');
-    await visit('ko/lorebook-ordering.html');
-    const budget=page.locator('[data-complete="stlo-budget"]');
-    await budget.locator('[data-cpf="Memory:mode"]').selectOption('percent');
-    assert.match(await budget.locator('.stlo-book').filter({hasText:'Memory'}).innerText(),/2,000/);
-    await budget.locator('[data-cp="advanced:Memory"]').click();
-    await budget.locator('[data-cpf="Memory:order"]').fill('10');
-    await budget.locator('[data-cp="save"]').click();
-    assert.match(await budget.locator('.cp-notice').last().innerText(),/저장/);
-    const jev=page.locator('[data-complete="stlo-jev"]');
-    await jev.locator('[data-cpf="on"]').check();
-    await jev.locator('[data-cpf="connection"]').selectOption('direct');
-    assert.match(await jev.innerText(),/API 키 입력란/);
-    const report=page.locator('[data-complete="stlo-report"]');
-    await report.locator('[data-cp="tab:budget"]').click();
-    assert.match(await report.innerText(),/예산 초과 제외/);
-    const tendency=page.locator('[data-complete="stlo-tendency"]');
-    await tendency.locator('input[data-cpf="mode"][value="strict"]').check();
-    assert.equal(await tendency.locator('.evidence.yes').count(),1);
-    await tendency.locator('[data-cpf="bonus"]').check();
-    assert.equal(await tendency.locator('.evidence.yes').count(),2);
-    await report.screenshot({path:out+'/stlo-report.png'});
+    await require('./stlo-browser-check.cjs').checkSTLO(page,visit,out);
     await visit('ko/worldinfo-info.html');
     const wii=page.locator('[data-complete="wii-reader"]');
     await wii.locator('[data-cp="book"]').click();
