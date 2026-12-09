@@ -102,6 +102,8 @@ body[data-preview-dark=true]{color-scheme:dark}
 #preview-root #leftSendForm{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:flex-start!important}
 #preview-root #leftSendForm>#options_button{order:0!important}
 #preview-root #leftSendForm>#extensionsMenuButton{order:1!important}
-#preview-root #leftSendForm>[data-action="menu:quick"].fa-chevron-up{order:2!important}
-#preview-root #leftSendForm>[data-action="menu:quick"].fa-square-caret-up{order:3!important}
-#preview-root #leftSendForm>[data-action="tab:persona"]{order:4!important}
+
+/* A text-labelled action must not inherit the theme's square icon-key sizing. */
+#preview-root .preview-preset-customize-row{display:flex;align-items:center;min-width:0;margin:5px 0}
+#preview-root .preview-preset-customize.menu_button{display:inline-flex!important;flex:0 0 auto!important;align-items:center;justify-content:center;width:max-content!important;min-width:max-content!important;max-width:100%!important;height:auto!important;min-height:25px!important;aspect-ratio:auto!important;padding:3px 8px!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;writing-mode:horizontal-tb!important}
+#preview-root .preview-preset-customize>span{display:inline-block!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;writing-mode:horizontal-tb!important}
