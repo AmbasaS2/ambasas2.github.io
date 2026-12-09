@@ -2160,3 +2160,13 @@
  [data-folio-preview] .fg-field-head{flex-wrap:wrap}
  [data-folio-preview] .fg-people-identity .fg-people-action{font-size:.8em}
 }
+
+/* Readable persona guide notes; no changes to the interactive editor. */
+.doc.suite-reading .fg-persona-notes .suite-option{display:grid;grid-template-columns:minmax(110px,29%) minmax(0,1fr);gap:12px;align-items:start}
+.doc.suite-reading .fg-persona-notes .suite-option+.suite-option{border-top:1px solid var(--line)}
+.doc.suite-reading .fg-persona-notes .suite-option>strong{word-break:keep-all;overflow-wrap:anywhere;min-width:0}
+.doc.suite-reading .fg-persona-notes .suite-option>div{min-width:0}
+@media(max-width:760px){
+ .doc.suite-reading .fg-persona-notes .suite-option{display:block}
+ .doc.suite-reading .fg-persona-notes .suite-option>strong{display:block;margin-bottom:4px}
+}

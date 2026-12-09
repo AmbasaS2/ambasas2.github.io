@@ -19,6 +19,12 @@ async function checkReading(page,visit,mobile=false){
     assert.equal(await manage.count(),1,lang+' character/persona management shortcut');
     assert.match(await manage.innerText(),lang==='ko'?/캐릭터.*페르소나 관리/:/Manage characters and personas/);
     for(const id of ['character-manage','persona-manage'])assert.equal(await doc.locator('[data-folio-preview="'+id+'"]').count(),1,lang+' '+id+' preview');
+    const personaNotes=doc.locator('#folio-persona-manage + .fg-persona-notes');
+    assert.equal(await personaNotes.count(),1,lang+' persona guide notes');
+    assert.deepEqual(await personaNotes.locator('.suite-note-group').evaluateAll(xs=>xs.map(x=>x.querySelectorAll('.suite-option').length)),[6,5,4],lang+' persona guide option groups');
+    assert.equal(await personaNotes.locator('.suite-option').first().evaluate(x=>getComputedStyle(x).display),mobile?'block':'grid',lang+' persona guide responsive layout');
+    assert.match(await personaNotes.innerText(),lang==='ko'?/자동 원문 반영 OFF/:/Original sync OFF/);
+    assert.match(await personaNotes.innerText(),/1\.4\.0/);
     await doc.locator('[data-folio-preview="quick"] .folio-grid').waitFor();
     assert.equal(await doc.locator('[data-folio-common]').count(),1);
     assert.equal(await doc.locator('[data-folio-preview="quick"] .folio-grid').evaluate(x=>getComputedStyle(x).gridTemplateColumns.split(' ').length),3);

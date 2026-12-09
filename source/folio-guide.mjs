@@ -9,6 +9,7 @@ export function folioGuide($,l){
  const ex=(id,title,hint)=>'<section class="fg-example" id="'+(id==='quick'?'preview-folio-shelf':'folio-'+id)+'">'+(title?'<h4>'+esc(title)+'</h4>':'')+'<p class="fg-hint">'+esc(hint)+'</p><div data-folio-preview="'+id+'"></div></section>';
  const paragraphs=s=>String(s).split(/(?<=[.!?])\s+(?=[\p{L}\p{N}])/u).map(line=>'<p>'+esc(line)+'</p>').join('');
  const notes=(...items)=>'<aside class="callout brown_bg fg-notes">'+items.map(([a,b])=>'<div><strong>'+esc(a)+'</strong>'+paragraphs(b)+'</div>').join('')+'</aside>';
+ const personaNotes=(...groups)=>'<aside class="callout brown_bg fg-notes fg-persona-notes">'+groups.map(([heading,rows])=>'<div><strong>'+esc(heading)+'</strong>'+rows.map(([label,description])=>'<div class="suite-option"><strong>'+esc(label)+'</strong><div>'+paragraphs(description)+'</div></div>').join('')+'</div>').join('')+'</aside>';
  const sec=(title,body)=>'<section class="guide-section fg-guide-section"><h3>'+esc(title)+'</h3>'+body+'</section>';
  $('aside.callout,p').each((_,n)=>{const q=$(n),s=q.text().trim();if(/^(?:메인을 플랫폼처럼 만들어버리자|Turn (?:your |the )?(?:welcome|main) screen into a platform|Let.s (?:turn|make) the welcome screen)/i.test(s)&&s.length<600)q.remove()});
  const top=$('[data-complete="folio-shelf"]').closest('.guide-showcase');
@@ -41,7 +42,29 @@ export function folioGuide($,l){
  ex('character-manage',t('캐릭터 관리','Character management'),t('초상화를 우클릭하거나 길게 눌러 캐릭터 관리를 엽니다. 번역 버튼, 톱니바퀴와 추가 이미지 버튼을 눌러 보세요.','Right-click or long-press a portrait and choose Character management. Try Translation, the gear and Additional images.'))+
  notes([t('캐릭터 시트','Character sheet'),t('캐릭터 설명, 첫 번째 메시지와 대체 첫 번째 메시지를 읽고 수정할 수 있습니다. 이름은 눌러서 편집하고, 태그는 + 버튼으로 관리합니다. 톱니바퀴에는 사진 변경, 고급 정의, 로어북 연결, 연결된 페르소나, 내보내기, 복사, 페르소나로 변환, 삭제가 있습니다. 캐릭터를 바꾸지 않고 필요한 정보만 편집합니다.','Read and edit the description, first message and alternate greetings. Click the name to edit, and use + for tags. The gear includes portrait replacement, advanced definition, lorebook and persona connections, export, duplicate, convert to persona and delete. Edit the selected information without switching characters.')])+
  ex('persona-manage',t('페르소나 관리','Persona management'),t('룩 아이콘이 표시된 페르소나 목록입니다. 초상화를 눌러 설명을 읽거나 태그를 만들고, 캐릭터 연결을 열어 보세요.','This is the persona shelf, marked by a rook. Open a portrait to read its description, create tags or manage character connections.'))+
- notes([t('페르소나 시트','Persona sheet'),t('페르소나는 초상화나 이름을 누르면 관리창이 바로 열립니다. 이름, 사진, 설명, 삽입 위치, 기본 페르소나와 캐릭터 연결을 관리할 수 있습니다. +를 눌러 새 태그를 입력하거나 기존 태그 이름을 선택하세요. 현재 페르소나로 사용하려면 카드의 우클릭 또는 길게 누르기 메뉴를 사용합니다. 채팅 고정은 채팅 안에서 설정합니다.','Click a persona portrait or name to open management directly. Edit its name, portrait, description, prompt position, default status and character connections. Use + to create or choose a tag. To activate a persona, use the card’s context menu. Chat-specific locking remains in the chat.')],[t('원문과 번역','Original and translation'),t('번역 버튼은 저장된 번역문을 보여 주고, 없으면 번역합니다. 재번역은 해당 항목만 다시 요청합니다. 전체화면 아이콘으로 크게 편집할 수 있습니다. 자동 원문 반영을 켜면 번역문에서 수정한 내용이 원문에도 반영되며, 끄면 번역문만 저장됩니다. 세부 설정은 아래 번역 설정을 참고하세요.','Translation shows a saved translation or requests one if missing. Retranslate requests only that field. Use Expand to edit in a larger window. With automatic reflection enabled, changes to translated text are applied to the original; otherwise only the translation is saved. See Translation settings below.')],[t('멀티 아바타 연동','Multi Avatar integration'),t('호환되는 멀티 아바타(v1.4.0 이상, 공개 API v1 지원)가 설치되어 있으면 관리창의 추가 이미지 버튼이 나타납니다. 원본과 추가 이미지 중 대표 이미지를 고르고, 이미지 추가·삭제와 새 채팅 랜덤 설정을 할 수 있습니다. 이미지 저장과 크롭은 멀티 아바타가 담당하며 변경 사항은 두 확장의 목록에 반영됩니다. 채팅방별 이미지는 채팅 화면에서 설정하세요.','When compatible Multi Avatar (1.4.0 or later with public API v1) is installed, Additional images appears. Choose a representative image, add or delete images, or randomize images for new chats. Multi Avatar handles cropping and storage, and both lists reflect changes. Set per-chat images within the chat.')]))+
+ personaNotes(
+  [t("👤 페르소나 시트","👤 Persona sheet"),[
+   [t("관리창 열기","Open management"),t("초상화나 이름을 누르면 바로 열립니다.","Click a portrait or name to open management directly.")],
+   [t("기본 정보","Profile"),t("이름, 사진, 설명과 삽입 위치를 수정합니다.","Edit the name, portrait, description and prompt position.")],
+   [t("태그","Tags"),t("+를 눌러 새 태그를 입력하거나 기존 태그를 선택하세요.","Use + to enter a new tag or choose an existing one.")],
+   [t("연결 설정","Connections"),t("기본 페르소나를 지정하거나 캐릭터와 연결합니다.","Set the default persona or connect it to characters.")],
+   [t("현재 페르소나로 사용","Activate persona"),t("카드를 우클릭하거나 길게 누른 뒤 선택하세요.","Use the card’s right-click or long-press menu.")],
+   [t("채팅 고정","Chat lock"),t("채팅 안에서 설정합니다.","Set this within the chat.")]
+  ]],
+  [t("🌐 원문과 번역","🌐 Original and translation"),[
+   [t("번역","Translation"),t("저장된 번역문을 표시합니다. 없으면 번역을 요청합니다.","Shows a saved translation or requests one if missing.")],
+   [t("재번역","Retranslate"),t("해당 항목만 다시 번역합니다.","Requests a new translation for that field only.")],
+   [t("전체화면","Expand"),t("전체화면 아이콘을 누르면 크게 편집할 수 있습니다.","Use the Expand icon to edit in a larger window.")],
+   [t("자동 원문 반영 ON","Original sync ON"),t("번역문을 수정하면 원문에도 반영됩니다.","Edits to the translated text are also applied to the original.")],
+   [t("자동 원문 반영 OFF","Original sync OFF"),t("번역문만 저장하고 원문은 그대로 유지합니다. 세부 옵션은 아래 번역 설정을 참고하세요.","Saves only the translated text and keeps the original unchanged. See Translation settings below for more options.")]
+  ]],
+  [t("🖼️ 멀티 아바타 연동","🖼️ Multi Avatar integration"),[
+   [t("추가 이미지","Additional images"),t("멀티 아바타 v1.4.0 이상(공개 API v1 지원)이 설치되어 있으면 버튼이 나타납니다.","The button appears when compatible Multi Avatar 1.4.0 or later with public API v1 is installed.")],
+   [t("대표 이미지와 관리","Representative image and management"),t("원본과 추가 이미지 중 대표 이미지를 고르고, 이미지를 추가하거나 삭제합니다.","Choose a representative image from the original and additional images, and add or delete images.")],
+   [t("새 채팅 랜덤","Random for new chats"),t("새 채팅에 랜덤 이미지를 사용할 수 있습니다. 채팅방별 이미지는 채팅 화면에서 설정하세요.","Enable random images for new chats. Set per-chat images within the chat.")],
+   [t("이미지 저장 및 크롭","Storage and cropping"),t("멀티 아바타가 담당하며 변경 사항은 두 확장의 목록에 반영됩니다.","Multi Avatar handles storage and cropping; changes appear in both extensions’ lists.")]
+  ]]
+ ))+
  sec(t('5. 확장 관리에서 화면을 조절합니다','5. Adjust the display in extension settings'),
  ex('settings',t('공통 설정과 PC / 모바일','Common, PC and mobile settings'),t('Folio 활성화와 번역 설정을 확인하세요. PC와 모바일을 펼치면 기기별 설정이 열립니다. 세팅 데이터 정리는 공통 설정에 있습니다.','Toggle Folio, open Translation settings or expand PC and Mobile for device settings. Clear saved data is in Common settings.'))+
  notes([t('번역 설정','Translation settings'),t('번역문 기본 표시와 원문 변경 시 재번역은 기본 ON입니다. 관리창 열 때 자동 번역과 번역 수정 시 원문 자동 반영은 기본 OFF입니다. 수동 번역은 자동 번역을 꺼도 가능합니다. 원문 언어와 번역 언어를 고르고 구글 번역 또는 AI 연결 프로필을 사용하세요. AI 방식에서는 연결 프로필, 출력 토큰, 번역 프롬프트를 설정하고 기본 프롬프트 복원 및 전체 요청 규칙을 확인할 수 있습니다. 번역문은 사용자별 서버 파일에 저장합니다.','Show translation by default and retranslate when the original changes are on by default. Automatically translate on open and reflect translation edits into the original are off. Manual translation still works with auto-translation off. Choose source and target languages, then Google or an AI connection profile. AI settings include the profile, output tokens, translation prompt, reset and full request rules. Translations are stored in per-user server files.')])+
