@@ -10,6 +10,20 @@ const chatContext=['quick','window'].includes(panel);
 document.body.dataset.lmPanel=panel;
 document.body.dataset.lmContext=settingsPanels.has(panel)?'settings':chatContext?'chat':'library';
 let linkedBook='',linkedUid='1';
+if(panel==='suite'){
+ try{
+  const rows=JSON.parse(params.get('records')||'[]');
+  if(Array.isArray(rows)&&rows.length>0&&rows.length<=20){
+   for(const map of [books,translations,prepared,types,tags])for(const k of Object.keys(map))delete map[k];
+   for(const x of rows){if(!['Nexus','Memory'].includes(x.book)||typeof x.original!=='string'||x.original.length>6000||typeof x.title!=='string')continue;
+    const b=x.book;books[b]??={entries:{}};translations[b]??={};prepared[b]??={};types[b]=b==='Memory'?'memory':'general';tags[b]=[];
+    const uid=Object.keys(books[b].entries).length+1;
+    books[b].entries[uid]={uid,comment:x.title,content:x.original,key:Array.isArray(x.keys)?x.keys.filter(k=>typeof k==='string'):[],keysecondary:[],order:100-uid*5,constant:x.mode==='constant',vectorized:x.mode==='vector',disable:false,position:0,depth:4,probability:100,useProbability:true,displayIndex:uid};
+    prepared[b][uid]={title:x.translatedTitle||x.title,text:x.translation||x.original,key:'',keysecondary:'',pair:{sourceLanguage:'English',translationLanguage:'Korean'}};translations[b][uid]=structuredClone(prepared[b][uid]);
+   }
+  }
+ }catch{}
+}
 if(panel==='linked'){
  try{
   const x=JSON.parse(params.get('record')||'{}');

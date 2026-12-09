@@ -47,6 +47,9 @@ const bar=(n)=>'<div class="stwii--insight-bar" aria-hidden="true"><div class="s
 const term=(label,help,icon=false)=>'<button type="button" class="stwii--insight-term'+(icon?' stwii--insight-reason-icon':'')+'" data-wi-term="'+e(help)+'" aria-expanded="false">'+e(label)+'</button>';
 function mount(root){
  const preset=root.dataset.wiiPreview;
+ const flow=root.dataset.slothRole?window.slothFlow:null,flowRole=root.dataset.slothRole;
+ const latest=()=>flow?.get().run;
+ const find=id=>flow?(latest()?.activated.find(x=>x.id===id)||latest()?.candidates.find(x=>x.id===id)):entries.find(x=>x.id===id)||entries[2];
  const contextual=!['quick','chat','docked'].includes(preset);
  const s={group:true,order:true,messages:true,tokens:false,original:false,library:false,top:false,drag:false,hasTop:true,libraryAvailable:true,screen:'closed',entry:'james',count:preset==='chat'?0:main.length,extra:preset==='reasons',input:'',messagesList:[],output:'',notice:'',pos:null,viewerPos:{x:0,y:0},prev:'list',log:'',generating:false};
  if(s.extra)s.count=all.length;
@@ -60,7 +63,10 @@ function mount(root){
  if(['insight','excluded'].includes(preset))s.screen='insight';
  if(preset==='report'){s.screen='report';s.input='/wi-report'}
  if(preset==='commands'){s.screen='commands';s.input='/wi-position-reset';s.drag=true;s.pos={left:52,bottom:48}}
- const visible=()=>s.count?(s.extra?all:main):[];
+ if(flow){Object.assign(s,flow.get().wi);s.count=latest()?.verified.length||0;if(flowRole==='verify'||flowRole==='read')s.screen='list';if(flowRole==='rp')s.input=t('왜 또 나한테 숨겼어?','Why did you hide it from me again?');}
+ const visible=()=>flow?(latest()?.verified||[]):s.count?(s.extra?all:main):[];
+ const omitted=()=>flow?(latest()?.omitted||[]):[find('omitted')];
+ const unknown=()=>flow?(latest()?.unknown||[]):[find('unknown')];
  const title=x=>s.original?x.en:t(x.k,x.en);
  const total=()=>visible().reduce((a,x)=>a+(x.tokens||0),0);
  const token=n=>n==null?t('미계산','Unmeasured'):n.toLocaleString()+' '+t('토큰','tokens');
@@ -100,11 +106,12 @@ function mount(root){
  }
  function linkedReader(x){
   const record={book:x.book,title:x.en,translatedTitle:x.k,original:x.body,translation:x.kr,keys:x.keys,mode:x.mode};
-  const src='../assets/lore-manager-native/preview.html?v=theme5&panel=linked&lang='+(ko?'ko':'en')+'&record='+encodeURIComponent(JSON.stringify(record));
+  const src='../assets/lore-manager-native/preview.html?v=suite6&panel=linked&lang='+(ko?'ko':'en')+'&record='+encodeURIComponent(JSON.stringify(record));
   return '<div class="wi-linked-library"><div class="wi-linked-heading"><span class="wi-library-crumb">'+t('독립 서재','Independent library')+' › '+e(x.book)+'</span>'+btn('close-reader',t('닫기','Close'),'wi-menu-button')+'</div><iframe title="'+e(t('로어북 매니저 독립 서재','Lorebook Manager library'))+'" class="wi-library-frame" src="'+e(src)+'"></iframe></div>';
  }
  function reader(){
   const x=find(s.entry),original=s.original;
+  if(!x)return '<div class="wi-context-reopen">'+btn('book-open',t('로어 목록 열기','Open lore list'),'wi-menu-button')+'</div>';
   if(s.screen==='library')return linkedReader(x);
   const reason=icons[x.reason]+' '+texts[x.reason]+(x.keys.length?' ('+x.keys.join(', ')+')':'')+(x.id==='outlet'?' + '+t('아웃렛 경유','Via outlet'):'')+(x.id==='james'?' / '+t('보조 조건: 친구','Secondary condition: friend'):'');
   const mode={constant:t('상시 활성화','Constant'),keyword:t('일반 키워드','Normal'),vector:t('벡터화','Vectorized')}[x.mode];
@@ -125,15 +132,20 @@ function mount(root){
  }
  function insight(){
   let ratio=total()/4000*100;
-  return '<div class="stwii--reader-overlay"><section class="stwii--reader-dialog stwii--insight-dialog" role="dialog" aria-label="'+t('로어 인사이트','Lore Insight')+'"><div class="stwii--reader-header stwii--insight-header"><strong class="stwii--insight-title">'+t('로어 인사이트','Lore Insight')+'</strong>'+btn('close-insight','×','stwii--reader-close','aria-label="'+t('닫기','Close')+'"')+'</div><div class="stwii--insight-body"><details class="stwii--insight-help"><summary>'+t('통계 확인 기준','Statistics criteria')+'</summary><p class="stwii--insight-note">'+t('확인 기준 · 전송 직전 요청','Evidence · request immediately before transmission')+'</p><p class="stwii--insight-note">'+t('주입이 확인된 로어만 통계에 포함합니다. 토큰은 추정값입니다.','Only verified lore is counted; tokens are estimates.')+'</p></details><div class="stwii--insight-report"><div class="stwii--insight-grid"><div class="stwii--insight-card"><small>'+t('주입 확인 로어','Verified inserted lore')+'</small><strong>'+s.count+t('개',' entries')+'</strong></div><div class="stwii--insight-card"><small>'+t('주입 확인 로어 토큰 추정량','Verified lore token estimate')+'</small><strong>'+e(token(total()))+'</strong></div></div><p class="stwii--insight-note">'+t('미주입 1개 · 주입 미확인 1개','1 omitted · 1 unverified')+'</p><div class="stwii--insight-card"><small>'+t('전체 입력 대비 확인된 로어 비중','Verified lore share of input')+'</small><strong>~'+ratio.toFixed(1)+'%</strong>'+bar(ratio)+'</div>'+groupSection(t('로어북별','By lorebook'),x=>x.book)+groupSection(t('발동 방식별','By activation reason'),x=>icons[x.reason]+' '+texts[x.reason])+evidenceDetails(t('주입된 로어','Inserted lore'),visible(),preset==='insight','yes')+evidenceDetails(t('발동했지만 주입되지 않은 로어','Activated but omitted lore'),[find('omitted')],preset==='excluded','no')+evidenceDetails(t('주입 여부 미확인','Unverified insertion'),[find('unknown')],preset==='excluded','unknown')+'</div><small class="stwii--insight-status">'+t('토큰 추정 완료','Token estimation complete')+'</small></div></section></div>';
+  return '<div class="stwii--reader-overlay"><section class="stwii--reader-dialog stwii--insight-dialog" role="dialog" aria-label="'+t('로어 인사이트','Lore Insight')+'"><div class="stwii--reader-header stwii--insight-header"><strong class="stwii--insight-title">'+t('로어 인사이트','Lore Insight')+'</strong>'+btn('close-insight','×','stwii--reader-close','aria-label="'+t('닫기','Close')+'"')+'</div><div class="stwii--insight-body"><details class="stwii--insight-help"><summary>'+t('통계 확인 기준','Statistics criteria')+'</summary><p class="stwii--insight-note">'+t('확인 기준 · 전송 직전 요청','Evidence · request immediately before transmission')+'</p><p class="stwii--insight-note">'+t('주입이 확인된 로어만 통계에 포함합니다. 토큰은 추정값입니다.','Only verified lore is counted; tokens are estimates.')+'</p></details><div class="stwii--insight-report"><div class="stwii--insight-grid"><div class="stwii--insight-card"><small>'+t('주입 확인 로어','Verified inserted lore')+'</small><strong>'+s.count+t('개',' entries')+'</strong></div><div class="stwii--insight-card"><small>'+t('주입 확인 로어 토큰 추정량','Verified lore token estimate')+'</small><strong>'+e(token(total()))+'</strong></div></div><p class="stwii--insight-note">'+t('미주입 '+omitted().length+'개 / 주입 미확인 '+unknown().length+'개',omitted().length+' omitted / '+unknown().length+' unverified')+'</p><div class="stwii--insight-card"><small>'+t('전체 입력 대비 확인된 로어 비중','Verified lore share of input')+'</small><strong>~'+ratio.toFixed(1)+'%</strong>'+bar(ratio)+'</div>'+groupSection(t('로어북별','By lorebook'),x=>x.book)+groupSection(t('발동 방식별','By activation reason'),x=>icons[x.reason]+' '+texts[x.reason])+evidenceDetails(t('주입된 로어','Inserted lore'),visible(),preset==='insight','yes')+evidenceDetails(t('발동했지만 주입되지 않은 로어','Activated but omitted lore'),omitted(),preset==='excluded','no')+evidenceDetails(t('주입 여부 미확인','Unverified insertion'),unknown(),preset==='excluded','unknown')+'</div><small class="stwii--insight-status">'+t('토큰 추정 완료','Token estimation complete')+'</small></div></section></div>';
  }
  function report(){
-  const kw=[['James',find('james')],['library',find('library')]];
+  if(flow)return '<div class="stwii--reader-overlay"><section class="stwii--reader-dialog"><div class="stwii--reader-header"><strong>'+t('로어 호출 키워드 보고서','Lore activation keyword report')+'</strong>'+btn('close-report','×','stwii--reader-close')+'</div><div class="stwii-report-container">'+(visible().filter(x=>x.reason==='keyword').map(x=>'<p>'+e(t(x.k,x.en))+' / '+e(x.keys.join(', '))+'</p>').join('')||'<p>'+t('기록된 키워드 일치 없음','No recorded keyword matches')+'</p>')+'<p>'+t('Jev는 키워드 빈도에 포함되지 않습니다.','Jev is not included in keyword frequency.')+'</p></div></section></div>';
+  const kw=flow?visible().filter(x=>x.reason==='keyword').flatMap(x=>x.keys.map(k=>[k,x])):[['James',find('james')],['library',find('library')]];
   return '<div class="stwii--reader-overlay"><section class="stwii--reader-dialog" role="dialog" aria-label="'+t('로어 호출 키워드 보고서','Lore activation keyword report')+'"><div class="stwii--reader-header stwii--insight-header"><strong class="stwii-report-title">'+t('로어 호출 키워드 보고서','Lore activation keyword report')+'</strong>'+btn('close-report','×','stwii--reader-close','aria-label="'+t('닫기','Close')+'"')+'</div><div class="stwii-report-container"><div class="stwii-report-summary">'+t('주입된 로어 '+s.count+'개 · 기록된 키워드 2종',s.count+' inserted lore · 2 recorded keywords')+'</div><details class="stwii-report-drawer" open><summary>'+t('호출 키워드 빈도','Keyword frequency')+'</summary><table class="stwii-report-table"><thead><tr><th>'+t('키워드','Keyword')+'</th><th class="stwii-report-table-count">'+t('발생 횟수','Hits')+'</th><th>'+t('로어 항목','Lore entries')+'</th></tr></thead><tbody>'+kw.map(([k,x])=>'<tr><td>'+k+'</td><td class="stwii-report-table-count">1</td><td><details class="stwii-report-drawer"><summary>'+t('1개 항목','1 entry')+'</summary><ul><li>'+e(x.book+' / '+title(x))+'</li></ul></details></td></tr>').join('')+'</tbody></table></details>'+[1,2].map((n,i)=>'<details class="stwii-report-drawer" '+(i===0?'open':'')+'><summary>'+t('재귀 '+n+'회차: '+(i===0?'2':'1')+'개','Recursion round '+n+': '+(i===0?'2':'1'))+'</summary><ul>'+(i===0?[find('core'),find('james')]:[find('library')]).map(x=>'<li>'+e(x.book+' / '+title(x))+' '+e(x.keys.length?'('+x.keys[0]+')':t('(강제 활성화)','(forced activation)'))+'</li>').join('')+'</ul></details>').join('')+'</div></section></div>';
  }
  const debug=()=>'<div class="stwii--reader-overlay"><section class="stwii--reader-dialog wi-debug" role="dialog"><div class="stwii--reader-header stwii--insight-header"><strong>'+t('디버그 로그','Debug logs')+'</strong>'+btn('close-debug','×','stwii--reader-close')+'</div><pre>WorldInfo Info (Sloth) 1.7.1-ambasa.38\n[worldinfo] capture: request\n[worldinfo] verified: '+s.count+'\n[worldinfo] excluded: 1\n[worldinfo] unresolved: 1\n[worldinfo] token summary: '+total()+'</pre>'+btn('copy-log',t('로그 복사','Copy log'),'wi-menu-button')+(s.notice?'<small role="status">'+e(s.notice)+'</small>':'')+'</section></div>';
  function chat(){
   const dock=s.top&&s.screen==='list';
+  if(flowRole==='rp'){
+   const msg=(user,body)=>'<div class="wi-msg '+(user?'user':'')+'"><div class="wi-avatar">'+(user?t('나','You'):'R')+'</div><div><strong>'+e(user?t('나','You'):t('리무스 루핀','Remus Lupin'))+'</strong><p>'+e(body)+'</p></div></div>';
+   return '<div class="wi-chat"><div class="wi-topbar"><span class="wi-icon" aria-hidden="true">☰</span>'+(s.top?badge():'')+'<strong>'+t('리무스 루핀','Remus Lupin')+'</strong><span aria-hidden="true">⚙</span></div>'+(dock?list(true):'')+'<div class="wi-messages">'+msg(false,t('리무스는 또 혼자 편지의 단서를 조사하려다 멈칫했다.','Remus hesitated as he was about to investigate the letter alone again.'))+s.messagesList.slice(-4).map(m=>msg(m.user,m.text)).join('')+'</div><form class="wi-composer"><input data-wi-field="input" aria-label="'+t('채팅 입력','Chat input')+'" value="'+e(s.input)+'" placeholder="'+t('왜 또 나한테 숨겼어?','Why did you hide it from me again?')+'"><button type="submit" aria-label="'+t('전송','Send')+'">➤</button></form>'+(!s.top?badge():'')+(!s.top&&s.screen==='list'?list(false):'')+(s.screen==='settings'?config():'')+(s.screen==='reader'?reader():'')+'</div>';
+  }
   return '<div class="wi-chat"><div class="wi-topbar"><span class="wi-icon" aria-hidden="true">☰</span>'+(s.top?'<span aria-hidden="true">▣</span>'+badge():'')+'<strong>'+t('제임스 포터','James Potter')+'</strong><span aria-hidden="true">⚙</span></div>'+(dock?list(true):'')+'<div class="wi-messages"><div class="wi-msg user"><div class="wi-avatar">'+t('나','You')+'</div><div><strong>'+t('나','You')+'</strong><p>'+t('제임스, 도서관에 갈래? 시리우스가 찾던 책을 확인하자.','James, shall we go to the library? Let’s check the book Sirius was looking for.')+'</p></div></div><div class="wi-msg"><div class="wi-avatar">J</div><div><strong>'+t('제임스 포터','James Potter')+'</strong><p>'+t('“좋아! 리무스한테도 말하자. 피터는 또 부엉이한테 거미줄을 설명하고 있겠지?”','“Sure! Let’s tell Remus. Peter’s probably explaining webs to an owl again.”')+'</p></div></div>'+s.messagesList.map(m=>'<div class="wi-msg '+(m.user?'user':'')+'"><div class="wi-avatar">'+(m.user?t('나','You'):'J')+'</div><div><strong>'+e(m.user?t('나','You'):t('제임스 포터','James Potter'))+'</strong><p>'+e(m.text)+'</p></div></div>').join('')+'</div><form class="wi-composer"><input data-wi-field="input" aria-label="'+t('채팅 입력','Chat input')+'" value="'+e(s.input)+'" placeholder="'+t('메시지를 입력하세요','Type a message')+'"><button type="submit" aria-label="'+t('전송','Send')+'">➤</button></form>'+(!s.top?badge():'')+(!s.top&&s.screen==='list'?list(false):'')+(s.screen==='settings'?config():'')+(['reader','library'].includes(s.screen)?reader():'')+'</div>';
  }
  function commandsPanel(){
@@ -159,12 +171,12 @@ function mount(root){
   if(v==='/wi-report'){s.screen='report';s.output=''}
   else if(v==='/wi-triggered'){s.output=JSON.stringify(visible().map(x=>({world:x.book,title:x.en,activation:x.reason})),null,2);if(contextual&&preset==='commands')s.screen='commands'}
   else if(v==='/wi-position-reset'){s.pos=null;s.output=t('책 버튼 위치를 초기화했습니다.','Book position reset.');if(contextual&&preset==='commands')s.screen='commands'}
-  else if(v){s.messagesList.push({user:true,text:v});s.messagesList.push({user:false,text:t('“그러자. 지도도 가져갈게!” 제임스가 씩 웃었다.','“Let’s do it. I’ll bring the map!” James grinned.')});s.count=s.extra?all.length:main.length;s.output='';s.screen='closed'}
+  else if(v){s.messagesList.push({user:true,text:v});if(flowRole==='rp'){const r=flow.run(root);s.count=r.verified.length;s.messagesList.push({user:false,text:t('리무스가 잠시 말을 멈췄다. “미안해. 같이 확인하자.”','Remus paused. “Sorry. Let’s look at it together.”')})}else{s.messagesList.push({user:false,text:t('“그러자. 지도도 가져갈게!” 제임스가 씩 웃었다.','“Let’s do it. I’ll bring the map!” James grinned.')});s.count=s.extra?all.length:main.length}s.output='';s.screen='closed'}
   s.input='';
  }
- root.addEventListener('submit',ev=>{if(!ev.target.matches('.wi-composer'))return;ev.preventDefault();command(s.input||t('도서관으로 가자.','Let’s go to the library.'));draw()});
+ root.addEventListener('submit',ev=>{if(!ev.target.matches('.wi-composer'))return;ev.preventDefault();command(s.input||(flowRole==='rp'?t('왜 또 나한테 숨겼어?','Why did you hide it from me again?'):t('도서관으로 가자.','Let’s go to the library.')));draw()});
  root.addEventListener('input',ev=>{if(ev.target.dataset.wiField==='input')s.input=ev.target.value});
- root.addEventListener('change',ev=>{const k=ev.target.dataset.wiField;if(!settingRows.some(x=>x[0]===k))return;s[k]=ev.target.checked;if(k==='top')s.screen='closed';draw()});
+ root.addEventListener('change',ev=>{const k=ev.target.dataset.wiField;if(!settingRows.some(x=>x[0]===k))return;s[k]=ev.target.checked;if(k==='top')s.screen='closed';if(flow)flow.setWi({[k]:s[k]},root);draw()});
  let suppress=false,hold=null,drag=null;
  const settings=()=>{s.screen='settings';draw()};
  root.addEventListener('contextmenu',ev=>{if(ev.target.closest('[data-wi="book"]')){ev.preventDefault();clearTimeout(hold);if(!suppress)settings()}});
@@ -197,6 +209,7 @@ function mount(root){
   else return;
   draw();
  });
+ if(flow)window.addEventListener('sloth-demo-update',ev=>{if(ev.detail.source===root)return;if(ev.detail.kind==='run'){s.count=latest()?.verified.length||0;s.output='';if(flowRole==='verify'||flowRole==='read')s.screen='list';if(flowRole==='insight')s.screen='insight';draw()}else if(ev.detail.kind==='wi'){Object.assign(s,flow.get().wi);draw()}});
  draw();
 }
 function init(){document.querySelectorAll('[data-wii-preview]').forEach(mount)}

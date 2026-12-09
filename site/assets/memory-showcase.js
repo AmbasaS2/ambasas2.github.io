@@ -48,8 +48,14 @@ function memoryRecord(r,id,translated,open=false,extra=''){
  const lang=!!translated[id];return '<details class="mb-record mb-native-record" data-record="'+e(id)+'"'+(open?' open':'')+'><summary><span class="mb-record-name"><strong>'+e(lang?r.ko:r.name)+'</strong>'+(r.range?'<small>'+e(r.range)+'</small>':'')+'</span>'+btn('translate:'+id,lang?t('원문','Original'):t('번역','Translation'),'quiet')+'</summary><div class="mb-record-body">'+extra+'<p>'+markdown(lang?r.kr:r.en)+'</p></div></details>';
 }
 function collection(root){
+ const flow=root.dataset.slothRole==='collect'?window.slothFlow:null;
  const p=preset(root), s={screen:p==='mini'?'home':p==='range'||p==='collect'?'setup':p==='review'?'review':p==='progress'?'progress':p==='start'?'start':p==='side-run'?'setup':p==='side-review'?'review':'home',kind:p==='range'?'range':p.startsWith('side-')?'side':'memory',menu:p!=='mini',range:'120-145',start:'120',from:'',request:'',saved:false,hide:true,sideDiary:true,sideQuotes:false,source:'chat',translated:{},open:{},status:'',draft:'I found a red letter with Sirius today. I am glad we agreed to share the truth.',draftKr:'오늘 시리우스와 함께 붉은 편지를 발견했다. 서로 진실을 공유하기로 약속해서 다행이다.',quote:'“We are in this together.”',confirm:false,closed:false};
  const homeMode=p==='quick';
+ const config=()=>flow?.get().memory;
+ const profileName=()=>profiles.find(x=>x[0]===(config()?.profile||'memory'))?.[1]||'Gemini - Memory';
+ const promptName=()=>promptNames.find(x=>x[0]===(config()?.prompt||'default'))?.[1]||promptNames[0][1];
+ const validBooks=()=>!config()||config().nexus==='none'||config().memory==='none'||config().nexus!==config().memory;
+ const hideSpan=()=>!flow||config().hide?(flow&&Number(config().keep)>0?t('최근 '+config().keep+'개 유지','Keep '+config().keep+' recent messages'):savedSpan()):t('숨기지 않음','Do not hide');
  const title=()=>s.kind==='range'?t('구간 수집','Collect a range'):s.kind==='side'?t('사이드 프롬프트','Side Prompts'):t('기억 수집','Collect memories');
  const menu=[['memory','▣',t('기억 수집','Collect memories'),t('미수집 메시지에서 완결된 사건 찾기','Find completed events in uncollected messages')],['range','↔',t('구간 수집','Collect a range'),t('메시지 번호 또는 표시한 장면으로 선택','Choose message numbers or a marked scene')],['side','⟳',t('사이드 프롬프트','Side Prompts'),t('선택한 프롬프트만 실행','Run selected prompts only')],['start','⚑',t('수집 시작점 지정','Set collection start'),t('이전 메시지를 수집 범위에서 제외','Exclude earlier messages')],['clear','▱',t('수집 시작점 해제','Clear collection start'),t('수동 시작점만 해제','Clear the manual start only')]];
  const ranges=()=>{let m=s.range.trim().match(/^(\d+)\s*[-–—]\s*(\d+)$/);if(!m||+m[1]>+m[2]||+m[1]<120||+m[2]>145)return null;return [+m[1],+m[2]]};
@@ -78,7 +84,7 @@ function collection(root){
    if(s.kind==='side'){
     body=box(t('원문 범위','Source'),'<div class="mb-tabs">'+tab('source:chat',t('채팅 메시지 범위','Chat message range'),s.source==='chat')+tab('source:scene',t('저장된 Scene','Saved Scene'),s.source==='scene')+'</div>'+(s.source==='chat'?row(t('메시지 범위','Message range'),text('range',s.range)):row('Scene',sel('scene',[['1',sceneRows[0].name],['2',sceneRows[1].name]],s.scene||'1'))))+box(t('실행할 프롬프트','Prompts to run'),check('sideDiary','Diary',s.sideDiary)+check('sideQuotes','Memorable Quotes',s.sideQuotes))+actions(primary('review',t('실행','Run'),!s.sideDiary&&!s.sideQuotes),btn('home',cancel()));
    }else{
-    body='<section class="mb-native-range"><div class="mb-range-head"><span><small>'+t('수집할 메시지','Messages to collect')+'</small><strong data-range-value>'+e(rangeLabel())+'</strong></span><span class="mb-role" data-range-count>'+count()+t('개',' messages')+'</span></div>'+(s.kind==='range'?row(t('메시지 범위','Message ranges'),text('range',s.range,'120-145'))+btn('marked',t('표시한 장면 사용','Use marked scene')+' #120–#145','quiet'):'')+'<small>'+t('이미 수집한 메시지는 제외되며, 미완결 사건은 원문에 남습니다.','Collected messages are skipped; unfinished events stay in chat.')+'</small></section>'+box('',value(t('대상 로어북','Save to'),'Nexus + Memory')+value(t('수집 AI','Collection AI'),'Gemini - Memory')+value(t('요약 프롬프트','Summary prompt'),promptNames[0][1])+value(t('최대 응답 토큰','Max response tokens'),'20,000')+value('Hide',t('저장한 메시지 모두 숨김','Hide all saved messages')))+row(t('이번 수집 요청 (선택)','One-time collection request (optional)'),area('request',s.request,t('붉은 편지에 관한 대사를 남겨 주세요.','Keep the dialogue about the red letter.')))+'<small>'+t('선택한 요약 프롬프트에 추가되며, 이번 수집에만 적용됩니다.','Added to the selected prompt for this collection only.')+'</small>'+actions(primary('review',t('기억 수집','Collect memories'),!ranges()),btn('home',cancel()));
+    body='<section class="mb-native-range"><div class="mb-range-head"><span><small>'+t('수집할 메시지','Messages to collect')+'</small><strong data-range-value>'+e(rangeLabel())+'</strong></span><span class="mb-role" data-range-count>'+count()+t('개',' messages')+'</span></div>'+(s.kind==='range'?row(t('메시지 범위','Message ranges'),text('range',s.range,'120-145'))+btn('marked',t('표시한 장면 사용','Use marked scene')+' #120–#145','quiet'):'')+'<small>'+t('이미 수집한 메시지는 제외되며, 미완결 사건은 원문에 남습니다.','Collected messages are skipped; unfinished events stay in chat.')+'</small></section>'+box('',value(t('대상 로어북','Save to'),'Nexus + Memory')+value(t('수집 AI','Collection AI'),profileName())+value(t('요약 프롬프트','Summary prompt'),promptName())+value(t('최대 응답 토큰','Max response tokens'),'20,000')+value('Hide',flow&&!config().hide?t('숨기지 않음','Do not hide'):t('저장한 메시지 모두 숨김','Hide all saved messages')))+row(t('이번 수집 요청 (선택)','One-time collection request (optional)'),area('request',s.request,t('붉은 편지에 관한 대사를 남겨 주세요.','Keep the dialogue about the red letter.')))+'<small>'+t('선택한 요약 프롬프트에 추가되며, 이번 수집에만 적용됩니다.','Added to the selected prompt for this collection only.')+'</small>'+(!validBooks()?info(t('Nexus와 Memory를 서로 다른 책으로 지정하세요.','Choose distinct Nexus and Memory books.')):'')+actions(primary('review',t('기억 수집','Collect memories'),!ranges()||!validBooks()),btn('home',cancel()));
    }
   }else if(s.screen==='progress'){head=t('채팅 입력창','Chat input');body=mini(true)+input();}
   else if(s.screen==='review'){
@@ -86,7 +92,7 @@ function collection(root){
     head=t('사이드 프롬프트 초안 확인','Review Side Prompt drafts');
     body=(s.sideDiary?box('Diary',check('sideDiary',t('저장','Save'),true)+actions(btn('translate:draft',s.translated.draft?t('원문','Original'):t('번역','Translation'),'quiet'))+area(s.translated.draft?'draftKr':'draft',s.translated.draft?s.draftKr:s.draft)+row(t('키워드','Keywords'),text('keywords',s.keywords||'red letter, Remus'))):'')+(s.sideQuotes?box('Memorable Quotes',check('sideQuotes',t('저장','Save'),true)+area('quote',s.quote)):'')+actions(primary('save',t('선택 저장','Save selected'),!s.sideDiary&&!s.sideQuotes),btn('cancel',cancel()));
    }else{
-    head=t('수집 내용 확인','Review collection');body='<div class="mb-result-top">'+help(t('아직 저장하지 않았습니다. 번역문은 확인용이며 원문으로 저장됩니다. 취소하면 이번 결과를 저장하지 않습니다.','Not yet saved. Translation is for reading; originals are saved. Cancel discards this result.'))+'</div><div class="mb-summary-strip"><span>'+t('새 Scene','New scenes')+'<strong>'+eligibleScenes().length+'</strong></span><span>'+t('Nexus 추가·수정','Nexus changes')+'<strong>'+(eligibleScenes().length?1:0)+'</strong></span><span>'+t('이번 범위 미수집','Uncollected in range')+'<strong>'+remaining()+'</strong></span></div>'+box(t('새로운 기억','New memories'),eligibleScenes().map((r,i)=>memoryRecord(r,'scene'+i,s.translated,s.open['scene'+i])).join(''))+(eligibleScenes().length?box(t('Nexus 추가·수정','Nexus changes'),memoryRecord(nexusRows[0],'core',s.translated,s.open.core,'<small>'+t('이후','After')+'</small>')):'')+box('',value(t('저장 예정 범위','Range to save'),savedSpan())+value('Hide',savedSpan())+value(t('남은 메시지','Remaining messages'),String(remaining())))+actions(primary('save',save(),!eligibleScenes().length),btn('cancel',cancel()));
+    head=t('수집 내용 확인','Review collection');body='<div class="mb-result-top">'+help(t('아직 저장하지 않았습니다. 번역문은 확인용이며 원문으로 저장됩니다. 취소하면 이번 결과를 저장하지 않습니다.','Not yet saved. Translation is for reading; originals are saved. Cancel discards this result.'))+'</div><div class="mb-summary-strip"><span>'+t('새 Scene','New scenes')+'<strong>'+eligibleScenes().length+'</strong></span><span>'+t('Nexus 추가·수정','Nexus changes')+'<strong>'+(eligibleScenes().length?1:0)+'</strong></span><span>'+t('이번 범위 미수집','Uncollected in range')+'<strong>'+remaining()+'</strong></span></div>'+box(t('새로운 기억','New memories'),eligibleScenes().map((r,i)=>memoryRecord(r,'scene'+i,s.translated,s.open['scene'+i])).join(''))+(eligibleScenes().length?box(t('Nexus 추가·수정','Nexus changes'),memoryRecord(nexusRows[0],'core',s.translated,s.open.core,'<small>'+t('이후','After')+'</small>')):'')+box('',value(t('저장 예정 범위','Range to save'),savedSpan())+value('Hide',hideSpan())+value(t('남은 메시지','Remaining messages'),String(remaining())))+actions(primary('save',save(),!eligibleScenes().length),btn('cancel',cancel()));
    }
   }else if(s.screen==='result'){head=t('수집 결과','Collection result');body=info(s.kind==='side'?t('사이드 프롬프트 저장 완료','Side Prompts saved'):t('새 Scene '+eligibleScenes().length+'개, Nexus 1개 저장 완료','Saved '+eligibleScenes().length+' new Scenes and 1 Nexus update'))+value(t('남은 메시지','Remaining messages'),s.kind==='side'?'26':String(remaining()))+actions(primary('home',close()));}
   else if(s.screen==='original'){head=t('기존 메모리북','Original Memory Books');body=box(t('구간 지정','Set range'),row(t('메시지 범위','Message range'),text('range',s.range)))+actions(btn('home',t('뒤로','Back')));}
@@ -107,15 +113,17 @@ function collection(root){
   else if(['memory','range','side'].includes(a)){s.kind=a;s.screen='setup';s.translated={};s.open={};s.status=''}
   else if(a==='marked'){s.range='120-145'}
   else if(a.startsWith('source:')){s.source=a.split(':')[1]}
-  else if(a==='review'){if(s.kind!=='side'&&!ranges())return;s.screen=s.kind==='side'?'review':'progress';s.translated={};s.open={}}
+  else if(a==='review'){if(s.kind!=='side'&&(!ranges()||!validBooks()))return;s.screen=s.kind==='side'?'review':'progress';s.translated={};s.open={}}
   else if(a==='finish'){s.screen='review'}
-  else if(a==='save'){if(s.kind!=='side')s.saved=true;s.screen='result'}
+  else if(a==='save'){if(s.kind!=='side'){if(!eligibleScenes().length||!validBooks())return;s.saved=true;if(flow)flow.saveMemories({scenes:eligibleScenes(),core:nexusRows[0],range:savedSpan(),remaining:remaining(),count:savedMessages(),hidden:hideSpan()},root)}s.screen='result'}
   draw()
  });
- root.addEventListener('input',ev=>{if(ev.target.dataset.mbf==='range'){const v=root.querySelector('[data-range-value]'),n=root.querySelector('[data-range-count]'),b=root.querySelector('[data-mb="review"]');if(v)v.textContent=rangeLabel();if(n)n.textContent=count()+t('개',' messages');if(b&&s.kind!=='side')b.disabled=!ranges()}});
+ root.addEventListener('input',ev=>{if(ev.target.dataset.mbf==='range'){const v=root.querySelector('[data-range-value]'),n=root.querySelector('[data-range-count]'),b=root.querySelector('[data-mb="review"]');if(v)v.textContent=rangeLabel();if(n)n.textContent=count()+t('개',' messages');if(b&&s.kind!=='side')b.disabled=!ranges()||!validBooks()}});
 }
 function settings(root){
+ const flow=root.dataset.slothRole==='memory-config'?window.slothFlow:null;
  const p=preset(root),s={mode:'sloth',tab:'sloth',nexus:'nexus',memory:'memory',linked:true,link:true,scope:'shared',branch:'copy',profile:'memory',verify:false,prompt:'default',core:'constant',current:'constant',anchor:'vector',npc:'vector',older:'vector',verifyAI:'default',translationAI:'default',workshopAI:'default',remember:false,max:20000,timeout:0,hide:true,keep:0,rollback:false,mini:true,icon:'📕',position:'left',size:14,reminder:false,interval:50,notice:'',log:false,help:'',tabBooks:'nexus',translated:{},open:{},individualCount:5,all:false,selected:{},keywords:{},individualModes:{},confirm:false};
+ if(flow)Object.assign(s,flow.get().memory);
  const profile=(n)=>sel(n,profiles,s[n]);
  const bookOpts=(n)=>[['none',t('미지정','Unassigned')],['nexus','Nexus - Remus'],['memory','Memory - Remus'],...(!s.linked?[['world','Hogwarts']]:[])];
  const role=(label,k,locked=false)=>'<div class="mb-recall-row"><span>'+e(label)+'</span>'+(locked?'<span>🔵 '+t('상시','Always on')+'</span>':'<details class="mb-recall-picker"><summary>'+e((modes.find(m=>m[0]===s[k])||modes[2])[1])+' ⌄</summary><div>'+modes.filter(m=>k!=='older'||['keyword','vector'].includes(m[0])).map(([v,n])=>btn('recall:'+k+':'+v,n,'quiet')).join('')+'</div></details>')+'</div>';
@@ -150,7 +158,7 @@ function settings(root){
   if(a.startsWith('tab:'))s.tab=a.split(':')[1];
   else if(a.startsWith('books:'))s.tabBooks=a.split(':')[1];
   else if(a.startsWith('translate:')){ev.preventDefault();ev.stopPropagation();root.querySelectorAll('[data-record]').forEach(n=>s.open[n.dataset.record]=n.open);let id=a.split(':')[1];s.translated[id]=!s.translated[id]}
-  else if(a.startsWith('recall:')){let [,k,v]=a.split(':');s[k]=v;if(k.startsWith('entry'))s.selected[+k.slice(5)]=true}
+  else if(a.startsWith('recall:')){let [,k,v]=a.split(':');s[k]=v;if(flow)flow.configureMemory({[k]:v},root);if(k.startsWith('entry'))s.selected[+k.slice(5)]=true}
   else if(a.startsWith('bulk:')){let v=a.split(':')[1];for(let i=0;i<8;i++)if(s.selected[i])s['entry'+i]=v}
   else if(a==='more')s.individualCount=Math.min(8,s.individualCount+5);
   else if(a==='all-show')s.individualCount=8;
@@ -164,6 +172,7 @@ function settings(root){
   else if(a==='copylog'){navigator.clipboard?.writeText('[STMB] Collection prepared: 120–145\n[STMB] Review: 2 scenes, 1 Nexus update\n[STMB] Save verified').then(()=>{s.notice=t('로그를 복사했습니다.','Log copied.');draw()}).catch(()=>{s.notice=t('로그를 선택해서 복사하세요.','Select and copy the log.');draw()});return}
   draw()
  });
+ if(flow){root.addEventListener('change',ev=>{const k=ev.target.dataset.mbf;if(k)flow.configureMemory({[k]:s[k]},root)});window.addEventListener('sloth-demo-update',ev=>{if(ev.detail.kind==='memory-config'&&ev.detail.source!==root){Object.assign(s,flow.get().memory);draw()}})}
  root.addEventListener('input',ev=>{if(ev.target.dataset.mbf==='size'){const n=root.querySelector('.mb-inputbar span[style]');if(n)n.style.fontSize=ev.target.value+'px'}});
 }
 function side(root){

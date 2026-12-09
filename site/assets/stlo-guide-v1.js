@@ -39,6 +39,8 @@ const freshBooks=()=>[Object.assign(baseBook('Nexus'),{priority:5}),Object.assig
 const baseJev=()=>({on:false,connection:'profile',profile:'',keySaved:false,budget:10000,scope:'all',threshold:56000,reading:'full',request:'split',recent:20,messageLimit:0,loreLimit:0,tendency:'balanced',bonus:false,partial:false,prompt:'builtin',custom:[],promptName:'',promptBody:'',estimated:72000,vectors:true,hits:true,structured:true,confident:true});
 function mount(root,index){
  const preset=root.dataset.stloPreview,prefix='sg-'+index;
+ const flow=root.dataset.slothRole?window.slothFlow:null;
+ const linkedReport=Boolean(flow&&root.dataset.slothRole==='report');
  const full=preset==='quick';
  const bookFocus={cap:'cap',protection:'protection','book-jev':'jev',vector:'vector',order:'order',group:'group'}[preset];
  const jevFocus=['connection','injection','advanced','tendency','prompts','adaptive','partial'].includes(preset)?preset:'';
@@ -67,6 +69,7 @@ function mount(root,index){
  if(preset==='report-budget')s.open.add('usage:Memory');
  if(preset==='list')books.push(baseBook('NPC',false));
  if(preset==='protection'){books[2].cap=5000;books[2].values.tokens=5000}
+ if(flow){books=flow.get().books?structuredClone(flow.get().books):books;jev={...baseJev(),...structuredClone(flow.get().jev)};if(linkedReport)s.open.delete('recall')}
  savedBooks=JSON.stringify(books);savedJev=JSON.stringify(jev);
  const cap=b=>b.mode==='none'||b.mode==='ignore'?null:b.mode==='tokens'?Number(b.cap):Math.round((b.mode==='percent'?8000:32000)*Number(b.cap)/100);
  const labelMode=id=>modes.find(x=>x[0]===id)?.[1]||id;
@@ -144,7 +147,23 @@ function mount(root,index){
    fold('injection',t('☷ Jev 주입 설정','☷ Jev injection settings'),injection,t('공통 설정','Shared settings'))+
    fold('advanced',t('⚙ Jev 고급 설정','⚙ Advanced Jev settings'),advanced)+actions(btn('save',t('설정 저장','Save Settings'),'primary'));
  }
+ function linkedReportBody(){
+  const r=flow.get().run;
+  if(!r)return '<div class="sg-report-top"><strong>'+t('검색 결과','Search results')+'</strong></div>'+status(t('위의 채팅에서 메시지를 보내면 여기에 최근 결과가 표시됩니다.','Send the RP message above to populate the latest report.'));
+  const labels={yes:t('주입 확인','Verified'),no:t('미주입 확인','Omitted'),unknown:t('미확인','Unverified'),budget:t('예산 제외','Budget excluded'),'not-activated':t('미발동','Not activated')};
+  const list=r.activated.map(x=>'<div class="sg-entry"><button data-st="entry:'+e(x.id)+'" type="button"><strong>'+e(t(x.k,x.en))+'</strong><small>'+e(x.book)+' / '+e(x.reason==='jev'?'Jev':x.mode)+' / '+n(x.tokens)+' t</small></button><span class="sg-proof '+e(x.proof)+'">'+e(labels[x.proof])+'</span></div>').join('');
+  const selected=r.candidates.find(x=>x.id===s.entry);
+  let body='<div class="sg-report-top"><strong>'+t(r.jev?'Jev 검색 결과':'로어북 예산 보고서',r.jev?'Jev search results':'Lorebook budget report')+'</strong>'+btn('report-refresh','↻','icon')+'</div>';
+  if(r.jev)body+=box(t('기억 검색 결과','Recall results'),stats(stat(t('판정 완료','Evaluated'),r.evaluated),stat(t('Jev 선택','Selected'),r.selected),stat(t('예산 내 선택','Within budget'),r.within),stat(t('실제 발동','Activated'),r.activated.length)))+box(t('Jev 주입 예산 사용량','Jev injection budget usage'),'<div class="sg-between"><strong>'+n(r.jevSpent)+' / '+n(r.settings.budget)+' t</strong></div>'+bar(r.jevSpent,r.settings.budget))+fold('ai',t('Jev AI 사용량','Jev AI usage'),stats(stat(t('입력','Input'),n(r.estimatedInput)),stat(t('요청','Requests'),r.estimatedInput?1:0)));
+  else body+=stats(stat(t('전체 발동','Activated'),r.activated.length),stat(t('예산 초과 제외','Excluded by budget'),r.budgetRejected.length));
+  body+=r.books.map(b=>fold('usage:'+b.id,b.id+' '+n(r.usage[b.id]||0)+' / '+n(flow.maxFor(b))+' t',bar(r.usage[b.id]||0,flow.maxFor(b))+stats(stat(t('전문 기준 한도','Full-text cap'),n(flow.maxFor(b))),stat(t('사용량','Used'),n(r.usage[b.id]||0)+' t')))).join('');
+  body+=fold('recall',t('실제 주입 여부 / 발동한 기억','Actual inclusion / activated lore'),list||(status(t('발동한 로어 없음','No activated lore'))));
+  if(selected)body+=box(t(selected.k,selected.en),'<pre class="sg-reader">'+e(t(selected.kr,selected.body))+'</pre>'+actions(btn('entry-close',t('닫기','Close'))));
+  body+=fold('decision',t('판정 및 예산 상세','Decision and budget details'),r.candidates.map(x=>'<div class="sg-entry"><strong>'+e(t(x.k,x.en))+'</strong><span class="sg-proof">'+e(labels[x.proof])+'</span></div>').join(''));
+  return body;
+ }
  function report(){
+  if(linkedReport)return linkedReportBody();
   const actualLabels={yes:t('주입 확인','Verified'),no:t('미주입 확인','Omitted'),unknown:t('미확인','Unverified')};
   const list=lore.map(x=>'<div class="sg-entry"><button data-st="entry:'+x.id+'" type="button"><strong>'+e(x.title)+'</strong><small>'+e(x.book)+' / '+e(x.why)+' / '+n(x.tokens)+' t</small></button><span class="sg-proof '+x.proof+'">'+e(actualLabels[x.proof])+'</span></div>').join('');
   const selected=lore.find(x=>x.id===s.entry);
@@ -297,7 +316,7 @@ function mount(root,index){
   else if(a==='add'&&s.add&&!books.some(b=>b.id===s.add)){books.push(baseBook(s.add,false));s.notice=t('로어북 추가됨','Lorebook added')}
   else if(a==='remove'){books=books.filter(b=>b.id!==id||b.linked);s.notice=t('추가 책의 관리 설정을 초기화했습니다.','Added book management reset.')}
   else if(a==='reorder'){const k=books.findIndex(b=>b.id===id);move(id,books[k===0?books.length-1:k-1].id)}
-  else if(a==='save'){if(s.tab==='budget')savedBooks=JSON.stringify(books);else savedJev=JSON.stringify(jev);s.notice=t('설정 저장 완료','Settings saved')}
+  else if(a==='save'){if(s.tab==='budget'){savedBooks=JSON.stringify(books);if(flow)flow.setBooks(books,root)}else{savedJev=JSON.stringify(jev);if(flow)flow.setJev(jev,root)}s.notice=t('설정 저장 완료','Settings saved')}
   else if(a==='group-add'){const book=books.find(x=>x.id===id),next=characters.find(([k])=>!book.overrides.some(x=>x.id===k));if(next)book.overrides.push({id:next[0],priority:book.priority,on:false,order:0})}
   else if(a==='group-remove')books.find(b=>b.id===id).overrides.splice(Number(i),1);
   else if(a==='key-save'){jev.keySaved=true;s.notice=t('키 저장됨','Key saved')}
@@ -321,6 +340,7 @@ function mount(root,index){
   else return;
   render();
  });
+ if(flow)window.addEventListener('sloth-demo-update',ev=>{if(ev.detail.source===root)return;if(ev.detail.kind==='run'&&linkedReport){s.entry='';render()}else if(ev.detail.kind==='budget'&&s.tab==='budget'){books=structuredClone(flow.get().books);savedBooks=JSON.stringify(books);render()}else if(ev.detail.kind==='jev'&&s.tab==='jev'){jev={...baseJev(),...structuredClone(flow.get().jev)};savedJev=JSON.stringify(jev);render()}});
  render();
 }
 document.querySelectorAll('[data-stlo-preview]').forEach(mount);
