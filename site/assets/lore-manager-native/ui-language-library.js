@@ -1,0 +1,1535 @@
+// Extension-authored library UI only. Variants: en, ja, zh-CN, zh-TW, es; missing variants fall back to English.
+export const LIBRARY_UI = Object.freeze({
+  "확인": ["Confirm", "確認", "确认", "確認", "Confirmar"],
+  "번역문이 없습니다. 번역할까요?": ["No translation is saved. Translate now?", "翻訳文がありません。翻訳しますか？", "没有已保存的译文。现在翻译吗？", "沒有已儲存的譯文。現在翻譯嗎？", "No hay traducción guardada. ¿Traducir ahora?"],
+  "번역문 직접 작성": ["Write translation manually", "翻訳文を手動で作成", "手动编写译文", "手動撰寫譯文", "Escribir traducción manualmente"],
+  "서재": ["Shelf", "書庫", "书架", "書架", "Biblioteca"],
+  "열람": ["Reader", "閲覧", "阅读", "閱讀", "Lectura"],
+  "목차": ["Contents", "目次", "目录", "目錄", "Índice"],
+  "카드파일": [
+    "Card file",
+    "カードファイル",
+    "卡片档案",
+    "卡片檔案",
+    "Fichero"
+  ],
+  "메모리": [
+    "Memory",
+    "メモリー",
+    "记忆",
+    "記憶",
+    "Memorias"
+  ],
+  "백과사전": [
+    "Encyclopedia",
+    "百科事典",
+    "百科全书",
+    "百科全書",
+    "Enciclopedia"
+  ],
+  "인물록": [
+    "People",
+    "人物録",
+    "人物录",
+    "人物錄",
+    "Personajes"
+  ],
+  "맥북": [
+    "MacBook",
+    "MacBook",
+    "MacBook",
+    "MacBook",
+    "MacBook"
+  ],
+  "블랙베리": [
+    "BlackBerry",
+    "BlackBerry",
+    "BlackBerry",
+    "BlackBerry",
+    "BlackBerry"
+  ],
+  "E북 서재": [
+    "E-book library",
+    "電子書籍の書庫",
+    "电子书库",
+    "電子書庫",
+    "Biblioteca digital"
+  ],
+  "클래식 아카이브": [
+    "Classic Archive",
+    "クラシックアーカイブ",
+    "经典档案馆",
+    "經典檔案館",
+    "Archivo clásico"
+  ],
+  "한 페이지에 표시할 항목 수": [
+    "Entries per page",
+    "1ページの項目数",
+    "每页条目数",
+    "每頁條目數",
+    "Entradas por página"
+  ],
+  "목록 정렬 순서": [
+    "List sort order",
+    "一覧の並び順",
+    "列表排序",
+    "清單排序",
+    "Orden de la lista"
+  ],
+  "Order(로어북 순서값) 또는 제목 기준 정렬": [
+    "Sort by lorebook order value or title",
+    "ロアブックの順序値またはタイトルで並べ替え",
+    "按世界书顺序值或标题排序",
+    "按世界書順序值或標題排序",
+    "Ordenar por valor de orden o título"
+  ],
+  "제목↑": [
+    "Title ↑",
+    "タイトル↑",
+    "标题↑",
+    "標題↑",
+    "Título ↑"
+  ],
+  "제목↓": [
+    "Title ↓",
+    "タイトル↓",
+    "标题↓",
+    "標題↓",
+    "Título ↓"
+  ],
+  "페이지 번호를 눌러 이동": [
+    "Tap page number to jump",
+    "ページ番号を押して移動",
+    "点击页码跳转",
+    "點擊頁碼跳轉",
+    "Pulsa el número para ir a la página"
+  ],
+  "첫 페이지": [
+    "First page",
+    "最初のページ",
+    "第一页",
+    "第一頁",
+    "Primera página"
+  ],
+  "마지막 페이지": [
+    "Last page",
+    "最後のページ",
+    "最后一页",
+    "最後一頁",
+    "Última página"
+  ],
+  "저장 작업이 완료된 후 이동할 수 있습니다.": [
+    "Wait for saving to finish before navigating.",
+    "保存が完了するまで移動できません。",
+    "请等待保存完成后再移动。",
+    "請等待儲存完成後再移動。",
+    "Espera a que termine el guardado antes de navegar."
+  ],
+  "저장하지 않은 수정 사항이 있습니다. 변경 내용을 버리고 이동하시겠습니까?": [
+    "There are unsaved changes. Discard them and continue?",
+    "未保存の変更があります。破棄して移動しますか？",
+    "有未保存的更改。放弃并继续？",
+    "有未儲存的變更。捨棄並繼續？",
+    "Hay cambios sin guardar. ¿Descartarlos y continuar?"
+  ],
+  "서재 설정": [
+    "Library settings",
+    "書庫設定",
+    "书库设置",
+    "書庫設定",
+    "Ajustes de biblioteca"
+  ],
+  "서재 최소화": [
+    "Minimize library",
+    "書庫を最小化",
+    "最小化书库",
+    "最小化書庫",
+    "Minimizar biblioteca"
+  ],
+  "서재 닫기": [
+    "Close library",
+    "書庫を閉じる",
+    "关闭书库",
+    "關閉書庫",
+    "Cerrar biblioteca"
+  ],
+  "‹ 서재 목록": [
+    "‹ Library",
+    "‹ 書庫一覧",
+    "‹ 书库列表",
+    "‹ 書庫清單",
+    "‹ Biblioteca"
+  ],
+  "연결된 로어북을 선택하세요.": [
+    "Select a linked lorebook.",
+    "関連ロアブックを選択",
+    "选择关联的世界书",
+    "選取連結的世界書",
+    "Selecciona un lorebook vinculado."
+  ],
+  "보기 방식": [
+    "Reading format",
+    "閲覧方式",
+    "阅读方式",
+    "閱讀方式",
+    "Formato de lectura"
+  ],
+  "검색": [
+    "Search",
+    "検索",
+    "搜索",
+    "搜尋",
+    "Buscar"
+  ],
+  "로어북 내 검색": [
+    "Search within book",
+    "本の中を検索",
+    "搜索此世界书",
+    "搜尋此世界書",
+    "Buscar dentro del libro"
+  ],
+  "테마": [
+    "Theme",
+    "テーマ",
+    "主题",
+    "主題",
+    "Tema"
+  ],
+  "로어북 서재 설정": [
+    "Lorebook library settings",
+    "ロアブック書庫設定",
+    "世界书书库设置",
+    "世界書書庫設定",
+    "Ajustes de la biblioteca"
+  ],
+  "서가 표시 줄 수": [
+    "Shelf rows",
+    "書架の段数",
+    "书架显示行数",
+    "書架顯示列數",
+    "Filas de estantería"
+  ],
+  "메모리 보기 방식": [
+    "Memory reading view",
+    "メモリー表示方式",
+    "记忆阅读方式",
+    "記憶閱讀方式",
+    "Vista de memorias"
+  ],
+  "연속 기록장": [
+    "Continuous journal",
+    "連続記録帳",
+    "连续日志",
+    "連續日誌",
+    "Diario continuo"
+  ],
+  "타임라인": [
+    "Timeline",
+    "タイムライン",
+    "时间线",
+    "時間軸",
+    "Cronología"
+  ],
+  "페이지 넘김": [
+    "Page by page",
+    "ページ送り",
+    "逐页阅读",
+    "逐頁閱讀",
+    "Página a página"
+  ],
+  "현재 캐릭터에 연결된 로어북만 보기": [
+    "Show only books linked to current character",
+    "現在のキャラクターに関連する本だけ表示",
+    "仅显示当前角色关联的世界书",
+    "僅顯示目前角色連結的世界書",
+    "Mostrar solo libros del personaje actual"
+  ],
+  "현재 캐릭터": [
+    "Current character",
+    "現在のキャラクター",
+    "当前角色",
+    "目前角色",
+    "Personaje actual"
+  ],
+  "즐겨찾기": [
+    "Favorites",
+    "お気に入り",
+    "收藏",
+    "我的最愛",
+    "Favoritos"
+  ],
+  "로어북 서재": [
+    "Lorebook library",
+    "ロアブックの書庫",
+    "世界书库",
+    "世界書庫",
+    "Biblioteca de lore"
+  ],
+  "상시 주입 (파랑)": [
+    "Always active (blue)",
+    "常時有効（青）",
+    "始终启用（蓝）",
+    "始終啟用（藍）",
+    "Siempre activo (azul)"
+  ],
+  "키워드가 맞을 때 사용 (초록)": [
+    "Keyword match (green)",
+    "キーワード一致（緑）",
+    "关键词匹配（绿）",
+    "關鍵字比對（綠）",
+    "Coincidencia de palabras clave (verde)"
+  ],
+  "비슷한 내용 찾기로 사용 (링크)": [
+    "Vector similarity (link)",
+    "ベクトル類似度（リンク）",
+    "向量相似度（链接）",
+    "向量相似度（連結）",
+    "Similitud vectorial (enlace)"
+  ],
+  "연결된 로어북이 없으면 모든 책이 표시됩니다.": [
+    "All books are shown if none are linked.",
+    "関連する本がなければすべて表示します。",
+    "没有关联世界书时显示全部。",
+    "沒有連結的世界書時顯示全部。",
+    "Si no hay libros vinculados, se muestran todos."
+  ],
+  "이어 읽기": [
+    "Resume reading",
+    "続きを読む",
+    "继续阅读",
+    "繼續閱讀",
+    "Seguir leyendo"
+  ],
+  "창 크기 조절": [
+    "Resize window",
+    "ウィンドウサイズ変更",
+    "调整窗口大小",
+    "調整視窗大小",
+    "Cambiar tamaño"
+  ],
+  "모서리를 끌어 창 크기 조절": [
+    "Drag the corner to resize",
+    "角をドラッグしてウィンドウのサイズを変更",
+    "拖动边角调整窗口大小",
+    "拖曳邊角調整視窗大小",
+    "Arrastra la esquina para cambiar el tamaño."
+  ],
+  "서재 다시 열기": [
+    "Reopen library",
+    "書庫を再表示",
+    "重新打开书库",
+    "重新開啟書庫",
+    "Reabrir biblioteca"
+  ],
+  "서재 창 위치를 저장하지 못했습니다.": [
+    "Could not save the library window position.",
+    "書庫ウィンドウの位置を保存できませんでした。",
+    "无法保存书库窗口位置。",
+    "無法儲存書庫視窗位置。",
+    "No se pudo guardar la posición de la biblioteca."
+  ],
+  "서재 창 크기를 저장하지 못했습니다.": [
+    "Could not save the library window size.",
+    "書庫ウィンドウのサイズを保存できませんでした。",
+    "无法保存书库窗口大小。",
+    "無法儲存書庫視窗大小。",
+    "No se pudo guardar el tamaño de la biblioteca."
+  ],
+  "표지 저장이 완료된 후 이동할 수 있습니다.": [
+    "Wait for the cover to finish saving.",
+    "表紙の保存が完了するまでお待ちください。",
+    "请等待封面保存完成。",
+    "請等待封面儲存完成。",
+    "Espera a que termine el guardado de la portada."
+  ],
+  "저장하지 않은 표지 이미지가 있습니다. 변경을 취소하시겠습니까?": [
+    "The cover image is unsaved. Discard the change?",
+    "未保存の表紙があります。変更を取り消しますか？",
+    "封面图片尚未保存。放弃更改？",
+    "封面圖片尚未儲存。捨棄變更？",
+    "La portada no se ha guardado. ¿Descartar el cambio?"
+  ],
+  "책 표지 설정": [
+    "Book cover settings",
+    "表紙設定",
+    "书籍封面设置",
+    "書籍封面設定",
+    "Ajustes de portada"
+  ],
+  "기본 표지": [
+    "Default cover",
+    "既定の表紙",
+    "默认封面",
+    "預設封面",
+    "Portada predeterminada"
+  ],
+  "표지 이미지는 서가에만 표시됩니다. 로어북 원문과 항목 이미지는 변경되지 않습니다.": [
+    "Covers only appear on the shelf. Lorebook text and entry images remain unchanged.",
+    "表紙は書棚にのみ表示されます。ロアブックの原文と項目画像は変更されません。",
+    "封面仅显示在书架上，世界书原文和条目图片不会改变。",
+    "封面僅顯示於書架，世界書原文和項目圖片不會變更。",
+    "La portada solo aparece en la estantería. El texto original y las imágenes de las entradas no cambian."
+  ],
+  "이미지 선택": [
+    "Choose image",
+    "画像を選択",
+    "选择图片",
+    "選取圖片",
+    "Elegir imagen"
+  ],
+  "PNG · JPG · WEBP / 최대 5MB": [
+    "PNG · JPG · WEBP / Max 5 MB",
+    "PNG / JPG / WEBP（最大5MB）",
+    "PNG / JPG / WEBP（最大 5 MB）",
+    "PNG / JPG / WEBP（最大 5 MB）",
+    "PNG / JPG / WEBP (máx. 5 MB)"
+  ],
+  "기본 표지 복원": [
+    "Restore default cover",
+    "既定の表紙を復元",
+    "恢复默认封面",
+    "還原預設封面",
+    "Restaurar portada"
+  ],
+  "취소": [
+    "Cancel",
+    "キャンセル",
+    "取消",
+    "取消",
+    "Cancelar"
+  ],
+  "표지 저장": [
+    "Save cover",
+    "表紙を保存",
+    "保存封面",
+    "儲存封面",
+    "Guardar portada"
+  ],
+  "PNG, JPG 또는 WEBP 형식의 5MB 이하 이미지를 선택하세요.": [
+    "Choose a PNG, JPG or WEBP image no larger than 5 MB.",
+    "5MB以下のPNG、JPG、WEBP画像を選択してください。",
+    "请选择不超过 5 MB 的 PNG、JPG 或 WEBP 图片。",
+    "請選擇不超過 5 MB 的 PNG、JPG 或 WEBP 圖片。",
+    "Elige una imagen PNG, JPG o WEBP de hasta 5 MB."
+  ],
+  "선택한 표지 미리보기": [
+    "Preview selected cover",
+    "選択した表紙のプレビュー",
+    "预览所选封面",
+    "預覽所選封面",
+    "Vista previa de la portada seleccionada"
+  ],
+  "표지를 저장하는 중입니다…": [
+    "Saving cover…",
+    "表紙を保存中…",
+    "正在保存封面…",
+    "正在儲存封面…",
+    "Guardando portada…"
+  ],
+  "기본 표지로 복원되었습니다.": [
+    "Default cover restored.",
+    "既定の表紙に戻しました。",
+    "已恢复默认封面。",
+    "已恢復預設封面。",
+    "Se restauró la portada predeterminada."
+  ],
+  "책 표지가 저장되었습니다.": [
+    "Book cover saved.",
+    "表紙を保存しました。",
+    "已保存封面。",
+    "已儲存封面。",
+    "Se guardó la portada."
+  ],
+  "서재 테마가 저장되었습니다.": [
+    "Library theme saved.",
+    "書庫テーマを保存しました。",
+    "已保存书库主题。",
+    "已儲存書庫主題。",
+    "Se guardó el tema de la biblioteca."
+  ],
+  "연결된 책 표시 설정이 저장되었습니다.": [
+    "Linked-book display setting saved.",
+    "連携書籍の表示設定を保存しました。",
+    "已保存关联世界书显示设置。",
+    "已儲存連結世界書顯示設定。",
+    "Se guardó el ajuste de visualización de libros vinculados."
+  ],
+  "로어북 서가": [
+    "Lorebook shelf",
+    "ロアブック書架",
+    "世界书书架",
+    "世界書書架",
+    "Estantería de lorebooks"
+  ],
+  "전체 로어북 검색": [
+    "Search all lorebooks",
+    "全ロアブックを検索",
+    "搜索所有世界书",
+    "搜尋所有世界書",
+    "Buscar todos los lorebooks"
+  ],
+  "로어북 태그": [
+    "Lorebook tags",
+    "ロアブックのタグ",
+    "世界书标签",
+    "世界書標籤",
+    "Etiquetas de lorebooks"
+  ],
+  "전체": [
+    "All",
+    "すべて",
+    "全部",
+    "全部",
+    "Todo"
+  ],
+  "미분류": [
+    "Untagged",
+    "未分類",
+    "未分类",
+    "未分類",
+    "Sin etiqueta"
+  ],
+  "저장된 로어북 태그 선택": [
+    "Choose a saved lorebook tag",
+    "保存済みロアブックタグを選択",
+    "选择已保存的世界书标签",
+    "選擇已儲存的世界書標籤",
+    "Elige una etiqueta de lorebook guardada."
+  ],
+  "태그 선택": [
+    "Choose tag",
+    "タグを選択",
+    "选择标签",
+    "選取標籤",
+    "Elegir etiqueta"
+  ],
+  "책등 목록": [
+    "Book spine list",
+    "背表紙一覧",
+    "书脊列表",
+    "書背列表",
+    "Lista de lomos"
+  ],
+  "전자책 표지 목록": [
+    "E-book cover list",
+    "電子書籍の表紙一覧",
+    "电子书封面列表",
+    "電子書封面列表",
+    "Lista de portadas de libros electrónicos"
+  ],
+  "폴더 목록": [
+    "Folder list",
+    "フォルダー一覧",
+    "文件夹列表",
+    "資料夾清單",
+    "Lista de carpetas"
+  ],
+  "앱 목록": [
+    "App list",
+    "アプリ一覧",
+    "应用列表",
+    "應用程式列表",
+    "Lista de aplicaciones"
+  ],
+  "클릭하여 열기 · 우클릭 또는 길게 눌러 표지 설정": [
+    "Click to open · right-click or long-press for cover settings",
+    "クリックして開く / 右クリックまたは長押しで表紙設定",
+    "点击打开 / 右键或长按设置封面",
+    "點選開啟 / 右鍵或長按設定封面",
+    "Pulsa para abrir / clic derecho o pulsación larga para configurar la portada."
+  ],
+  "표지 교체": [
+    "Change cover",
+    "表紙を変更",
+    "更换封面",
+    "更換封面",
+    "Cambiar portada"
+  ],
+  "표지 설정": [
+    "Cover settings",
+    "表紙設定",
+    "封面设置",
+    "封面設定",
+    "Ajustes de portada"
+  ],
+  "저장된 로어북이 없습니다.": [
+    "No saved lorebooks.",
+    "保存されたロアブックがありません。",
+    "没有保存的世界书。",
+    "沒有儲存的世界書。",
+    "No hay lorebooks guardados."
+  ],
+  "연결된 로어북이 없습니다. 설정에서 전체 보기를 선택하세요.": [
+    "No linked lorebooks. Select Show all in settings.",
+    "連携ロアブックがありません。設定で「すべて表示」を選択してください。",
+    "没有关联世界书，请在设置中选择显示全部。",
+    "沒有連結的世界書，請在設定中選擇顯示全部。",
+    "No hay lorebooks vinculados. Selecciona Mostrar todo en los ajustes."
+  ],
+  "검색 또는 분류에 해당하는 로어북이 없습니다.": [
+    "No lorebooks match your search or filter.",
+    "検索や分類に一致する本がありません。",
+    "没有符合搜索或筛选条件的世界书。",
+    "沒有符合搜尋或篩選條件的世界書。",
+    "Ningún lorebook coincide con la búsqueda o el filtro."
+  ],
+  "내 서재": [
+    "My library",
+    "マイライブラリ",
+    "我的书库",
+    "我的書庫",
+    "Mi biblioteca"
+  ],
+  "폴더 분류": [
+    "Folder categories",
+    "フォルダー分類",
+    "文件夹分类",
+    "資料夾分類",
+    "Categorías de carpetas"
+  ],
+  "선택한 태그 필터 · 하나라도 포함하면 표시": [
+    "Selected tag filter · show books matching any selected tag.",
+    "選択したタグで絞り込み / いずれかのタグを含む書籍を表示",
+    "所选标签筛选 / 显示包含任一标签的世界书",
+    "所選標籤篩選 / 顯示包含任一標籤的世界書",
+    "Filtro de etiquetas seleccionadas / muestra los libros con alguna de ellas."
+  ],
+  "현재 로어북 태그": [
+    "Current lorebook tags",
+    "現在のロアブックのタグ",
+    "当前世界书标签",
+    "目前世界書標籤",
+    "Etiquetas del lorebook actual"
+  ],
+  "★ 즐겨찾기 해제": [
+    "★ Remove favorite",
+    "★ お気に入り解除",
+    "★ 取消收藏",
+    "★ 取消收藏",
+    "★ Quitar favorito"
+  ],
+  "☆ 즐겨찾기 추가": [
+    "☆ Add favorite",
+    "☆ お気に入り追加",
+    "☆ 添加收藏",
+    "☆ 加入收藏",
+    "☆ Añadir favorito"
+  ],
+  "기존 태그 선택": [
+    "Choose existing tags",
+    "既存タグを選択",
+    "选择已有标签",
+    "選取現有標籤",
+    "Elegir etiquetas existentes"
+  ],
+  "쉼표로 구분 · 최대 8개": [
+    "Separate by commas · max 8",
+    "カンマ区切り・最大8個",
+    "逗号分隔 · 最多8个",
+    "逗號分隔 · 最多8個",
+    "Separadas por comas · máximo 8"
+  ],
+  "로어북 태그 입력": [
+    "Enter lorebook tags",
+    "ロアブックのタグを入力",
+    "输入世界书标签",
+    "輸入世界書標籤",
+    "Introduce etiquetas del lorebook."
+  ],
+  "태그 저장": [
+    "Save tags",
+    "タグを保存",
+    "保存标签",
+    "儲存標籤",
+    "Guardar etiquetas"
+  ],
+  "태그는 최대 8개까지 지정할 수 있습니다.": [
+    "Up to 8 tags are allowed.",
+    "タグは最大8個まで指定できます。",
+    "最多可设置 8 个标签。",
+    "最多可設定 8 個標籤。",
+    "Se permiten hasta 8 etiquetas."
+  ],
+  "태그는 최대 8개, 각 30자까지 지정할 수 있습니다.": [
+    "Up to 8 tags, each up to 30 characters.",
+    "タグは最大8個、各30文字まで指定できます。",
+    "最多 8 个标签，每个不超过 30 字符。",
+    "最多 8 個標籤，每個不超過 30 字元。",
+    "Hasta 8 etiquetas de 30 caracteres cada una."
+  ],
+  "태그가 저장되었습니다.": [
+    "Tags saved.",
+    "タグを保存しました。",
+    "已保存标签。",
+    "已儲存標籤。",
+    "Se guardaron las etiquetas."
+  ],
+  "책과 번역 기록을 여는 중…": [
+    "Opening book and translations…",
+    "本と翻訳を読み込み中…",
+    "正在打开世界书及译文…",
+    "正在開啟世界書及譯文…",
+    "Abriendo libro y traducciones…"
+  ],
+  "선택한 로어북 파일을 불러오는 중입니다.": [
+    "Loading the selected lorebook file.",
+    "選択したロアブックを読み込み中です。",
+    "正在加载所选世界书文件。",
+    "正在載入所選世界書檔案。",
+    "Cargando el archivo del lorebook seleccionado."
+  ],
+  "로어북 데이터가 비어 있거나 올바르지 않습니다.": [
+    "Lorebook data is empty or invalid.",
+    "ロアブックのデータが空か無効です。",
+    "世界书数据为空或无效。",
+    "世界書資料為空或無效。",
+    "Los datos del lorebook están vacíos o no son válidos."
+  ],
+  "로어북 불러오기 실패 · 원본은 변경되지 않았습니다.": [
+    "Could not open lorebook · original remains unchanged.",
+    "ロアブックを開けませんでした。原本は変更されていません。",
+    "无法打开世界书，原本未更改。",
+    "無法開啟世界書，原本未變更。",
+    "No se pudo abrir el lorebook. El original permanece intacto."
+  ],
+  "CONTENTS · 목차": [
+    "CONTENTS",
+    "CONTENTS · 目次",
+    "CONTENTS · 目录",
+    "CONTENTS · 目錄",
+    "CONTENTS · Índice"
+  ],
+  "목차 펼치기": [
+    "Expand contents",
+    "目次を展開",
+    "展开目录",
+    "展開目錄",
+    "Expandir índice"
+  ],
+  "목차 접기": [
+    "Collapse contents",
+    "目次を折りたたむ",
+    "折叠目录",
+    "摺疊目錄",
+    "Contraer índice"
+  ],
+  "검색 결과가 없습니다.": [
+    "No search results.",
+    "検索結果がありません。",
+    "没有搜索结果。",
+    "沒有搜尋結果。",
+    "No hay resultados."
+  ],
+  "‹ 카드함": [
+    "‹ Card file",
+    "‹ カードファイル",
+    "‹ 卡片档案",
+    "‹ 卡片檔案",
+    "‹ Fichero"
+  ],
+  "카드 기록 탐색": [
+    "Browse card records",
+    "カード記録を閲覧",
+    "浏览卡片记录",
+    "瀏覽卡片記錄",
+    "Explorar registros de tarjetas"
+  ],
+  "첫 기록": [
+    "First record",
+    "最初の記録",
+    "第一条记录",
+    "第一筆紀錄",
+    "Primer registro"
+  ],
+  "이전 기록": [
+    "Previous record",
+    "前の記録",
+    "上一条记录",
+    "上一筆紀錄",
+    "Registro anterior"
+  ],
+  "다음 기록": [
+    "Next record",
+    "次の記録",
+    "下一条记录",
+    "下一筆紀錄",
+    "Registro siguiente"
+  ],
+  "마지막 기록": [
+    "Last record",
+    "最後の記録",
+    "最后一条记录",
+    "最後一筆紀錄",
+    "Último registro"
+  ],
+  "카드 목록": [
+    "Card list",
+    "カード一覧",
+    "卡片列表",
+    "卡片清單",
+    "Lista de fichas"
+  ],
+  "본문이 비어 있습니다.": [
+    "Content is empty.",
+    "本文が空です。",
+    "正文为空。",
+    "正文為空。",
+    "El contenido está vacío."
+  ],
+  "본문 미리보기": [
+    "Content preview",
+    "本文プレビュー",
+    "正文预览",
+    "正文預覽",
+    "Vista previa"
+  ],
+  "전문 읽기 ▾": [
+    "Read full entry ▾",
+    "全文を読む ▾",
+    "阅读全文 ▾",
+    "閱讀全文 ▾",
+    "Leer entrada completa ▾"
+  ],
+  "전문 접기 ▴": [
+    "Collapse full entry ▴",
+    "全文を閉じる ▴",
+    "收起全文 ▴",
+    "收合全文 ▴",
+    "Contraer entrada ▴"
+  ],
+  "이전 기록 더 보기": [
+    "Show earlier records",
+    "前の記録をさらに表示",
+    "查看更多较早记录",
+    "查看更多較早紀錄",
+    "Ver registros anteriores"
+  ],
+  "더 보기": [
+    "Show more",
+    "もっと見る",
+    "查看更多",
+    "查看更多",
+    "Ver más"
+  ],
+  "‹ 타임라인": [
+    "‹ Timeline",
+    "‹ タイムライン",
+    "‹ 时间线",
+    "‹ 時間軸",
+    "‹ Cronología"
+  ],
+  "‹ 연속 기록장": [
+    "‹ Continuous journal",
+    "‹ 連続記録帳",
+    "‹ 连续日志",
+    "‹ 連續日誌",
+    "‹ Diario continuo"
+  ],
+  "기록 목차": [
+    "Record contents",
+    "記録の目次",
+    "记录目录",
+    "紀錄目錄",
+    "Índice de registros"
+  ],
+  "일기 페이지 탐색": [
+    "Browse diary pages",
+    "日記ページを閲覧",
+    "浏览日记页面",
+    "瀏覽日記頁面",
+    "Explorar páginas del diario"
+  ],
+  "첫 일기 페이지": [
+    "First diary page",
+    "最初の日記ページ",
+    "日记首页",
+    "日記首頁",
+    "Primera página del diario"
+  ],
+  "이전 일기 페이지": [
+    "Previous diary page",
+    "前の日記ページ",
+    "上一页日记",
+    "上一頁日記",
+    "Página anterior del diario"
+  ],
+  "다음 일기 페이지": [
+    "Next diary page",
+    "次の日記ページ",
+    "下一页日记",
+    "下一頁日記",
+    "Página siguiente del diario"
+  ],
+  "마지막 일기 페이지": [
+    "Last diary page",
+    "最後の日記ページ",
+    "日记末页",
+    "日記末頁",
+    "Última página del diario"
+  ],
+  "세계관 목차": [
+    "World contents",
+    "世界観の目次",
+    "世界观目录",
+    "世界觀目錄",
+    "Índice del mundo"
+  ],
+  "이전 목차": [
+    "Previous contents",
+    "前の目次",
+    "上一页目录",
+    "上一頁目錄",
+    "Índice anterior"
+  ],
+  "다음 목차": [
+    "Next contents",
+    "次の目次",
+    "下一页目录",
+    "下一頁目錄",
+    "Índice siguiente"
+  ],
+  "이전 인물": [
+    "Previous person",
+    "前の人物",
+    "上一人物",
+    "上一人物",
+    "Personaje anterior"
+  ],
+  "다음 인물": [
+    "Next person",
+    "次の人物",
+    "下一人物",
+    "下一人物",
+    "Personaje siguiente"
+  ],
+  "‹ 인물록": [
+    "‹ People",
+    "‹ 人物録",
+    "‹ 人物录",
+    "‹ 人物錄",
+    "‹ Personajes"
+  ],
+  "번역 없음": [
+    "No translation",
+    "翻訳なし",
+    "无译文",
+    "無譯文",
+    "Sin traducción"
+  ],
+  "원문이 비어 있습니다.": [
+    "Original is empty.",
+    "原文が空です。",
+    "原文为空。",
+    "原文為空。",
+    "El original está vacío."
+  ],
+  "저장된 번역본이 없습니다. 수정 버튼으로 번역문을 작성할 수 있습니다.": [
+    "No saved translation. Use Edit to write a translation.",
+    "保存済みの翻訳がありません。編集ボタンから翻訳を入力できます。",
+    "没有已保存译文，可使用编辑按钮撰写译文。",
+    "沒有已儲存譯文，可使用編輯按鈕撰寫譯文。",
+    "No hay traducción guardada. Usa Editar para escribirla."
+  ],
+  "원문 변경 이전에 저장된 번역입니다. 필요한 경우 다시 번역하세요.": [
+    "This translation predates changes to the original. Retranslate if needed.",
+    "原文の変更前に保存された翻訳です。必要に応じて再翻訳してください。",
+    "此译文保存于原文修改前，必要时请重新翻译。",
+    "此譯文儲存於原文變更前，必要時請重新翻譯。",
+    "La traducción es anterior a los cambios del original. Vuelve a traducir si hace falta."
+  ],
+  "원문 보기": [
+    "View original",
+    "原文を表示",
+    "查看原文",
+    "查看原文",
+    "Ver original"
+  ],
+  "번역 보기": [
+    "View translation",
+    "翻訳を表示",
+    "查看译文",
+    "查看譯文",
+    "Ver traducción"
+  ],
+  "기록 추가 기능": [
+    "More entry actions",
+    "記録の追加操作",
+    "记录更多操作",
+    "紀錄更多操作",
+    "Más acciones"
+  ],
+  "수정 · 번역 · 이미지 등 추가 기능": [
+    "Edit, translate, add images and more",
+    "編集、翻訳、画像などの追加機能",
+    "编辑、翻译、添加图片等",
+    "編輯、翻譯、新增圖片等",
+    "Editar, traducir, añadir imágenes y más"
+  ],
+  "수정": [
+    "Edit",
+    "編集",
+    "编辑",
+    "編輯",
+    "Editar"
+  ],
+  "AI 번역": [
+    "AI translation",
+    "AI翻訳",
+    "AI 翻译",
+    "AI 翻譯",
+    "Traducción con IA"
+  ],
+  "로어북 바로가기": [
+    "Open lorebook editor",
+    "ロアブック編集画面を開く",
+    "打开世界书编辑器",
+    "開啟世界書編輯器",
+    "Abrir editor de lorebooks"
+  ],
+  "로어 이미지 파일 선택": [
+    "Choose lore image file",
+    "ロア画像ファイルを選択",
+    "选择条目图片文件",
+    "選擇項目圖片檔案",
+    "Elige una imagen para la entrada."
+  ],
+  "이미지 교체": [
+    "Replace image",
+    "画像を変更",
+    "更换图片",
+    "更換圖片",
+    "Cambiar imagen"
+  ],
+  "참고 이미지 추가": [
+    "Add reference image",
+    "参考画像を追加",
+    "添加参考图片",
+    "新增參考圖片",
+    "Añadir imagen de referencia"
+  ],
+  "이미지 저장": [
+    "Save image",
+    "画像を保存",
+    "保存图片",
+    "儲存圖片",
+    "Guardar imagen"
+  ],
+  "이미지 연결 해제": [
+    "Unlink image",
+    "画像の関連付けを解除",
+    "取消图片关联",
+    "取消圖片連結",
+    "Desvincular imagen"
+  ],
+  "로어 참고 이미지": [
+    "Lore reference image",
+    "ロアの参考画像",
+    "条目参考图片",
+    "項目參考圖片",
+    "Imagen de referencia de la entrada"
+  ],
+  "이 로어의 키워드": [
+    "Keywords for this entry",
+    "この項目のキーワード",
+    "此条目的关键词",
+    "此項目的關鍵詞",
+    "Palabras clave de esta entrada"
+  ],
+  "원문 수정 · 저장 전에는 실제 로어북에 반영되지 않습니다.": [
+    "Edit original · the lorebook is not changed until you save.",
+    "原文を編集 / 保存するまでロアブックに反映されません。",
+    "编辑原文 / 保存前不会修改世界书。",
+    "編輯原文 / 儲存前不會變更世界書。",
+    "Editar original / el lorebook no cambia hasta guardar."
+  ],
+  "번역 수정 · 실리태번 원문은 변경되지 않습니다.": [
+    "Edit translation · the SillyTavern original stays unchanged.",
+    "翻訳を編集 / SillyTavern の原文は変更されません。",
+    "编辑译文 / SillyTavern 原文保持不变。",
+    "編輯譯文 / SillyTavern 原文維持不變。",
+    "Editar traducción / el original de SillyTavern permanece intacto."
+  ],
+  "원문 수정": [
+    "Edit original",
+    "原文を編集",
+    "编辑原文",
+    "編輯原文",
+    "Editar original"
+  ],
+  "번역 수정": [
+    "Edit translation",
+    "翻訳を編集",
+    "编辑译文",
+    "編輯譯文",
+    "Editar traducción"
+  ],
+  "저장": [
+    "Save",
+    "保存",
+    "保存",
+    "儲存",
+    "Guardar"
+  ],
+  "이미지를 저장하는 중입니다.": [
+    "Saving image.",
+    "画像を保存中です。",
+    "正在保存图片。",
+    "正在儲存圖片。",
+    "Guardando imagen."
+  ],
+  "이미지가 연결되었습니다.": [
+    "Image linked.",
+    "画像を連携しました。",
+    "已关联图片。",
+    "已連結圖片。",
+    "Se vinculó la imagen."
+  ],
+  "이 로어에서 이미지 연결을 해제하시겠습니까? 서버의 원본 이미지 파일은 삭제하지 않습니다.": [
+    "Unlink the image from this entry? The original image on the server will not be deleted.",
+    "画像の関連付けを解除しますか？サーバー上の原本は削除されません。",
+    "取消此条目与图片的关联？不会删除服务器上的原始图片。",
+    "取消此條目與圖片的連結？不會刪除伺服器上的原始圖片。",
+    "¿Desvincular la imagen? No se borrará el archivo original del servidor."
+  ],
+  "이미지 연결이 해제되었습니다.": [
+    "Image unlinked.",
+    "画像の連携を解除しました。",
+    "已解除图片关联。",
+    "已解除圖片連結。",
+    "Se desvinculó la imagen."
+  ],
+  "저장 중…": [
+    "Saving…",
+    "保存中…",
+    "正在保存…",
+    "正在儲存…",
+    "Guardando…"
+  ],
+  "저장 완료 · 원본 로어북/번역 파일에 반영되었습니다.": [
+    "Saved · applied to original lorebook or translation file.",
+    "保存完了 / ロアブック原本または翻訳ファイルに反映されました。",
+    "保存完成 / 已应用到原始世界书或译文文件。",
+    "儲存完成 / 已套用至原始世界書或譯文檔案。",
+    "Guardado / aplicado al lorebook original o al archivo de traducción."
+  ],
+  "번역할 원문이 없습니다.": [
+    "No original text to translate.",
+    "翻訳する原文がありません。",
+    "没有可翻译的原文。",
+    "沒有可翻譯的原文。",
+    "No hay texto original que traducir."
+  ],
+  "이 항목의 원문을 AI로 번역하시겠습니까? 연결 방식에 따라 API 이용 요금이 발생할 수 있습니다.": [
+    "Translate this entry with AI? API charges may apply depending on your connection.",
+    "この項目をAIで翻訳しますか？接続方式によってAPI料金が発生する場合があります。",
+    "使用 AI 翻译此条目？根据连接方式可能产生 API 费用。",
+    "使用 AI 翻譯此條目？依連線方式可能產生 API 費用。",
+    "¿Traducir la entrada con IA? Pueden aplicarse cargos de API."
+  ],
+  "AI 번역 중…": [
+    "Translating with AI…",
+    "AI で翻訳中…",
+    "AI 正在翻译…",
+    "AI 正在翻譯…",
+    "Traduciendo con IA…"
+  ],
+  "AI 번역이 저장되었습니다.": [
+    "AI translation saved.",
+    "AI 翻訳を保存しました。",
+    "已保存 AI 译文。",
+    "已儲存 AI 譯文。",
+    "Se guardó la traducción con IA."
+  ],
+  "검색 결과": [
+    "Search results",
+    "検索結果",
+    "搜索结果",
+    "搜尋結果",
+    "Resultados de búsqueda"
+  ],
+  "서가로 돌아가기": [
+    "Return to shelf",
+    "書架に戻る",
+    "返回书架",
+    "返回書架",
+    "Volver a la estantería"
+  ],
+  "검색 중…": [
+    "Searching…",
+    "検索中…",
+    "搜索中…",
+    "搜尋中…",
+    "Buscando…"
+  ],
+  "책 이름": [
+    "Book name",
+    "本の名前",
+    "书名",
+    "書名",
+    "Nombre del libro"
+  ],
+  "검색 결과의 로어를 열지 못했습니다.": [
+    "Could not open the lore from the search results.",
+    "検索結果のロアを開けませんでした。",
+    "无法打开搜索结果中的条目。",
+    "無法開啟搜尋結果中的項目。",
+    "No se pudo abrir la entrada del resultado de búsqueda."
+  ],
+  "마지막으로 읽은 항목을 찾지 못했습니다.": [
+    "Could not find the last entry you read.",
+    "最後に読んだ項目が見つかりませんでした。",
+    "找不到上次阅读的条目。",
+    "找不到上次閱讀的項目。",
+    "No se encontró la última entrada leída."
+  ],
+  "PNG, JPG, WEBP 또는 GIF 형식의 5MB 이하 이미지를 선택하세요.": [
+    "Choose a PNG, JPG, WEBP or GIF no larger than 5 MB.",
+    "5MB以下のPNG、JPG、WEBP、GIF画像を選択してください。",
+    "请选择不超过 5 MB 的 PNG、JPG、WEBP 或 GIF 图片。",
+    "請選擇不超過 5 MB 的 PNG、JPG、WEBP 或 GIF 圖片。",
+    "Elige una imagen PNG, JPG, WEBP o GIF de hasta 5 MB."
+  ],
+  "다른 화면에서 로어북이 수정되었습니다. 현재 편집 내용을 확인하세요.": [
+    "This lorebook was edited in another view. Review your current edits.",
+    "別の画面でロアブックが編集されました。現在の編集内容を確認してください。",
+    "世界书已在其他界面修改，请检查当前编辑内容。",
+    "世界書已在其他畫面變更，請檢查目前編輯內容。",
+    "El lorebook se editó en otra vista. Revisa los cambios actuales."
+  ],
+  "닫기": [
+    "Close",
+    "閉じる",
+    "关闭",
+    "關閉",
+    "Cerrar"
+  ],
+  "항목 #": [
+    "Entry #",
+    "項目 #",
+    "条目 #",
+    "條目 #",
+    "Entrada #"
+  ],
+  "표지 저장 실패: ": [
+    "Could not save cover: ",
+    "表紙の保存に失敗しました： ",
+    "保存封面失败： ",
+    "儲存封面失敗： ",
+    "No se pudo guardar la portada: "
+  ],
+  "서재 테마 저장 실패: ": [
+    "Could not save library theme: ",
+    "書庫テーマの保存に失敗しました： ",
+    "保存书库主题失败： ",
+    "儲存書庫主題失敗： ",
+    "No se pudo guardar el tema: "
+  ],
+  "목록 표시 개수 저장 실패: ": [
+    "Could not save page size: ",
+    "表示件数の保存に失敗しました： ",
+    "保存列表数量失败： ",
+    "儲存列表數量失敗： ",
+    "No se pudo guardar el tamaño de página: "
+  ],
+  "정렬 순서 저장 실패: ": [
+    "Could not save sort order: ",
+    "並べ替え順の保存に失敗しました： ",
+    "保存排序失败： ",
+    "儲存排序失敗： ",
+    "No se pudo guardar la ordenación: "
+  ],
+  "서가 표시 줄 수 저장 실패: ": [
+    "Could not save shelf rows: ",
+    "書棚の段数の保存に失敗しました： ",
+    "保存书架行数失败： ",
+    "儲存書架列數失敗： ",
+    "No se pudo guardar el número de filas: "
+  ],
+  "표시 설정 저장 실패: ": [
+    "Could not save display setting: ",
+    "表示設定の保存に失敗しました： ",
+    "保存显示设置失败： ",
+    "儲存顯示設定失敗： ",
+    "No se pudo guardar el ajuste de visualización: "
+  ],
+  "태그 저장 실패: ": [
+    "Could not save tags: ",
+    "タグの保存に失敗しました： ",
+    "保存标签失败： ",
+    "儲存標籤失敗： ",
+    "No se pudieron guardar las etiquetas: "
+  ],
+  "로어북 불러오기 실패: ": [
+    "Could not load lorebook: ",
+    "ロアブックの読み込みに失敗しました： ",
+    "加载世界书失败： ",
+    "載入世界書失敗： ",
+    "No se pudo cargar el lorebook: "
+  ],
+  "메모리 보기 저장 실패: ": [
+    "Could not save memory view: ",
+    "記憶の閲覧形式の保存に失敗しました： ",
+    "保存记忆视图失败： ",
+    "儲存記憶檢視失敗： ",
+    "No se pudo guardar la vista de memoria: "
+  ],
+  "이미지 저장 실패: ": [
+    "Could not save image: ",
+    "画像の保存に失敗しました： ",
+    "保存图片失败： ",
+    "儲存圖片失敗： ",
+    "No se pudo guardar la imagen: "
+  ],
+  "이미지 연결 해제 실패: ": [
+    "Could not unlink image: ",
+    "画像の連携解除に失敗しました： ",
+    "解除图片关联失败： ",
+    "解除圖片連結失敗： ",
+    "No se pudo desvincular la imagen: "
+  ],
+  "저장 실패: ": [
+    "Could not save: ",
+    "保存に失敗しました： ",
+    "保存失败： ",
+    "儲存失敗： ",
+    "No se pudo guardar: "
+  ],
+  "AI 번역 실패: ": [
+    "AI translation failed: ",
+    "AI 翻訳に失敗しました： ",
+    "AI 翻译失败： ",
+    "AI 翻譯失敗： ",
+    "Falló la traducción con IA: "
+  ],
+  "즐겨찾기 저장 실패: ": [
+    "Could not save favorite: ",
+    "お気に入りの保存に失敗しました： ",
+    "保存收藏失败： ",
+    "儲存收藏失敗： ",
+    "No se pudo guardar el favorito: "
+  ],
+  "페이지 이동 · ": [
+    "Jump to page · ",
+    "ページ移動 / ",
+    "跳转页面 / ",
+    "跳轉頁面 / ",
+    "Ir a página / "
+  ],
+  "이동할 페이지 번호 (1–": [
+    "Page to jump to (1–",
+    "移動するページ番号（1–",
+    "跳转页码（1–",
+    "跳轉頁碼（1–",
+    "Página a la que ir (1–"
+  ],
+  " 페이지 · ": [
+    " pages · ",
+    " ページ / ",
+    " 页 / ",
+    " 頁 / ",
+    " páginas / "
+  ],
+  "개 항목": [
+    " entries",
+    " 件",
+    " 个条目",
+    " 個項目",
+    " entradas"
+  ],
+  "이전 ": [
+    "Previous ",
+    "前の ",
+    "上一 ",
+    "上一 ",
+    "Anterior "
+  ],
+  "다음 ": [
+    "Next ",
+    "次の ",
+    "下一 ",
+    "下一 ",
+    "Siguiente "
+  ],
+  "개": [
+    " entries",
+    "件",
+    "条",
+    "筆",
+    " entradas"
+  ],
+  "줄 보기": [
+    " rows",
+    "段",
+    "行",
+    "列",
+    " filas"
+  ],
+  " · 현재 책 표지": [
+    " · Current cover",
+    " / 現在の表紙",
+    " / 当前封面",
+    " / 目前封面",
+    " / Portada actual"
+  ],
+  " · 폴더 열기": [
+    " · Open folder",
+    " / フォルダーを開く",
+    " / 打开文件夹",
+    " / 開啟資料夾",
+    " / Abrir carpeta"
+  ],
+  " · 앱 열기": [
+    " · Open app",
+    " / アプリを開く",
+    " / 打开应用",
+    " / 開啟應用程式",
+    " / Abrir aplicación"
+  ],
+  " · 로어북 열기": [
+    " · Open lorebook",
+    " / ロアブックを開く",
+    " / 打开世界书",
+    " / 開啟世界書",
+    " / Abrir lorebook"
+  ],
+  " 표지 이미지": [
+    " cover image",
+    " の表紙画像",
+    " 封面图片",
+    " 封面圖片",
+    " imagen de portada"
+  ],
+  " · 표지 메뉴": [
+    " · Cover menu",
+    " / 表紙メニュー",
+    " / 封面菜单",
+    " / 封面選單",
+    " / Menú de portada"
+  ],
+  " · 표지 설정": [
+    " · Cover settings",
+    " / 表紙設定",
+    " / 封面设置",
+    " / 封面設定",
+    " / Ajustes de portada"
+  ],
+  " 필터 해제": [
+    " · Remove filter",
+    " フィルター解除",
+    " 移除筛选",
+    " 移除篩選",
+    " / Quitar filtro"
+  ],
+  "권 중 ": [
+    " books · ",
+    " 冊中 ",
+    " 本中 ",
+    " 本中 ",
+    " libros / "
+  ],
+  "권 표시": [
+    " shown",
+    " 冊表示",
+    " 本显示",
+    " 本顯示",
+    " visibles"
+  ],
+  "더 보기 (": [
+    "Show more (",
+    "さらに表示（",
+    "显示更多（",
+    "顯示更多（",
+    "Mostrar más ("
+  ],
+  "권": [
+    " books",
+    "冊",
+    "本",
+    "本",
+    " libros"
+  ],
+  "기록 ": [
+    "Record ",
+    "記録 ",
+    "记录 ",
+    "記錄 ",
+    "Registro "
+  ],
+  "으로 돌아가기": [
+    " · Return",
+    " に戻る",
+    " / 返回",
+    " / 返回",
+    " / Volver"
+  ],
+  "세계관 목차 페이지 · ": [
+    "World contents pages · ",
+    "世界観目次ページ / ",
+    "世界观目录页 / ",
+    "世界觀目錄頁 / ",
+    "Páginas del índice del mundo / "
+  ],
+  "인물록 페이지 · ": [
+    "People pages · ",
+    "人物録ページ / ",
+    "人物录页面 / ",
+    "人物錄頁面 / ",
+    "Páginas de personajes / "
+  ],
+  "원문 · ": [
+    "Original · ",
+    "原文 / ",
+    "原文 / ",
+    "原文 / ",
+    "Original / "
+  ],
+  "번역 · ": [
+    "Translation · ",
+    "翻訳 / ",
+    "译文 / ",
+    "譯文 / ",
+    "Traducción / "
+  ],
+  "책 ": [
+    "Books: ",
+    "書籍： ",
+    "书籍： ",
+    "書籍： ",
+    "Libros: "
+  ],
+  "권 · ": [
+    " · ",
+    " 冊 / ",
+    " 本 / ",
+    " 本 / ",
+    " / "
+  ],
+  "처음 ": [
+    "First ",
+    "最初の ",
+    "第一个 ",
+    "第一個 ",
+    "Primer "
+  ],
+  "항목 ": [
+    "Entries: ",
+    "項目： ",
+    "条目： ",
+    "項目： ",
+    "Entradas: "
+  ],
+  " · 읽지 못한 책 ": [
+    " · Books not read: ",
+    " / 読み込めなかった書籍： ",
+    " / 未读取世界书： ",
+    " / 未讀取世界書： ",
+    " / Libros no leídos: "
+  ],
+  " · 번역 기록 읽기 실패 ": [
+    " · Translations not read: ",
+    " / 翻訳を読み込めませんでした： ",
+    " / 未读取译文： ",
+    " / 未讀取譯文： ",
+    " / Traducciones no leídas: "
+  ]
+});
