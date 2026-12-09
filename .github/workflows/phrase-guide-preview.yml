@@ -21,20 +21,13 @@ jobs:
           npm install --prefix source --no-audit --no-fund
           node --check site/assets/phrase-guide-v1.js
           node source/build.mjs
-      - name: Assemble preview
-        run: |
-          mkdir -p public
-          cat package/site.part.* | base64 -d > /tmp/site.zip
-          unzip -oq /tmp/site.zip -d public
-          cp -a site/. public/
-          python3 source/assemble.py
       - name: Check Phrase Desk desktop and mobile
         run: |
           npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund playwright
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
           CHROME="$(command -v google-chrome || command -v chromium || true)"
           if [ -n "$CHROME" ]; then export CHROME_BIN="$CHROME"; else "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install chromium; fi
-          python3 -m http.server 8765 --bind 127.0.0.1 --directory public > /tmp/preview.log 2>&1 &
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/preview.log 2>&1 &
           trap 'kill $! 2>/dev/null || true' EXIT
           curl --fail --retry 5 --retry-connrefused --retry-delay 1 http://localhost:8765/ko/phrase-desk.html -o /tmp/phrase.html
           node - <<'NODE'
@@ -48,8 +41,8 @@ jobs:
           name: phrase-desk-preview
           path: |
             qa-screenshots/
-            public/ko/phrase-desk.html
-            public/en/phrase-desk.html
-            public/assets/phrase-guide-v1.*
+            site/ko/phrase-desk.html
+            site/en/phrase-desk.html
+            site/assets/phrase-guide-v1.*
           if-no-files-found: ignore
           retention-days: 7
