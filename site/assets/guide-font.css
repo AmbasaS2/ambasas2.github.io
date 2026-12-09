@@ -1,0 +1,39 @@
+/* Reading preferences are separate from the native interactive previews. */
+.guide-font-control{position:relative;flex:none}
+.guide-font-key{font-size:15px;letter-spacing:-.05em;min-width:42px}
+.guide-font-key[aria-expanded=true]{background:var(--soft);border-color:var(--accent);color:var(--accent-strong)}
+.guide-font-panel[hidden]{display:none!important}
+.guide-font-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(254px,calc(100vw - 24px));box-sizing:border-box;padding:13px 14px;background:var(--paper);color:var(--text);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0002;z-index:40}
+.guide-font-heading,.guide-font-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.guide-font-heading label{font-size:15px;font-weight:700}
+.guide-font-heading output{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;color:var(--accent-strong)}
+.guide-font-slider{display:flex;align-items:center;gap:8px;margin:12px 0}
+.guide-font-slider .soft-key{flex:none;min-width:36px;min-height:34px;padding:5px 7px;font-size:13px}
+.guide-font-slider button:disabled{opacity:.4;cursor:default}
+.guide-font-slider input{flex:1;min-width:0;width:100%;accent-color:var(--accent-strong);margin:0}
+.guide-font-bottom>span{font-size:12px;color:var(--muted)}
+.guide-font-bottom .soft-key{font-size:12px;padding:4px 9px;min-height:28px}
+.guide-font-panel :focus-visible,.guide-font-key:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Scale each editorial element from its own unscaled computed size. This
+   retains the original hierarchy and avoids multiplying inherited text sizes. */
+html[data-guide-font-scale]:not([data-guide-font-scale="100"]) [data-guide-text]{font-size:calc(var(--guide-text-base)*var(--guide-text-scale))!important;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .guide-font-key{min-width:33px;padding:6px 7px;font-size:14px}
+ .guide-font-panel{position:fixed;right:12px;top:calc(var(--bar) + 8px)}
+ .guide-font-slider .soft-key{min-height:38px}
+ .guide-font-bottom .soft-key{min-height:34px}
+}
+@media(max-width:390px){
+ .top-inner{gap:6px;padding-inline:9px}
+ .top-tools{gap:4px}
+ .top .brand{min-width:0;gap:5px}
+ .top .brand-icon{flex:none}
+ .top .brand>span:last-child{min-width:0}
+ .top-tools .soft-key{white-space:nowrap}
+ .top-tools .lang{padding-inline:6px}
+}
+@media(max-width:345px){
+ .top .brand>span:last-child{display:none}
+ .top .brand-icon{width:32px;height:32px;flex-basis:32px}
+ .top-inner{gap:6px}
+}

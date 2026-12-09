@@ -548,6 +548,8 @@ fs.mkdirSync(out,{recursive:true});
     await require('./lore-manager-browser-check.cjs').checkMobile(m,base,out);
     await require('./sloth-guide-check.cjs').checkMobile(m,base,out);
     await require('./suite-reading-check.cjs').checkReading(m,p=>m.goto(base+p),true);
+    await require('./guide-font-check.cjs').checkGuideFont(page,visit);
+    await require('./guide-font-check.cjs').checkGuideFont(m,p=>m.goto(base+p,{waitUntil:'domcontentloaded'}),true);
     assert.deepEqual(errors,[],'browser JavaScript errors');
     console.log('PASS: all eight extension guides, the integration guide, bilingual pages, interactive workflows, zoom where screenshots remain, navigation, mobile overflow and JavaScript errors.');
   }finally{await browser.close()}
