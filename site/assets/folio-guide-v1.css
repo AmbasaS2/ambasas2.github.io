@@ -19,7 +19,7 @@
     --folio-radius-large: 12px;
     --folio-radius-medium: 7px;
     --folio-radius-small: 5px;
-    --folio-columns: 4;
+    --folio-columns: 3;
     --folio-portrait-ratio: 2 / 3;
     --folio-content-font-size: 100%;
     width: 100%;
@@ -2070,3 +2070,15 @@
  [data-folio-preview] .folio-grid{gap:8px 6px}
  [data-folio-preview] .folio-card-body{padding-inline:4px}
 }
+
+/* Keep common settings in one preview. Contextual examples use compact controls. */
+[data-folio-preview="settings"] .fg-native-settings,
+[data-folio-preview="appearance"] .fg-native-settings,
+[data-folio-preview="font"] .fg-native-settings{margin:3px auto 7px}
+[data-folio-preview="debug"] .fg-native-settings{margin:0 auto;border:0;padding:4px}
+[data-folio-preview="debug"] .fg-debug-row{margin:0;display:flex;justify-content:flex-end}
+[data-folio-preview="debug"] .fg-native-dialog{margin-bottom:0}
+[data-folio-preview="font"] .fg-drawer-host{margin:5px 0 0}
+.doc .fg-hint,.doc .fg-notes p{font-size:15px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+.doc .fg-notes p+p{margin-top:6px}
+.doc .fg-notes strong{font-size:15px}

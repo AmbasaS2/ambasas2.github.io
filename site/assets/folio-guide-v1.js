@@ -24,22 +24,22 @@ const nativeBtn=(a,cls,body,label='',extra='')=>'<button type="button" class="'+
 const chevron='<span class="folio-chevron" aria-hidden="true"></span>';
 const nativeSearch=(n,v,ph,cls)=>'<div class="'+cls+'-wrap"><span class="'+cls+'-icon">'+glyph('search')+'</span><input type="search" class="'+cls+'" data-cpf="'+n+'" value="'+e(v)+'" placeholder="'+e(ph)+'" aria-label="'+e(ph)+'" autocomplete="off"></div>';
 const menu=(items,cls='folio-menu-compact',role='menuitem')=>'<div class="folio-menu '+cls+'" role="menu">'+items.map(([a,label,selected])=>nativeBtn(a,'folio-menu-item'+(selected?' is-selected':''),e(label),'','role="'+role+'"'+(role==='menuitem'?'':' aria-checked="'+Boolean(selected)+'"'))).join('')+'</div>';
-const defaultConfig=dev=>({cols:dev==='pc'?4:2,rows:4,style:'default',ratio:'portrait',font:100,corners:'round',view:'grid',memo:true,tags:true,resume:true,recent:false,chats:5,quality:'high'});
+const defaultConfig=dev=>({cols:3,rows:2,style:'default',ratio:'portrait',font:100,corners:'round',view:'grid',memo:true,tags:true,resume:true,recent:false,chats:5,quality:'high'});
 const sortOptions=[['recent',t('최근 대화순','Recent')],['az',t('이름 오름차순','Name A–Z')],['za',t('이름 내림차순','Name Z–A')],['size',t('대화량 많은 순','Chat size')],['random',t('랜덤','Random')]];
 const chatSort=[['asc',t('오름차순','A–Z')],['desc',t('내림차순','Z–A')]];
 function folio(root){
  const preset=root.dataset.folioPreview;
  const createChars=()=>cast.map(([en,ko,tags,mk,me,chats],i)=>({id:i,name:t(ko,en),en,tags,memo:t(mk,me),pin:i===0,size:[3200,4500,2100,1600,1100,2700,650,500,900,1300][i],chats:(document.documentElement.lang==='ko'?chats:engChats[i]).map((title,n)=>({id:n+1,title,pin:false,last:n===0})),last:cast.length-i}));
  let chars=createChars(),configs={pc:defaultConfig('pc'),mobile:defaultConfig('mobile')};
- const freshStyles=()=>({pc:{default:{cols:4},minimal:{cols:5},portrait:{cols:3}},mobile:{default:{cols:2},minimal:{cols:3},portrait:{cols:2}}});
+ const freshStyles=()=>({pc:{default:{cols:3},minimal:{cols:3},portrait:{cols:3}},mobile:{default:{cols:3},minimal:{cols:3},portrait:{cols:3}}});
  let stylePrefs=freshStyles();
  const keys=['cols','memo','tags','resume','recent'];
  const initialDevice=matchMedia('(max-width:760px)').matches?'mobile':'pc';
  const s={query:'',tags:[],sort:'recent',device:initialDevice,settings:false,settingOpen:initialDevice,commonOpen:true,enabled:true,drawer:null,chatQuery:'',chatSort:'asc',chatPage:0,editMemo:null,memoDraft:'',chatMenu:null,charMenu:null,rename:null,renameDraft:'',delete:null,notice:'',page:0,screen:'home',currentChat:null,info:false,cleanup:false,debug:false,filterMenu:'',chatSortMenu:false,recentSettings:false,recentA:8,recentB:8,savedA:8,savedB:8};
  const cfg=()=>configs[s.device],character=()=>chars.find(c=>c.id===s.drawer);
  const allTags=[...new Set(chars.flatMap(c=>c.tags))];
- const demoRows=()=>{configs.pc.rows=1;configs.mobile.rows=2};
- if(['home','filter','sort','memo','pin','appearance','font','settings','cleanup','debug','drawer','chat-actions'].includes(preset))demoRows();
+ const demoRows=()=>{configs.pc.rows=1;configs.mobile.rows=1};
+ if(['home','filter','sort','memo','pin','appearance','font','settings','debug','drawer','chat-actions'].includes(preset))demoRows();
  if(preset==='home')configs[s.device].view='grid';
  if(preset==='filter'){s.tags=['Hogwarts'];s.filterMenu='tags'}
  if(preset==='sort'){s.sort='az';s.filterMenu='sort'}
@@ -47,9 +47,8 @@ function folio(root){
  if(preset==='chat-actions')s.chatMenu=1;
  if(preset==='memo'){s.editMemo=0;s.memoDraft=chars[0].memo}
  if(preset==='pin')s.charMenu=1;
- if(['settings','appearance','font','cleanup','debug'].includes(preset))s.settings=true;
- if(preset==='cleanup')s.settingOpen=null;
- if(preset==='debug')s.settingOpen=null;
+ if(['settings','appearance','font','debug'].includes(preset))s.settings=true;
+ if(preset==='settings'||preset==='debug')s.settingOpen=null;
  function setStyle(v){const c=cfg();if(c.style===v)return;stylePrefs[s.device][c.style]=Object.fromEntries(keys.map(k=>[k,c[k]]));const saved=stylePrefs[s.device][v];c.style=v;for(const k of keys)c[k]=saved[k]??(k==='recent'?false:true);s.page=0}
  function found(){return chars.filter(c=>(c.name+' '+c.en).toLowerCase().includes(s.query.toLowerCase())&&s.tags.every(tag=>c.tags.includes(tag))).sort((a,b)=>Number(b.pin)-Number(a.pin)||(s.sort==='az'?a.name.localeCompare(b.name):s.sort==='za'?b.name.localeCompare(a.name):s.sort==='size'?b.size-a.size:s.sort==='random'?(a.shuffle??a.id)-(b.shuffle??b.id):b.last-a.last))}
  function setNotice(v){s.notice=v}
@@ -86,17 +85,23 @@ function folio(root){
  const settingCheck=(n,label,value)=>'<label class="checkbox_label"><input type="checkbox" data-cpf="'+n+'"'+(value?' checked':'')+'><span>'+e(label)+'</span></label>';
  function deviceFields(){
   const c=cfg(),min=s.device==='pc'?2:1,max=s.device==='pc'?7:5;
-  return '<div class="folio-settings-callout-body"><div class="folio-setting-row folio-range-setting"><div class="folio-range-title"><span class="folio-setting-label">'+t('글씨 크기','Font size')+'</span><output data-cp-out="font" class="folio-setting-value">'+c.font+'%</output></div><input type="range" class="neo-range-slider folio-setting-slider" data-cpf="font" min="60" max="150" step="10" value="'+c.font+'" aria-label="'+t('글씨 크기','Font size')+'"></div>'+
-   '<div class="folio-column-options">'+settingRow(t('카드 스타일','Card style'),nativeSettingSelect('style',[['default',t('기본','Basic')],['minimal',t('미니멀','Minimal')],['portrait',t('초상화','Portrait')]],c.style),'folio-column-option')+settingRow(t('가로','Columns'),nativeSettingSelect('cols',Array.from({length:max-min+1},(_,i)=>[i+min,(i+min)+t('개','')]),c.cols),'folio-column-option')+'</div>'+
-   '<div class="folio-quality-options">'+settingRow(t('초상화 화질','Portrait quality'),nativeSettingSelect('quality',[['low',t('저화질 썸네일','Low quality thumbnail')],['high',t('고화질 원본','High quality original')]],c.quality))+settingRow(t('초상화 비율','Portrait ratio'),nativeSettingSelect('ratio',[['portrait',t('세로형 (2:3)','Portrait (2:3)')],['square',t('정사각형 (1:1)','Square (1:1)')]],c.ratio))+'</div>'+
-   '<div class="folio-quality-options">'+settingRow(t('세로 줄 수','Rows'),nativeSettingSelect('rows',Array.from({length:8},(_,i)=>[i+1,(i+1)+t('줄','')]),c.rows))+settingRow(t('모서리','Corners'),nativeSettingSelect('corners',[['square',t('각지게','Square')],['round',t('라운드','Rounded')]],c.corners))+'</div>'+
-   settingRow(t('페이지당 채팅 개수','Chats per page'),nativeSettingSelect('chats',[5,10,15,20].map(x=>[x,x+t('개','')]),c.chats))+
-   '<div class="folio-display-toggles">'+settingCheck('memo',t('메모 표시','Show notes'),c.memo)+settingCheck('tags',t('태그 표시','Show tags'),c.tags)+settingCheck('resume',t('이어하기 버튼 표시','Show Continue'),c.resume)+settingCheck('recent',t('최근 대화 캐릭터 표시','Show recent character'),c.recent)+'</div></div>'
+  const font='<div class="folio-setting-row folio-range-setting"><div class="folio-range-title"><span class="folio-setting-label">'+t('글씨 크기','Font size')+'</span><output data-cp-out="font" class="folio-setting-value">'+c.font+'%</output></div><input type="range" class="neo-range-slider folio-setting-slider" data-cpf="font" min="60" max="150" step="10" value="'+c.font+'" aria-label="'+t('글씨 크기','Font size')+'"></div>';
+  const style='<div class="folio-column-options">'+settingRow(t('카드 스타일','Card style'),nativeSettingSelect('style',[['default',t('기본','Basic')],['minimal',t('미니멀','Minimal')],['portrait',t('초상화','Portrait')]],c.style),'folio-column-option')+settingRow(t('가로','Columns'),nativeSettingSelect('cols',Array.from({length:max-min+1},(_,i)=>[i+min,(i+min)+t('개','')]),c.cols),'folio-column-option')+'</div>';
+  const quality='<div class="folio-quality-options">'+settingRow(t('초상화 화질','Portrait quality'),nativeSettingSelect('quality',[['low',t('저화질 썸네일','Low quality thumbnail')],['high',t('고화질 원본','High quality original')]],c.quality))+settingRow(t('초상화 비율','Portrait ratio'),nativeSettingSelect('ratio',[['portrait',t(c.style==='minimal'?'세로형 (4:5)':'세로형 (2:3)',c.style==='minimal'?'Portrait (4:5)':'Portrait (2:3)')],['square',t('정사각형 (1:1)','Square (1:1)')]],c.ratio))+'</div>';
+  const rows=settingRow(t('세로 줄 수','Rows'),nativeSettingSelect('rows',Array.from({length:8},(_,i)=>[i+1,(i+1)+t('줄','')]),c.rows));
+  const corners=settingRow(t('모서리','Corners'),nativeSettingSelect('corners',[['square',t('각지게','Square')],['round',t('라운드','Rounded')]],c.corners));
+  const chats=settingRow(t('페이지당 채팅 개수','Chats per page'),nativeSettingSelect('chats',[5,10,15,20].map(x=>[x,x+t('개','')]),c.chats));
+  const toggles='<div class="folio-display-toggles">'+settingCheck('memo',t('메모 표시','Show notes'),c.memo)+settingCheck('tags',t('태그 표시','Show tags'),c.tags)+settingCheck('resume',t('이어하기 버튼 표시','Show Continue'),c.resume)+settingCheck('recent',t('최근 대화 캐릭터 표시','Show recent character'),c.recent)+'</div>';
+  const fields=preset==='appearance'?style+quality+rows+toggles:preset==='font'?font+'<div class="folio-quality-options">'+corners+chats+'</div>':font+style+quality+'<div class="folio-quality-options">'+rows+corners+'</div>'+chats+toggles;
+  return '<div class="folio-settings-callout-body">'+fields+'</div>';
  }
  function settings(){
-  return '<section class="folio-settings fg-native-settings"><div class="inline-drawer-header"><b>Folio</b><span>⌄</span></div><div class="folio-settings-grid"><section class="folio-settings-callout"><div class="folio-settings-callout-heading">'+glyph('gear')+'<strong>'+t('공통 설정','Common settings')+'</strong></div><div class="folio-settings-callout-body">'+settingCheck('enabled',t('Folio 활성화','Enable Folio'),s.enabled).replace('checkbox_label','checkbox_label folio-enabled-setting')+'<div class="folio-settings-actions">'+nativeBtn('cleanup','menu_button folio-data-cleanup-button',glyph('trash')+'<span>'+t('세팅 데이터 정리','Clear saved data')+'</span>')+'<div class="folio-cleanup-help">'+nativeBtn('info','fg-info',glyph('info'),t('정리 범위','Cleanup scope'))+'</div></div>'+(s.info?'<p class="folio-cleanup-help-text">'+e(infoText)+'</p>':'')+'</div></section>'+
-  ['pc','mobile'].map(dev=>'<details class="folio-settings-callout folio-device-settings" data-folio-device="'+(dev==='pc'?'desktop':'mobile')+'"'+(s.settingOpen===dev?' open':'')+'><summary class="folio-settings-callout-heading" data-cp="tab:'+dev+'">'+glyph(dev==='pc'?'desktop':'mobile')+'<strong>'+(dev==='pc'?'PC':t('모바일','Mobile'))+'</strong><span class="folio-settings-chevron"></span></summary>'+(s.settingOpen===dev?deviceFields():'')+'</details>').join('')+
-  '<div class="fg-debug-row">'+nativeBtn('debug','menu_button',glyph('bug')+e(t('디버그 로그','Debug logs')))+'</div></div>'+(s.cleanup?'<div class="fg-native-dialog"><strong>'+t('세팅 데이터를 정리할까요?','Clear Folio saved data?')+'</strong><p>'+e(infoText)+'</p><div class="folio-memo-actions">'+nativeBtn('cleanup-cancel','folio-button',t('취소','Cancel'))+nativeBtn('cleanup-confirm','folio-button primary',t('정리','Clear'))+'</div></div>':'')+(s.debug?'<div class="fg-log fg-native-dialog"><strong>'+t('디버그 로그','Debug logs')+'</strong><pre>'+e(t('[Folio] 메인 화면 렌더링\n[Folio] 캐릭터 목록 확인\n[Folio] 채팅 제목 목록 열기','[Folio] Welcome screen rendered\n[Folio] Character list ready\n[Folio] Chat title list opened'))+'</pre><div class="folio-memo-actions">'+nativeBtn('copy-log','folio-button',t('로그 복사','Copy logs'))+nativeBtn('debug','folio-button',t('닫기','Close'))+'</div></div>':'')+'</section>'
+  const common=preset==='settings'?'<section class="folio-settings-callout" data-folio-common><div class="folio-settings-callout-heading">'+glyph('gear')+'<strong>'+t('공통 설정','Common settings')+'</strong></div><div class="folio-settings-callout-body">'+settingCheck('enabled',t('Folio 활성화','Enable Folio'),s.enabled).replace('checkbox_label','checkbox_label folio-enabled-setting')+'<div class="folio-settings-actions">'+nativeBtn('cleanup','menu_button folio-data-cleanup-button',glyph('trash')+'<span>'+t('세팅 데이터 정리','Clear saved data')+'</span>')+'<div class="folio-cleanup-help">'+nativeBtn('info','fg-info',glyph('info'),t('정리 범위','Cleanup scope'))+'</div></div>'+(s.info?'<p class="folio-cleanup-help-text">'+e(infoText)+'</p>':'')+'</div></section>':'';
+  const devices=preset==='debug'?'':['pc','mobile'].map(dev=>'<details class="folio-settings-callout folio-device-settings" data-folio-device="'+(dev==='pc'?'desktop':'mobile')+'"'+(s.settingOpen===dev?' open':'')+'><summary class="folio-settings-callout-heading" data-cp="tab:'+dev+'">'+glyph(dev==='pc'?'desktop':'mobile')+'<strong>'+(dev==='pc'?'PC':t('모바일','Mobile'))+'</strong><span class="folio-settings-chevron"></span></summary>'+(s.settingOpen===dev?deviceFields():'')+'</details>').join('');
+  const debug=preset==='debug'?'<div class="fg-debug-row">'+nativeBtn('debug','menu_button',glyph('bug')+e(t('디버그 로그','Debug logs')))+'</div>':'';
+  const confirm=s.cleanup?'<div class="fg-native-dialog"><strong>'+t('세팅 데이터를 정리할까요?','Clear Folio saved data?')+'</strong><p>'+e(infoText)+'</p><div class="folio-memo-actions">'+nativeBtn('cleanup-cancel','folio-button',t('취소','Cancel'))+nativeBtn('cleanup-confirm','folio-button primary',t('정리','Clear'))+'</div></div>':'';
+  const log=s.debug?'<div class="fg-log fg-native-dialog"><strong>'+t('디버그 로그','Debug logs')+'</strong><pre>'+e(t('[Folio] 메인 화면 렌더링\n[Folio] 캐릭터 목록 확인\n[Folio] 채팅 제목 목록 열기','[Folio] Welcome screen rendered\n[Folio] Character list ready\n[Folio] Chat title list opened'))+'</pre><div class="folio-memo-actions">'+nativeBtn('copy-log','folio-button',t('로그 복사','Copy logs'))+nativeBtn('debug-close','folio-button',t('닫기','Close'))+'</div></div>':'';
+  return '<section class="folio-settings fg-native-settings"><div class="inline-drawer-header"><b>Folio</b><span>⌄</span></div><div class="folio-settings-grid">'+common+devices+debug+'</div>'+confirm+log+'</section>';
  }
  function recent(){return panel('Recent Chats','<div class="fg-recent-list">'+cast.slice(0,Math.min(s.savedA,4)).map((x,i)=>'<div class="cp-line"><strong>'+e(chars[i].name)+'</strong><small>'+e(chars[i].chats[0].title)+'</small></div>').join('')+'</div>'+(s.recentSettings?'<div class="fg-confirm"><strong>Recent Chats Settings</strong>'+row(t('표시할 최근 채팅 수','Number of recent chats'),'<input type="number" min="1" max="100" data-cpf="recentA" value="'+s.recentA+'">')+row(t('불러올 최근 채팅 수','Recent chats to load'),'<input type="number" min="1" max="100" data-cpf="recentB" value="'+s.recentB+'">')+actions(B('recent-save',t('저장','Save'),'primary'),B('recent-settings',t('취소','Cancel')))+'</div>':'')+(s.notice?note(s.notice):''),I('recent-settings','gear','Recent Chats Settings'),'fo-frame')}
  function chatScreen(){const c=chars.find(x=>x.id===s.currentChat?.character),ch=c?.chats.find(x=>x.id===s.currentChat?.chat);return '<section class="fg-chat-screen"><div class="fg-chat-title"><div class="fo-thumb">'+portrait(c.id,cfg().quality)+'</div><div><strong>'+e(c.name)+'</strong><small>'+e(ch?.title||'')+'</small></div>'+B('return-home',t('메인으로','Back to home'))+'</div><div class="fg-chat-message">'+e(t('어디까지 이야기했더라?','Where were we?'))+'</div></section>'}
@@ -113,8 +118,8 @@ function folio(root){
   const recentMarkup=c.recent?'<section class="folio-recent"><div class="folio-recent-title">'+glyph('clock')+e(t('최근 대화 캐릭터','Recent character'))+'</div><div class="folio-recent-track">'+chars.slice().filter(x=>x.chats.some(y=>y.last)).sort((a,b)=>b.last-a.last).slice(0,3).map(x=>nativeBtn('resume:'+x.id,'folio-recent-button',glyph('play')+e(x.name))).join('')+'</div></section>':'';
   const editor=chars.find(x=>x.id===s.editMemo);
   const memo=editor?'<div class="fg-dialog-layer"><section class="folio-drawer fg-memo-dialog"><header class="folio-drawer-header"><strong class="folio-drawer-title">'+e(editor.name)+' · '+t('메모','Note')+'</strong>'+nativeBtn('memo-cancel','folio-close',glyph('close'),t('닫기','Close'))+'</header><div class="folio-drawer-body folio-memo-body"><div class="folio-memo-editor"><textarea class="folio-memo-input" maxlength="100" data-cpf="memoDraft" aria-label="'+t('메모','Note')+'">'+e(s.memoDraft)+'</textarea><div class="folio-memo-actions">'+nativeBtn('memo-cancel','folio-button',t('취소','Cancel'))+nativeBtn('memo-save:'+editor.id,'folio-button primary',t('저장','Save'))+'</div></div></div></section></div>':'';
-  const layout=s.enabled?(s.screen==='chat'?chatScreen():'<div class="folio-shelf-controls">'+tool+recentMarkup+'</div><div class="fg-shelf">'+shelf()+'</div>'+(s.drawer!==null?drawer():'')+memo):'<div class="folio-state">'+t('Folio가 비활성화되었습니다.','Folio is disabled.')+'</div>';
-  root.innerHTML='<div class="fg-native-host fo-frame" data-corner-style="'+(c.corners==='square'?'sharp':'round')+'">'+(s.settings?settings():'')+'<section class="fg-native-root folio-shell" data-card-style="'+(c.style==='default'?'basic':c.style)+'" data-view="'+c.view+'" data-portrait-ratio="'+c.ratio+'" data-corner-style="'+(c.corners==='square'?'sharp':'round')+'" style="--folio-columns:'+c.cols+';--folio-content-font-size:'+c.font+'%">'+layout+'</section>'+(s.notice?'<p class="fg-native-notice" role="status">'+e(s.notice)+'</p>':'')+'</div>';
+  const layout=s.enabled?(s.screen==='chat'?chatScreen():preset==='font'&&s.drawer!==null?drawer():'<div class="folio-shelf-controls">'+tool+recentMarkup+'</div><div class="fg-shelf">'+shelf()+'</div>'+(s.drawer!==null?drawer():'')+memo):'<div class="folio-state">'+t('Folio가 비활성화되었습니다.','Folio is disabled.')+'</div>';
+  root.innerHTML='<div class="fg-native-host fo-frame" data-corner-style="'+(c.corners==='square'?'sharp':'round')+'">'+(s.settings?settings():'')+(preset==='debug'?'':'<section class="fg-native-root folio-shell" data-card-style="'+(c.style==='default'?'basic':c.style)+'" data-view="'+c.view+'" data-portrait-ratio="'+c.ratio+'" data-corner-style="'+(c.corners==='square'?'sharp':'round')+'" style="--folio-columns:'+c.cols+';--folio-content-font-size:'+c.font+'%">'+layout+'</section>')+(s.notice?'<p class="fg-native-notice" role="status">'+e(s.notice)+'</p>':'')+'</div>';
   if(focus){const el=Array.from(root.querySelectorAll('[data-cp]')).find(x=>x.dataset.cp===focus&&!x.disabled);el?.focus({preventScroll:true})}
  }
  function renderShelf(){const el=root.querySelector('.fg-shelf');if(el)el.innerHTML=shelf()}
@@ -122,7 +127,7 @@ function folio(root){
  function shuffle(){chars.forEach(c=>c.shuffle=Math.random());s.page=0}
  function reset(){
   for(const c of chars){c.memo='';c.pin=false;c.chats.forEach(x=>x.pin=false)}
-  configs={pc:defaultConfig('pc'),mobile:defaultConfig('mobile')};stylePrefs=freshStyles();s.sort='recent';s.chatSort='asc';s.device=initialDevice;s.page=0;s.chatPage=0;s.cleanup=false;s.charMenu=null;s.editMemo=null;s.chatMenu=null;s.filterMenu='';s.chatSortMenu=false;
+  configs={pc:defaultConfig('pc'),mobile:defaultConfig('mobile')};if(preset!=='quick')demoRows();stylePrefs=freshStyles();s.settingOpen=null;s.sort='recent';s.chatSort='asc';s.device=initialDevice;s.page=0;s.chatPage=0;s.cleanup=false;s.charMenu=null;s.editMemo=null;s.chatMenu=null;s.filterMenu='';s.chatSortMenu=false;
  }
  async function act(a){
   const [k,v]=a.split(':'),id=Number(v),c=chars.find(x=>x.id===id),ch=character()?.chats.find(x=>x.id===id);s.notice='';
@@ -165,6 +170,7 @@ function folio(root){
   else if(k==='cleanup-cancel')s.cleanup=false;
   else if(k==='cleanup-confirm'){reset();setNotice(t('Folio 세팅 데이터를 정리했습니다.','Folio saved data cleared.'))}
   else if(k==='debug')s.debug=!s.debug;
+  else if(k==='debug-close')s.debug=false;
   else if(k==='copy-log'){try{await navigator.clipboard.writeText(root.querySelector('.fg-log pre').textContent);setNotice(t('로그 복사 완료','Logs copied'))}catch{setNotice(t('로그를 선택해 복사하세요.','Select the logs to copy.'))}}
   else return;
   draw()
