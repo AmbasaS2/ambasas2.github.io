@@ -67,6 +67,8 @@ export function canonicalLibraryBookNames(worldNames) {
  // data: payloads or executable URLs from untrusted extension settings.
 export function safeLibraryImagePath(value) {
     if (typeof value !== 'string') return '';
+    // Documentation adapter: allow only locally created same-origin blob URLs.
+    if (value.startsWith('blob:'+globalThis.location.origin+'/')) return value;
     const path = value.startsWith('/') ? value : '/' + value;
     if (!path.startsWith('/user/images/') || path.includes('..') || path.includes('\\')
         || /[<>?#]/.test(path) || /[\r\n\0]/.test(path)) return '';

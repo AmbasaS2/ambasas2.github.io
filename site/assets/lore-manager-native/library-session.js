@@ -1,4 +1,4 @@
-const LIBRARY_SESSION_POSITION_KEY = 'slb-library-visible-position-v1';
+const LIBRARY_SESSION_POSITION_KEY = 'slb-library-docs-v1:'+new URLSearchParams(globalThis.location.search).get('lang')+':'+new URLSearchParams(globalThis.location.search).get('panel');
 export function normalizeLibraryRecent(value) {
     if (typeof value?.book !== 'string' || !value.book.trim() || !/^\d+$/.test(String(value.uid))) return null;
     return {
