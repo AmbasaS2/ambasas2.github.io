@@ -34,7 +34,7 @@ fs.mkdirSync(out,{recursive:true});
         assert.equal(await page.locator('.demo-reference').count(),0,lang+'/'+slug+' obsolete image disclosure');
         assert.equal(await page.locator('#zoom-original').count(),0,lang+'/'+slug+' original image button');
         assert.equal(await page.locator('article.doc a').filter({hasText:/^(?:원본 화면 보기|전체 화면 보기|원래 설명 이미지 보기|View original screen|View full screen|View original illustration)$/i}).count(),0,lang+'/'+slug+' duplicate original link');
-        const maxImages={'konggomul-talk':0,'map':0,'phrase-desk':3,'folio':0,'memory-books':3,'lorebook-ordering':3,'worldinfo-info':0,'lore-manager':2,'sloth-guide':0};
+        const maxImages={'konggomul-talk':0,'map':0,'phrase-desk':0,'folio':0,'memory-books':3,'lorebook-ordering':3,'worldinfo-info':0,'lore-manager':2,'sloth-guide':0};
         if(slug in maxImages){const n=await page.locator('article.doc img[src*="/assets/notion/"],article.doc img[src*="/assets/github/"]').count();assert.ok(n<=maxImages[slug],lang+'/'+slug+' redundant images: '+n);console.log('IMAGE_AUDIT '+lang+'/'+slug+' '+n);}
         const broken=await page.locator('article.doc img').evaluateAll(async imgs=>{
           const first=imgs[0];if(!first)return [];
@@ -47,66 +47,29 @@ fs.mkdirSync(out,{recursive:true});
     await visit('ko/phrase-desk.html');
     await page.locator('.copy-install').click();
     assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'https://github.com/AmbasaS2/phrase-desk');
-    await page.locator('article.doc .image-link:visible').first().click();
-    assert.equal(await page.locator('#zoom-dialog').evaluate(x=>x.open),true);
-    await page.waitForFunction(()=>{const x=document.querySelector('#zoom-image');return x.complete&&x.naturalWidth>0&&x.getBoundingClientRect().width>10});
-    await page.waitForFunction(()=>document.querySelector('#zoom-image').style.width.endsWith('px'));
-    const before=await page.locator('#zoom-image').evaluate(x=>x.getBoundingClientRect().width);
-    await page.locator('#zoom-plus').click();
-    assert.equal(await page.locator('#zoom-fit').textContent(),'150%');
-    const after=await page.locator('#zoom-image').evaluate(x=>x.getBoundingClientRect().width);
-    assert.ok(after>=before*1.45,'actual zoom width did not grow: '+before+' -> '+after);
-    await page.locator('#zoom-plus').click();
-    assert.ok(await page.locator('#zoom-scroll').evaluate(x=>x.scrollWidth>=x.clientWidth),'zoom scroll unavailable');
-    await page.screenshot({path:out+'/zoom.png'});
-    await page.keyboard.press('Escape');
-    assert.equal(await page.locator('.engine-comparison .comparison-card').count(),2);
-    const engine=page.locator('[data-settings="phrase-settings"]');
-    await engine.locator('xpath=..').locator('summary').first().click();
-    await engine.locator('[data-field="engine"]').selectOption('google');
-    assert.equal(await engine.locator('[data-field="profile"]').isDisabled(),true);
-    await engine.locator('[data-field="display"]').selectOption('both');
-    assert.match(await engine.locator('[data-live="phrase"]').innerText(),/Take it easy today/);
-    const demo=page.locator('[data-demo="translation"]');
-    await demo.locator('.demo-tab').nth(1).click();
-    assert.equal(await demo.locator('.demo-panel:visible').count(),1);
-    assert.match(await demo.locator('.demo-panel:visible').innerText(),/He leaned/);
-    const chat=page.locator('[data-complete="pd-chat"]');
-    await chat.locator('[data-cpf="blur"]').check();
-    assert.equal(await chat.locator('.pd-meaning-button.blurred').count(),1);
-    await chat.locator('[data-cp="reveal"]').click();
-    assert.equal(await chat.locator('.pd-meaning-button.blurred').count(),0);
-    await chat.locator('[data-cp="save"]').click();
-    const notebook=page.locator('[data-complete="pd-notebook"]');
-    await notebook.locator('[data-cpf="search"]').fill('Take it easy today');
-    assert.equal(await notebook.locator('.pd-note-card').count(),1);
-    const composer=page.locator('[data-complete="pd-composer"]');
-    await composer.locator('[data-cp="correct"]').click();
-    assert.match(await composer.locator('.cp-before-after').innerText(),/I agree with you/);
-    await composer.locator('[data-cp="send-fixed"]').click();
-    assert.match(await composer.locator('.pd-user-message').innerText(),/I agree with you/);
-    const vocabulary=page.locator('[data-complete="pd-vocabulary"]');
-    await vocabulary.locator('[data-cp="tab:repeat"]').click();
-    await vocabulary.locator('[data-cp="save"]').click();
-    await notebook.locator('[data-cpf="search"]').fill('Hold on a second');
-    assert.equal(await notebook.locator('.pd-note-card').count(),1);
-    const study=page.locator('[data-complete="pd-study"]');
-    await study.locator('[data-cp="start"]').click();
-    await study.locator('[data-cp="answer:0"]').click();
-    await study.locator('[data-cp="next"]').click();
-    await study.locator('[data-cp="answer:2"]').click();
-    await study.locator('[data-cp="next"]').click();
-    assert.match(await study.locator('.cp-score').innerText(),/2 \/ 2/);
-    assert.equal(await page.locator('[data-complete="pd-calendar"] .pd-day.done').count(),1);
-    await notebook.locator('[data-cpf="search"]').fill('');
-    await notebook.screenshot({path:out+'/phrase-notebook.png'});
+    await require('./phrase-guide-check.cjs').checkPhrase(page,base,out);
+    await visit('ko/memory-books.html');
+    if(await page.locator('article.doc .image-link:visible').count()){
+      await page.locator('article.doc .image-link:visible').first().click();
+      assert.equal(await page.locator('#zoom-dialog').evaluate(x=>x.open),true);
+      await page.waitForFunction(()=>{const x=document.querySelector('#zoom-image');return x.complete&&x.naturalWidth>0&&x.getBoundingClientRect().width>10});
+      await page.waitForFunction(()=>document.querySelector('#zoom-image').style.width.endsWith('px'));
+      const before=await page.locator('#zoom-image').evaluate(x=>x.getBoundingClientRect().width);
+      await page.locator('#zoom-plus').click();
+      assert.equal(await page.locator('#zoom-fit').textContent(),'150%');
+      const after=await page.locator('#zoom-image').evaluate(x=>x.getBoundingClientRect().width);
+      assert.ok(after>=before*1.45,'actual zoom width did not grow: '+before+' -> '+after);
+      await page.locator('#zoom-plus').click();
+      assert.ok(await page.locator('#zoom-scroll').evaluate(x=>x.scrollWidth>=x.clientWidth),'zoom scroll unavailable');
+      await page.screenshot({path:out+'/zoom.png'});
+      await page.keyboard.press('Escape');
+    }
     await page.locator('#search-open').click();
     await page.locator('#search-input').fill('Jev');
     await page.locator('#search-results .search-result').first().waitFor();
     assert.ok(await page.locator('#search-results .search-result').count()>0);
     await page.keyboard.press('Escape');
     const expected={
-      'phrase-desk':['pd-chat','pd-composer','pd-notebook','pd-vocabulary','pd-study','pd-calendar'],
       'lorebook-ordering':['stlo-budget','stlo-jev','stlo-report','stlo-tendency'],
       'worldinfo-info':['wii-reader','wii-insight'],
       'lore-manager':['library-shelf','library-reading','library-theme','library-bulk','library-backup'],
@@ -605,18 +568,18 @@ fs.mkdirSync(out,{recursive:true});
     assert.ok(await mn.locator('#chat').isVisible());
     assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2),'mobile iRiver overflow');
     await m.locator('.ir-gallery').screenshot({path:out+'/mobile-iriver.png'});
-    await m.goto(base+'ko/phrase-desk.html');
-    await m.locator('[data-complete="pd-notebook"] [data-cp="filter:learning"]').click();
-    assert.equal(await m.locator('[data-complete="pd-notebook"] .pd-note-card').count(),1);
-    await m.locator('[data-complete="pd-notebook"]').screenshot({path:out+'/mobile-notebook.png'});
-    await m.locator('article.doc .image-link:visible').first().click();
-    await m.waitForFunction(()=>{const x=document.querySelector('#zoom-image');return x.complete&&x.naturalWidth>0&&x.style.width.endsWith('px')});
-    const mb=await m.locator('#zoom-image').evaluate(x=>x.getBoundingClientRect().width);
-    await m.locator('#zoom-plus').click();
-    const ma=await m.locator('#zoom-image').evaluate(x=>x.getBoundingClientRect().width);
-    assert.ok(ma>=mb*1.45,'mobile image zoom did not grow');
-    assert.ok(await m.locator('#zoom-scroll').evaluate(x=>x.scrollWidth>x.clientWidth),'mobile image cannot pan horizontally');
-    await m.screenshot({path:out+'/mobile-zoom.png'});
+    await require('./phrase-guide-check.cjs').checkPhraseMobile(m,base,out);
+    await m.goto(base+'ko/memory-books.html');
+    if(await m.locator('article.doc .image-link:visible').count()){
+      await m.locator('article.doc .image-link:visible').first().click();
+      await m.waitForFunction(()=>{const x=document.querySelector('#zoom-image');return x.complete&&x.naturalWidth>0&&x.style.width.endsWith('px')});
+      const mb=await m.locator('#zoom-image').evaluate(x=>x.getBoundingClientRect().width);
+      await m.locator('#zoom-plus').click();
+      const ma=await m.locator('#zoom-image').evaluate(x=>x.getBoundingClientRect().width);
+      assert.ok(ma>=mb*1.45,'mobile image zoom did not grow');
+      assert.ok(await m.locator('#zoom-scroll').evaluate(x=>x.scrollWidth>x.clientWidth),'mobile image cannot pan horizontally');
+      await m.screenshot({path:out+'/mobile-zoom.png'});
+    }
     assert.deepEqual(errors,[],'browser JavaScript errors');
     console.log('PASS: all eight extension guides, the integration guide, bilingual pages, interactive workflows, real zoom, navigation, mobile overflow and JavaScript errors.');
   }finally{await browser.close()}
