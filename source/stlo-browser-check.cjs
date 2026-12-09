@@ -43,6 +43,12 @@ async function checkSTLO(page,visit,out){
   assert.equal(await page.locator('[data-stlo-preview="partial"] [data-sf="j:tendency"]').count(),0);
   assert.ok(await page.locator('.sg-hint,.sg-notes p').evaluateAll(xs=>xs.every(x=>parseFloat(getComputedStyle(x).fontSize)>=15)));
   assert.ok(await page.locator('.sg-view').evaluateAll(xs=>xs.every(x=>getComputedStyle(x).maxHeight==='none')));
+  assert.equal(await page.locator('.sg-example .sg-structured-notes').count(),17,lang+' missing structured explanations');
+  assert.equal(await page.locator('#stlo-protection .sg-option').count(),4,lang+' protection options');
+  assert.equal(await page.locator('#stlo-cap .sg-option').count(),5,lang+' budget units');
+  assert.equal(await page.locator('#stlo-tendency .sg-option').count(),4,lang+' tendencies and bonus');
+  assert.equal(await page.locator('.sg-feature-icon').count(),18,lang+' feature headings');
+  assert.ok(await page.locator('.sg-structured-notes p,.sg-option-label').evaluateAll(xs=>xs.every(x=>parseFloat(getComputedStyle(x).fontSize)>=15)),lang+' small reading text');
   await checkBookAlignment(page,'[data-stlo-preview=budget]','desktop');
   await checkBookAlignment(page,'[data-stlo-preview=book-jev]','desktop');
  }
@@ -83,7 +89,8 @@ async function checkSTLOMobile(page,base,out){
   await page.goto(base+lang+'/lorebook-ordering.html');await page.locator('[data-stlo-preview="budget"] .sg-window').waitFor();
   assert.deepEqual(await page.locator('[data-stlo-preview]').evaluateAll(xs=>xs.map(x=>x.dataset.stloPreview)),ids,lang+' mobile document order');
   await checkBookAlignment(page,'[data-stlo-preview=budget]','mobile');await checkBookAlignment(page,'[data-stlo-preview=book-jev]','mobile');
-  const bad=await page.locator('[data-stlo-preview]').evaluateAll(xs=>xs.filter(x=>x.scrollWidth>x.clientWidth+3).map(x=>x.dataset.stloPreview));
+  const bad=await page.locator('[data-stlo-preview],.sg-structured-notes').evaluateAll(xs=>xs.filter(x=>x.scrollWidth>x.clientWidth+3).map(x=>x.dataset.stloPreview||x.closest('.sg-example')?.id));
+  assert.ok(await page.locator('.sg-option').evaluateAll(xs=>xs.every(x=>getComputedStyle(x).display==='block')),lang+' mobile option list should stack');
   assert.deepEqual(bad,[],lang+' mobile STLO overflow');
  }
  if(out)await page.locator('[data-stlo-preview=budget]').screenshot({path:out+'/stlo-mobile.png'});

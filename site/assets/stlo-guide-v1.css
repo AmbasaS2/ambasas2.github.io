@@ -87,3 +87,35 @@
 .doc .sg-tab-intro p{font-size:16px;line-height:1.75;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;margin:0 0 15px}
 .doc .sg-tab-section .sg-subheading{margin:28px 0 10px;font-size:18px;color:var(--text)}
 .doc .sg-tab-section>.sg-example{margin:20px 0 26px}
+
+/* Editorial layer, separate from the native-control simulator. */
+.doc .sg-tab-section{margin:38px 0 48px}
+.doc .sg-tab-section>h3{font-size:21px;line-height:1.4;margin:0 0 12px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--text)}
+.doc .sg-tab-intro p{line-height:1.75;margin:0 0 9px}
+.doc .sg-tab-section>.sg-example{margin:24px 0 30px}
+.doc .sg-example>.sg-feature-heading{display:flex;align-items:baseline;gap:9px;font-size:18px;line-height:1.5;color:var(--text);margin:0 0 7px;word-break:keep-all;overflow-wrap:anywhere}
+.doc .sg-feature-icon{flex:none;line-height:1.4}
+.doc .sg-tab-section .sg-subheading{font-size:19px;border-bottom:1px solid var(--line);padding:0 0 8px;margin:34px 0 12px}
+.doc .sg-hint{font-size:15px;line-height:1.7;margin:0 0 12px;color:var(--muted)}
+.doc .sg-structured-notes{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;gap:14px;padding:15px 17px;margin:12px 0 0}
+.doc .sg-structured-notes .sg-note-group{min-width:0;overflow-wrap:anywhere}
+.doc .sg-note-title{margin:0 0 8px}
+.doc .sg-note-title strong{font-size:16px;line-height:1.55;color:var(--text);word-break:keep-all;overflow-wrap:anywhere}
+.doc .sg-option{display:grid;grid-template-columns:minmax(110px,26%) minmax(0,1fr);gap:12px;padding:8px 0;align-items:start}
+.doc .sg-option+.sg-option{border-top:1px solid var(--line)}
+.doc .sg-option .sg-option-label{font-weight:700;line-height:1.6;font-size:15px;color:var(--accent-strong);min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.doc .sg-option-text{min-width:0}
+.doc .sg-option-text p,.doc .sg-note-paragraph p{font-size:15px;line-height:1.75;margin:0 0 6px;word-break:keep-all;overflow-wrap:anywhere}
+.doc .sg-option-text p:last-child,.doc .sg-note-paragraph p:last-child{margin-bottom:0}
+.doc .sg-note-paragraph{margin-top:9px}
+.doc .sg-note-group+.sg-note-group{padding-top:14px}
+@container(max-width:510px){
+ .doc .sg-option{display:block;padding:8px 0}
+ .doc .sg-option .sg-option-label{display:block;margin-bottom:3px}
+ .doc .sg-structured-notes{padding:13px 12px}
+ .doc .sg-example>.sg-feature-heading{font-size:17px}
+}
+@media(max-width:650px){
+ .doc .sg-tab-section>h3{font-size:19px;padding:10px 12px}
+ .doc .sg-tab-section .sg-subheading{font-size:17px}
+}
