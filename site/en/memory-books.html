@@ -164,7 +164,7 @@ Automatic rotation applies to memories without a manual choice.</p>
 <div class="code-wrap"><pre><code class="language-txt">/nextmemory
 </code></pre></div>
 <ol>
-<li>Check the source range, destination, collection AI, summary prompt and Hide settings. Add a one-time request if needed, then start.</li>
+<li>Check the source range, destination, collection AI, summary prompt and Hide settings. Add a one-time request if needed, then start.<br>Ordinary and range collection automatically split long source ranges that exceed the input limit before the AI request. Review the combined result before saving.</li>
 <li>When the AI finishes, review the new Scenes and Nexus changes. Scroll through longer lists or use Translate / Original to read them.</li>
 <li>Select <strong>Save</strong> if you're satisfied, or <strong>Cancel</strong> to close the review without saving or hiding messages.</li>
 </ol>
@@ -359,7 +359,7 @@ Review changes when the AI finishes. You can close the Workshop menu while it wo
 <p>Compare Nexus and Memory stored-body tokens and always-on tokens in one table.<br>
 Check total and always-on Scene counts.<br>
 Expand entries by size, recent always-on Scenes, role totals and repeated paragraphs when needed.<br>
-Select an entry to read its stored text and translations from compatible extensions.<br>
+Select an entry to read its stored text and translations from compatible extensions. Valid stored translations can be displayed without a new AI request; the original is still available.<br>
 Translations in Memory overview are read-only.<br>
 Run <strong>Nexus analysis and cleanup</strong> under Memory editing.</p>
 <p><strong>Read-only!</strong></p>
@@ -453,9 +453,9 @@ Use it as a one-time operation whenever needed!</p>
 
 <p>Back up Memory before making changes.<br>
 AI can make silly mistakes and suggest unwanted changes.<br>
-Splitting is available only for supported latest completed Scenes whose source ranges and order can be verified.<br>
-Original memories are archived.<br>Shared source messages are allowed; split replacements must retain the full original source range without adding unrelated message IDs.<br>
-Unverifiable source or complex legacy references may be restricted.</p>
+Merge and split use the saved Scenes, even if the original chat is missing or different.<br>
+Select 2–16 Scenes to merge or one Scene to split. Protected entries are excluded.<br>
+Scene numbers are compacted in order after saving. Replaced memories are retained as disabled entries; original chats are not changed.</p>
 </details>
 
 <h3 id="-change-memory-injection">🗂️ Change memory injection</h3>
@@ -562,7 +562,7 @@ Themes and window sizes may differ.</p>
 <li>Compatible Original Side Prompts appear in Sloth without adopting the original targets or triggers.<br>Share existing custom prompts to publish their definitions; the Original manager remains their editor.<br>Summary contracts and prompts requiring custom command macros remain mode-specific.<br>Restore shared built-in Side Prompts in the Original manager.</li>
 <li>When Remember collection AI for this chat is unchecked, its selector remains visible but disabled.<br>An unavailable or failed review profile does not silently switch providers.</li>
 <li>Exact draft translations can be reused within the operation; oversized groups may be split before sending.<br>The preview is not saved.<br>Reminder and mini-menu detail controls appear when enabled.</li>
-<li>Scene discovery uses bounded batches; merge groups contain 2–16 Scenes from the same original chat.<br>Unverifiable sources are excluded.<br>Archived originals and verified inverse records support recovery.<br>If an Original Clip's source or entry changes during review, reopen the review before saving.</li>
+<li>Scene discovery uses bounded batches. Workshop merge and split operate on eligible saved Scenes, independent of the original chat.<br>Replaced originals and verified inverse records support recovery.<br>If an Original Clip's source or entry changes during review, reopen the review before saving.</li>
 <li>Existing always-on flags still obey SillyTavern and optional lorebook budgets.<br>Stored memory overview measurements are not proof of actual injection.</li>
 <li>Collection, review, Side Prompts and AI maintenance may send chat or lore to the selected provider.<br>Costs and results vary.<br>Overview, statistics and reading stored translations do not make extra AI requests.</li>
 <li>The bundled Duolingo and outline heart artwork comes from <a href="https://fontawesome.com/">Font Awesome Free</a> (© Fonticons, Inc., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</li>
