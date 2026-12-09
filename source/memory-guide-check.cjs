@@ -11,6 +11,11 @@ module.exports=async function checkMemory({page,visit,out}){
   assert.equal(await page.locator('article.doc .showcase-note').count(),0);
   assert.ok(await page.locator('#preview-memory-settings').count());
   assert.ok(await page.locator('#preview-memory-collect').count());
+  assert.ok(await page.locator('.mb-guide-example .mb-guide-notes').count()>=35,lang+' missing detailed walkthroughs');
+  const fonts=await page.locator('.mb-guide-hint,.mb-guide-notes p').evaluateAll(xs=>xs.map(x=>parseFloat(getComputedStyle(x).fontSize)));
+  assert.ok(fonts.every(n=>n>=15),lang+' small manual text');
+  assert.ok(await page.locator('#preview-memory-retcon .mb-guide-notes p').count()>=8,lang+' missing revision examples');
+  assert.equal(await page.locator('#preview-memory-retcon-review .mb-guide-notes > div').count(),2);
  }
  await visit('ko/memory-books.html');
  const p=id=>page.locator('[data-memory-preview="'+id+'"]');
@@ -45,7 +50,20 @@ module.exports=async function checkMemory({page,visit,out}){
  await b('workshop','open:retcon').click();await b('workshop','example:add').click();await b('workshop','analyze').click();
  assert.equal(await p('workshop').locator('.mb-proposal').count(),3);
  await f('workshop','c1').uncheck();assert.match(await b('workshop','apply').innerText(),/1개/);
- await b('workshop','apply').click();await b('workshop','scene:split').click();await b('workshop','analyze').click();
+ await b('workshop','apply').click();
+ for(const [id,expected] of [['revise','여름 여행'],['add','첫 데이트 전 생일'],['time','5년 후']]){
+  await b('retcon','example:'+id).click();
+  await b('retcon','analyze').click();
+  const preview=p('retcon');
+  assert.equal(await preview.locator('.mb-proposal').count(),3);
+  assert.match(await preview.locator('.mb-proposal').first().innerText(),id==='time'?/첫 직장/:id==='revise'?/여행/:/생일/);
+  assert.match(await preview.innerText(),new RegExp(expected));
+  await b('retcon','language').click();
+  assert.match(await preview.locator('.mb-record-body').first().innerText(),id==='revise'?/함께 여행한 적이 없다/:id==='add'?/케이크/:/첫 직장/);
+  await b('retcon','home').first().click();
+  await b('retcon','open:retcon').click();
+ }
+ await b('workshop','scene:split').click();await b('workshop','analyze').click();
  assert.equal(await p('workshop').locator('.mb-proposal').count(),2);
  await b('workshop','home').first().click();await b('workshop','open:inject').click();
  await p('workshop').locator('.mb-recall-picker summary').first().click();await b('workshop','recall:modeCore:vector').click();

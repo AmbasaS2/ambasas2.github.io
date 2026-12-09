@@ -1,3 +1,4 @@
+import {memoryGuideDetails} from './memory-guide-details.mjs';
 // Memory Books documentation only; contextual panels use the extension's actual workspace structure.
 export function memoryGuide($,l){
  const t=(a,b)=>l==='ko'?a:b, esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5,8 +6,10 @@ export function memoryGuide($,l){
  const top=q=>{while(q.parent().length&&q.parent()[0].type!=='root')q=q.parent();return q};
  const quick=top(heading(/간단 사용 설명|Quick start/i)), manual=top(heading(/사용 설명서|User guide/i)), related=top(heading(/함께 쓰면 좋은 확장|Works well with/i));
  if(!quick.length||!manual.length||!related.length||quick[0]===related[0]||!quick.nextAll().filter((_,n)=>n===related[0]).length)throw Error('Memory guide boundaries missing: '+l);
- const ex=(id,a,b,c,d,legacy='')=>'<section class="guide-showcase mb-guide-example" id="preview-'+(legacy||'memory-'+id)+'"><h4>'+esc(t(a,b))+'</h4><p class="mb-guide-hint">'+esc(t(c,d))+'</p><div data-memory-preview="'+id+'"'+(legacy?' data-showcase="'+legacy+'"':'')+'></div></section>';
- const note=(...items)=>'<aside class="callout brown_bg mb-guide-notes">'+items.map(([a,b,c,d])=>'<div><strong>'+esc(t(a,b))+'</strong><p>'+esc(t(c,d))+'</p></div>').join('')+'</aside>';
+ const lines=s=>Array.isArray(s)?s:String(s).split(/(?<=[.!?])\s+(?=[\p{L}\p{N}])/u);
+ const blocks=s=>lines(s).map(p=>'<p>'+esc(p)+'</p>').join('');
+ const ex=(id,a,b,c,d,legacy='')=>'<section class="guide-showcase mb-guide-example" id="preview-'+(legacy||'memory-'+id)+'"><h4>'+esc(t(a,b))+'</h4><p class="mb-guide-hint">'+esc(t(c,d))+'</p><div data-memory-preview="'+id+'"'+(legacy?' data-showcase="'+legacy+'"':'')+'></div>'+(memoryGuideDetails[id]?note(...memoryGuideDetails[id]):'')+'</section>';
+ const note=(...items)=>'<aside class="callout brown_bg mb-guide-notes">'+items.map(([a,b,c,d])=>'<div><strong>'+esc(t(a,b))+'</strong>'+blocks(t(c,d))+'</div>').join('')+'</aside>';
  const more=(a,b,body)=>'<details class="guide-toggle"><summary>'+esc(t(a,b))+'</summary><div class="toggle-content">'+body+'</div></details>';
  const sec=(a,b,body)=>'<section class="guide-section"><h3>'+esc(t(a,b))+'</h3>'+body+'</section>';
  quick.nextUntil(related).remove();
@@ -51,7 +54,7 @@ export function memoryGuide($,l){
  ex('workshop','기억 정비소 열어보기','Open Memory Workshop','기능별 버튼을 눌러 작업 화면으로 이동하세요.','Choose a function to open its workspace.','memory-workshop')+
  ex('overview','🔎 기억 개요','🔎 Memory overview','역할별 기억과 분량을 펼쳐 읽어 보세요.','Expand records and inspect lengths.')+
  ex('nexus','🧹 Nexus 분석 및 정리','🧹 Nexus analysis and cleanup','분석을 누르고 중복과 충돌 제안을 선택하세요.','Analyze, then select duplicate/conflict proposals.')+
- ex('retcon','🪄 기억 조작','🪄 Memory revision','설정 수정, 사건 추가, 타임스킵 중 요청을 선택하세요.','Choose fact revision, adding an event or a time skip.')+
+ ex('retcon','🪄 기억 조작','🪄 Memory revision','아래 설정 수정, 사건 추가, 타임스킵 버튼으로 요청을 입력하고 기억 분석하기를 누르세요.','Choose a fact revision, event insertion or time skip, then press Analyze memories.')+
  ex('retcon-review','변경안 검토와 편집','Review and edit changes','변경 전후를 펼치고 번역·편집한 다음 원하는 변경만 적용하세요.','Expand before and after, translate, edit and apply selected changes.')+
  note(['분석 범위','Analysis scope','Nexus 정리는 활성 Nexus, 기억 조작은 지원되는 활성 Nexus·Memory·NPC를 분석합니다. 보호, 비활성, 아카이브와 채팅 원문은 제외합니다. 선택한 변경만 저장합니다. Core에서 Anchor로 이동하면 매번 주입되지 않을 수 있습니다.','Cleanup uses eligible active Nexus; revision uses supported active Nexus, Memory and NPC. Protected, inactive, archived records and source chat are excluded. Only selected changes are saved. Moving Core to Anchor changes recall.'],['기억 조작','Revision','원문과 번역문 모두 편집 가능하며 바뀐 번역 문단만 역번역합니다. 새 Scene은 이야기 순서에 맞게 추가됩니다. 타임스킵은 같은 책을 연결한 새 채팅에서 이어가세요.','Both original and translation are editable; only changed translated paragraphs are translated back. New Scenes follow story order. Continue a time skip in a new chat using the same books.'])+
  ex('scene-merge','✂️ Scene 병합','✂️ Merge scenes','이어지는 사건을 선택하고 변경안을 확인하세요.','Choose related scenes and inspect the merge proposal.')+
@@ -64,6 +67,7 @@ export function memoryGuide($,l){
  ex('undo-collect','↩️ 마지막 수집 되돌리기','↩️ Undo latest collection','복원할 수집과 Hide 범위를 확인하고 승인하거나 취소하세요.','Inspect the collection and hidden range, then restore or cancel.')+
  ex('undo-work','↩️ 정비 변경 되돌리기','↩️ Undo Workshop changes','작업 이력을 선택하고 복원할 내용을 확인하세요.','Choose a history entry and inspect restoration.')+
  ex('skip','📝 요약 건너뛸 구간 등록','📝 Register ranges to skip','이미 저장한 범위를 입력하거나 빈 칸으로 해제하세요.','Enter saved ranges or clear the field to unregister.')+
+ more('기존 메모리북 기능을 사용하려면','Using original Memory Books','<p>'+t('기존 메모리북 모드에서 원본 기능을 사용할 수 있습니다.','Choose Original to access the original features.')+'</p><p><a href="https://github.com/AmbasaS2/SillyTavern-MemoryBooks/blob/main/Start_Here.md">'+t('원본 기능 전체 사용설명서','Original feature guide')+'</a></p>')+
  note(['되돌리기','Undo','AI 호출 없이 복원합니다. 마지막 수집과 정비 변경 이력은 별개이며 후자는 용량 한도 내 최대 12건. 이후 책이 달라지면 복원이 제한될 수 있습니다.','Restores without AI. Collection rollback and Workshop history are separate; up to 12 Workshop entries within a size limit. Later book changes can prevent restoration.'],['건너뛸 구간','Skip ranges','중복 수집만 방지합니다. 새 기억 생성, Hide 변경, 이전 Scene 회전은 하지 않습니다.','Prevents duplicate collection; does not create memories, change Hide or rotate older scenes.']))+
  sec('7. 고급 설정','7. Advanced settings',
  ex('advanced-ai','AI 설정','AI settings','검증, 초안 번역, 정비소 AI와 요청 한도를 바꿔 보세요.','Change verification, translation and Workshop AI and request limits.')+
