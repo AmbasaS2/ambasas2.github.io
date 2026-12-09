@@ -164,7 +164,7 @@ Automatic rotation applies to memories without a manual choice.</p>
 <div class="code-wrap"><pre><code class="language-txt">/nextmemory
 </code></pre></div>
 <ol>
-<li>Check the source range, destination, collection AI, summary prompt and Hide settings. Add a one-time request if needed, then start.<br>Ordinary and range collection automatically split long source ranges that exceed the input limit before the AI request. Review the combined result before saving.</li>
+<li>Check the source range, destination, collection AI, summary prompt and Hide settings. Add a one-time request if needed, then start.<br>Ordinary and range collection split long sources into smaller windows before the context limit is reached. An explicit provider context rejection reduces only the rejected window.<br>Review the combined result before saving. Unclassified message IDs are shown separately and remain uncollected.</li>
 <li>When the AI finishes, review the new Scenes and Nexus changes. Scroll through longer lists or use Translate / Original to read them.</li>
 <li>Select <strong>Save</strong> if you're satisfied, or <strong>Cancel</strong> to close the review without saving or hiding messages.</li>
 </ol>
