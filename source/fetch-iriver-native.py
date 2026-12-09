@@ -1,0 +1,51 @@
+"""Build an isolated preview with the original iRiver CSS and the native ST stylesheet.
+Source versions are pinned to the actual screenshot-era ST commit and iRiver v2.1.1.
+No SillyTavern server, runtime, credentials, or private content are used.
+"""
+import concurrent.futures, json, pathlib, urllib.request, time, re
+out=pathlib.Path("public/assets/iriver-native")
+out.mkdir(parents=True, exist_ok=True)
+ST="https://raw.githubusercontent.com/SillyTavern/SillyTavern/4ed13724115cd156200cf0ea9249828c5c0ed21f/"
+IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/7361cdac80609ef9fab33998454ac8bbc7bdcfd7/"
+def download(url):
+    for n in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Ambasa-Docs/1.0"}),timeout=40) as r:
+                data=r.read()
+            if not data: raise ValueError("Empty download "+url)
+            return data
+        except Exception:
+            if n==2: raise
+            time.sleep(2**n)
+def save(rel, data):
+    p=out/rel
+    p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_bytes(data)
+def native(rel):
+    data=download(ST+"public/"+rel)
+    if rel=="style.css":
+        # Adjust asset URLs for the isolated subdirectory, not the visual rules.
+        data=data.replace(b"url('/img/",b"url('img/").replace(b"url('/favicon.ico')",b"url('favicon.ico')")
+    save(rel,data)
+    return rel
+style=download(ST+"public/style.css")
+imports=re.findall(r'@import\s+url\((css/[^)]+)\)',style.decode())
+files=set(imports+["css/fontawesome.min.css","css/solid.min.css","css/mobile-styles.css","css/st-tailwind.css","css/world-info.css","css/extensions-panel.css","css/toggle-dependent.css","css/select2-overrides.css","css/select2.min.css","css/rm-groups.css","css/group-avatars.css","webfonts/fa-solid-900.woff2","img/down-arrow.svg","img/times-circle.svg","favicon.ico"])
+with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+    list(pool.map(native,sorted(files)))
+save("style.css",style.replace(b"url('/img/",b"url('img/").replace(b"url('/favicon.ico')",b"url('favicon.ico')"))
+save("ST-LICENSE.txt",download(ST+"LICENSE"))
+save("iRiver-LICENSE.txt",download(IR+"LICENSE"))
+palettes=[("Plum_Milk","light"),("Blueberry_Cheesecake","light"),("Fig_Campagne","light"),("Finder_Blue","light"),("Fog_Gray","light"),("Pistachio_Cherry","light"),("Redbean_Cream","light"),("Riddle_Diary","dark"),("Gryffindor_Dark","dark"),("Slytherin_Dark","dark"),("Ravenclaw_Dark","dark"),("Hufflepuff_Dark","dark")]
+def theme(item):
+    key,mode,variant=item
+    filename="iRiver_"+key+"_"+variant+".json"
+    j=json.loads(download(IR+"themes/"+mode+"/"+filename))
+    css=j["custom_css"]
+    assert "iRiver Theme v2.1.1" in css and ".mes_text q" in css
+    assert not re.search(r"@import|url\s*\(",css,re.I), "Unexpected external CSS reference"
+    save("themes/"+key+"_"+variant+".css",css.encode())
+    return filename
+with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+    result=list(pool.map(theme,[(key,mode,v) for key,mode in palettes for v in ("Default_Dialogue","Highlighter")]))
+print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")

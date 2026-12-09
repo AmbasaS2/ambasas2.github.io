@@ -48,6 +48,7 @@ jobs:
                       dest.write_bytes(z.read(item))
           PY
           cp -a site/. public/
+          python3 source/fetch-iriver-native.py
           python3 source/assemble.py
           test -f public/index.html
       - name: Pre-deployment browser validation

@@ -304,7 +304,15 @@ fs.mkdirSync(out,{recursive:true});
     await page.locator('[data-filter=dark]').click();
     assert.equal(await page.locator('.palette-card:visible').count(),5);
     assert.equal(await page.locator('.ir-gallery img').count(),0);
-    const ir=page.locator('#iriver-preview');
+    const ir=page.locator('#iriver-preview'),native=page.frameLocator('#iriver-native-frame'),nativeRoot=native.locator('#preview-root');
+    await native.locator('#preview-root[data-ready=true]').waitFor();
+    const glyphs=await native.locator('#top-settings-holder .drawer-icon').evaluateAll(xs=>xs.map(x=>({tab:x.dataset.irTab,content:getComputedStyle(x,'::before').content.replace(/"/g,''),font:getComputedStyle(x,'::before').fontFamily})));
+    assert.deepEqual(glyphs.map(x=>x.tab),['openai','profiles','format','world','user','backgrounds','extensions','persona','characters']);
+    const codepoints=['f1de','f1e6','f031','f02d','f4fe','f03e','f187','f0f4','f564'].map(x=>String.fromCodePoint(parseInt(x,16)));
+    assert.deepEqual(glyphs.map(x=>x.content),codepoints,'original Font Awesome glyph order');
+    assert.ok(glyphs.every(x=>x.font.includes('Font Awesome')),'native icon font');
+    await native.locator('html').evaluate(async()=>{await document.fonts.ready;await document.fonts.load('900 20px "Font Awesome 6 Free"','\uf564')});
+    assert.ok(await native.locator('html').evaluate(()=>[...document.fonts].some(f=>f.family.includes('Font Awesome')&&f.status==='loaded')),'Font Awesome font file missing');
     const checks=await page.evaluate(()=>Object.keys(window.iRiverPalettes));
     assert.equal(checks.length,12);
     const initialTheme=await page.locator('html').getAttribute('data-theme');
@@ -313,24 +321,43 @@ fs.mkdirSync(out,{recursive:true});
       await page.locator('[data-ir-palette="'+palette+'"]').click();
       for(const variant of ['default','highlighter']){
         await page.locator('[data-ir-variant="'+variant+'"]').click();
-        const state=await ir.evaluate(el=>({palette:el.dataset.palette,variant:el.dataset.variant,actual:getComputedStyle(el.querySelector('.ir-stage')).getPropertyValue('--SmartThemeBodyColor').trim(),expected:window.iRiverPalettes[el.dataset.palette][el.dataset.variant].main_text_color,quote:getComputedStyle(el.querySelector('.mes_text q')).backgroundColor}));
+        await native.locator('#preview-root[data-ready=true][data-palette="'+palette+'"][data-variant="'+variant+'"]').waitFor();
+        const state=await nativeRoot.evaluate(el=>({palette:el.dataset.palette,variant:el.dataset.variant,actual:getComputedStyle(document.documentElement).getPropertyValue('--SmartThemeBodyColor').trim(),expected:window.iRiverPalettes[el.dataset.palette][el.dataset.variant].main_text_color,quote:getComputedStyle(el.querySelector('.mes_text q')).backgroundColor,themeCSS:document.querySelector('#native-theme').getAttribute('href')}));
         assert.equal(state.palette,palette);assert.equal(state.variant,variant);assert.equal(state.actual,state.expected);
         assert.equal(state.quote==='rgba(0, 0, 0, 0)',variant==='default');
+        assert.ok(state.themeCSS.endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.css'));
         assert.ok((await page.locator('#ir-json-download').getAttribute('href')).endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.json'));
       }
     }
     assert.equal(await page.locator('html').getAttribute('data-theme'),initialTheme,'preview theme changed the website');
-    await page.locator('[data-ir-palette="Blueberry_Cheesecake"]').click();
+    await page.locator('[data-ir-palette="Plum_Milk"]').click();
+    await page.locator('[data-ir-variant="highlighter"]').click();
+    await native.locator('#preview-root[data-ready=true][data-palette="Plum_Milk"][data-variant="highlighter"]').waitFor();
+    const chatShot=await page.locator('#iriver-native-frame').screenshot({type:'jpeg',quality:55,path:out+'/iriver-native-chat.jpg'});
+    console.log('IRIVER_NATIVE_CHAT_JPEG '+chatShot.toString('base64'));
+    for(const tab of ['openai','profiles','format','world','user','backgrounds','extensions','persona','characters']){
+      await native.locator('#top-settings-holder [data-ir-tab="'+tab+'"]').click();
+      const panel=native.locator('.drawer-content.openDrawer[data-panel="'+tab+'"]');
+      await panel.waitFor({state:'visible'});
+      assert.ok(await panel.evaluate(x=>x.clientWidth>150&&x.scrollWidth<=x.clientWidth+3),tab+' native drawer overflow');
+      if(tab==='user'){
+        assert.equal(await panel.locator('#themes').inputValue(),'Plum_Milk|highlighter');
+        const shot=await page.locator('#iriver-native-frame').screenshot({type:'jpeg',quality:55,path:out+'/iriver-native-user.jpg'});
+        console.log('IRIVER_NATIVE_USER_JPEG '+shot.toString('base64'));
+      }
+      await native.locator('#top-settings-holder [data-ir-tab="'+tab+'"]').click();
+      assert.equal(await native.locator('.drawer-content.openDrawer').count(),0);
+    }
+    assert.equal(await native.locator('#extensionsMenuButton').evaluate(x=>getComputedStyle(x,'::before').content.replace(/"/g,'')),String.fromCodePoint(0xf522));
+    assert.equal(await native.locator('#send_but').evaluate(x=>getComputedStyle(x,'::before').content.replace(/"/g,'')),String.fromCodePoint(0xf04b));
+    await native.locator('#options_button').click();
+    assert.ok(await native.locator('#options .options-content').isVisible());
+    await native.locator('#options_button').click();
     await page.locator('[data-ir-device="desktop"]').click();
     assert.ok(await ir.evaluate(el=>el.classList.contains('desktop')));
-    for(const tab of ['openai','profiles','format','user','world','backgrounds','extensions','characters']){
-      await ir.locator('.ir-topbar [data-ir-tab="'+tab+'"]').click();
-      assert.equal(await ir.locator('.ir-settings').getAttribute('data-panel'),tab);
-    }
-    await ir.locator('.ir-topbar [data-ir-tab="chat"]').click();
-    await ir.locator('.ir-composer textarea').fill('Sample only');
-    await ir.locator('[data-ir-action="send"]').click();
-    assert.match(await ir.locator('.ir-chat').innerText(),/Sample only/);
+    await native.locator('#send_textarea').fill('Sample only');
+    await native.locator('#send_but').click();
+    assert.match(await native.locator('#chat').innerText(),/Sample only/);
     await page.screenshot({path:out+'/theme-gallery.png'});
     const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2,locale:'ko-KR'});
     const m=await mobile.newPage();
@@ -371,11 +398,12 @@ fs.mkdirSync(out,{recursive:true});
     await m.goto(base+'ko/iriver-theme.html');
     await m.locator('[data-ir-palette="Ravenclaw_Dark"]').click();
     await m.locator('[data-ir-variant="highlighter"]').click();
-    assert.equal(await m.locator('#iriver-preview').getAttribute('data-palette'),'Ravenclaw_Dark');
-    await m.locator('.ir-topbar [data-ir-tab="user"]').click();
-    assert.equal(await m.locator('.ir-settings').getAttribute('data-panel'),'user');
-    await m.locator('.ir-topbar [data-ir-tab="chat"]').click();
-    assert.ok(await m.locator('.ir-chat').isVisible());
+    const mn=m.frameLocator('#iriver-native-frame');
+    await mn.locator('#preview-root[data-ready=true][data-palette="Ravenclaw_Dark"][data-variant="highlighter"]').waitFor();
+    await mn.locator('#top-settings-holder [data-ir-tab="user"]').click();
+    assert.ok(await mn.locator('#user-settings-block.openDrawer').isVisible());
+    await mn.locator('#top-settings-holder [data-ir-tab="user"]').click();
+    assert.ok(await mn.locator('#chat').isVisible());
     assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2),'mobile iRiver overflow');
     await m.locator('.ir-gallery').screenshot({path:out+'/mobile-iriver.png'});
     await m.goto(base+'ko/phrase-desk.html');
