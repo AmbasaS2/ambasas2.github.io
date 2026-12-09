@@ -21,16 +21,18 @@ export function loreManagerGuide($,l){
  const sec=(a,b,body)=>'<section class="guide-section suite-guide-section"><h3>'+esc(t(a,b))+'</h3>'+body+'</section>';
  $('[data-demo="library"],[data-settings^="library-"],[data-complete^="library-"]').each((_,el)=>{const q=$(el),w=q.closest('.guide-showcase,.settings-fold,.guide-demo');(w.length?w:q).remove()});
  $('p,aside.callout').each((_,el)=>{const q=$(el);if(/^(?:아래 체험창은 모두 예시 데이터|All interactive previews use sample data)/i.test(q.text().trim()))q.remove()});
- first.before(frame('quick','로어북 서재 열어보기','Open the lorebook library','입력창 왼쪽 주사위 버튼을 눌러 확장 메뉴를 열고 로어북 매니저를 선택하세요. 서재에서 책을 열고 로어를 읽어 보세요.','Press the dice beside the chat input, choose Lorebook Manager, then open a book and read an entry.'));
+ first.before(frame('quick','로어북 서재 열어보기','Open the lorebook library','입력창 왼쪽 주사위 버튼에서 로어북 매니저를 열어 보세요. 서재가 열리면 톱니바퀴에서 마음에 드는 테마를 선택할 수 있어요.','Open Lorebook Manager from the dice button beside the chat input. Once the library opens, use the gear settings to choose your favorite theme.'));
  let cursor=first.next();while(cursor.length&&cursor[0]!==last[0]){const next=cursor.next();cursor.remove();cursor=next}
  first.replaceWith('<h2>'+t('📖 사용 설명서','📖 How to use')+'</h2>'+
- sec('① ⚙️ 독립 서재와 편집 화면 설정','① ⚙️ Choose the library and editor mode',
- frame('settings','확장 관리 → 로어북 매니저','Extensions → Lorebook Manager','화면 모드를 선택하고 번역, 화면, 데이터 탭을 눌러 보세요.','Choose an editor mode and explore Translation, Display and Data.')+
- options('⚙️ 어떤 화면을 선택할까요?','⚙️ Which editor mode?',[
- ['실리태번 기본 화면','Native SillyTavern','원래 편집창은 유지하고 독립 서재만 별도로 사용합니다.','Keeps the original editor and opens the independent library separately.'],
- ['로어북 매니저 통합 화면','Integrated editor','편집, 번역과 일괄 편집을 한 화면에서 사용합니다.','Combines editing, translation and bulk editing.'],
- ['Foldy 연동 화면','Foldy integration','Foldy를 함께 사용하는 경우 선택합니다.','Choose when using Foldy.']])+
- notes(['독립 서재','Standalone library','실리태번 기본 화면, 통합 화면, Foldy 연동 화면 모두 입력창 왼쪽 확장 메뉴에서 서재를 열 수 있습니다. 읽기만 한다면 기본 화면을 유지하세요.','The library opens from the chat extension menu in Native, Integrated and Foldy modes. Keep Native if you only want to read.']))+
+ sec('① 🎨 취향에 맞는 서재 테마 고르기','① 🎨 Choose your library theme',
+ frame('theme','테마 설정','Theme settings','톱니바퀴에서 테마를 바꾸고 책을 열어 보세요.','Switch themes in the gear settings and open a book.','preview-library-theme')+
+ notes(['🎨 테마와 읽기 방식은 별개예요','🎨 Theme and reading format are separate','서재의 톱니바퀴를 눌러 네 가지 테마 중 마음에 드는 것을 고르세요. 어떤 테마에서도 카드파일, 메모리, 백과사전, 인물록을 모두 사용할 수 있어요.','Open the gear settings and choose one of the four themes. Card file, Memory, Encyclopedia and People are available in every theme.'])+
+ frame('mac','🍎 맥북','🍎 MacBook','Finder 폴더를 열어 보세요.','Open a Finder folder.')+
+ frame('blackberry','🌙 블랙베리','🌙 BlackBerry','앱을 눌러 책을 열고 스크롤해 보세요.','Open an app to read a book and scroll.')+
+ frame('ebook','📖 E북 서재','📖 E-book Library','표지를 우클릭하거나 길게 눌러 표지를 바꿀 수 있어요.','Right-click or long-press a cover to change it.')+
+ frame('antique','🕰️ 클래식 아카이브','🕰️ Classic Archive','책등을 눌러 고전 서재에서 읽어 보세요.','Select a book spine in the classic archive.')+
+ frame('window','내 화면에 맞게','Make it fit your screen','제목줄을 끌고 오른쪽 아래 모서리로 크기를 바꾸세요. −로 접고 작은 아이콘을 끌거나 눌러 복원합니다.','Drag the title bar and bottom-right corner. Minimize with −, drag the launcher, or click it to restore.')+
+ notes(['최소화와 닫기','Minimize and close','−는 작은 버튼으로 접고, ×는 완전히 종료합니다. 같은 탭을 새로고침하면 열려 있던 서재는 작은 버튼으로 복원됩니다.','− collapses to a launcher; × closes completely. Reloading the same tab restores an open library as a launcher.'],['PC와 모바일','PC and mobile','760px 기준으로 직접 변경한 위치와 크기를 각각 기억합니다. 화면이나 키보드 때문에 자동 조정된 위치는 저장하지 않습니다. 블랙베리는 최대 350px입니다.','Manually changed position and size are remembered separately at the 760px breakpoint. Automatic viewport or keyboard adjustments are not stored. BlackBerry is capped at 350px.']))+
  sec('② 📚 서재 열고 책 고르기','② 📚 Open the library and choose a book',
  frame('shelf','서가','Bookshelf','책을 열어 항목을 읽고 서가로 돌아와 이어 읽기를 눌러 보세요.','Open a book, read an entry, return to the shelf and resume reading.','preview-library-shelf')+
  frame('search','서가에서 검색하기','Search across books','초콜릿, 시리우스, chocolate 등을 입력하고 Enter 또는 돋보기를 누르세요.','Type chocolate, Sirius or a Korean translation and press Enter or the magnifier.')+
@@ -54,14 +56,13 @@ export function loreManagerGuide($,l){
  notes(['메모리 보기','Memory views','타임라인은 인식 가능한 날짜를 표시하지만 날짜순으로 자동 정렬하지 않습니다. 타임라인과 연속 기록장은 목차 표시 개수와 정렬을 사용합니다.','Timeline displays recognized dates without automatically sorting by date. Timeline and Continuous follow contents size and sorting.'])+
  frame('reader','원문과 번역문 읽기/수정하기','Read and edit originals and translations','원문/번역을 전환하고 … 메뉴에서 수정, 번역, 로어북 바로가기, 참고 이미지를 눌러 보세요.','Switch original/translation, and explore Edit, Translate, Open lorebook and reference images in the … menu.','preview-library-reading')+
  notes(['로어북 바로가기','Open lorebook','월드 인포 편집기의 해당 항목을 엽니다. 보이지 않으면 원래 편집기의 검색 필터를 해제하세요. Foldy의 페이지 이동은 Foldy를 따릅니다.','Opens the matching World Info entry. Clear the native editor’s search filter if needed. Page navigation follows Foldy.']))+
- sec('④ 🎨 로어북 서재 꾸미기 로꾸!','④ 🎨 Decorate your lore library!',
- frame('theme','테마 설정','Theme settings','톱니바퀴에서 테마를 바꾸고 책을 열어 보세요.','Switch themes in the gear settings and open a book.','preview-library-theme')+
- frame('mac','🍎 맥북','🍎 MacBook','Finder 폴더를 열어 보세요.','Open a Finder folder.')+
- frame('blackberry','🌙 블랙베리','🌙 BlackBerry','앱을 눌러 책을 열고 스크롤해 보세요.','Open an app to read a book and scroll.')+
- frame('ebook','📖 E북 서재','📖 E-book Library','표지를 우클릭하거나 길게 눌러 표지를 바꿀 수 있어요.','Right-click or long-press a cover to change it.')+
- frame('antique','🕰️ 클래식 아카이브','🕰️ Classic Archive','책등을 눌러 고전 서재에서 읽어 보세요.','Select a book spine in the classic archive.')+
- frame('window','내 화면에 맞게','Make it fit your screen','제목줄을 끌고 오른쪽 아래 모서리로 크기를 바꾸세요. −로 접고 작은 아이콘을 끌거나 눌러 복원합니다.','Drag the title bar and bottom-right corner. Minimize with −, drag the launcher, or click it to restore.')+
- notes(['최소화와 닫기','Minimize and close','−는 작은 버튼으로 접고, ×는 완전히 종료합니다. 같은 탭을 새로고침하면 열려 있던 서재는 작은 버튼으로 복원됩니다.','− collapses to a launcher; × closes completely. Reloading the same tab restores an open library as a launcher.'],['PC와 모바일','PC and mobile','760px 기준으로 직접 변경한 위치와 크기를 각각 기억합니다. 화면이나 키보드 때문에 자동 조정된 위치는 저장하지 않습니다. 블랙베리는 최대 350px입니다.','Manually changed position and size are remembered separately at the 760px breakpoint. Automatic viewport or keyboard adjustments are not stored. BlackBerry is capped at 350px.']))+
+ sec('④ ⚙️ 편집 화면 설정','④ ⚙️ Choose your editor mode',
+ frame('settings','확장 관리 → 로어북 매니저','Extensions → Lorebook Manager','화면 모드를 선택하고 번역, 화면, 데이터 탭을 눌러 보세요.','Choose an editor mode and explore Translation, Display and Data.')+
+ options('⚙️ 어떤 화면을 선택할까요?','⚙️ Which editor mode?',[
+ ['실리태번 기본 화면','Native SillyTavern','원래 편집창은 유지하고 독립 서재만 별도로 사용합니다.','Keeps the original editor and opens the independent library separately.'],
+ ['로어북 매니저 통합 화면','Integrated editor','편집, 번역과 일괄 편집을 한 화면에서 사용합니다.','Combines editing, translation and bulk editing.'],
+ ['Foldy 연동 화면','Foldy integration','Foldy를 함께 사용하는 경우 선택합니다.','Choose when using Foldy.']])+
+ notes(['독립 서재','Standalone library','실리태번 기본 화면, 통합 화면, Foldy 연동 화면 모두 입력창 왼쪽 확장 메뉴에서 서재를 열 수 있습니다. 읽기만 한다면 기본 화면을 유지하세요.','The library opens from the chat extension menu in Native, Integrated and Foldy modes. Keep Native if you only want to read.']))+
  sec('⑤ 🌐 번역, 일괄 편집, 토큰 통계','⑤ 🌐 Translation, bulk editing and token statistics',
  frame('translation','번역 설정','Translation settings','언어, AI/구글 번역, 번역 대상과 자동 갱신 옵션을 바꿔 보세요. ⓘ는 도움말입니다.','Change languages, AI/Google engine, fields and automatic sync options. Tap ⓘ for help.')+
  notes(['원문과 번역은 별개','Original and translation are separate','번역 제목과 키워드는 읽기용입니다. 원문 자동 반영을 끄면 실제 원문과 호출 키워드는 유지됩니다. 원문 변경 시 재번역과 원문 자동 반영은 독립 서재에도 적용됩니다.','Translated titles and keys are for reading. With sync disabled, original content and trigger keywords remain unchanged. Retranslate and sync apply to the standalone library too.'],['AI 요청','AI requests','AI 수정과 키워드 추천에는 구글 번역 선택 시에도 AI 전용 프로필이 필요합니다. 자동 번역에 실패해도 직접 저장한 수정은 유지합니다.','AI editing and keyword suggestions require an AI profile even with Google Translate. Manually saved changes remain if automatic translation fails.'])+

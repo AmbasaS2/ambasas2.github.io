@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const ids=['quick','settings','shelf','search','book-search','tags','card','timeline','world','people','contents','continuous','page','reader','theme','mac','blackberry','ebook','antique','window','translation','ai-edit','bulk','integrated','bulk-edit','tokens','backup','restore','export','reset'];
+const ids=["quick","theme","mac","blackberry","ebook","antique","window","shelf","search","book-search","tags","card","timeline","world","people","contents","continuous","page","reader","settings","translation","ai-edit","bulk","integrated","bulk-edit","tokens","backup","restore","export","reset"];
 const settingsIds=new Set(['settings','translation','bulk','integrated','bulk-edit','tokens','backup','restore','export','reset']);
 async function assertPreviewTheme(fr,mode){
  await fr.locator('html[data-theme="'+mode+'"]').waitFor({state:'attached'});
@@ -19,6 +19,7 @@ async function checkLoreManager(page,visit,out){
  for(const lang of ['ko','en']){
   await visit(lang+'/lore-manager.html');
   assert.equal(await page.locator('iframe[data-lm-preview]').count(),ids.length,lang+' panel count');
+  assert.deepEqual(await page.locator('iframe[data-lm-preview]').evaluateAll(xs=>xs.map(x=>x.dataset.lmPreview)),ids,lang+' theme-first document order');
   assert.equal(await page.locator('article.doc img').count(),0);
   assert.equal(await page.locator('#preview-library-shelf').count(),1);
   for(const id of ids){
@@ -66,6 +67,7 @@ async function checkLoreManager(page,visit,out){
 async function checkMobile(page,base,out){
  for(const lang of ['ko','en']){
   await page.goto(base+lang+'/lore-manager.html');
+  assert.deepEqual(await page.locator('iframe[data-lm-preview]').evaluateAll(xs=>xs.map(x=>x.dataset.lmPreview)),ids,lang+' mobile theme-first order');
   const iframe=page.locator('iframe[data-lm-preview="quick"]');await iframe.scrollIntoViewIfNeeded();
   const quick=iframe.contentFrame();await quick.locator('html[data-ready="true"]').waitFor({state:'attached'});
   const mode=await page.locator('html').getAttribute('data-theme');await assertPreviewTheme(quick,mode);
