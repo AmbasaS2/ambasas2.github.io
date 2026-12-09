@@ -1,0 +1,59 @@
+name: Memory guide branch preview
+on:
+  push:
+    branches: ['docs/memory-books-interactive']
+  pull_request:
+    paths:
+      - 'source/memory-guide.mjs'
+      - 'source/memory-guide-check.cjs'
+      - 'site/assets/memory-showcase.js'
+      - 'site/assets/memory-guide-v1.css'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: memory-guide-preview
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build bilingual guides
+        run: |
+          cp source/build-package.json source/package.json
+          npm install --prefix source --no-audit --no-fund
+          node --check site/assets/memory-showcase.js
+          node --check source/memory-guide.mjs
+          node source/build.mjs
+          python3 -c 'import json; a=json.load(open("image-map.json")); b=json.load(open("source/image-manifest.json"))["downloads"]; assert a == b, "Image mapping changed"'
+      - name: Browser check branch build
+        env:
+          SITE_URL: http://localhost:8765/
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund playwright
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          if [ -n "$CHROME" ]; then export CHROME_BIN="$CHROME"; else "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install chromium; fi
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/memory-preview.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          curl --fail --retry 5 --retry-connrefused --retry-delay 1 http://localhost:8765/ko/memory-books.html -o /tmp/memory.html
+          node source/memory-guide-check.cjs
+      - name: Prepare downloadable guide preview
+        if: always()
+        run: |
+          mkdir -p memory-preview/ko memory-preview/en memory-preview/assets
+          cp site/ko/memory-books.html memory-preview/ko/
+          cp site/en/memory-books.html memory-preview/en/
+          cp -a site/assets/. memory-preview/assets/
+          printf 'Open ko/memory-books.html or en/memory-books.html in a browser.\n' > memory-preview/README.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: memory-guide-preview
+          path: |
+            memory-preview/
+            qa-screenshots/
+          retention-days: 7
