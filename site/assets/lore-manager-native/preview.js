@@ -12,9 +12,17 @@ let toastTimer;
 function notify(message,type){toast.textContent=message;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,type==='error'?4500:2300)}
 function dialog(title,content,actions){
  return new Promise(resolve=>{
-  const d=document.createElement('dialog');d.className='lm-popup';d.innerHTML='<h3>'+e(title)+'</h3><div class="lm-popup-body">'+content+'</div><div class="lm-actions"></div>';const area=d.querySelector('.lm-actions');
-  for(const [label,value] of actions){const b=document.createElement('button');b.type='button';b.className='menu_button';b.textContent=label;b.onclick=()=>{const values=Object.fromEntries([...d.querySelectorAll('[name]')].map(x=>[x.name,x.type==='checkbox'?x.checked:x.value]));d.close();d.remove();resolve({value,values})};area.append(b)}
-  d.addEventListener('cancel',ev=>{ev.preventDefault();d.close();d.remove();resolve({value:null,values:{}})});document.body.append(d);d.showModal();
+  const previous=document.activeElement,host=document.querySelector('#lm-host');
+  const layer=document.createElement('div');layer.className='lm-popup-layer';
+  const d=document.createElement('dialog');d.className='lm-popup';d.setAttribute('aria-label',title);d.setAttribute('aria-modal','true');
+  d.innerHTML='<h3>'+e(title)+'</h3><div class="lm-popup-body">'+content+'</div><div class="lm-actions"></div>';const area=d.querySelector('.lm-actions');
+  function finish(value,values={}){d.close();layer.remove();host.inert=false;if(previous instanceof HTMLElement&&previous.isConnected)previous.focus({preventScroll:true});resolve({value,values})}
+  for(const [label,value] of actions){const b=document.createElement('button');b.type='button';b.className='menu_button';b.textContent=label;b.onclick=()=>finish(value,Object.fromEntries([...d.querySelectorAll('[name]')].map(x=>[x.name,x.type==='checkbox'?x.checked:x.value])));area.append(b)}
+  d.addEventListener('keydown',ev=>{
+   if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();finish(null)}
+   else if(ev.key==='Tab'){const items=[...d.querySelectorAll('button,input,select,textarea,[tabindex="0"]')].filter(x=>!x.disabled&&x.getClientRects().length);if(!items.length)return;const first=items[0],last=items.at(-1);if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus()}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus()}}
+  });
+  layer.append(d);document.body.append(layer);host.inert=true;d.show();d.querySelector('input,select,textarea,button')?.focus({preventScroll:true});
  })
 }
 const cancel=[t('취소','Cancel'),null];
