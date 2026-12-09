@@ -74,7 +74,7 @@ fs.mkdirSync(out,{recursive:true});
       await visit(lang+'/folio.html');
       const ids=['quick','recent','home','filter','sort','drawer','chat-actions','memo','pin','settings','appearance','font','debug'];
       assert.equal(await page.locator('[data-folio-preview]').count(),ids.length);
-      for(const id of ids){const p=page.locator('[data-folio-preview="'+id+'"]');assert.ok(await p.locator('.fo-frame').isVisible(),lang+'/'+id+' hidden');assert.ok((await p.innerText()).trim().length>15,lang+'/'+id+' empty');}
+      for(const id of ids){const p=page.locator('[data-folio-preview="'+id+'"]');assert.ok(await p.locator('.fo-frame').isVisible(),lang+'/'+id+' hidden');if(id==='debug')assert.ok(await p.locator('[data-cp="debug"]').isVisible(),lang+'/debug missing button');else assert.ok((await p.innerText()).trim().length>15,lang+'/'+id+' empty');}
       assert.equal(await page.locator('[data-folio-common]').count(),1,lang+' repeated common settings');
       assert.ok(await page.locator('[data-folio-preview] .folio-grid').evaluateAll(xs=>xs.every(x=>getComputedStyle(x).gridTemplateColumns.split(' ').length===3)),lang+' default grid columns');
       assert.equal(await page.locator('[data-folio-preview="settings"] .folio-device-settings[open]').count(),0);
