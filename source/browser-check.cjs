@@ -34,7 +34,7 @@ fs.mkdirSync(out,{recursive:true});
         assert.equal(await page.locator('.demo-reference').count(),0,lang+'/'+slug+' obsolete image disclosure');
         assert.equal(await page.locator('#zoom-original').count(),0,lang+'/'+slug+' original image button');
         assert.equal(await page.locator('article.doc a').filter({hasText:/^(?:원본 화면 보기|전체 화면 보기|원래 설명 이미지 보기|View original screen|View full screen|View original illustration)$/i}).count(),0,lang+'/'+slug+' duplicate original link');
-        const maxImages={'konggomul-talk':0,'map':0,'phrase-desk':3,'folio':2,'memory-books':3,'lorebook-ordering':3,'worldinfo-info':0,'lore-manager':2,'sloth-guide':0};
+        const maxImages={'konggomul-talk':0,'map':0,'phrase-desk':3,'folio':0,'memory-books':3,'lorebook-ordering':3,'worldinfo-info':0,'lore-manager':2,'sloth-guide':0};
         if(slug in maxImages){const n=await page.locator('article.doc img[src*="/assets/notion/"],article.doc img[src*="/assets/github/"]').count();assert.ok(n<=maxImages[slug],lang+'/'+slug+' redundant images: '+n);console.log('IMAGE_AUDIT '+lang+'/'+slug+' '+n);}
         const broken=await page.locator('article.doc img').evaluateAll(async imgs=>{
           const first=imgs[0];if(!first)return [];
@@ -107,7 +107,6 @@ fs.mkdirSync(out,{recursive:true});
     await page.keyboard.press('Escape');
     const expected={
       'phrase-desk':['pd-chat','pd-composer','pd-notebook','pd-vocabulary','pd-study','pd-calendar'],
-      'folio':['folio-shelf'],
       'lorebook-ordering':['stlo-budget','stlo-jev','stlo-report','stlo-tendency'],
       'worldinfo-info':['wii-reader','wii-insight'],
       'lore-manager':['library-shelf','library-reading','library-theme','library-bulk','library-backup'],
@@ -117,19 +116,31 @@ fs.mkdirSync(out,{recursive:true});
       await visit(lang+'/'+slug+'.html');
       for(const id of ids){const el=page.locator('[data-complete="'+id+'"]');assert.equal(await el.count(),1,lang+'/'+slug+' missing '+id);assert.ok((await el.innerText()).trim().length>15,lang+'/'+slug+' empty '+id);}
     }
+    for(const lang of ['ko','en']){
+      await visit(lang+'/folio.html');
+      const ids=['quick','recent','home','filter','sort','drawer','chat-actions','memo','pin','settings','appearance','font','cleanup','debug'];
+      assert.equal(await page.locator('[data-folio-preview]').count(),ids.length);
+      for(const id of ids){const p=page.locator('[data-folio-preview="'+id+'"]');assert.ok(await p.locator('.fo-frame').isVisible(),lang+'/'+id+' hidden');assert.ok((await p.innerText()).trim().length>15,lang+'/'+id+' empty');}
+    }
     await visit('ko/folio.html');
-    const folio=page.locator('[data-complete="folio-shelf"]');
-    await folio.locator('[data-cpf="query"]').fill('Avery');
+    const fg=id=>page.locator('[data-folio-preview="'+id+'"]');
+    const folio=fg('quick');
+    await folio.locator('[data-cpf="query"]').fill('Peter Parker');
     assert.equal(await folio.locator('.fo-card').count(),1);
+    await folio.locator('[data-cpf="query"]').fill('');
     await folio.locator('.fo-portrait[data-cp="open:0"]').click();
+    assert.equal(await folio.locator('.fo-chat-row').count(),5);
+    await folio.locator('[data-cp="chat-next"]').click();
     assert.equal(await folio.locator('.fo-chat-row').count(),3);
+    await folio.locator('[data-cp="chat-prev"]').click();
+    await folio.locator('[data-cpf="chatQuery"]').fill('기숙사 벽난로');
     await folio.locator('[data-cp="chat-menu:1"]').click();
-    await folio.locator('[data-cp="rename:1"]').click();
+    await folio.locator('.fo-chat-menu [data-cp="rename:1"]').click();
     await folio.locator('[data-cpf="renameDraft"]').fill('Renamed room');
     await folio.locator('[data-cp="rename-save:1"]').click();
+    await folio.locator('[data-cpf="chatQuery"]').fill('');
     assert.match(await folio.locator('.fo-chat-list').innerText(),/Renamed room/);
     await folio.locator('[data-cp="close-drawer"]').click();
-    await folio.locator('[data-cpf="query"]').fill('');
     await folio.locator('[data-cp="settings"]').click();
     await folio.locator('[data-cp="tab:mobile"]').click();
     await folio.locator('[data-cpf="cols"]').evaluate(x=>{x.value=3;x.dispatchEvent(new Event('input',{bubbles:true}))});
@@ -139,6 +150,14 @@ fs.mkdirSync(out,{recursive:true});
     await folio.locator('[data-cp="tab:mobile"]').click();
     assert.equal(await folio.locator('[data-cpf="cols"]').inputValue(),'3');
     await folio.screenshot({path:out+'/folio-workspace.png'});
+    const memo=fg('memo');await memo.locator('[data-cpf="memoDraft"]').fill('무니 메모\n두번째 줄');await memo.locator('[data-cp="memo-save:0"]').click();assert.match(await memo.locator('.fo-card').first().innerText(),/무니 메모/);
+    const pin=fg('pin');await pin.locator('[data-cp="pin:1"]').click();assert.equal(await pin.locator('.fg-pin-indicator').count(),2);
+    const drawer=fg('drawer');await drawer.locator('[data-cp="new-chat"]').click();assert.ok(await drawer.locator('.fg-chat-screen').isVisible());await drawer.locator('[data-cp="return-home"]').click();assert.ok(await drawer.locator('.fo-shelf').isVisible());
+    const settingsF=fg('settings');await settingsF.locator('[data-cpf="enabled"]').uncheck();assert.match(await settingsF.innerText(),/비활성화/);await settingsF.locator('[data-cpf="enabled"]').check();
+    const cleanupF=fg('cleanup');await cleanupF.locator('[data-cp="info"]').click();assert.match(await cleanupF.innerText(),/캐릭터, 채팅, 태그/);await cleanupF.locator('[data-cp="cleanup"]').click();await cleanupF.locator('[data-cp="cleanup-confirm"]').click();assert.equal(await cleanupF.locator('.fg-pin-indicator').count(),0);
+    const debugF=fg('debug');await debugF.locator('[data-cp="debug"]').click();assert.ok(await debugF.locator('.fg-log').isVisible());
+    const recentF=fg('recent');await recentF.locator('[data-cp="recent-settings"]').click();await recentF.locator('[data-cpf="recentA"]').fill('1');await recentF.locator('[data-cpf="recentB"]').fill('1');await recentF.locator('[data-cp="recent-save"]').click();assert.equal(await recentF.locator('.fg-recent-list .cp-line').count(),1);
+    console.log('FOLIO PASS: all contextual panels, search, paging, chat rename, independent device settings, notes, pins, cleanup and Recent Chats');
     await visit('ko/lorebook-ordering.html');
     const budget=page.locator('[data-complete="stlo-budget"]');
     await budget.locator('[data-cpf="Memory:mode"]').selectOption('percent');
@@ -572,9 +591,9 @@ fs.mkdirSync(out,{recursive:true});
     assert.match(await m.locator('[data-showcase="map"] .mp-detail').innerText(),/도서관/);
     await m.locator('[data-showcase="map"]').screenshot({path:out+'/mobile-map.png'});
     await m.goto(base+'ko/folio.html');
-    await m.locator('[data-complete="folio-shelf"] .fo-portrait').first().click();
-    assert.ok(await m.locator('.fo-drawer').isVisible());
-    await m.locator('[data-complete="folio-shelf"]').screenshot({path:out+'/mobile-folio.png'});
+    await m.locator('[data-folio-preview="quick"] .fo-portrait').first().click();
+    assert.ok(await m.locator('[data-folio-preview="quick"] .fo-drawer').isVisible());
+    await m.locator('[data-folio-preview="quick"]').screenshot({path:out+'/mobile-folio.png'});
     await m.goto(base+'ko/iriver-theme.html');
     await m.locator('[data-ir-palette="Ravenclaw_Dark"]').click();
     await m.locator('[data-ir-variant="highlighter"]').click();

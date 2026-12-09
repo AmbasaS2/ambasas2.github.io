@@ -1,0 +1,57 @@
+/* Folio documentation workspace. No screenshot dependencies. */
+.fg-example{margin:18px 0 26px;min-width:0;container-type:inline-size}
+.doc .fg-example h4{margin:0 0 8px}
+.doc .fg-hint{font-size:14px;line-height:1.65;margin:0 0 10px;color:var(--text)}
+.doc .fg-notes{display:grid;gap:10px;margin:12px 0 23px}
+.doc .fg-notes>div+div{border-top:1px solid var(--line);padding-top:10px}
+.doc .fg-notes p{font-size:13px;line-height:1.65;margin:4px 0 0}
+.fg-guide-section{min-width:0}
+[data-folio-preview]{min-width:0}
+[data-folio-preview] .fo-frame{max-width:none;min-width:0}
+[data-folio-preview] .fo-toolbar{flex-wrap:wrap}
+[data-folio-preview] .fo-toolbar .cp-search{min-width:0;flex:1}
+[data-folio-preview] .fo-toolbar select{max-width:45%;min-width:90px}
+[data-folio-preview] .fo-card{overflow:visible}
+[data-folio-preview] .fo-portrait{border-radius:var(--fo-radius) var(--fo-radius) 0 0;touch-action:pan-y}
+[data-folio-preview] .fo-art>.cp-icon{position:absolute;right:5px;top:5px;min-width:23px;width:23px;height:23px;min-height:23px;background:#ffffffda;color:#333;opacity:0;padding:4px}
+[data-folio-preview] .fo-card:hover .fo-art>.cp-icon,[data-folio-preview] .fo-card:focus-within .fo-art>.cp-icon{opacity:1}
+[data-folio-preview] .fg-pin-indicator{position:absolute;left:-4px;top:-5px;width:21px;height:21px;display:grid;place-items:center;border-radius:50%;background:var(--cp-accent);color:white;z-index:2;box-shadow:0 1px 5px #0003}
+[data-folio-preview] .fg-pin-indicator svg{width:13px;height:13px}
+[data-folio-preview] .fo-card .fg-card-menu{padding:4px 6px;background:var(--cp-bg);border-top:1px solid var(--cp-line)}
+[data-folio-preview] .fo-card .fg-card-menu button{width:100%}
+[data-folio-preview] .fo-grid.list .fo-card .fg-card-menu{flex:none;width:auto;border-top:0}
+[data-folio-preview] .fo-memo-edit textarea{width:100%;min-height:38px;font-size:11px!important}
+[data-folio-preview] .fo-meta .cp-btn.quiet{white-space:normal;overflow-wrap:anywhere}
+[data-folio-preview] .fo-overlay-name{max-width:calc(100% - 8px);overflow-wrap:anywhere;text-align:right}
+[data-folio-preview] .fg-low{filter:blur(.65px) saturate(.87)}
+[data-folio-preview] .fg-pages{display:flex;gap:6px;align-items:center}
+[data-folio-preview] .fg-pages .cp-btn{padding:3px 9px;min-height:26px}
+[data-folio-preview] .fg-shelf-footer,[data-folio-preview] .fg-drawer-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+[data-folio-preview] .fg-drawer-footer{margin-top:10px}
+[data-folio-preview] .fo-drawer{font-size:calc(13px * var(--fo-font,1));margin-top:12px}
+[data-folio-preview] .fo-drawer .fo-chat-open{font-size:calc(12px * var(--fo-font,1));min-width:0;overflow-wrap:anywhere;touch-action:pan-y}
+[data-folio-preview] .fo-drawer .cp-btn{font-size:calc(12px * var(--fo-font,1))!important}
+[data-folio-preview] .fo-drawer .fo-chat-menu .cp-btn{white-space:normal}
+[data-folio-preview] .fo-drawer-head{flex-wrap:wrap}
+[data-folio-preview] .fo-drawer-head>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
+[data-folio-preview] .fo-drawer .cp-icon{flex-shrink:0}
+[data-folio-preview] .fo-drawer-tools .cp-search{min-width:0}
+[data-folio-preview] .fo-chat-row>button[data-cp^="rename:"],[data-folio-preview] .fo-chat-row>button[data-cp^="delete:"]{display:none;width:22px;height:22px;min-width:22px;min-height:22px;padding:3px;align-items:center;justify-content:center;border:0;background:transparent;color:var(--cp-muted);cursor:pointer}
+[data-folio-preview] .fo-chat-row:hover>button[data-cp^="rename:"],[data-folio-preview] .fo-chat-row:hover>button[data-cp^="delete:"],[data-folio-preview] .fo-chat-row:focus-within>button[data-cp^="rename:"],[data-folio-preview] .fo-chat-row:focus-within>button[data-cp^="delete:"]{display:inline-flex}
+[data-folio-preview] .fo-chat-row>button svg{width:14px;height:14px}
+[data-folio-preview] .fg-settings-title{font-weight:700;padding:10px 11px;border-bottom:1px solid var(--cp-line)}
+[data-folio-preview] .fg-setting-block{margin:8px;border:1px solid var(--cp-line);border-radius:8px;overflow:hidden}
+[data-folio-preview] .fg-collapse{width:100%;justify-content:flex-start;border:0;border-radius:0;background:var(--cp-bg)}
+[data-folio-preview] .fg-cleanup-row{display:flex;align-items:center;gap:6px;margin:12px 0 4px}
+[data-folio-preview] .fg-capacity{display:block;margin-top:9px;color:var(--cp-muted)}
+[data-folio-preview] .fg-debug-row{padding:8px 11px}
+[data-folio-preview] .fg-confirm,[data-folio-preview] .fg-log{padding:10px;margin:7px 0;border:1px solid var(--cp-line);background:var(--cp-bg);border-radius:8px;min-width:0;width:100%}
+[data-folio-preview] .fg-log pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+[data-folio-preview] .fg-chat-title{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--cp-line);padding:8px 0}
+[data-folio-preview] .fg-chat-title>div:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+[data-folio-preview] .fg-chat-title small{display:block}
+[data-folio-preview] .fg-chat-message{background:var(--cp-surface);padding:12px;border-radius:9px;margin:12px 0;max-width:85%}
+.doc .fg-faq{border:1px solid var(--line);border-radius:9px;margin:7px 0;padding:10px 13px}
+.doc .fg-faq summary{cursor:pointer;font-weight:600}
+@media (hover:none){[data-folio-preview] .fo-art>.cp-icon{opacity:1}[data-folio-preview] .fo-chat-row>button[data-cp^="rename:"],[data-folio-preview] .fo-chat-row>button[data-cp^="delete:"]{display:none!important}}
+@container(max-width:440px){[data-folio-preview] .fo-toolbar .cp-search{flex:1 1 100%}[data-folio-preview] .fo-toolbar select{max-width:none;flex:1}[data-folio-preview] .fo-grid{gap:5px}[data-folio-preview] .fo-drawer-head{gap:5px}[data-folio-preview] .fo-meta{padding:4px}[data-folio-preview] .fo-overlay-name{font-size:calc(10px * var(--fo-font))}}
