@@ -7,7 +7,13 @@ module.exports=async function checkMemory({page,visit,out}){
   await page.locator('[data-memory-preview] .mb-frame').last().waitFor();
   assert.equal(await page.locator('[data-memory-preview]').count(),ids.length,lang+' contextual panels');
   assert.deepEqual(await page.locator('[data-memory-preview]').evaluateAll(xs=>xs.map(x=>x.dataset.memoryPreview)),ids,lang+' document order');
-  assert.equal(await page.locator('.mb-manual-section').count(),8,lang+' section count');
+  assert.equal(await page.locator('.mb-manual-section').count(),9,lang+' section count');
+  const autoSection=page.locator('#preview-memory-side').locator('..');
+  const sideSection=page.locator('#preview-memory-side-config').locator('..');
+  assert.equal(await autoSection.locator('[data-memory-preview]').count(),1,lang+' automatic collection is a separate chapter');
+  assert.deepEqual(await sideSection.locator('[data-memory-preview]').evaluateAll(xs=>xs.map(x=>x.dataset.memoryPreview)),['side-config','side-run','side-review'],lang+' Side Prompts chapter');
+  assert.match(await autoSection.locator('h3').innerText(),lang==='ko'?/자동 수집/:/Automatic collection/);
+  assert.match(await sideSection.locator('h3').innerText(),lang==='ko'?/사이드 프롬프트/:/Side Prompts/);
   assert.equal(await page.locator('.mb-feature-icon').count(),38,lang+' feature headings');
   assert.equal(await page.locator('.mb-structured-notes').count(),37,lang+' detail groups');
   assert.equal(await page.locator('#preview-memory-retcon .mb-request-example').count(),3,lang+' all three request examples');

@@ -12,7 +12,8 @@ const nav={
  'memory-books':[
   ['preview-memory-settings','📚','처음 설정하기','Set up memory books'],
   ['preview-memory-mini','📥','기억 수집하기','Collect memories'],
-  ['preview-memory-side','⏰','자동 수집과 일기','Automation and diaries'],
+  ['preview-memory-side','⏰','자동 수집','Automatic collection'],
+  ['preview-memory-side-config','📔','사이드 프롬프트','Side Prompts'],
   ['preview-memory-workshop','🛠️','기억 정비소','Memory Workshop'],
   ['preview-memory-retcon','🪄','기억 조작','Memory revision'],
   ['preview-memory-stats','📊','수집 통계','Collection statistics']
@@ -111,7 +112,8 @@ const sectionIntro={
   ['처음 한 번만 설정하면 됩니다. 책과 모드를 정한 다음 수집에 사용할 AI를 설정하세요.','Set up once. Choose the books and mode, then the collection AI.'],
   ['저장할 기억의 형태와 나중에 불러오는 방식을 정합니다.','Choose how memories are written and recalled.'],
   ['평소에는 RP를 하다가 필요한 구간을 수집하고, 결과를 확인한 뒤 저장하면 됩니다.','During RP, collect the needed range, review the result and save.'],
-  ['수집을 자동화하거나 일기와 명대사를 따로 기록하고 싶을 때만 설정하세요.','Use these optional settings for automated collection, diaries and quotes.'],
+  ['RP 도중 기억을 자동으로 수집하고 싶다면 사용하세요. 수동 수집만으로도 충분하면 끄고 사용해도 됩니다.','Enable this to collect memories automatically during RP. Leave it off if manual collection is enough.'],
+  ['일기, 명대사 등 원하는 기록을 일반 기억 수집과 별도로 남깁니다. 자동 수집을 켜지 않아도 사용할 수 있습니다.','Keep diaries, memorable quotes and other records separately from ordinary memory collection. Side Prompts can run with automatic memory collection off.'],
   ['인물 정보가 많다면 별도 NPC 책을 연결하거나 정리합니다.','Connect or organize a separate NPC book when you have many character records.'],
   ['평소에는 열 필요가 없어요. 기억을 확인하거나 바꾸고 싶을 때 필요한 기능을 고르세요.','Open only when you need to inspect or change memories.'],
   ['기본값으로 잘 작동한다면 이 설정들은 그대로 두어도 됩니다.','Keep the defaults if they work for you.'],

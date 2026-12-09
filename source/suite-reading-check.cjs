@@ -8,6 +8,12 @@ async function checkReading(page,visit,mobile=false){
   assert.equal(await doc.locator('.suite-jump').count(),1,slug+' task navigation');
   const missing=await doc.locator('.suite-jump a').evaluateAll(xs=>xs.filter(x=>!document.getElementById(decodeURIComponent(x.hash.slice(1)))).map(x=>x.hash));
   assert.deepEqual(missing,[],slug+' navigation targets');
+  if(slug==='memory-books'){
+   const auto=doc.locator('.suite-jump a[href="#preview-memory-side"]'),side=doc.locator('.suite-jump a[href="#preview-memory-side-config"]');
+   assert.equal(await auto.count(),1);assert.equal(await side.count(),1);
+   assert.match(await auto.innerText(),lang==='ko'?/자동 수집/:/Automatic collection/);
+   assert.match(await side.innerText(),lang==='ko'?/사이드 프롬프트/:/Side Prompts/);
+  }
   assert.ok(await doc.locator('.suite-outcome').count()>=3,slug+' core workflow summaries');
   assert.ok(await doc.locator('.suite-reading-notes p').evaluateAll(xs=>xs.every(x=>parseFloat(getComputedStyle(x).fontSize)>=15)),slug+' readable notes');
   if(slug==='memory-books'||slug==='lorebook-ordering'){

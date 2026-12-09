@@ -44,15 +44,16 @@ export function memoryGuide($,l){
   ].map(([c,label])=>'<div><code>'+esc(c)+'</code><p>'+esc(label)+'</p></div>').join('')+'</div>'+
   '<strong>'+t('🤖 수집 AI가 읽는 것','🤖 What the collection AI reads')+'</strong>'+
   blocks(t(['기본적으로 구간당 AI 요청 한 번입니다.','미수집 원문, 대상 Nexus, 캐릭터 정보, 최근 완료 Scene 3개의 제목과 Result를 사용합니다.','보호 및 아카이브 항목은 제외합니다. 이전 Scene의 전문은 보내지 않아요.','긴 입력은 나누어 처리하거나 안전하게 중단합니다.','일반 수집은 결과 검토 후 저장 또는 취소하는 방식이며, 별도 본문 편집 단계는 없습니다.'],['Normally one AI request per range.','Uses uncollected source, eligible Nexus, character information and titles/results of the latest three completed Scenes.','Excludes protected and archived records; does not send old Scene bodies.','Long input may be split or safely stopped.','Ordinary collection has save/cancel review, not a separate body-edit stage.']))))+
- sec('4. ⏰ 자동 수집과 사이드 프롬프트','4. ⏰ Auto collection and Side Prompts',
- ex('auto','자동 수집','Automatic collection','자동 수집을 켜고 토큰 또는 메시지 간격을 설정하세요.','Enable auto collection and set its interval.','memory-side')+
+ sec('4. ⏰ 자동 수집','4. ⏰ Automatic collection',
+ ex('auto','자동 수집','Automatic collection','자동 수집을 켜고 토큰 또는 메시지 간격을 설정하세요.','Enable auto collection and set its interval.','memory-side'))+
+ sec('5. 📔 사이드 프롬프트','5. 📔 Side Prompts',
  ex('side-config','사이드 프롬프트 설정','Side Prompt settings','Diary와 Memorable Quotes의 저장 책, 주입 방식과 실행 간격을 선택하세요.','Choose destination, recall and interval for Diary and Memorable Quotes.')+
  ex('side-run','사이드 프롬프트 단독 실행','Run Side Prompts separately','채팅 범위 또는 저장된 Scene을 골라 실행할 프롬프트를 선택하세요.','Choose a chat range or saved Scene and select prompts.')+
  ex('side-review','초안 편집 및 저장','Edit and save drafts','일기 초안을 읽고 번역·편집한 뒤 선택 저장하세요.','Read, translate, edit and save the selected diary draft.'))+
- sec('5. 👥 NPC 관리 (선택)','5. 👥 NPC management (optional)',
+ sec('6. 👥 NPC 관리 (선택)','6. 👥 NPC management (optional)',
  ex('npc','NPC 로어북 연결','Connect an NPC lorebook','기존 책을 지정하고 자동 연동을 바꿔 보세요.','Choose an existing book and toggle auto-link.','memory-npc')+
  ex('npc-review','NPC 정리 및 저장','Organize NPC records','정비소에서 시리우스 기록을 선택하고 저장해 보세요.','Choose Sirius’s record in Workshop and save.'))+
- sec('6. 🛠️ 기억 정비소','6. 🛠️ Memory Workshop',
+ sec('7. 🛠️ 기억 정비소','7. 🛠️ Memory Workshop',
  ex('workshop','기억 정비소 열어보기','Open Memory Workshop','기능별 버튼을 눌러 작업 화면으로 이동하세요.','Choose a function to open its workspace.','memory-workshop')+
  ex('overview','🔎 기억 개요','🔎 Memory overview','역할별 기억과 분량을 펼쳐 읽어 보세요.','Expand records and inspect lengths.')+
  ex('nexus','🧹 Nexus 분석 및 정리','🧹 Nexus analysis and cleanup','분석을 누르고 중복과 충돌 제안을 선택하세요.','Analyze, then select duplicate/conflict proposals.')+
@@ -67,11 +68,11 @@ export function memoryGuide($,l){
  ex('undo-work','↩️ 정비 변경 되돌리기','↩️ Undo Workshop changes','작업 이력을 선택하고 복원할 내용을 확인하세요.','Choose a history entry and inspect restoration.')+
  ex('skip','📝 요약 건너뛸 구간 등록','📝 Register ranges to skip','이미 저장한 범위를 입력하거나 빈 칸으로 해제하세요.','Enter saved ranges or clear the field to unregister.')+
  more('기존 메모리북 기능을 사용하려면','Using original Memory Books','<p>'+t('기존 메모리북 모드에서 원본 기능을 사용할 수 있습니다.','Choose Original to access the original features.')+'</p><p><a href="https://github.com/AmbasaS2/SillyTavern-MemoryBooks/blob/main/Start_Here.md">'+t('원본 기능 전체 사용설명서','Original feature guide')+'</a></p>'))+
- sec('7. ⚙️ 고급 설정','7. ⚙️ Advanced settings',
+ sec('8. ⚙️ 고급 설정','8. ⚙️ Advanced settings',
  ex('advanced-ai','AI 설정','AI settings','검증, 초안 번역, 정비소 AI와 요청 한도를 바꿔 보세요.','Change verification, translation and Workshop AI and request limits.')+
  ex('chat-settings','채팅 및 기억 관리','Chat and memory management','Hide, 남길 최근 메시지 수와 자동 롤백을 조절하세요.','Adjust Hide, retained messages and automatic rollback.')+
  ex('mini-settings','알림 / 미니 메뉴','Reminders / mini menu','아이콘 표시 여부, 모양, 위치, 크기를 조절하세요.','Change icon visibility, appearance, position and size.'))+
- sec('8. 📊 수집 통계와 복구','8. 📊 Collection statistics and recovery',
+ sec('9. 📊 수집 통계와 복구','9. 📊 Collection statistics and recovery',
  ex('stats','최근 수집 통계','Recent collection statistics','수집 기록, AI 사용량, 복구를 확인하세요.','Inspect collection history, usage and recovery.','memory-stats')+
  ex('debug','🐞 디버그 로그','🐞 Debug logs','고급 설정 맨 아래의 로그 버튼을 눌러 복사하세요.','Open the log button at the bottom of Advanced settings and copy logs.')));
  $('figure').has('img').remove();$('img').each((_,n)=>{const q=$(n),a=q.closest('a.image-link');a.length?a.remove():q.remove()});
