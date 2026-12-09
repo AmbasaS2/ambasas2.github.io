@@ -6,7 +6,8 @@ export function phraseGuide($,l){
  const quick=h(/간단 사용 설명|Quick start/i),manual=h(/사용 설명서|User guide/i);
  if(!quick.length||!manual.length)throw Error('Phrase Desk guide boundaries missing: '+l);
  const ex=(id,title,hint)=>'<section class="pg-example" id="phrase-'+id+'">'+(title?'<h4>'+e(title)+'</h4>':'')+'<p class="pg-hint">'+e(hint)+'</p><div data-phrase-preview="'+id+'"></div></section>';
- const notes=(...items)=>'<aside class="callout blue_bg pg-notes">'+items.map(([a,b])=>'<div><strong>'+e(a)+'</strong><p>'+e(b)+'</p></div>').join('')+'</aside>';
+ const noteBody=s=>String(s).split(/\n+/).filter(Boolean).map(block=>block.split(/(?<=[.!?])\s+(?=[\p{L}\p{N}])/u).map(line=>'<p>'+e(line)+'</p>').join('')).join('');
+ const notes=(...items)=>'<aside class="callout blue_bg pg-notes">'+items.map(([a,b])=>'<div><strong>'+e(a)+'</strong>'+(Array.isArray(b)?'<ul class="pg-note-steps">'+b.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul>':noteBody(b))+'</div>').join('')+'</aside>';
  const sec=(title,body)=>'<section class="guide-section pg-section"><h3>'+e(title)+'</h3>'+body+'</section>';
  $('aside.callout,p,blockquote').each((_,n)=>{const q=$(n),s=q.text().trim();if(/^(외국어 RP를 번역해 읽고, 마음에 드는 표현|외국어 공부에 도움이 될 여러 기능|Translate foreign-language RP, collect your favorite expressions|Phrase Desk comes with a bunch|Screenshots show the English interface)/i.test(s)&&s.length<800)q.remove()});
  let anchor=manual;while(anchor.parent().length&&anchor.parent()[0].type!=='root')anchor=anchor.parent();
@@ -40,7 +41,7 @@ export function phraseGuide($,l){
  ex('selection',t('원문에서 표현 고르기','Select an expression'),t('대사를 드래그하면 Aa가 나타납니다. 표현 저장과 표현 알아보기를 사용해 보세요.','Drag across the original dialogue to reveal Aa, then save or learn about the expression.'))+
  ex('quickmenu',t('입력창 Aa','Composer Aa'),t('Aa를 짧게 눌러 번역을 전환하고, 길게 눌러 학습 메뉴를 열어 보세요.','Tap Aa to switch translated messages; hold it to open the learning menu.'))+
  ex('notebook',t('표현 노트','Phrase Notebook'),t('검색, 언어·상태 필터, 즐겨찾기, 문맥, 더 알아보기, 카드 수정과 삼선 메뉴를 눌러 보세요.','Try search, language/status filters, favorites, context, details, editing and the menu.'))+
- ex('learning-settings',t('학습 설정','Learning settings'),t('표현 노트 상단 설정에서 글씨 크기, 표현 수준, 시험 난이도와 문제 수를 조절하세요.','Adjust font size, expression level, quiz difficulty and question count in notebook settings.'))+
+ ex('learning-settings',t('학습 설정','Learning settings'),t('글씨 크기, 표현 수준, 시험 난이도와 문제 수를 조절하세요.','Adjust font size, expression level, quiz difficulty and question count.'))+
  notes([t('저장 경로','Ways to collect'),t('원문 드래그, 어휘 직접 추가, 입력 교정, 반복 표현 찾기에서 저장할 수 있습니다. 표현 알아보기는 선택 표현당 모델 요청 한 번이며 저장 자체에는 추가 요청이 없습니다.','Collect from selected text, manual entry, correction or recurring expressions. Learning about a phrase makes one model request; saving requires none.')],[t('노트와 학습 언어','Notebook languages'),t('표현, 뜻, 문맥, 문맥 번역, 태그, 메모, 출처와 언어를 저장합니다. 언어 수정은 내용 번역이 아닙니다. 시험, 연습, AI 어휘 교정은 현재 언어 조합을 사용합니다. 목록은 페이지당 최대 50개입니다.','Cards retain expression, meaning, context, translation, tags, notes, source and languages. Editing language metadata does not translate content. Study and enrichment use the selected language pair. Up to 50 cards per page.')]))+
  sec(t('9. AI 어휘 교정과 반복 표현 찾기','9. AI vocabulary enrichment and recurring expressions'),
  ex('enrich',t('AI 어휘 교정','AI vocabulary enrichment'),t('빈 항목만 채우고 기존 뜻과 메모가 남는지 확인하세요.','Fill empty fields and check that existing meanings and notes remain.'))+
@@ -48,7 +49,7 @@ export function phraseGuide($,l){
  notes([t('AI 어휘 교정','AI enrichment'),t('한 번에 최대 20개 카드의 빈 뜻, 태그, 문맥 번역, 설명, 다른 표현, 문법, 단어만 채웁니다. 빈칸이 없다면 요청하지 않습니다.','Fills only missing meaning, tags, context translation, explanation, alternatives, grammar and vocabulary for up to 20 cards. No request if nothing is missing.')],[t('반복 표현 찾기','Recurring expressions'),t('최근 캐릭터 메시지 10개에서 저장할 표현을 최대 10개 찾습니다. 선택한 한 문장의 분석과는 다릅니다.','Finds up to 10 useful phrases from the latest 10 character messages, rather than analyzing one selected sentence.')]))+
  sec(t('10. 쪽지 시험과 AI 답변 연습','10. Vocabulary quizzes and AI answer practice'),
  ex('quiz',t('쪽지 시험','Vocabulary quiz'),t('난이도와 문제 수를 고르고 시험을 시작하세요. 정답, 오답과 순서 맞추기까지 풀 수 있습니다.','Choose difficulty and count, then answer the quiz, including word ordering.'))+
- notes([t('난이도','Difficulty'),t('초보: 2지선다 뜻. 쉬움: 양방향 3지선다. 기본: 뜻, 표현, 문맥 빈칸 4지선다. 어려움: 빈칸과 3~6단어 순서(뜻 힌트). 고수: 문맥에 맞는 4~8단어 순서(뜻 힌트 없음). 조건에 맞는 표현이 부족하면 시험을 만들지 않고 알려줍니다. 시험 생성과 채점은 모델 API를 사용하지 않습니다.','Beginner: two-choice meaning. Easy: three choices in both directions. Standard: four-choice meaning, recall and context gaps. Hard: gaps and 3–6-word ordering with meaning hints. Expert: 4–8-word ordering in context without meaning hints. Insufficient eligible expressions produce an explanation rather than an incomplete quiz. Quiz generation and grading need no model API.')])+
+ notes([t('난이도','Difficulty'),t(['초보: 2지선다 뜻','쉬움: 양방향 3지선다','기본: 뜻, 표현, 문맥 빈칸 4지선다','어려움: 빈칸과 3~6단어 순서 (뜻 힌트)','고수: 문맥에 맞는 4~8단어 순서 (뜻 힌트 없음)'],['Beginner: two-choice meaning','Easy: three choices in both directions','Standard: four-choice meaning, recall and context gaps','Hard: gaps and 3–6-word ordering with meaning hints','Expert: 4–8-word ordering in context without meaning hints'])],[t('시험 생성','Quiz generation'),t('조건에 맞는 표현이 부족하면 시험을 만들지 않고 알려줍니다. 시험 생성과 채점은 모델 API를 사용하지 않습니다.','If eligible expressions are insufficient, the quiz is not generated. Quiz generation and grading need no model API.')])+
  ex('practice',t('AI 답변 연습','AI answer practice'),t('목표 표현과 질문을 확인한 다음 답변해 보세요. 표현을 사용했는지 확인할 수 있습니다.','Read the target phrase and question, then answer to check whether you used the phrase.'))+
  ex('history',t('이전 학습지','Study history'),t('시험 결과와 오답노트, 답변 연습 기록을 열고 오답만 다시 풀거나 기록을 삭제하세요.','Open quiz, mistakes and practice history; retry mistakes or delete a record.')))+
  sec(t('11. 학습 달력','11. Learning calendar'),ex('calendar','',t('이전 달, 다음 달을 누르며 시험과 연습 횟수를 확인하세요.','Move between months to view quiz and practice counts.')))+
@@ -66,5 +67,5 @@ export function phraseGuide($,l){
  $('.guide-showcase,.settings-fold,.demo-reference,.engine-comparison,[data-demo],[data-settings],[data-complete]').remove();
  $('p,blockquote').each((_,n)=>{const q=$(n),s=q.text().trim();if((!s&&!q.find('a,code,button,input').length)||/^(아래 체험창은 모두 예시 데이터|직접 체험$|Screenshots show the English interface|All (?:interactive )?previews use sample data|Try it yourself$)/i.test(s))q.remove()});
  // Page-only assets; avoid adding competing changes to the shared shell.
- $.root().prepend('<link rel="stylesheet" href="../assets/phrase-guide-v1.css"><script defer src="../assets/phrase-guide-v1.js"></script>');
+ $.root().prepend('<link rel="stylesheet" href="../assets/phrase-guide-v1.css?v=layout2"><script defer src="../assets/phrase-guide-v1.js?v=layout2"></script>');
 }

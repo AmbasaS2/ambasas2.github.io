@@ -1,5 +1,12 @@
 const assert=require('node:assert/strict');
 const ids=['quick','presets','settings','reasoning','display','message','commands','blur','footnotes','composer','correction','prompts','selection','quickmenu','notebook','learning-settings','enrich','recurring','quiz','practice','history','calendar','backup','debug'];
+async function assertContainedMenu(panel,selector){
+ const menu=panel.locator(selector);await menu.waitFor();
+ assert.ok(await menu.evaluate(m=>{
+  const host=m.closest('[data-phrase-preview]'),outer=host.closest('.pg-example'),r=m.getBoundingClientRect(),h=host.getBoundingClientRect(),o=outer.getBoundingClientRect();
+  return getComputedStyle(m).position==='static'&&r.width>0&&r.height>0&&r.top>=h.top-1&&r.bottom<=h.bottom+1&&r.left>=h.left-1&&r.right<=h.right+1&&r.bottom<=o.bottom+1&&[...m.querySelectorAll('button')].every(b=>{const q=b.getBoundingClientRect();return q.top>=r.top-1&&q.bottom<=r.bottom+1&&q.left>=r.left-1&&q.right<=r.right+1});
+ }),selector+' escaped its own documentation panel');
+}
 async function checkPhrase(page,base,out){
  for(const lang of ['ko','en']){
   await page.goto(base+lang+'/phrase-desk.html');
@@ -8,6 +15,13 @@ async function checkPhrase(page,base,out){
   for(const id of ids)assert.ok((await page.locator('[data-phrase-preview="'+id+'"]').innerText()).trim().length>8,lang+'/'+id);
   assert.equal(await page.locator('article.doc img').count(),0);
   assert.equal(await page.locator('article.doc [data-complete]').count(),0);
+  await assertContainedMenu(page.locator('[data-phrase-preview="quickmenu"]'),'.pg-quick-menu');
+  assert.equal(await page.locator('.pg-note-steps li').count(),5);
+  for(const id of ['learning-settings','enrich','recurring','quiz','practice','history','calendar','backup','debug']){
+   const preview=page.locator('[data-phrase-preview="'+id+'"]');
+   assert.equal(await preview.locator('.pd-notebook').count(),0,lang+'/'+id+' unexpected notebook');
+   assert.equal(await preview.locator('.pd-modal').count(),1,lang+'/'+id+' missing feature');
+  }
  }
  await page.goto(base+'ko/phrase-desk.html');
  const p=id=>page.locator('[data-phrase-preview="'+id+'"]');
@@ -28,8 +42,8 @@ async function checkPhrase(page,base,out){
  await click('composer','input-globe');assert.equal(await field('composer','input').inputValue(),'Take it easy today.');await click('composer','input-globe');assert.equal(await field('composer','input').inputValue(),'오늘은 좀 쉬어.');
  await click('correction','send');assert.ok(await p('correction').locator('.pd-correction-box.ok').isVisible());await click('correction','send-fixed');assert.match(await p('correction').locator('.pg-user-message').innerText(),/I agree with you/);
  await click('prompts','prompt-new:input');await field('prompts','promptName').fill('RP custom');await click('prompts','confirm-prompt-name');await field('prompts','prompt-draft:input').fill('Keep Remus’s voice.');await click('prompts','prompt-save:input');assert.equal(await field('prompts','prompt-select:output').inputValue(),'default');
- await click('selection','selection-aa');await click('selection','explain-selection');await field('selection','form-text').fill('Take it easy');await click('selection','save-note');assert.ok(await p('selection').locator('.pd-note').filter({hasText:'Take it easy'}).count()>0);
- await p('quickmenu').locator('[data-pg="composer-aa"]').click({button:'right'});await p('quickmenu').locator('[data-pg="composer-aa"]').click({button:'right'});assert.ok(await p('quickmenu').locator('.pg-quick-menu').isVisible());
+ await click('selection','selection-aa');await assertContainedMenu(p('selection'),'.pg-selection .pd-menu');await click('selection','explain-selection');await field('selection','form-text').fill('Take it easy');await click('selection','save-note');assert.ok(await p('selection').locator('.pd-note').filter({hasText:'Take it easy'}).count()>0);
+ await p('quickmenu').locator('[data-pg="composer-aa"]').click({button:'right'});await p('quickmenu').locator('[data-pg="composer-aa"]').click({button:'right'});await assertContainedMenu(p('quickmenu'),'.pg-quick-menu');await click('notebook','menu');await assertContainedMenu(p('notebook'),'.pg-notebook-menu');await click('notebook','menu');
  await field('notebook','search').fill('I owe you one');assert.equal(await p('notebook').locator('.pd-note').count(),1);
  await click('notebook','fav:2');await field('notebook','status:2').selectOption('known');await field('notebook','search').fill('');
  if(await field('notebook','filter-mobile').isVisible())await field('notebook','filter-mobile').selectOption('known');else await click('notebook','filter:known');
@@ -54,6 +68,9 @@ async function checkPhraseMobile(page,base,out){
  await page.goto(base+'ko/phrase-desk.html');
  const p=page.locator('[data-phrase-preview="notebook"]');
  await p.locator('.pg-workspace').waitFor();
+ const quick=page.locator('[data-phrase-preview="quickmenu"]');await assertContainedMenu(quick,'.pg-quick-menu');
+ await p.locator('[data-pg="menu"]').click();await assertContainedMenu(p,'.pg-notebook-menu');await p.locator('[data-pg="menu"]').click();
+ for(const id of ['calendar','practice','history','quiz'])assert.equal(await page.locator('[data-phrase-preview="'+id+'"] .pd-notebook').count(),0);
  assert.ok(await p.locator('[data-pgf="filter-mobile"]').isVisible());
  await p.locator('[data-pgf="filter-mobile"]').selectOption('learning');assert.equal(await p.locator('.pd-note').count(),1);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2),'mobile Phrase Desk overflow');
