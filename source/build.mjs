@@ -13,6 +13,7 @@ import {pruneGuideImages} from './prune-guide-images.mjs';
 import {kongGuide} from './kong-guide.mjs';
 import {mapGuide} from './map-guide.mjs';
 import {folioGuide} from './folio-guide.mjs';
+import {memoryGuide} from './memory-guide.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),src=path.join(root,'source'),site=path.join(root,'site');
 const docs=[
 ['konggomul-talk','🐕','Konggomul Talk','콩고물 톡','캐릭터별 별도 대화방 및 그룹 채팅','Chat with your RP characters in separate rooms.','original'],
@@ -122,6 +123,7 @@ function render(d,l){
  pruneGuideImages($,d,l);
  if(d.slug==='map')mapGuide($,l);
  if(d.slug==='folio')folioGuide($,l);
+ if(d.slug==='memory-books')memoryGuide($,l);
  if(d.slug==='iriver-theme')compactIriverGuide($,d,l);
  const toc=[],seen=new Map();
  $('h1,h2,h3,h4').each((_,el)=>{let h=$(el),name=h.text().trim();if(!name)return;let k=slugify(name),n=seen.get(k)||0;seen.set(k,n+1);let id=n?k+'-'+(n+1):k;h.attr('id',id);if(!h.parents('details').length&&el.tagName!=='h4')toc.push({id,name,level:el.tagName});});
