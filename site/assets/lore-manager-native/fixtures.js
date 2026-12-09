@@ -36,7 +36,7 @@ export function fixtures(){
   books[name]={entries:{}};translations[name]={};prepared[name]={};
   list.forEach(([title,ko,body,translated,keys],i)=>{
    const uid=i+1;books[name].entries[uid]={uid,comment:title,content:body,key:keys.split(',').map(s=>s.trim()),keysecondary:[],order:100-i*5,constant:i===0,vectorized:i===3,disable:false,position:0,depth:4,probability:100,useProbability:true,displayIndex:i};
-   prepared[name][uid]={title:ko,text:translated,key:keys.split(',').map(s=>s.trim()),keysecondary:[],pair:{sourceLanguage:'English',translationLanguage:'Korean'}};
+   prepared[name][uid]={title:ko,text:translated,key:keys,keysecondary:'',pair:{sourceLanguage:'English',translationLanguage:'Korean'}};
    if(i!==list.length-1||name==='Memory')translations[name][uid]=structuredClone(prepared[name][uid]);
   })
  }
