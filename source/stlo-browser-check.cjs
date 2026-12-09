@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict');
-const ids=['quick','budget','list','cap','protection','connection','injection','book-jev','report-jev','report-budget','vector','order','group','tendency','advanced','prompts','adaptive','partial','debug'];
+const tabOrder={"budget":["budget","list","cap","order","protection","book-jev","vector","group"],"jev":["connection","injection","adaptive","advanced","tendency","partial","prompts"],"report":["report-budget","report-jev"]};
+const ids=['quick',...Object.values(tabOrder).flat(),'debug'];
 async function checkBookAlignment(page,selector,expectedMode){
  const rows=await page.locator(selector+' .sg-book-row').evaluateAll(xs=>xs.map(row=>{
   const get=s=>row.querySelector(s)?.getBoundingClientRect();
@@ -22,6 +23,15 @@ async function checkSTLO(page,visit,out){
  for(const lang of ['ko','en']){
   await visit(lang+'/lorebook-ordering.html');
   assert.equal(await page.locator('[data-stlo-preview]').count(),ids.length);
+  assert.deepEqual(await page.locator('[data-stlo-preview]').evaluateAll(xs=>xs.map(x=>x.dataset.stloPreview)),ids,lang+' document order');
+  assert.deepEqual(await page.locator('[data-stlo-guide-tab]').evaluateAll(xs=>xs.map(x=>x.dataset.stloGuideTab)),Object.keys(tabOrder),lang+' tab hierarchy');
+  for(const [tab,expected] of Object.entries(tabOrder)){
+   const section=page.locator('[data-stlo-guide-tab="'+tab+'"]');
+   assert.deepEqual(await section.locator('[data-stlo-preview]').evaluateAll(xs=>xs.map(x=>x.dataset.stloPreview)),expected,lang+' '+tab+' misplaced panel');
+  }
+  assert.equal(await page.locator('[data-stlo-preview="advanced"] [data-sf="j:tendency"]').count(),0);
+  assert.equal(await page.locator('[data-stlo-preview="group"] [data-sf="b:Memory:exclude"]').count(),0);
+  assert.equal(await page.locator('[data-stlo-preview="cap"] .sg-total').count(),1);
   for(const id of ids){const p=page.locator('[data-stlo-preview="'+id+'"]');assert.equal(await p.count(),1,lang+'/'+id);assert.ok((await p.innerText()).trim().length>10,lang+'/'+id+' empty');}
   assert.equal(await page.locator('article.doc img').count(),0);
   assert.equal(await page.locator('.guide-showcase,.settings-fold').count(),0);
@@ -66,11 +76,12 @@ async function checkSTLO(page,visit,out){
  const debug=p('debug');await b(debug,'debug').click();assert.match(await debug.locator('.sg-debug pre').innerText(),/STLO/);
  assert.equal(await p('budget').locator('[data-conversion=Memory]').innerText(),'2,000 토큰','panel state leaked');
  if(out){await p('cap').screenshot({path:out+'/stlo-budget.png'});await p('connection').screenshot({path:out+'/stlo-jev.png'});await p('report-jev').screenshot({path:out+'/stlo-report.png'});}
- console.log('STLO PASS: 19 independent bilingual panels, budget, linked books, protection, Jev, groups, vector, prompt, adaptive, partial, report and debug');
+ console.log('STLO PASS: 19 bilingual panels in native Budget → Jev recall → Search results order, with focused controls and interaction checks');
 }
 async function checkSTLOMobile(page,base,out){
  for(const lang of ['ko','en']){
   await page.goto(base+lang+'/lorebook-ordering.html');await page.locator('[data-stlo-preview="budget"] .sg-window').waitFor();
+  assert.deepEqual(await page.locator('[data-stlo-preview]').evaluateAll(xs=>xs.map(x=>x.dataset.stloPreview)),ids,lang+' mobile document order');
   await checkBookAlignment(page,'[data-stlo-preview=budget]','mobile');await checkBookAlignment(page,'[data-stlo-preview=book-jev]','mobile');
   const bad=await page.locator('[data-stlo-preview]').evaluateAll(xs=>xs.filter(x=>x.scrollWidth>x.clientWidth+3).map(x=>x.dataset.stloPreview));
   assert.deepEqual(bad,[],lang+' mobile STLO overflow');

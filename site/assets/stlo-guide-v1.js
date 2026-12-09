@@ -90,14 +90,14 @@ function mount(root,index){
     checkB(b,'orderOn',t('세부 순서 조정 사용','Enable order adjustment'))+(b.orderOn?field(t('세부 순서값','Fine order'),input(bfield(b,'order'),b.order,t('세부 순서값','Fine order'),-10000,10000))+checkB(b,'groupOnly',t('그룹 채팅에만 적용','Group chats only')):'')+
     checkB(b,'random',t('예산 초과 시 항목을 무작위로 제외','Randomly exclude over-budget entries'),b.mode==='none'));
   const protection=box(t('🛡 상시 주입 항목 관리','🛡 Always-on entries'),radio(prefix,bfield(b,'protect'),policies,b.protect),'blue');
-  const bookJev=box(t('◉ Jev 설정','◉ Jev settings'),checkB(b,'exclude',t('이 로어북을 Jev에서 제외','Exclude this lorebook from Jev'))+radio(prefix,bfield(b,'reading'),[['inherit',t('공통 설정 따르기','Inherit shared settings')],...readModes],b.reading)+(preset==='group'?checkB(b,'groupJev',t('그룹 채팅에서 이 책에 Jev 사용','Use Jev for this book in groups')):''));
+  const bookJev=box(t('◉ Jev 설정','◉ Jev settings'),checkB(b,'exclude',t('이 로어북을 Jev에서 제외','Exclude this lorebook from Jev'))+radio(prefix,bfield(b,'reading'),[['inherit',t('공통 설정 따르기','Inherit shared settings')],...readModes],b.reading)+(preset==='book-jev'?checkB(b,'groupJev',t('그룹 채팅에서 이 책에 Jev 사용','Use Jev for this book in groups')):''));
   const vector=box(t('⌕ 벡터 유사도 임계값','⌕ Vector similarity threshold'),input(bfield(b,'threshold'),b.threshold,t('벡터 유사도 임계값','Vector threshold'),0,1,.01,t('빈 칸은 전체 설정 사용','Blank inherits global setting')));
   const group=fold('group:'+b.id,t('👥 그룹 채팅 캐릭터별 설정','👥 Group chat overrides'),groupBody(b));
   if(bookFocus==='protection')return protection;
   if(bookFocus==='jev')return bookJev;
   if(bookFocus==='vector')return vector;
   if(bookFocus==='order')return order;
-  if(bookFocus==='group')return bookJev+group;
+  if(bookFocus==='group')return group;
   if(bookFocus==='cap')return '';
   return order+protection+bookJev+vector+group;
  }
@@ -207,7 +207,7 @@ function mount(root,index){
    win.classList.add('sg-focused');win.querySelector('.sg-title').textContent=title;
    win.querySelector('.sg-tabs')?.remove();win.querySelector('.sg-footer')?.remove();view.removeAttribute('role');
    if(bookFocus){
-    view.querySelector('.sg-total')?.remove();
+    if(bookFocus!=='cap')view.querySelector('.sg-total')?.remove();
     view.querySelector('[data-sf="all"]')?.closest('label')?.remove();view.querySelector('.sg-add-row')?.remove();
     if(bookFocus==='cap')view.querySelector('.sg-book-footer details')?.remove();
    }
@@ -218,8 +218,13 @@ function mount(root,index){
      if(key!==keep)view.querySelector('details[data-fold="'+key+'"]')?.remove();
     }
     const advanced=view.querySelector('details[data-fold="advanced"] .sg-fold-body');
-    if(advanced&&['tendency','prompts','partial'].includes(jevFocus)){
-     if(jevFocus==='tendency'){
+    if(advanced&&['advanced','tendency','prompts','partial'].includes(jevFocus)){
+     if(jevFocus==='advanced'){
+      const recent=advanced.querySelector('[data-sf="j:recent"]')?.closest('.sg-field');
+      const limits=advanced.querySelector('[data-sf="j:loreLimit"]')?.closest('.sg-callout');
+      const reset=advanced.querySelector('[data-st="reset-jev"]')?.closest('.sg-actions');
+      advanced.replaceChildren(...[recent,limits,reset].filter(Boolean));
+     }else if(jevFocus==='tendency'){
       const row=advanced.querySelector('[data-sf="j:tendency"]')?.closest('.sg-field');
       const brief=advanced.querySelector('.sg-tendency-brief'),bonus=advanced.querySelector('[data-sf="j:bonus"]')?.closest('.sg-switch-row');
       advanced.replaceChildren(...[row,brief,bonus].filter(Boolean));

@@ -80,3 +80,10 @@
  .sg-window .sg-pair{grid-template-columns:1fr}
  .sg-window .sg-unit-row>input{width:48px!important;flex-basis:48px}
 }
+
+/* Follow the native tab hierarchy instead of interleaving unrelated settings. */
+.doc .sg-tab-section{margin:30px 0 42px;min-width:0}
+.doc .sg-tab-section>h3{margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:20px;line-height:1.4}
+.doc .sg-tab-intro p{font-size:16px;line-height:1.75;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;margin:0 0 15px}
+.doc .sg-tab-section .sg-subheading{margin:28px 0 10px;font-size:18px;color:var(--text)}
+.doc .sg-tab-section>.sg-example{margin:20px 0 26px}
