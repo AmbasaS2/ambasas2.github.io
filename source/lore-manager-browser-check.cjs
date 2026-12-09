@@ -11,14 +11,18 @@ async function checkLoreManager(page,visit,out){
    const iframe=page.locator('iframe[data-lm-preview="'+id+'"]');
    await iframe.scrollIntoViewIfNeeded();const fr=iframe.contentFrame();
    await fr.locator('html[data-ready="true"]').waitFor({timeout:15000,state:'attached'});
-   if(id==='quick')await fr.locator('#lm-open').waitFor();
+   if(id==='quick'){
+    await fr.locator('#lm-extension-toggle').waitFor();
+    assert.equal(await fr.locator('#lm-open').isVisible(),false,lang+' opening menu should be closed');
+    assert.ok((await iframe.boundingBox()).height<=360,lang+' quick preview has unused space');
+   }else if(['bulk-edit','tokens'].includes(id))await fr.locator('#lm-editor #world_popup').waitFor();
    else if(settingsIds.has(id))await fr.locator('#slb-ai-tools').waitFor();
    else await fr.locator('#slb-library-overlay .slb-library-shell').waitFor();
   }
  }
  await visit('ko/lore-manager.html');
  const get=async id=>{const iframe=page.locator('iframe[data-lm-preview="'+id+'"]');await iframe.scrollIntoViewIfNeeded();const fr=iframe.contentFrame();await fr.locator('html[data-ready="true"]').waitFor({state:'attached'});return fr};
- const quick=await get('quick');await quick.locator('#lm-open').click();await quick.locator('[data-action="select-book"][data-book="Nexus"]').waitFor();
+ const quick=await get('quick');await quick.locator('#lm-extension-toggle').click();await quick.locator('#lm-open').click();await quick.locator('[data-action="select-book"][data-book="Nexus"]').waitFor();await quick.locator('[data-action="select-book"][data-book="Nexus"]').click();await quick.locator('.slb-library-reader-frame').waitFor();
  const shelf=await get('shelf');await shelf.locator('[data-action="settings"]').click();await shelf.locator('#slb-library-theme-mode').selectOption('blackberry');await shelf.locator('#slb-library-overlay[data-library-theme="blackberry"]').waitFor();await shelf.locator('[data-action="settings"]').click();
  await shelf.locator('[data-action="select-book"][data-book="Memory"]').click();await shelf.locator('.slb-library-memory-record').first().waitFor();await shelf.locator('#slb-library-reader-memory-view').selectOption('page');await shelf.locator('[data-action="diary-next"]').first().click();await shelf.locator('[data-action="minimize"]').click();await shelf.locator('[data-action="restore"]').click();await shelf.locator('.slb-library-shell').waitFor();
  const search=await get('search');await search.locator('#slb-library-shelf-search').fill('초콜릿');assert.equal(await search.locator('[data-action="global-result"]').count(),0);await search.locator('#slb-library-shelf-search').press('Enter');await search.locator('[data-action="global-result"]').first().click();await search.locator('.slb-library-reader-frame').waitFor();
@@ -26,9 +30,9 @@ async function checkLoreManager(page,visit,out){
  const timeline=await get('timeline');await timeline.locator('[data-action="memory-toggle-full"]').first().click();await timeline.locator('.slb-library-memory-expanded:not([hidden])').first().waitFor();
  for(const theme of ['mac','blackberry','ebook','antique']){const frame=await get(theme);await frame.locator('#slb-library-overlay[data-library-theme="'+theme+'"]').waitFor();await page.locator('iframe[data-lm-preview="'+theme+'"]').screenshot({path:out+'/lore-manager-'+theme+'.png'})}
  const settings=await get('settings');await settings.locator('#slb-settings-tab-translation').click();await settings.locator('#slb-provider').selectOption('google');assert.equal(await settings.locator('#slb-provider').inputValue(),'google');await settings.locator('#slb-settings-tab-data').click();await settings.locator('#slb-backup-now').click();await settings.locator('.slb-backup-row').first().waitFor();
- const bulk=await get('bulk');await bulk.locator('#slb-translate-book').click();await bulk.locator('dialog [name="book:Nexus"]').check();const start=bulk.locator('dialog').getByRole('button',{name:'번역 시작'});assert.ok(await start.evaluate(b=>{const r=b.getBoundingClientRect(),d=b.closest('dialog').getBoundingClientRect();return r.width>0&&r.height>0&&r.top>=d.top&&r.bottom<=d.bottom&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth}),'Bulk translation action is clipped');await page.locator('iframe[data-lm-preview="bulk"]').evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));await start.click();await bulk.locator('#slb-bulk-status').filter({hasText:'완료'}).waitFor();
+ const bulk=await get('bulk');assert.equal(await bulk.locator('[data-settings-group="translation-basic"]').isVisible(),false);await bulk.locator('#slb-translate-book').click();await bulk.locator('dialog [name="book:Nexus"]').check();const start=bulk.locator('dialog').getByRole('button',{name:'번역 시작'});assert.ok(await start.evaluate(b=>{const r=b.getBoundingClientRect(),d=b.closest('dialog').getBoundingClientRect();return r.width>0&&r.height>0&&r.top>=d.top&&r.bottom<=d.bottom&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth}),'Bulk translation action is clipped');await page.locator('iframe[data-lm-preview="bulk"]').evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));await start.click();await bulk.locator('#slb-bulk-status').filter({hasText:'완료'}).waitFor();
  const restore=await get('restore');await restore.locator('[data-lm-action="copy:0"]').click();await restore.locator('dialog [name="name"]').fill('Memory restored QA');await page.locator('iframe[data-lm-preview="restore"]').evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));await restore.locator('dialog').getByRole('button',{name:'확인'}).click();await restore.locator('#lm-backup-book option').filter({hasText:'Memory restored QA'}).waitFor({state:'attached'});
- const tokens=await get('tokens');await tokens.locator('#slb-token-strip').waitFor();
+ const tokens=await get('tokens');await tokens.locator('#slb-token-strip').waitFor();assert.equal(await tokens.locator('#slb-ai-tools').isVisible(),false);
  console.log('LORE MANAGER PASS: native frames, search, theme, edit, translation, backup and settings');
 }
 module.exports={checkLoreManager};

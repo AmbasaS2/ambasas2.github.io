@@ -14,6 +14,7 @@ function zipFiles(files){
 function download(name,data,type='application/json'){const url=URL.createObjectURL(data instanceof Blob?data:new Blob([JSON.stringify(data,null,2)],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 export function mountSettings(host,{data,prefs,panel,notify,dialog,library,book,entry,t,e}){
  const {books,translations,prepared,types,tags}=data;
+ host.dataset.lmSettingsPanel=panel;
  if(!prefs.settings)prefs.settings={source:'en',target:'ko',provider:'profile',profile:'Lorebook AI',tokens:8192,content:true,title:true,keywords:true,hide:true,prompt:'',mode:'native',linked:true,icons:true,stats:false,filters:true,bulk:true,autoBackup:false};
  const s=prefs.settings,backups=prefs.backups??=([]),logs=prefs.logs??=([]);
  let chosen=typeof book==='string'&&books[book]?book:'Memory',tab='translation',job=null,selection=new Set(),filter='all',bulkMode=panel==='bulk-edit';
@@ -87,7 +88,7 @@ export function mountSettings(host,{data,prefs,panel,notify,dialog,library,book,
  for(const [id,title,desc,kind] of [['slb-clear-translations',t('번역본 초기화','Reset translations'),t('저장된 번역 기록을 삭제합니다. 원문은 유지됩니다.','Delete saved translations. Original lore remains.'),'translation'],['slb-clear-backups',t('백업 초기화','Reset backups'),t('이 브라우저의 보관본만 삭제합니다.','Delete only browser-local backups.'),'backup'],['slb-reset-extension',t('전체 데이터 초기화','Reset all data'),t('설정, 번역, 백업, 캐시를 삭제합니다. 실제 로어북 원문은 유지됩니다.','Delete settings, translations, backups and caches. Original lore remains.'),'all']]){
   $(id).onclick=async()=>{if(!await confirmAction(title,desc))return;if(kind!=='backup')for(const name of Object.keys(translations))translations[name]={};if(kind!=='translation')backups.length=0;if(kind==='all'){delete prefs.settings;prefs.auto=prefs.sync=prefs.retranslate=false;mountSettings(host,{data,prefs,panel:'reset',notify,dialog,library,book:chosen,t,e});return}renderBackups();renderEditor();inform(t('초기화 완료','Reset complete'))}
  }
- const logGroup=document.createElement('div');logGroup.className='slb-settings-group';logGroup.innerHTML='<button type="button" class="menu_button" id="lm-debug"><i class="fa-solid fa-bug"></i> '+t('디버그 로그','Debug logs')+'</button>';root.querySelector('.slb-backup-body').append(logGroup);
+ const logGroup=document.createElement('div');logGroup.className='slb-settings-group';logGroup.dataset.settingsGroup='debug';logGroup.innerHTML='<button type="button" class="menu_button" id="lm-debug"><i class="fa-solid fa-bug"></i> '+t('디버그 로그','Debug logs')+'</button>';root.querySelector('.slb-backup-body').append(logGroup);
  $('lm-debug').onclick=async()=>{const text=logs.join('\n'),r=await dialog(t('디버그 로그','Debug logs'),text?'<pre>'+e(text)+'</pre>':'<p>'+t('기록이 없습니다.','No records.')+'</p>',[[t('닫기','Close'),null],[t('로그 복사','Copy logs'),true]]);if(r.value){try{await navigator.clipboard.writeText(text);inform(t('로그 복사 완료','Logs copied'))}catch{inform(t('로그를 선택해 복사하세요.','Select and copy the logs.'),'warning')}}};
  root.addEventListener('click',async ev=>{const el=ev.target.closest('[data-lm-action]');if(!el)return;const [k,i]=el.dataset.lmAction.split(':'),b=backups[Number(i)];if(!b)return;
   if(k==='restore'){if(!await confirmAction(t('현재 로어북 복원','Restore current lorebook'),t('복원 전에 안전 백업을 만듭니다.','A safety backup is created before restoring.')))return;addBackup(chosen,'safety');books[chosen]=safeClone(b.lorebook);translations[chosen]=safeClone(b.translations);inform(t('복원 완료','Restore complete'))}
@@ -124,8 +125,10 @@ export function mountSettings(host,{data,prefs,panel,notify,dialog,library,book,
   }renderEditor()
  });
  activate(tab);renderBackups();renderEditor();
- if(panel==='bulk')$('slb-translate-book').scrollIntoView({block:'center'});
- if(panel==='export')$('slb-export-selected-lorebooks').scrollIntoView({block:'center'});
- if(panel==='reset')$('slb-clear-translations').scrollIntoView({block:'center'});
- if(panel==='bulk-edit'||panel==='tokens')editor.scrollIntoView({block:'start'});
+ const focused={translation:['translation-basic','translation-options','automatic-translation'],bulk:['bulk-translation'],integrated:['editor-display'],backup:['backup'],restore:['backup'],export:['export'],reset:['data','debug']}[panel];
+ if(focused){
+  root.classList.add('lm-focused-settings');
+  root.querySelectorAll('[data-settings-group]').forEach(node=>node.classList.toggle('lm-unrelated-group',!focused.includes(node.dataset.settingsGroup)));
+ }
+ if(['bulk-edit','tokens'].includes(panel))root.classList.add('lm-editor-only');
 }

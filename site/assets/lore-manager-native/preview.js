@@ -1,10 +1,27 @@
 import {createStandaloneLibrary} from './library-shelf.js';
 import {configureUiLocale} from './ui-language.js';
 import {fixtures} from './fixtures.js';
-import {mountSettings} from './settings-ui.js?v=dialog2';
+import {mountSettings} from './settings-ui.js?v=layout4';
 const params=new URLSearchParams(location.search),panel=params.get('panel')||'shelf',ko=params.get('lang')!=='en',t=(k,en)=>ko?k:en;
 document.documentElement.lang=ko?'ko':'en';configureUiLocale(()=>ko?'ko':'en');
 const data=fixtures(),{books,translations,prepared,types,tags}=data;
+const settingsPanels=new Set(['settings','translation','bulk','integrated','bulk-edit','tokens','backup','restore','export','reset']);
+const chatContext=['quick','window'].includes(panel);
+document.body.dataset.lmPanel=panel;
+document.body.dataset.lmContext=settingsPanels.has(panel)?'settings':chatContext?'chat':'library';
+let linkedBook='',linkedUid='1';
+if(panel==='linked'){
+ try{
+  const x=JSON.parse(params.get('record')||'{}');
+  if(['Nexus','Memory','Characters','Hogwarts','NPC','World'].includes(x.book)&&typeof x.original==='string'&&x.original.length<=4000&&typeof x.title==='string'&&x.title.length<=150){
+   linkedBook=x.book;books[linkedBook]??={entries:{}};
+   const uid=Math.max(0,...Object.keys(books[linkedBook].entries).map(Number).filter(Number.isFinite))+1;linkedUid=String(uid);
+   books[linkedBook].entries[uid]={uid,comment:x.title,content:x.original,key:Array.isArray(x.keys)?x.keys.filter(k=>typeof k==='string').slice(0,20):[],keysecondary:[],order:100,constant:x.mode==='constant',vectorized:x.mode==='vector',disable:false,position:0,depth:4,probability:100,useProbability:true,displayIndex:uid};
+   prepared[linkedBook]??={};translations[linkedBook]??={};prepared[linkedBook][uid]={title:typeof x.translatedTitle==='string'?x.translatedTitle:x.title,text:typeof x.translation==='string'?x.translation:x.original,key:'',keysecondary:'',pair:{sourceLanguage:'English',translationLanguage:'Korean'}};
+   translations[linkedBook][uid]=structuredClone(prepared[linkedBook][uid]);types[linkedBook]??='general';tags[linkedBook]??=[];
+  }
+ }catch{}
+}
 const prefs={theme:['mac','blackberry','ebook','antique'].includes(panel)?panel:'mac',rows:3,launcher:44,linked:true,favorites:[],memory:['continuous','page'].includes(panel)?panel:'timeline',size:{},position:{},pageSize:5,order:'normal',recent:null,auto:false,sync:false,retranslate:false};
 const workspace=document.querySelector('#lm-workspace'),menu=document.querySelector('#lm-menu'),toast=document.querySelector('#lm-toast');
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -50,10 +67,29 @@ async function reviseDraft({text,start,end,kind,stillCurrent,onStart}){
  const preview=await dialog(t('AI 수정 미리보기','AI edit preview'),'<div class="lm-panel"><strong>'+t('수정 전','Before')+'</strong><pre>'+e(selected)+'</pre></div><div class="lm-panel"><strong>'+t('수정 후','After')+'</strong><pre>'+e(revised)+'</pre></div>',[cancel,[t('적용','Apply'),true]]);
  if(!preview.value||!stillCurrent())return null;return {text:end>start?text.slice(0,start)+revised+text.slice(end):revised,start:end>start?start:0,end:(end>start?start:0)+revised.length}
 }
-let library;
-function openEditor(book,entry){library.close();mountSettings(workspace,{data,prefs,panel:'integrated',notify,dialog,library,book,entry,t,e})}
+let library,opening=!settingsPanels.has(panel)&&panel!=='quick',resizing=0;
+function sizeFrame(height){
+ const frame=window.frameElement;if(!frame)return;const h=Math.round(height);
+ if(Math.abs(frame.getBoundingClientRect().height-h)>1)frame.style.height=h+'px';
+}
+function fitFrame(){
+ if(resizing)return;
+ resizing=requestAnimationFrame(()=>{
+  resizing=0;if(opening)return;
+  const open=Boolean(document.querySelector('#slb-library-overlay'));
+  document.body.classList.toggle('lm-library-open',open);
+  if(open)return;
+  if(workspace.childElementCount)sizeFrame(Math.max(320,Math.min(740,workspace.getBoundingClientRect().height+24)));
+  else if(chatContext)sizeFrame(menu.hidden?290:350);
+  else sizeFrame(120);
+ });
+}
+function openEditor(book,entry){
+ library.close();document.body.dataset.lmContext='settings';menu.hidden=true;
+ mountSettings(workspace,{data,prefs,panel:'integrated',notify,dialog,library,book,entry,t,e});fitFrame();
+}
 library=createStandaloneLibrary({
- document,listBooks:()=>Object.keys(books),linkedBooks:()=>new Set(['Nexus','Memory','World','NPC']),getCharacterName:()=>t('리무스 루핀','Remus Lupin'),
+ document,listBooks:()=>Object.keys(books),linkedBooks:()=>new Set(['Nexus','Memory','World','NPC',linkedBook].filter(Boolean)),getCharacterName:()=>t('리무스 루핀','Remus Lupin'),
  loadBook:async book=>books[book]?safeCopy(books[book]):null,loadTranslations:async()=>true,probeTranslationFiles:async()=>null,
  translationFor:libraryTranslation,searchTranslationFor:(book,entry)=>translations[book]?.[entry.uid],renderReadMarkdown:localMarkdown,
  saveContent:async(book,uid,old,next)=>{const entry=books[book].entries[uid];entry.content=next;translateOriginal(book,entry);return safeCopy(books[book])},
@@ -65,26 +101,60 @@ library=createStandaloneLibrary({
  uploadEntryImage:async(book,entry,file)=>{entryImages[book]??={};imageSave(entryImages[book],entry.uid,file)},removeEntryImage:async(book,entry)=>imageSave(entryImages[book]||{},entry.uid,null),
  getBookCover:book=>covers[book]||'',getBookCoverMap:()=>covers,uploadBookCover:async(book,file)=>imageSave(covers,book,file),removeBookCover:async book=>imageSave(covers,book,null),
  getTheme:()=>prefs.theme,setTheme:async v=>prefs.theme=v,getLauncherSize:()=>prefs.launcher,setLauncherSize:async v=>prefs.launcher=v,
- getWindowSize:n=>prefs.size[n]||null,setWindowSize:(v,n)=>prefs.size[n]=v,getWindowPosition:n=>prefs.position[n]||null,setWindowPosition:(v,n)=>prefs.position[n]=v,
+ getWindowSize:n=>prefs.size[n]||{width:Math.min(prefs.theme==='blackberry'?350:460,innerWidth-16),height:Math.min(640,innerHeight-16)},setWindowSize:(v,n)=>prefs.size[n]=v,getWindowPosition:n=>prefs.position[n]||null,setWindowPosition:(v,n)=>prefs.position[n]=v,
  getShelfRows:()=>prefs.rows,setShelfRows:async v=>prefs.rows=v,getListPageSize:()=>prefs.pageSize,setListPageSize:async v=>prefs.pageSize=v,getListOrder:()=>prefs.order,setListOrder:async v=>prefs.order=v,
  getMemoryView:()=>prefs.memory,setMemoryView:async v=>prefs.memory=v,getLinkedOnly:()=>prefs.linked,setLinkedOnly:async v=>prefs.linked=v,getFavorites:()=>prefs.favorites,setFavorites:async v=>prefs.favorites=[...v],
  getRecent:()=>prefs.recent,setRecent:v=>prefs.recent=v,getResumeScope:()=>panel+'-'+(ko?'ko':'en'),notify
 });
-menu.innerHTML='<strong>⚡ '+t('확장 메뉴','Extensions')+'</strong><button type="button" class="menu_button" id="lm-open"><i class="fa-solid fa-otter"></i> '+t('로어북 매니저','Lorebook Manager')+'</button><button type="button" class="menu_button" id="lm-settings"><i class="fa-solid fa-gear"></i> '+t('확장 관리','Extension settings')+'</button>';
-document.querySelector('#lm-open').onclick=()=>library.open();
-document.querySelector('#lm-settings').onclick=()=>{if(library.isOpen())library.close();mountSettings(workspace,{data,prefs,panel:'settings',notify,dialog,library,t,e})};
-const settingsPanels=new Set(['settings','translation','bulk','integrated','bulk-edit','tokens','backup','restore','export','reset']);
+menu.innerHTML='<button type="button" class="menu_button lm-menu-action" id="lm-open"><i class="fa-solid fa-otter" aria-hidden="true"></i><span>'+t('로어북 매니저','Lorebook Manager')+'</span></button>';
+function openLibrary(){
+ opening=true;menu.hidden=true;sizeFrame(panel==='window'||panel==='quick'?660:panel==='linked'?580:640);
+ requestAnimationFrame(()=>{library.open();opening=false;fitFrame()});
+}
+document.querySelector('#lm-open').onclick=openLibrary;
+if(chatContext){
+ const chat=document.createElement('div');chat.id='lm-chat';
+ chat.innerHTML='<div class="lm-chat-top"><i class="fa-solid fa-bars" aria-hidden="true"></i><strong>'+t('리무스 루핀','Remus Lupin')+'</strong><i class="fa-solid fa-gear" aria-hidden="true"></i></div>'+
+ '<div class="lm-chat-messages"><article><span class="lm-avatar">'+t('나','You')+'</span><div><b>'+t('나','You')+'</b><p>'+t('어제 시리우스가 발견한 편지 말이야. 누구 거였지?','About the letter Sirius found yesterday. Whose was it?')+'</p></div></article><article><span class="lm-avatar">R</span><div><b>'+t('리무스 루핀','Remus Lupin')+'</b><p>'+t('리무스가 가방을 뒤적였다. “잠깐, 기억을 좀 확인해 보자.”','Remus rummaged in his bag. “Hang on, let me check what we know.”')+'</p></div></article></div>'+
+ '<div class="lm-composer"><span class="lm-composer-icon" aria-hidden="true"><i class="fa-solid fa-bars"></i></span><button id="lm-extension-toggle" type="button" aria-label="'+e(t('확장 메뉴','Extensions'))+'" aria-expanded="false"><i class="fa-solid fa-dice" aria-hidden="true"></i></button><div class="lm-composer-input">'+t('메시지 입력…','Type a message…')+'</div><span class="lm-composer-icon" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span></div>';
+ document.querySelector('#lm-host').prepend(chat);
+ const toggle=chat.querySelector('#lm-extension-toggle');
+ toggle.onclick=()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden));fitFrame()};
+ menu.hidden=true;
+ document.querySelector('#lm-open').addEventListener('click',()=>toggle.setAttribute('aria-expanded','false'));
+}else menu.hidden=true;
+const observer=new MutationObserver(records=>{
+ if(records.some(r=>[...r.addedNodes,...r.removedNodes].some(x=>x.nodeType===1&&(x.id==='slb-library-overlay'||x.id==='lm-editor'||x.id==='slb-ai-tools')))){
+  const open=library.isOpen();
+  if(!open&&!chatContext&&!settingsPanels.has(panel)&&!workspace.childElementCount)menu.hidden=false;
+  fitFrame();
+ }
+});
+observer.observe(document.body,{childList:true,subtree:true});
+new ResizeObserver(()=>fitFrame()).observe(workspace);
 async function init(){
- if(settingsPanels.has(panel)){mountSettings(workspace,{data,prefs,panel,notify,dialog,library,t,e});return}
- if(panel==='quick')return;
- library.open();
- const booksByPanel={'card':'Nexus','timeline':'Memory','continuous':'Memory','page':'Memory','world':'World','people':'NPC','contents':'World','book-search':'Memory','tags':'Nexus','reader':'Nexus','ai-edit':'Nexus'};
+ if(settingsPanels.has(panel)){mountSettings(workspace,{data,prefs,panel,notify,dialog,library,t,e});fitFrame();return}
+ if(panel==='quick'){fitFrame();return}
+ sizeFrame(panel==='window'?660:panel==='linked'?580:640);
+ await new Promise(resolve=>requestAnimationFrame(resolve));
+ library.open();menu.hidden=true;
+ const booksByPanel={card:'Nexus',timeline:'Memory',continuous:'Memory',page:'Memory',world:'World',people:'NPC',contents:'World','book-search':'Memory',tags:'Nexus',reader:'Nexus','ai-edit':'Nexus'};
+ if(panel==='linked'&&linkedBook)await library.openEntry(linkedBook,linkedUid);
  const book=booksByPanel[panel];
  if(book){
-  if(['reader','ai-edit'].includes(panel))await library.openEntry(book,'1');
-  else document.querySelector('[data-action="select-book"][data-book="'+book+'"]')?.click();
-  if(panel==='ai-edit')document.querySelector('[data-action="edit"][data-uid="1"]')?.click();
+  if(['reader','ai-edit'].includes(panel)){
+   await library.openEntry(book,'1');
+   if(panel==='ai-edit'){
+    document.querySelector('[data-action="more-tools"][data-uid="1"]')?.click();
+    document.querySelector('[data-action="edit"][data-uid="1"]')?.click();
+   }
+  }else{
+   document.querySelector('[data-action="select-book"][data-book="'+book+'"]')?.click();
+   for(let i=0;i<60&&!document.querySelector('.slb-library-reader-frame');i++)await new Promise(r=>setTimeout(r,16));
+   if(panel==='book-search')document.querySelector('[data-action="reader-search-toggle"]')?.click();
+  }
  }
  if(['theme','window'].includes(panel))document.querySelector('[data-action="settings"]')?.click();
+ opening=false;document.body.classList.add('lm-library-open');
 }
 init().then(()=>document.documentElement.dataset.ready='true').catch(error=>{document.documentElement.dataset.ready='error';notify(String(error),'error');console.error(error)});

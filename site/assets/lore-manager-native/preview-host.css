@@ -18,3 +18,43 @@ body:has(.lm-popup[open]){overflow:hidden}
    the outer page. Background controls are inert until the dialog closes. */
 .lm-popup-layer{position:fixed;inset:0;z-index:100020;display:flex;align-items:center;justify-content:center;padding:12px;background:#1119}
 .lm-popup-layer>.lm-popup[open]{position:relative!important;inset:auto!important;margin:0!important;max-height:100%!important;max-height:calc(100dvh - 24px)!important;flex:0 1 auto}
+
+/* Isolate the preview host around the actual native library. */
+html,body{overflow-x:hidden}
+#lm-host{padding:10px;gap:0;min-height:0}
+body[data-lm-context="library"] #lm-host{padding:0;min-height:0}
+body[data-lm-context="library"].lm-library-open #lm-menu,body[data-lm-context="settings"] #lm-menu{display:none!important}
+body[data-lm-context="settings"] #lm-host{padding:9px 10px}
+body[data-lm-context="library"] #lm-menu{margin:12px auto;border:0;background:transparent;padding:0}
+body[data-lm-context="chat"] #lm-host{padding:0;position:relative;min-height:100dvh;display:flex;flex-direction:column}
+#lm-chat{display:flex;flex-direction:column;min-height:285px;flex:1;min-width:0}
+.lm-chat-top{display:flex;align-items:center;gap:10px;background:#353b49;border-bottom:1px solid var(--SmartThemeBorderColor);padding:10px 12px}
+.lm-chat-top strong{flex:1;font-size:14px}
+.lm-chat-messages{display:grid;gap:8px;align-content:start;padding:10px 12px;flex:1}
+.lm-chat-messages article{display:flex;gap:9px;background:#303643;border-radius:7px;padding:9px;min-width:0}
+.lm-chat-messages article>div{min-width:0;flex:1}
+.lm-chat-messages b{font-size:12px}
+.lm-chat-messages p{font-size:13px;line-height:1.5;margin:3px 0 0;overflow-wrap:anywhere}
+.lm-avatar{flex:0 0 32px;width:32px;height:32px;background:#4c556c;border:1px solid #64708b;border-radius:6px;display:grid;place-items:center;font-weight:700}
+.lm-composer{display:flex;align-items:center;gap:7px;border-top:1px solid var(--SmartThemeBorderColor);background:#353b49;padding:8px 10px;margin-top:auto}
+.lm-composer-icon{display:grid;place-items:center;flex:0 0 23px;color:var(--SmartThemeEmColor)}
+#lm-extension-toggle{border:1px solid var(--SmartThemeBorderColor);background:#272d38;border-radius:6px;min-width:32px;height:34px;display:grid;place-items:center}
+#lm-extension-toggle[aria-expanded=true]{background:#4e596e}
+.lm-composer-input{flex:1;min-width:0;color:#b4bbca;background:#272d38;padding:8px 10px;border:1px solid var(--SmartThemeBorderColor);border-radius:6px;font-size:13px}
+body[data-lm-context="chat"] #lm-menu{position:absolute;z-index:30;left:35px;bottom:54px;width:min(230px,calc(100% - 48px));display:block;border-radius:7px;padding:5px;background:#303643;box-shadow:0 5px 16px #0004}
+body[data-lm-context="chat"] #lm-menu[hidden]{display:none!important}
+.lm-menu-action{width:100%;justify-content:flex-start!important;text-align:left;min-height:35px}
+.lm-menu-action i{width:24px;text-align:center}
+body[data-lm-context="library"].lm-library-open{background:#303541;overflow:hidden}
+body.lm-library-open[data-lm-context="chat"]{overflow:hidden}
+#lm-workspace:empty{display:none}
+.lm-focused-settings .slb-settings-tabs,.lm-focused-settings .slb-settings-card>summary,.lm-unrelated-group,.lm-editor-only{display:none!important}
+.lm-focused-settings .slb-settings-card[open]{border:0!important;margin:0!important;background:transparent!important}
+.lm-focused-settings .slb-settings-card-body{padding:0!important}
+.lm-focused-settings .slb-settings-group{margin-top:7px}
+#lm-editor .lm-panel{margin-top:0}
+#lm-editor #world_popup_entries_list .lm-list-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px}
+#lm-editor #world_popup_entries_list .lm-list-row:has([data-select-uid]){grid-template-columns:auto auto minmax(0,1fr) auto}
+#lm-editor #world_popup_entries_list .lm-list-row>button{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+#lm-editor #world_popup_entries_list .lm-list-row>small{min-width:0;white-space:nowrap}
+@media(max-width:370px){.lm-composer{gap:4px;padding:7px}.lm-chat-messages{padding:8px}.lm-chat-messages article{padding:7px}.lm-chat-messages p{font-size:12px}.lm-composer-icon{flex-basis:20px}}
