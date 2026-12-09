@@ -1,16 +1,16 @@
 import {createStandaloneLibrary} from './library-shelf.js';
 import {configureUiLocale} from './ui-language.js';
 import {fixtures} from './fixtures.js';
-import {mountSettings} from './settings-ui.js?v=layout4';
+import {mountSettings} from './settings-ui.js?v=suite7';
 const params=new URLSearchParams(location.search),panel=params.get('panel')||'shelf',ko=params.get('lang')!=='en',t=(k,en)=>ko?k:en;
 document.documentElement.lang=ko?'ko':'en';configureUiLocale(()=>ko?'ko':'en');
 const data=fixtures(),{books,translations,prepared,types,tags}=data;
-const settingsPanels=new Set(['settings','translation','bulk','integrated','bulk-edit','tokens','backup','restore','export','reset']);
+const settingsPanels=new Set(['settings','translation','bulk','integrated','bulk-edit','tokens','suite-tokens','backup','restore','export','reset']);
 const chatContext=['quick','window'].includes(panel);
 document.body.dataset.lmPanel=panel;
 document.body.dataset.lmContext=settingsPanels.has(panel)?'settings':chatContext?'chat':'library';
 let linkedBook='',linkedUid='1';
-if(panel==='suite'){
+if(panel==='suite'||panel==='suite-tokens'){
  try{
   const rows=JSON.parse(params.get('records')||'[]');
   if(Array.isArray(rows)&&rows.length>0&&rows.length<=20){
@@ -18,7 +18,7 @@ if(panel==='suite'){
    for(const x of rows){if(!['Nexus','Memory'].includes(x.book)||typeof x.original!=='string'||x.original.length>6000||typeof x.title!=='string')continue;
     const b=x.book;books[b]??={entries:{}};translations[b]??={};prepared[b]??={};types[b]=b==='Memory'?'memory':'general';tags[b]=[];
     const uid=Object.keys(books[b].entries).length+1;
-    books[b].entries[uid]={uid,comment:x.title,content:x.original,key:Array.isArray(x.keys)?x.keys.filter(k=>typeof k==='string'):[],keysecondary:[],order:100-uid*5,constant:x.mode==='constant',vectorized:x.mode==='vector',disable:false,position:0,depth:4,probability:100,useProbability:true,displayIndex:uid};
+    books[b].entries[uid]={uid,comment:x.title,content:x.original,...(panel==='suite-tokens'&&Number.isFinite(x.tokens)&&x.tokens>=0?{exampleTokens:x.tokens}:{}),key:Array.isArray(x.keys)?x.keys.filter(k=>typeof k==='string'):[],keysecondary:[],order:100-uid*5,constant:x.mode==='constant',vectorized:x.mode==='vector',disable:false,position:0,depth:4,probability:100,useProbability:true,displayIndex:uid};
     prepared[b][uid]={title:x.translatedTitle||x.title,text:x.translation||x.original,key:'',keysecondary:'',pair:{sourceLanguage:'English',translationLanguage:'Korean'}};translations[b][uid]=structuredClone(prepared[b][uid]);
    }
   }
@@ -147,7 +147,7 @@ const observer=new MutationObserver(records=>{
 observer.observe(document.body,{childList:true,subtree:true});
 new ResizeObserver(()=>fitFrame()).observe(workspace);
 async function init(){
- if(settingsPanels.has(panel)){mountSettings(workspace,{data,prefs,panel,notify,dialog,library,t,e});fitFrame();return}
+ if(settingsPanels.has(panel)){mountSettings(workspace,{data,prefs,panel:panel==='suite-tokens'?'tokens':panel,book:panel==='suite-tokens'?(books.Memory?'Memory':Object.keys(books)[0]):undefined,notify,dialog,library,t,e});fitFrame();return}
  if(panel==='quick'){fitFrame();return}
  sizeFrame(panel==='window'?660:panel==='linked'?580:640);
  await new Promise(resolve=>requestAnimationFrame(resolve));

@@ -293,16 +293,21 @@ function workshop(root){
  bind(root,s,draw,act)
 }
 function stats(root){
- let s={view:'recent',cleared:false,confirm:false};
+ const flow=root.dataset.slothRole==='stats'?window.slothFlow:null;
+ let s={view:flow?'usage':'recent',cleared:false,confirm:false};
+ const count=n=>Number(n).toLocaleString(ko?'ko-KR':'en-US');
  function draw(){let body='<div class="mb-tabs">'+[['recent',t('최근 수집','Recent collections')],['usage',t('AI 사용량','AI usage')],['recovery',t('복구','Recovery')]].map(([id,n])=>'<button data-mb="tab:'+id+'" aria-pressed="'+(s.view===id)+'">'+e(n)+'</button>').join('')+'</div>';
- if(s.view==='recent')body=s.cleared?body+info(t('통계가 없습니다.','No statistics.')):body+'<div class="mb-summary-strip"><span>'+t('저장 성공','Saved')+'<strong>3</strong></span><span>'+t('AI 요청','AI requests')+'<strong>4</strong></span><span>'+t('새 Scene','New scenes')+'<strong>4</strong></span></div>'+box(t('최근 수집 기록','Recent collections'),[13,12,11].map((n,i)=>'<details class="mb-record"><summary><strong>Scene '+n+'</strong><small>'+t('저장 성공','Saved')+'</small></summary><div class="mb-record-body">'+t('소요 시간','Duration')+': '+[24,18,31][i]+'s<br>'+t('AI 요청','AI requests')+': '+(i===1?2:1)+'</div></details>').join(''));
- else if(s.view==='usage')body+=s.cleared?info(t('통계가 없습니다.','No statistics.')):box(t('최근 수집 AI 사용량','Collection AI usage'),'<div class="mb-summary-strip"><span>'+t('입력','Input')+'<strong>24,100</strong></span><span>'+t('출력','Output')+'<strong>1,560</strong></span><span>'+t('캐시','Cache')+'<strong>8,000</strong></span></div>'+info(t('캐시 토큰은 중복 합산하지 않습니다. 실제 비용은 공급자에 따라 다릅니다.','Cached tokens are not double-counted. Actual cost depends on the provider.')));
+ if(flow&&s.view==='recent'&&!s.cleared){const saved=flow.get().saved;body+='<div class="mb-summary-strip"><span>'+t('저장 성공','Saved')+'<strong>1</strong></span><span>'+t('AI 요청','AI requests')+'<strong>'+saved.requests+'</strong></span><span>'+t('새 Scene','New scenes')+'<strong>'+saved.records.filter(x=>x.book==='Memory').length+'</strong></span></div>'+box(t('최근 수집 기록','Recent collections'),value(t('저장 범위','Saved range'),saved.range)+value(t('남은 메시지','Remaining messages'),saved.remaining)+value(t('AI 요청','AI requests'),saved.requests));}
+ else if(s.view==='recent')body=s.cleared?body+info(t('통계가 없습니다.','No statistics.')):body+'<div class="mb-summary-strip"><span>'+t('저장 성공','Saved')+'<strong>3</strong></span><span>'+t('AI 요청','AI requests')+'<strong>4</strong></span><span>'+t('새 Scene','New scenes')+'<strong>4</strong></span></div>'+box(t('최근 수집 기록','Recent collections'),[13,12,11].map((n,i)=>'<details class="mb-record"><summary><strong>Scene '+n+'</strong><small>'+t('저장 성공','Saved')+'</small></summary><div class="mb-record-body">'+t('소요 시간','Duration')+': '+[24,18,31][i]+'s<br>'+t('AI 요청','AI requests')+': '+(i===1?2:1)+'</div></details>').join(''));
+ else if(s.view==='usage')body+=s.cleared?info(t('통계가 없습니다.','No statistics.')):box(t('최근 수집 AI 사용량','Collection AI usage'),'<div class="mb-summary-strip"><span>'+t('입력','Input')+'<strong>'+count(flow?.get().saved?.input??24100)+'</strong></span><span>'+t('출력','Output')+'<strong>'+count(flow?.get().saved?.output??1560)+'</strong></span><span>'+t('캐시','Cache')+'<strong>8,000</strong></span></div>'+info(t('캐시 토큰은 중복 합산하지 않습니다. 실제 비용은 공급자에 따라 다릅니다.','Cached tokens are not double-counted. Actual cost depends on the provider.')));
  else body+=box(t('저장 복구','Save recovery'),info(t('저장 성공 후 기록 또는 Hide 확인에 문제가 생긴 경우, 기억과 숨긴 메시지를 먼저 확인합니다.','If recording or Hide verification fails after a successful save, inspect the stored memories and hidden messages first.'))+btn('recover',t('복구 안내 확인','Review recovery guidance'),'primary'));
  if(s.view!=='recovery'&&!s.cleared)body+=actions(btn(s.confirm?'clear-confirm':'clear',s.confirm?t('통계 삭제 확인','Confirm clearing stats'):t('로컬 통계 삭제','Clear local stats'),'quiet'),...(s.confirm?[btn('cancel',t('취소','Cancel'))]:[]));
  shell(root,t('최근 수집 통계','Recent collection statistics'),body)}
  bind(root,s,draw,a=>{if(a.startsWith('tab:')){s.view=a.split(':')[1];s.confirm=false}else if(a==='clear')s.confirm=true;else if(a==='clear-confirm'){s.cleared=true;s.confirm=false}else if(a==='cancel')s.confirm=false;else if(a==='recover'){let x=root.querySelector('.mb-content');x.insertAdjacentHTML('beforeend',info(t('기억 정비소의 마지막 수집 되돌리기에서 중단된 복원을 다시 시도할 수 있습니다.','Retry an interrupted rollback in Memory Workshop.')));return}draw()})
+ if(flow)window.addEventListener('sloth-demo-update',ev=>{if(ev.detail.kind==='saved'){s.cleared=false;draw()}});
 }
 
+if(window.slothFlow)window.slothFlow.prepareExample(sceneRows,nexusRows[0]);
 const roots=document.querySelectorAll('[data-memory-preview]');
 if(roots.length){const link=document.createElement('link');link.rel='stylesheet';link.href='../assets/memory-guide-v1.css?v=readflow3';document.head.append(link)}
 for(const root of roots){

@@ -98,7 +98,7 @@ export function mountSettings(host,{data,prefs,panel,notify,dialog,library,book,
   renderBackups();renderEditor()
  });
  const modeName=x=>x.constant?'constant':x.vectorized?'vectorized':'normal',modeLabel=x=>x==='constant'?t('🔵 상시','🔵 Always on'):x==='vectorized'?t('🔗 벡터','🔗 Vector'):t('🟢 키워드','🟢 Keywords');
- const estimate=x=>Math.ceil((String(x.content).length+String(x.comment).length)/4);
+ const estimate=x=>Number.isFinite(x.exampleTokens)?x.exampleTokens:Math.ceil((String(x.content).length+String(x.comment).length)/4);
  const sourceList=()=>Object.values(books[chosen]?.entries||{});
  function renderEditor(){
   editor.hidden=!editorVisible;if(!editorVisible)return;const all=sourceList(),rows=all.filter(x=>filter==='all'||modeName(x)===filter),integrated=s.mode==='standard',sum=(arr)=>arr.reduce((a,x)=>a+estimate(x),0);
@@ -113,7 +113,7 @@ export function mountSettings(host,{data,prefs,panel,notify,dialog,library,book,
  }
  editor.addEventListener('click',async ev=>{const button=ev.target.closest('[data-lm-action]');if(!button)return;const [k,v]=button.dataset.lmAction.split(':');
   if(k==='entry')activeUid=activeUid===v?'':v;
-  else if(k==='entry-save'){const x=books[chosen].entries[v];x.key=editor.querySelector('#lm-entry-keys').value.split(',').map(a=>a.trim()).filter(Boolean);x.content=editor.querySelector('#lm-entry-content').value;inform(t('저장 완료','Saved'))}
+  else if(k==='entry-save'){const x=books[chosen].entries[v];x.key=editor.querySelector('#lm-entry-keys').value.split(',').map(a=>a.trim()).filter(Boolean);x.content=editor.querySelector('#lm-entry-content').value;delete x.exampleTokens;inform(t('저장 완료','Saved'))}
   else if(k==='select-all')for(const x of sourceList())selection.add(String(x.uid));
   else if(k==='select-none')selection.clear();
   else if(k==='patch'){let ids=[...selection];if(!ids.length){inform(t('항목을 선택하세요.','Select entries.'),'warning');return}let control='';

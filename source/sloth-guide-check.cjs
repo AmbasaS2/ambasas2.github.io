@@ -11,6 +11,11 @@ async function structure(page,visit,lang){
  }
  assert.equal(await page.locator('[data-sloth-lm]').count(),3);
  assert.equal(await page.locator('[data-sloth-metrics] .sl-metric').count(),4);
+ assert.ok(await page.evaluate(()=>window.slothFlow.get().saved.example&&window.slothFlow.get().run.example));
+ assert.equal(await page.locator('#sloth-verified [data-wi="entry:scene"]').count(),1);
+ assert.match(await page.locator('[data-metric="stored"]').innerText(),/960/);
+ assert.match(await page.locator('[data-metric="collection"]').innerText(),/24,100/);
+ assert.match(await page.locator('[data-metric="actual"]').innerText(),/660/);
  assert.ok(await page.locator('article.doc .suite-guide-hint,article.doc .suite-guide-notes p').evaluateAll(xs=>xs.every(x=>parseFloat(getComputedStyle(x).fontSize)>=15)));
  assert.ok(!(await page.locator('article.doc').innerText()).includes(lang==='ko'?'직접 체험':'Try it'));
 }
@@ -19,14 +24,25 @@ async function check(page,visit,out){
  await visit('ko/sloth-guide.html');
  const c=page.locator('#sloth-collect [data-memory-preview]'),rp=page.locator('#sloth-rp [data-wii-preview]'),st=page.locator('#sloth-stlo-report'),verified=page.locator('#sloth-verified'),insight=page.locator('#sloth-insight'),read=page.locator('#sloth-read');
  const book=page.locator('#sloth-budget [data-stlo-preview]'),jev=page.locator('#sloth-jev [data-stlo-preview]');
+ await rp.locator('.wi-composer button').click();
+ assert.ok(await page.evaluate(()=>!window.slothFlow.get().run.example&&window.slothFlow.get().saved.example));
+ assert.equal(await rp.locator('.sl-rp-inserted [data-wi="entry:scene"]').count(),1,'first RP click must recall the prepared promise');
+ assert.match(await rp.locator('.wi-messages').innerText(),/약속했지/);
+ assert.equal(await verified.locator('[data-wi="entry:scene"]').count(),1);
+ const tokenFrame=page.locator('[data-sloth-lm="tokens"]');await tokenFrame.scrollIntoViewIfNeeded();const tokenView=tokenFrame.contentFrame();
+ await tokenView.locator('html[data-ready="true"]').waitFor({state:'attached'});
+ assert.match(await tokenView.locator('#slb-token-strip').innerText(),/720 t/);
+ await tokenView.locator('#lm-world-book').selectOption('Nexus');assert.match(await tokenView.locator('#slb-token-strip').innerText(),/240 t/);
  await c.locator('[data-mb="menu"]').click();await c.locator('[data-mb="memory"]').click();await c.locator('[data-mb="review"]').click();await c.locator('[data-mb="finish"]').click();
  assert.equal(await c.locator('.mb-native-record').count(),3);
  await c.locator('[data-record="scene1"] summary').click();await c.locator('[data-mb="translate:scene1"]').click();assert.match(await c.locator('[data-record="scene1"]').innerText(),/약속/);
  await c.locator('[data-mb="save"]').click();assert.match(await page.locator('[data-flow-status="collection"]').innerText(),/저장 완료/);
  assert.equal(await page.evaluate(()=>window.slothFlow.get().saved.records.length),3);
  const send=async()=>{await rp.locator('.wi-composer button').click();await page.waitForFunction(()=>!!window.slothFlow.get().run)};
- await send();assert.equal(await verified.locator('[data-wi="entry:scene"]').count(),0,'old Scene recalled without native hit or Jev');
+ await page.locator('[data-flow-field="jev"]').uncheck();await send();assert.equal(await verified.locator('[data-wi="entry:scene"]').count(),0,'old Scene recalled without native hit or Jev');
  assert.match(await st.innerText(),/로어북 예산 보고서/);
+ assert.match(await page.locator('[data-metric="jev"]').innerText(),/꺼짐/);
+ assert.match(await page.locator('[data-metric="actual"]').innerText(),/240/);
  await jev.locator('[data-sf="j:on"]').check();await jev.locator('[data-st="save"]').click();
  await send();assert.equal(await verified.locator('[data-wi="entry:scene"]').count(),1,'Jev did not recall promise');
  assert.match(await verified.locator('[data-wi="entry:scene"]').innerText(),/🔮/);
@@ -36,6 +52,8 @@ async function check(page,visit,out){
  assert.equal(await insight.locator('[data-wi-evidence="unknown"] .stwii--insight-entry').count(),1);
  const run=await page.evaluate(()=>window.slothFlow.get().run);
  assert.equal(run.actual,660);assert.equal(run.selected,1);
+ assert.match(await page.locator('[data-metric="actual"]').innerText(),/660/);
+ assert.equal(await page.locator('[data-flow-field="jev"]').isChecked(),true);
  await read.locator('[data-wi="entry:scene"]').click();assert.match(await read.locator('.stwii--reader-body').innerText(),/단서를 공유하기로 약속/);
  await read.locator('[data-wi="close-reader"]').click();
  await read.locator('[data-wi="book"]').click({button:'right'});await read.locator('[data-wi-field="library"]').check();await read.locator('[data-wi="book"]').click();
@@ -54,12 +72,14 @@ async function check(page,visit,out){
  await jev.locator('[data-sf="j:on"]').uncheck();await jev.locator('[data-st="save"]').click();
  await send();assert.equal(await verified.locator('[data-wi="entry:scene"]').count(),1,'recent always-on Scene absent');
  if(out){await page.locator('#sloth-stlo-report').screenshot({path:out+'/sloth-report.png'});await page.locator('#sloth-insight').screenshot({path:out+'/sloth-insight.png'});await page.locator('#sloth-library').screenshot({path:out+'/sloth-library.png'});}
- console.log('SLOTH PASS: shared collection, native/Jev recall, budget rejection, evidence, linked reader and independent library');
+ console.log('SLOTH PASS: prepared first-click recall, synchronized token examples, shared collection, native/Jev recall, budget rejection, evidence, linked reader and independent library');
 }
 async function checkMobile(page,base,out){
  for(const lang of ['ko','en']){
   await structure(page,p=>page.goto(base+p),lang);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),lang+' mobile sloth guide width');
+  await page.locator('#sloth-rp .wi-composer button').click();
+  assert.equal(await page.locator('#sloth-rp .sl-rp-inserted [data-wi="entry:scene"]').count(),1,lang+' first-click recall');
   const c=page.locator('#sloth-collect [data-memory-preview]');await c.locator('[data-mb="menu"]').click();await c.locator('[data-mb="memory"]').click();await c.locator('[data-mb="review"]').click();await c.locator('[data-mb="finish"]').click();await c.locator('[data-mb="save"]').click();
   await page.locator('#sloth-rp .wi-composer button').click();
   assert.ok(await page.locator('#sloth-insight .wi-native').evaluate(x=>x.scrollWidth<=x.clientWidth+3));
