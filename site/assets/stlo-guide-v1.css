@@ -24,3 +24,59 @@
  .sg-book-footer>.sg-disclosure>summary{padding-right:min(10rem,48%)}
  .sg-book-footer>small{font-size:10px}
 }
+
+/* Focused examples share the native controls, but don't duplicate the whole dialog. */
+.doc .sg-example>h4{font-size:17px;line-height:1.45;margin:0 0 9px}
+.doc .sg-hint{font-size:15px;color:var(--text);line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;margin:0 0 13px}
+.doc .sg-notes{font-size:15px;line-height:1.75;gap:12px}
+.doc .sg-notes>div{min-width:0}
+.doc .sg-notes>div>strong{display:block;color:var(--text);font-size:16px;margin:0 0 7px}
+.doc .sg-notes p{font-size:15px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;margin:0 0 6px;color:var(--text)}
+.doc .sg-notes p:last-child{margin-bottom:0}
+.sg-window,.sg-extension-menu,.sg-comparison{font-size:14px;line-height:1.5}
+.sg-window.sg-focused .sg-title{font-size:15px;text-align:left;padding:12px;border-bottom:1px solid var(--sg-line)}
+.sg-window .sg-view{max-height:none;overflow:visible;overscroll-behavior:auto;padding:12px}
+.sg-window .sg-btn,.sg-comparison .sg-btn{min-height:34px;font-size:13px!important}
+.sg-window input:not([type=checkbox],[type=radio],[type=file]),.sg-window select,.sg-window textarea,.sg-comparison input:not([type=checkbox]),.sg-comparison select{font-size:13px!important;min-height:34px}
+.sg-window .sg-field>span,.sg-window .sg-label{font-size:13px}
+.sg-window small,.sg-comparison small{font-size:12px;line-height:1.55}
+.sg-window .sg-disclosure>summary{font-size:13px;line-height:1.5}
+.sg-window .sg-radio label,.sg-window .sg-check{min-height:28px;align-items:flex-start;padding:4px 0;line-height:1.55}
+.sg-window .sg-check input,.sg-window .sg-radio input{margin:3px 0 0}
+.sg-window .sg-book-row .sg-priority>input,.sg-window .sg-book-row .sg-unit-row>input,.sg-window .sg-book-row .sg-unit-row>select,.sg-window .sg-book-row>.sg-btn.icon{height:34px;min-height:34px;max-height:34px}
+.sg-window .sg-book-heading{min-height:34px}
+.sg-window .sg-book-footer{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+.sg-window .sg-book-footer>.sg-disclosure{grid-column:1;grid-row:2}
+.sg-window .sg-book-footer>small{grid-column:1;grid-row:1;justify-self:end;padding:0;line-height:1.45;text-align:right;max-width:100%;font-size:11px}
+.sg-window .sg-book-footer>.sg-disclosure>summary{padding:5px 0;min-height:28px;line-height:18px}
+.sg-window .sg-disclosure>summary>small{float:none;display:block;margin-left:12px;padding-left:0}
+.sg-window .sg-info{position:static}
+.sg-window .sg-info>div{position:static;width:auto;max-width:100%;margin-top:6px;white-space:pre-line;box-shadow:none;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.sg-window .sg-total:has(.sg-info[open]) .sg-info{flex:1 0 100%}
+.sg-window .sg-list-head:has(.sg-info[open]){align-items:start}
+.sg-window .sg-list-head>span:nth-child(2){flex-wrap:wrap}
+.sg-window .sg-list-head .sg-info[open]{flex-basis:100%;min-width:0}
+.sg-window .sg-list-head .sg-info>div{font-size:12px;padding:5px}
+.sg-window .sg-save-row{border-top:1px solid var(--sg-line);padding:9px 0 0;margin-top:12px}
+.sg-window .sg-comparison{background:var(--sg-panel);border-style:solid;border-color:var(--sg-line);border-radius:8px;max-width:none;padding:10px 11px;margin:12px 0 6px;overflow:visible}
+.sg-window .sg-comparison-head{font-size:14px;line-height:1.5}
+.sg-window .sg-comparison .sg-stat{background:var(--sg-bg)}
+.sg-debug-launch{display:flex;justify-content:flex-end}
+.sg-window .sg-add-row>select{min-width:0}
+@container(max-width:510px){
+ .sg-window .sg-view{padding:8px}
+ .sg-window .sg-title{font-size:14px;padding:10px 9px}
+ .sg-window .sg-book-row{grid-template-columns:minmax(48px,.8fr) minmax(0,1.8fr) 34px}
+ .sg-window .sg-priority>small,.sg-window .sg-budget-unit>small:first-child{min-height:2.9em;line-height:1.45;font-size:11px}
+ .sg-window .sg-unit-row>input{width:56px!important;flex:0 1 56px}
+ .sg-window .sg-unit-row>select{flex:1;min-width:0}
+ .sg-window .sg-comparison{padding:8px}
+ .sg-window .sg-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sg-window .sg-pair{gap:6px}
+ .sg-window .sg-add-row{flex-wrap:wrap}
+ .sg-window .sg-add-row>select{flex:1 1 110px}
+}
+@container(max-width:335px){
+ .sg-window .sg-pair{grid-template-columns:1fr}
+ .sg-window .sg-unit-row>input{width:48px!important;flex-basis:48px}
+}

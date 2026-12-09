@@ -39,6 +39,18 @@ const freshBooks=()=>[Object.assign(baseBook('Nexus'),{priority:5}),Object.assig
 const baseJev=()=>({on:false,connection:'profile',profile:'',keySaved:false,budget:10000,scope:'all',threshold:56000,reading:'full',request:'split',recent:20,messageLimit:0,loreLimit:0,tendency:'balanced',bonus:false,partial:false,prompt:'builtin',custom:[],promptName:'',promptBody:'',estimated:72000,vectors:true,hits:true,structured:true,confident:true});
 function mount(root,index){
  const preset=root.dataset.stloPreview,prefix='sg-'+index;
+ const full=preset==='quick';
+ const bookFocus={cap:'cap',protection:'protection','book-jev':'jev',vector:'vector',order:'order',group:'group'}[preset];
+ const jevFocus=['connection','injection','advanced','tendency','prompts','adaptive','partial'].includes(preset)?preset:'';
+ const title={
+ budget:t('예산 관리','Budget'),list:t('예산 관리 / 로어북 목록','Budget / Lorebook list'),cap:t('Memory / 최대 주입량','Memory / Maximum injection'),
+ protection:t('Memory / 상시 주입 항목 관리','Memory / Always-on entries'),'book-jev':t('Memory / Jev 설정','Memory / Jev settings'),
+ vector:t('Memory / 벡터 유사도 임계값','Memory / Vector threshold'),order:t('Memory / 순서 및 예산','Memory / Order and budget'),group:t('Memory / 그룹 채팅 캐릭터별 설정','Memory / Group overrides'),
+ connection:t('Jev 호출 / 연결 설정','Jev recall / Connection'),injection:t('Jev 호출 / 주입 설정','Jev recall / Injection'),advanced:t('Jev 호출 / 고급 설정','Jev recall / Advanced'),
+ tendency:t('Jev 고급 설정 / 판정 성향','Advanced Jev / Selection style'),prompts:t('Jev 고급 설정 / 판정 프롬프트','Advanced Jev / Selection prompt'),
+ adaptive:t('Jev 주입 설정 / 검토 범위','Jev injection / Review scope'),partial:t('Jev 고급 설정 / 부분 주입','Advanced Jev / Partial injection'),
+ 'report-jev':t('검색 결과','Search results'),'report-budget':t('검색 결과','Search results'),debug:t('로어북 예산 관리기','Lorebook Budget Management')
+ }[preset];
  let books=freshBooks(),jev=baseJev(),savedBooks=JSON.stringify(books),savedJev=JSON.stringify(jev);
  const s={tab:'budget',menu:preset==='quick',closed:false,open:new Set(),all:false,add:'NPC',notice:'',debug:false,report:preset==='report-budget'?'budget':'jev',entry:'',speaker:'remus',drag:'',confirm:'',promptAction:'',promptImportError:'',groupEdit:false};
  if(['connection','injection','advanced','tendency','prompts','adaptive','partial'].includes(preset))s.tab='jev';
@@ -50,6 +62,7 @@ function mount(root,index){
  if(['advanced','tendency','prompts','partial'].includes(preset))s.open.add('advanced');
  if(preset==='prompts')s.open.add('prompts');
  if(preset==='adaptive')jev.scope='adaptive';
+ if(jevFocus&&jevFocus!=='connection')jev.on=true;
  if(preset==='report-jev')s.open.add('recall');
  if(preset==='report-budget')s.open.add('usage:Memory');
  if(preset==='list')books.push(baseBook('NPC',false));
@@ -79,7 +92,14 @@ function mount(root,index){
   const protection=box(t('🛡 상시 주입 항목 관리','🛡 Always-on entries'),radio(prefix,bfield(b,'protect'),policies,b.protect),'blue');
   const bookJev=box(t('◉ Jev 설정','◉ Jev settings'),checkB(b,'exclude',t('이 로어북을 Jev에서 제외','Exclude this lorebook from Jev'))+radio(prefix,bfield(b,'reading'),[['inherit',t('공통 설정 따르기','Inherit shared settings')],...readModes],b.reading)+(preset==='group'?checkB(b,'groupJev',t('그룹 채팅에서 이 책에 Jev 사용','Use Jev for this book in groups')):''));
   const vector=box(t('⌕ 벡터 유사도 임계값','⌕ Vector similarity threshold'),input(bfield(b,'threshold'),b.threshold,t('벡터 유사도 임계값','Vector threshold'),0,1,.01,t('빈 칸은 전체 설정 사용','Blank inherits global setting')));
-  return order+protection+bookJev+vector+fold('group:'+b.id,t('👥 그룹 채팅 캐릭터별 설정','👥 Group chat overrides'),groupBody(b));
+  const group=fold('group:'+b.id,t('👥 그룹 채팅 캐릭터별 설정','👥 Group chat overrides'),groupBody(b));
+  if(bookFocus==='protection')return protection;
+  if(bookFocus==='jev')return bookJev;
+  if(bookFocus==='vector')return vector;
+  if(bookFocus==='order')return order;
+  if(bookFocus==='group')return bookJev+group;
+  if(bookFocus==='cap')return '';
+  return order+protection+bookJev+vector+group;
  }
  function bookCard(b){
   const limited=!['none','ignore'].includes(b.mode),k=b.id;
@@ -88,7 +108,7 @@ function mount(root,index){
  function budget(){
   const available=['NPC','Quidditch','Hogsmeade','Weave'].filter((id,i)=>!books.some(b=>b.id===id)&&(s.all||i<2));
   if(!available.includes(s.add))s.add=available[0]||'';
-  return '<div class="sg-total"><span>'+t('전체 로어북 예산','Total lorebook budget')+'</span><strong>8,000 '+t('토큰','tokens')+'</strong>'+info(t('실리태번 최대 컨텍스트와 월드 인포 설정 기준. 책마다 최대치를 정하고 남는 공간은 공유합니다.','Based on max context and World Info settings. Unused capacity is shared.'))+'</div><div class="sg-list-head"><span>'+t('로어북','Lorebook')+'</span><span>'+t('우선 점수','Priority score')+' '+info(priorityHelp)+'</span><span>'+t('최대 주입량','Maximum injection')+'</span></div>'+books.map(bookCard).join('')+
+  return '<div class="sg-total"><span>'+t('전체 로어북 예산','Total lorebook budget')+'</span><strong>8,000 '+t('토큰','tokens')+'</strong>'+info(t('실리태번 최대 컨텍스트와 월드 인포 설정 기준. 책마다 최대치를 정하고 남는 공간은 공유합니다.','Based on max context and World Info settings. Unused capacity is shared.'))+'</div><div class="sg-list-head"><span>'+t('로어북','Lorebook')+'</span><span>'+t('우선 점수','Priority score')+' '+info(priorityHelp)+'</span><span>'+t('최대 주입량','Maximum injection')+'</span></div>'+(bookFocus&&bookFocus!=='order'?books.filter(b=>b.id==='Memory'):books).map(bookCard).join('')+
   check('all',t('모든 로어북 보기','Show all lorebooks'),s.all)+
   '<div class="sg-add-row">'+sel('add',available.length?available.map(id=>[id,id]):[['',t('추가할 책 없음','No available books')]],s.add,t('로어북 선택','Choose lorebook'))+btn('add',t('＋ 로어북 추가','＋ Add lorebook'),'',!s.add)+'</div>'+actions(btn('save',t('설정 저장','Save Settings'),'primary'));
  }
@@ -178,10 +198,55 @@ function mount(root,index){
  }
  function render(){
   const f=document.activeElement,focus=f&&root.contains(f)?{a:f.dataset.st,n:f.dataset.sf,value:f.type==='radio'?f.value:null}:null;
+  const previousScroll=root.querySelector('.sg-view')?.scrollTop||0;const before=focus?f.getBoundingClientRect():null;
   const active=s.menu||s.closed?'<div class="sg-extension-menu"><small>'+t('확장 메뉴','Extensions')+'</small>'+btn('open','⚖ '+t('로어북 예산 관리기','Lorebook Budget Management'),'menu')+'</div>':
-  '<div class="sg-window"><header class="sg-title">'+t('📚 게으름뱅이 로어북 예산 관리기','📚 Lorebook Ordering (Sloth)')+'</header><div class="sg-tabs" role="tablist">'+[['budget',t('예산 관리','Budget')],['jev',t('Jev 호출','Jev recall')],['report',t('검색 결과','Search results')]].map(([id,l])=>btn('tab:'+id,l,'tab',false,'role="tab" aria-selected="'+(s.tab===id)+'"')).join('')+'</div><div class="sg-view" role="tabpanel">'+(s.tab==='budget'?budget():s.tab==='jev'?jevTab():report())+(s.notice?status(s.notice):'')+'</div><footer class="sg-footer">'+btn('close',t('닫기','Close'))+btn('debug',t('🐞 디버그 로그','🐞 Debug logs'),'debug')+'</footer>'+(s.confirm?'<div class="sg-confirm">'+status(t('저장하지 않은 변경 사항이 있습니다.','You have unsaved changes.'))+actions(btn('close-confirm',t('저장하지 않고 닫기','Discard and close')),btn('close-cancel',t('취소','Cancel')) )+'</div>':'')+(s.debug?'<div class="sg-debug"><div class="sg-between"><strong>'+t('디버그 로그','Debug logs')+'</strong>'+btn('debug','×','icon')+'</div><pre>[STLO] Budget manager opened\n[STLO] 3 linked lorebooks\n[STLO] Settings saved</pre>'+actions(btn('log-copy',t('복사','Copy')),btn('debug',t('닫기','Close')))+'</div>':'')+'</div>';
-  root.innerHTML=active+(!s.menu&&!s.closed?companion():'');
-  if(focus){const next=[...root.querySelectorAll('[data-st],[data-sf]')].find(x=>!x.disabled&&(focus.a&&x.dataset.st===focus.a||focus.n&&x.dataset.sf===focus.n&&(focus.value===null||x.value===focus.value)));next?.focus({preventScroll:true})}
+  '<div class="sg-window"><header class="sg-title">'+t('📚 게으름뱅이 로어북 예산 관리기','📚 Lorebook Ordering (Sloth)')+'</header><div class="sg-tabs" role="tablist">'+[['budget',t('예산 관리','Budget')],['jev',t('Jev 호출','Jev recall')],['report',t('검색 결과','Search results')]].map(([id,l])=>btn('tab:'+id,l,'tab',false,'role="tab" aria-selected="'+(s.tab===id)+'"')).join('')+'</div><div class="sg-view" role="tabpanel">'+(s.tab==='budget'?budget():s.tab==='jev'?jevTab():report())+(s.notice?status(s.notice):'')+'</div><footer class="sg-footer">'+btn('close',t('닫기','Close'))+btn('debug',t('🐞 디버그 로그','🐞 Debug logs'),'debug')+'</footer>'+(s.confirm?'<div class="sg-confirm">'+status(t('저장하지 않은 변경 사항이 있습니다.','You have unsaved changes.'))+actions(btn('close-confirm',t('저장하지 않고 닫기','Discard and close')),btn('close-cancel',t('취소','Cancel')) )+'</div>':'')+(s.debug?'<div class="sg-debug"><div class="sg-between"><strong>'+t('디버그 로그','Debug logs')+'</strong>'+btn('debug-dismiss','×','icon')+'</div><pre>[STLO] Budget manager opened\n[STLO] 3 linked lorebooks\n[STLO] Settings saved</pre>'+actions(btn('log-copy',t('복사','Copy')),btn('debug-close',t('닫기','Close')))+'</div>':'')+'</div>';
+  root.innerHTML=active;
+  const win=root.querySelector('.sg-window'),view=root.querySelector('.sg-view');
+  if(win&&view&&!full){
+   win.classList.add('sg-focused');win.querySelector('.sg-title').textContent=title;
+   win.querySelector('.sg-tabs')?.remove();win.querySelector('.sg-footer')?.remove();view.removeAttribute('role');
+   if(bookFocus){
+    view.querySelector('.sg-total')?.remove();
+    view.querySelector('[data-sf="all"]')?.closest('label')?.remove();view.querySelector('.sg-add-row')?.remove();
+    if(bookFocus==='cap')view.querySelector('.sg-book-footer details')?.remove();
+   }
+   if(jevFocus){
+    if(jevFocus!=='connection')view.querySelector('.sg-character')?.remove();
+    for(const key of ['connection','injection','advanced']){
+     const keep=jevFocus==='connection'?'connection':['injection','adaptive'].includes(jevFocus)?'injection':'advanced';
+     if(key!==keep)view.querySelector('details[data-fold="'+key+'"]')?.remove();
+    }
+    const advanced=view.querySelector('details[data-fold="advanced"] .sg-fold-body');
+    if(advanced&&['tendency','prompts','partial'].includes(jevFocus)){
+     if(jevFocus==='tendency'){
+      const row=advanced.querySelector('[data-sf="j:tendency"]')?.closest('.sg-field');
+      const brief=advanced.querySelector('.sg-tendency-brief'),bonus=advanced.querySelector('[data-sf="j:bonus"]')?.closest('.sg-switch-row');
+      advanced.replaceChildren(...[row,brief,bonus].filter(Boolean));
+     }else if(jevFocus==='prompts'){
+      const prompt=advanced.querySelector('details[data-fold="prompts"]');advanced.replaceChildren(...[prompt].filter(Boolean));
+     }else{
+      const partial=advanced.querySelector('[data-sf="j:partial"]')?.closest('.sg-switch-row');
+      const limits=advanced.querySelector('[data-sf="j:loreLimit"]')?.closest('.sg-callout'),prompt=advanced.querySelector('details[data-fold="prompts"]');
+      advanced.replaceChildren(...[partial,limits,prompt].filter(Boolean));
+     }
+    }
+    if(jevFocus==='adaptive'){
+     const inj=view.querySelector('details[data-fold="injection"] .sg-fold-body');
+     const label=inj?.querySelector('.sg-label'),scope=inj?.querySelector('[data-sf="j:scope"]')?.closest('fieldset'),threshold=inj?.querySelector('[data-sf="j:threshold"]')?.closest('.sg-field');
+     if(inj)inj.replaceChildren(...[label,scope,threshold].filter(Boolean));
+    }
+   }
+   if(preset==='debug')view.innerHTML='<div class="sg-debug-launch">'+btn('debug',t('🐞 디버그 로그','🐞 Debug logs'),'debug')+'</div>';
+  }
+  if(view&&!s.menu&&!s.closed){
+   const c=companion();
+   if(c){const save=view.querySelector('[data-st="save"]')?.closest('.sg-actions');if(save)save.insertAdjacentHTML('beforebegin',c);else view.insertAdjacentHTML('beforeend',c)}
+   const save=view.querySelector('[data-st="save"]')?.closest('.sg-actions'),msg=view.querySelector(':scope > .sg-status');
+   if(save){save.classList.add('sg-save-row');if(msg)save.insertAdjacentElement('beforebegin',msg)}
+  }
+  if(view)view.scrollTop=previousScroll;
+  if(focus){const next=[...root.querySelectorAll('[data-st],[data-sf]')].find(x=>!x.disabled&&(focus.a&&x.dataset.st===focus.a||focus.n&&x.dataset.sf===focus.n&&(focus.value===null||x.value===focus.value)));if(next){next.focus({preventScroll:true});const after=next.getBoundingClientRect();if(before&&before.bottom>=0&&before.top<=innerHeight&&Math.abs(after.top-before.top)>2)window.scrollBy({top:after.top-before.top,behavior:'instant'})}}
  }
  function updateBook(b,k,v){
   if(k==='mode'){if(b.values[b.mode]!==undefined)b.values[b.mode]=b.cap;b.mode=v;if(b.values[v]!==undefined)b.cap=b.values[v]}
@@ -197,6 +262,7 @@ function mount(root,index){
   if(f.startsWith('b:')){const [,id,...parts]=f.split(':'),b=books.find(x=>x.id===id),k=parts.join(':');if(!b)return;updateBook(b,k,val)}
   else if(f.startsWith('j:')){let k=f.slice(2);jev[k]=val;if(k==='connection'&&val!=='direct')jev.request='split';if(k==='prompt'){jev.promptBody=jev.custom.find(p=>p.id===val)?.body||'';}if(k==='tendency'){jev.prompt='builtin';jev.promptBody='';}}
   else s[f]=val;
+  if(!live&&x.type==='number'&&String(val)!==x.value)x.value=val;
   if(live||x.type==='number'||x.type==='text'||x.tagName==='TEXTAREA'){
    if(f.startsWith('b:')&&f.endsWith(':cap')){const b=books.find(b=>b.id===f.split(':')[1]),out=root.querySelector('[data-conversion="'+b.id+'"]');if(out)out.textContent=n(cap(b))+' '+t('토큰','tokens')}
    if(['protection','order','vector','group','adaptive','partial'].includes(preset)&&root.querySelector('.sg-comparison')&&f!=='speaker'){const a=root.querySelector('.sg-comparison');if(f==='j:estimated'){const d=document.createElement('div');d.innerHTML=companion();a.querySelector('.sg-status').textContent=d.querySelector('.sg-status').textContent}else a.outerHTML=companion()}
@@ -205,7 +271,7 @@ function mount(root,index){
   render();
  }
  function move(id,to){let i=books.findIndex(x=>x.id===id),j=books.findIndex(x=>x.id===to);if(i>=0&&j>=0&&i!==j){let [b]=books.splice(i,1);books.splice(j,0,b)}}
- root.addEventListener('toggle',ev=>{const x=ev.target;if(!x.dataset?.fold)return;if(x.open)s.open.add(x.dataset.fold);else s.open.delete(x.dataset.fold)},true);
+ root.addEventListener('toggle',ev=>{const x=ev.target;if(!x.isConnected||!root.contains(x)||!x.dataset?.fold)return;if(x.open)s.open.add(x.dataset.fold);else s.open.delete(x.dataset.fold)},true);
  root.addEventListener('input',ev=>{if(ev.target.matches('input[type=number],input[type=text],textarea'))change(ev.target,true)});
  root.addEventListener('change',async ev=>{
   const x=ev.target;
@@ -236,6 +302,7 @@ function mount(root,index){
   else if(a==='entry-close')s.entry='';
   else if(a==='report-refresh')s.notice=t('최근 보고서를 다시 표시했습니다.','Latest report refreshed.');
   else if(a==='debug')s.debug=!s.debug;
+  else if(a==='debug-close'||a==='debug-dismiss')s.debug=false;
   else if(a==='log-copy'){try{await navigator.clipboard.writeText(root.querySelector('.sg-debug pre').textContent);s.notice=t('로그 복사 완료','Log copied')}catch{s.notice=t('로그를 선택하여 복사하세요.','Select the log to copy.')}}
   else if(a==='prompt-expand'){if(s.open.has('prompt-expand'))s.open.delete('prompt-expand');else s.open.add('prompt-expand')}
   else if(a==='prompt-save-as'||a==='prompt-rename'||a==='prompt-delete'||a==='prompt-import'){s.promptAction=a.slice(7);jev.promptName=a==='prompt-rename'?(jev.custom.find(x=>x.id===jev.prompt)?.name||''):'';}

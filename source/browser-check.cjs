@@ -499,6 +499,7 @@ fs.mkdirSync(out,{recursive:true});
       assert.ok(await m.locator('#zoom-scroll').evaluate(x=>x.scrollWidth>x.clientWidth),'mobile image cannot pan horizontally');
       await m.screenshot({path:out+'/mobile-zoom.png'});
     }
+    await require('./stlo-browser-check.cjs').checkSTLOMobile(m,base,out);
     assert.deepEqual(errors,[],'browser JavaScript errors');
     console.log('PASS: all eight extension guides, the integration guide, bilingual pages, interactive workflows, zoom where screenshots remain, navigation, mobile overflow and JavaScript errors.');
   }finally{await browser.close()}
