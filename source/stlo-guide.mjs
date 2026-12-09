@@ -1,4 +1,7 @@
 // STLO-only guide; contextual workspaces start with the corresponding native-style controls.
+// Maintenance: this module is the canonical detailed manual. The local lorebook-ordering.ko.md
+// and lorebook-ordering.readme.md are retained layout/image-manifest source snapshots, not live
+// copies of the extension README. Do not replace them with the minimal README when updating it.
 export function stloGuide($,l){
  const t=(a,b)=>l==='ko'?a:b,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const h=re=>$('h2,h3').filter((_,n)=>re.test($(n).text().trim())).first();

@@ -1,5 +1,23 @@
 const assert=require('node:assert/strict');
 const ids=['quick','budget','list','cap','protection','connection','injection','book-jev','report-jev','report-budget','vector','order','group','tendency','advanced','prompts','adaptive','partial','debug'];
+async function checkBookAlignment(page,selector,expectedMode){
+ const rows=await page.locator(selector+' .sg-book-row').evaluateAll(xs=>xs.map(row=>{
+  const get=s=>row.querySelector(s)?.getBoundingClientRect();
+  const priority=get('.sg-priority input'),unit=get('.sg-unit-row select'),number=get('.sg-unit-row input'),name=get('.sg-book-heading'),lock=get('.sg-btn.icon');
+  const footer=row.parentElement.querySelector('.sg-book-footer');
+  return {priority:priority?.y,unit:unit?.y,number:number?.y,name:name?.y,lock:lock?.y,ph:priority?.height,uh:unit?.height,lh:lock?.height,footer:footer?.querySelector('summary')?.getBoundingClientRect().y,state:footer?.querySelector(':scope > small')?.getBoundingClientRect().y};
+ }));
+ assert.ok(rows.length>=3,'missing book rows');
+ for(const [i,r] of rows.entries()){
+  const msg=selector+' row '+i+' '+JSON.stringify(r);
+  assert.ok(Math.abs(r.priority-r.unit)<=1,msg+' priority vs budget');
+  if(r.number!==undefined)assert.ok(Math.abs(r.number-r.unit)<=1,msg+' token vs unit');
+  assert.ok(Math.abs(r.name-r.lock)<=1,msg+' name vs lock');
+  if(expectedMode==='desktop')assert.ok(Math.abs(r.name-r.unit)<=1,msg+' desktop baseline');
+  assert.ok(Math.abs(r.ph-r.uh)<=1&&Math.abs(r.lh-r.uh)<=1,msg+' equal control heights');
+  assert.ok(Math.abs(r.footer-r.state)<=6,msg+' advanced footer');
+ }
+}
 async function checkSTLO(page,visit,out){
  for(const lang of ['ko','en']){
   await visit(lang+'/lorebook-ordering.html');
@@ -7,6 +25,8 @@ async function checkSTLO(page,visit,out){
   for(const id of ids){const p=page.locator('[data-stlo-preview="'+id+'"]');assert.equal(await p.count(),1,lang+'/'+id);assert.ok((await p.innerText()).trim().length>10,lang+'/'+id+' empty');}
   assert.equal(await page.locator('article.doc img').count(),0);
   assert.equal(await page.locator('.guide-showcase,.settings-fold').count(),0);
+  await checkBookAlignment(page,'[data-stlo-preview=budget]','desktop');
+  await checkBookAlignment(page,'[data-stlo-preview=book-jev]','desktop');
  }
  await visit('ko/lorebook-ordering.html');
  const p=id=>page.locator('[data-stlo-preview="'+id+'"]');
@@ -41,4 +61,4 @@ async function checkSTLO(page,visit,out){
  console.log('STLO PASS: 19 independent bilingual panels, budget, linked books, protection, Jev, groups, vector, prompt, adaptive, partial, report and debug');
 }
 module.exports={checkSTLO};
-if(require.main===module){(async()=>{const {chromium}=require('playwright'),fs=require('node:fs');const out='qa-screenshots';fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{}),args:['--no-sandbox']});try{const base=process.env.SITE_URL||'http://localhost:8765/';const ctx=await browser.newContext({viewport:{width:1440,height:900}}),page=await ctx.newPage(),errors=[];page.on('pageerror',err=>errors.push(err.message));const visit=async path=>{const r=await page.goto(base+path,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200);await page.locator('[data-stlo-preview] .sg-window').first().waitFor()};await checkSTLO(page,visit,out);await page.setViewportSize({width:390,height:844});await visit('ko/lorebook-ordering.html');assert.equal(await page.locator('[data-stlo-preview]').evaluateAll(xs=>xs.filter(x=>x.scrollWidth>x.clientWidth+3).length),0,'mobile overflow');await page.locator('[data-stlo-preview=budget]').screenshot({path:out+'/stlo-mobile.png'});assert.deepEqual(errors,[],'browser errors');}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});}
+if(require.main===module){(async()=>{const {chromium}=require('playwright'),fs=require('node:fs');const out='qa-screenshots';fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{}),args:['--no-sandbox']});try{const base=process.env.SITE_URL||'http://localhost:8765/';const ctx=await browser.newContext({viewport:{width:1440,height:900}}),page=await ctx.newPage(),errors=[];page.on('pageerror',err=>errors.push(err.message));const visit=async path=>{const r=await page.goto(base+path,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200);await page.locator('[data-stlo-preview] .sg-window').first().waitFor()};await checkSTLO(page,visit,out);await page.setViewportSize({width:390,height:844});await visit('ko/lorebook-ordering.html');await checkBookAlignment(page,'[data-stlo-preview=budget]','mobile');await checkBookAlignment(page,'[data-stlo-preview=book-jev]','mobile');await visit('en/lorebook-ordering.html');await checkBookAlignment(page,'[data-stlo-preview=budget]','mobile');await visit('ko/lorebook-ordering.html');assert.equal(await page.locator('[data-stlo-preview]').evaluateAll(xs=>xs.filter(x=>x.scrollWidth>x.clientWidth+3).length),0,'mobile overflow');await page.locator('[data-stlo-preview=budget]').screenshot({path:out+'/stlo-mobile.png'});assert.deepEqual(errors,[],'browser errors');}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});}
