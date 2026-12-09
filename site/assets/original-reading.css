@@ -1,0 +1,23 @@
+/* Original-extension guide text, using the suite reading layout.
+   These rules affect editorial wrappers only, not native preview controls. */
+.doc.suite-reading .suite-chapter-icon{display:inline-block;margin-inline-end:7px}
+.doc.suite-reading .suite-reading-feature>.kg-instruction,
+.doc.suite-reading .suite-reading-feature>.fg-hint,
+.doc.suite-reading .suite-reading-feature>.mg-hint,
+.doc.suite-reading .suite-reading-feature>.pg-hint{font-size:15px;line-height:1.7;color:var(--text);margin:0 0 12px;word-break:keep-all;overflow-wrap:anywhere}
+.doc.suite-reading .kg-example-head{margin:0 0 8px;padding:0;background:transparent;border:0}
+.doc.suite-reading .kg-example-head>strong{font-size:18px;color:var(--text);line-height:1.45}
+.doc.suite-reading .suite-reading-feature>.suite-step-hint{padding-inline-start:10px;border-left:2px solid var(--line)}
+.doc.suite-reading .suite-reading-notes.kg-notes{font-size:15px}
+.doc.suite-reading .suite-reading-notes .suite-note-group{min-width:0}
+.doc.suite-reading .suite-reading-notes .suite-note-group>strong{display:block;margin:0 0 5px;word-break:keep-all;overflow-wrap:anywhere}
+.doc.suite-reading .suite-reading-notes p{word-break:keep-all;overflow-wrap:anywhere}
+.doc.suite-reading .suite-reading-notes .pg-note-steps{font-size:15px;line-height:1.7;margin:6px 0 0;padding-inline-start:1.25em;word-break:keep-all;overflow-wrap:anywhere}
+.doc.suite-reading .suite-original-phase{font-size:19px;font-weight:700;line-height:1.45;padding-bottom:8px;border-bottom:1px solid var(--line);margin:34px 0 15px;color:var(--text)}
+.doc.suite-reading .suite-original-phase+.suite-chapter{margin-top:14px}
+.doc.suite-reading .suite-standalone-detail{margin:20px 0 26px;border:1px solid var(--line);background:var(--surface);padding:12px 14px;border-radius:9px}
+.doc.suite-reading .suite-standalone-detail>summary{font-size:15px;color:var(--text)}
+.doc.suite-reading .suite-standalone-detail .suite-reading-notes{border:0;background:transparent;padding:0;margin:0}
+.doc.suite-reading .suite-jump a{text-decoration:none}
+.doc.suite-reading .suite-jump a>span:nth-child(2){min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+@media(max-width:760px){.doc.suite-reading .suite-original-phase{font-size:17px;margin-top:27px}.doc.suite-reading .kg-example-head>strong{font-size:17px}.doc.suite-reading .suite-reading-feature>.suite-step-hint{padding-inline-start:8px}}

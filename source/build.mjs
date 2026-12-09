@@ -19,6 +19,7 @@ import {stloGuide} from './stlo-guide.mjs';
 import {worldinfoGuide} from './worldinfo-guide.mjs';
 import {slothGuide} from './sloth-guide.mjs';
 import {suiteReading,suiteSlugs} from './suite-reading.mjs';
+import {originalReading,originalSlugs} from './original-reading.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),src=path.join(root,'source'),site=path.join(root,'site');
 const docs=[
 ['konggomul-talk','🐕','Konggomul Talk','콩고물 톡','캐릭터별 별도 대화방 및 그룹 채팅','Chat with your RP characters in separate rooms.','original'],
@@ -132,6 +133,7 @@ function render(d,l){
  if(d.slug==='sloth-guide')slothGuide($,l);
  if(d.slug==='iriver-theme')compactIriverGuide($,d,l);
  suiteReading($,d.slug,l);
+ originalReading($,d.slug,l);
  const toc=[],seen=new Map();
  $('h1,h2,h3,h4').each((_,el)=>{let h=$(el),name=h.text().trim();if(!name)return;let k=slugify(name),n=seen.get(k)||0;seen.set(k,n+1);let id=n?k+'-'+(n+1):k;h.attr('id',id);if(!h.parents('details').length&&el.tagName!=='h4')toc.push({id,name,level:el.tagName});});
  const body=$.html();const searchText=$.root().text().replace(/\s+/g,' ').trim();
@@ -155,7 +157,7 @@ function themeGallery(l){
 function article(d,l,r){
  let repo='https://github.com/AmbasaS2/'+d.repo;
  const head='<div class="article-head"><a class="breadcrumb" href="index.html">'+T(l,'홈','Home')+'</a><span> / </span><span>'+T(l,d.group==='theme'?'테마':d.group==='original'?'확장 프로그램':'게으름뱅이 기억 4종',d.group==='theme'?'Themes':d.group==='original'?'Extensions':'Sloth memory suite')+'</span><div class="article-title"><span class="project-icon">'+d.icon+'</span><div><h1>'+textEsc(title(d,l))+'</h1><p>'+textEsc(desc(d,l))+'</p></div></div><div class="action-row"><a class="primary" href="'+repo+'">GitHub ↗</a>'+(d.group==='theme'?'<a class="soft-key" href="'+d.base+'downloads/iRiver_Theme_Complete.zip">'+T(l,'전체 다운로드','Download all')+' ↓</a>':d.group==='guide'?'':'<button class="soft-key copy-install" data-copy="'+repo+'">'+T(l,'설치 주소 복사','Copy install URL')+'</button>')+(d.group==='memory'?'<a class="soft-key" href="sloth-guide.html">'+T(l,'4종 연동 가이드','Four-extension guide')+'</a>':'')+'</div></div>';
- return head+(d.group==='theme'?themeGallery(l):'')+'<article class="doc'+(suiteSlugs.has(d.slug)?' suite-reading':'')+'">'+r.body+'</article><div class="doc-end"><a href="index.html">← '+T(l,'전체 목록','All guides')+'</a><a href="#main">↑ '+T(l,'맨 위로','Back to top')+'</a></div>';
+ return head+(d.group==='theme'?themeGallery(l):'')+'<article class="doc'+((suiteSlugs.has(d.slug)||originalSlugs.includes(d.slug))?' suite-reading':'')+'">'+r.body+'</article><div class="doc-end"><a href="index.html">← '+T(l,'전체 목록','All guides')+'</a><a href="#main">↑ '+T(l,'맨 위로','Back to top')+'</a></div>';
 }
 fs.mkdirSync(path.join(site,'assets'),{recursive:true});
 for(const l of ['ko','en']){

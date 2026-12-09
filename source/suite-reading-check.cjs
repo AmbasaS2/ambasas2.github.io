@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const pages=['sloth-guide','memory-books','lorebook-ordering','worldinfo-info','lore-manager'];
+const pages=['sloth-guide','memory-books','lorebook-ordering','worldinfo-info','lore-manager','konggomul-talk','folio','map','phrase-desk'];
 async function checkReading(page,visit,mobile=false){
  for(const lang of ['ko','en'])for(const slug of pages){
   await visit(lang+'/'+slug+'.html');
@@ -8,6 +8,34 @@ async function checkReading(page,visit,mobile=false){
   assert.equal(await doc.locator('.suite-jump').count(),1,slug+' task navigation');
   const missing=await doc.locator('.suite-jump a').evaluateAll(xs=>xs.filter(x=>!document.getElementById(decodeURIComponent(x.hash.slice(1)))).map(x=>x.hash));
   assert.deepEqual(missing,[],slug+' navigation targets');
+  if(['konggomul-talk','folio','map','phrase-desk'].includes(slug)){
+   const count={'konggomul-talk':8,folio:7,map:8,'phrase-desk':9}[slug];
+   const features={'konggomul-talk':'data-kong-preview',folio:'data-folio-preview',map:'data-map-preview','phrase-desk':'data-phrase-preview'}[slug];
+   assert.equal(await doc.locator('.suite-jump a').count(),count,slug+' jump links');
+   await doc.locator('.suite-reading-feature ['+features+']').first().waitFor({state:'attached'});
+   assert.ok(await doc.locator('.suite-reading-feature').count()>10,slug+' contextual panels');
+   if(slug==='folio'){
+    await doc.locator('[data-folio-preview="quick"] .folio-grid').waitFor();
+    assert.equal(await doc.locator('[data-folio-common]').count(),1);
+    assert.equal(await doc.locator('[data-folio-preview="quick"] .folio-grid').evaluate(x=>getComputedStyle(x).gridTemplateColumns.split(' ').length),3);
+    const d=doc.locator('.suite-standalone-detail');
+    assert.equal(await d.count(),1);assert.equal(await d.getAttribute('open'),null);
+    await d.locator('summary').click();assert.ok(await d.locator('.suite-tech-body').isVisible());await d.locator('summary').click();
+   }
+   if(slug==='map'){
+    await doc.locator('[data-map-preview="quick"] .mp-canvas').waitFor();
+    assert.equal(await doc.locator('[data-map-common]').count(),1);
+    assert.equal(await doc.locator('[data-map-preview="search-person"] .mp-canvas').count(),0);
+   }
+   if(slug==='phrase-desk'){
+    const quiz=doc.locator('#phrase-quiz').locator('..'),practice=doc.locator('#phrase-practice').locator('..');
+    assert.equal(await quiz.locator('[data-phrase-preview="practice"]').count(),0);
+    assert.equal(await practice.locator('[data-phrase-preview="quiz"]').count(),0);
+    await doc.locator('[data-phrase-preview="calendar"] .pg-workspace').waitFor();
+    assert.equal(await doc.locator('[data-phrase-preview="calendar"] .pd-notebook').count(),0);
+    assert.equal(await doc.locator('.pg-note-steps li').count(),5);
+   }
+  }
   if(slug==='memory-books'){
    const auto=doc.locator('.suite-jump a[href="#preview-memory-side"]'),side=doc.locator('.suite-jump a[href="#preview-memory-side-config"]');
    assert.equal(await auto.count(),1);assert.equal(await side.count(),1);
@@ -35,6 +63,6 @@ async function checkReading(page,visit,mobile=false){
    assert.deepEqual(bad,[],lang+'/'+slug+' reading overflow');
   }
  }
- console.log('SUITE READING PASS: five bilingual guides; task links, preserved examples, technical disclosures, theme comparison'+(mobile?' on mobile':''));
+ console.log('SUITE READING PASS: nine bilingual guides; task links, preserved examples, technical disclosures, theme comparison'+(mobile?' on mobile':''));
 }
 module.exports={checkReading};
