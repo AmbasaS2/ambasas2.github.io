@@ -10,15 +10,16 @@ export function mapGuide($,l){
  });
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const example=(id,title,hint)=>'<section class="mg-example" id="map-'+id+'">'+(title?'<h4>'+esc(title)+'</h4>':'')+'<p class="mg-hint">'+esc(hint)+'</p><div data-map-preview="'+id+'"'+(id==='quick'?' data-showcase="map"':'')+'></div></section>';
- const note=(...items)=>'<aside class="callout brown_bg mg-notes">'+items.map(([a,b])=>'<div><strong>'+esc(a)+'</strong><p>'+esc(b)+'</p></div>').join('')+'</aside>';
+ const paragraphs=s=>String(s).split(/(?<=[.!?])\s+(?=[\p{L}\p{N}])/u).map(line=>'<p>'+esc(line)+'</p>').join('');
+ const note=(...items)=>'<aside class="callout brown_bg mg-notes">'+items.map(([a,b])=>'<div><strong>'+esc(a)+'</strong>'+paragraphs(b)+'</div>').join('')+'</aside>';
  const sec=(title,content)=>'<section class="guide-section mg-guide-section"><h3>'+esc(title)+'</h3>'+content+'</section>';
  const top=$('[data-showcase="map"]').closest('.guide-showcase');
- const first=example('quick',t('지도 열어보기','Open the map'),t('장소와 발자국을 눌러 호그와트 주변을 둘러보세요.','Choose a location or footprints to explore Hogwarts.'));
+ const first=example('quick',t('지도 열어보기','Open the map'),t('장소와 발자국을 눌러 호그와트 주변을 둘러보세요. 테마와 글씨 크기는 아래 확장 설정에서 바꿀 수 있어요.','Choose a location or footprints to explore Hogwarts. Change theme and font size in the extension settings below.'));
  if(top.length)top.replaceWith(first);else quick.after(first);
  let anchor=manual;while(anchor.parent().length&&anchor.parent()[0].type!=='root')anchor=anchor.parent();
  const body=
  sec(t('1. 확장 관리에서 먼저 설정','1. Set up the extension first'),
- example('settings','',t('연결 프로필, 지도 테마, 출력 모드와 글씨 크기를 바꿔 보세요.','Change the connection profile, theme, output mode and font size.'))+
+ example('settings','',t('연결 프로필, 지도 테마, 출력 모드와 글씨 크기를 바꿔 보세요. 지도 미리보기를 열면 선택한 테마가 적용된 지도판을 볼 수 있어요.','Change profile, theme, output mode and font size. Open Preview map to see the board with your settings.'))+
  note([t('연결 프로필','Connection profile'),t('메인 API는 현재 연결을 사용합니다. 별도 프로필은 지도 요청에만 적용됩니다.','Main API uses the current connection. A separate profile applies only to map requests.')],[t('지도 테마','Map themes'),t('테마를 바꿔도 RP의 세계, 지도와 수첩은 유지됩니다. 기존 Bonbon Board는 Around로 이전됩니다.','The RP setting, map and notebook remain when switching themes. Bonbon Board migrates to Around.')],[t('출력 모드','Output mode'),t('표시되는 토큰 수는 요청별 최대 출력 한도입니다. 절약에서도 인물 생성 기준은 같습니다.','Token counts are per-request output limits. Saver uses the same criteria for people.')],[t('글씨와 언어','Font and language'),t('기본 13px, 10~24px 조절. 화면 언어는 실리태번을 따릅니다.','Default 13px, adjustable from 10 to 24px. The UI follows SillyTavern’s language.')]))+
  sec(t('2. 지도를 엽니다','2. Open the map'),
  example('opening','',t('확장 메뉴에서 지도를 누르고 테마별 시작 버튼을 눌러 보세요.','Choose Map from Extensions and try the theme’s opening controls.'))+
@@ -33,7 +34,7 @@ export function mapGuide($,l){
  note([t('인물 상세','Character details'),t('이름과 위치만 있으면 처음 열 때 상세 정보를 생성합니다. 위치 신호와 맞지 않을 때 다시 확인할 수 있습니다.','If only a name and location exist, details are generated on first open. Refresh when the location signal no longer matches.')])+
  example('quests',t('퀘스트','Quests'),t('전체 퀘스트 목록에서 장소로 이동하거나 퀘스트만 개별 반영할 수 있어요.','Go to a location from the quest list or apply an individual quest.')))+
  sec(t('5. 반영할지, 수첩에만 넣을지 정하기','5. Apply information or collect it'),
- example('apply','',t('반영 방식을 선택하고 수첩을 열어 결과를 확인하세요. 장소와 연결 퀘스트를 함께 수집할 수도 있어요.','Choose an application method and open the notebook to inspect the result. You can collect a location with its quests.'))+
+ example('apply','',t('반영 방식을 선택한 뒤 수첩 버튼을 눌러 결과를 확인하세요. 장소와 연결 퀘스트를 함께 수집할 수도 있어요.','Choose an application method, then open the notebook to inspect the result. You can collect a location with its quests.'))+
  note([t('RP 반영','RP application'),t('배경, 캐릭터, 유저 반영은 다음 RP의 확장 프롬프트에 전달됩니다. 수첩에만 수집한 정보는 주입되지 않습니다.','Background, character and user application enter the next RP through the extension prompt. Notebook-only entries are not injected.')],[t('반영 해제','Clear application'),t('반영 설정을 풀어도 지도 원본은 남습니다. 읽는 것만으로는 RP에 반영되지 않습니다.','Clearing application leaves the source on the map. Simply reading does not apply information.')]))+
  sec(t('6. 더 찾고 싶을 때 탐색','6. Explore nearby'),
  example('discover','',t('지도판의 Revelio를 눌러 발견물을 만들고, 떠 있는 이모지를 눌러 상세를 확인하세요.','Press Revelio on the board, then choose a floating emoji to inspect a discovery.'))+
@@ -49,7 +50,7 @@ export function mapGuide($,l){
  sec(t('9. 필요할 때 새로고침하거나 되돌리기','9. Refresh or restore'),
  example('recovery','',t('이어서 갱신, 새 지도 생성, 장소 새로고침을 해 보고 직전 지도 복구를 눌러 보세요.','Try continuing the map, creating a fresh map or refreshing a location, then restore the previous map.'))+
  note([t('복구 범위','Restore scope'),t('직전 지도는 채팅별 한 개입니다. 복구하면 그 기록은 사라지고, 수첩과 RP 반영 정보는 유지됩니다.','One previous map is kept per chat. Restoring consumes that record but preserves notebook and RP application.')],[t('AI가 호출되는 순간','When AI is called'),t('지도·장소 갱신, 새 지도, 탐색, 새 검색, 추적 갱신 및 필요한 인물 상세 생성에 사용합니다. 저장된 기록 열기, 반영 방식 변경과 표식 표시에는 사용하지 않습니다.','AI is used for map/location updates, fresh maps, exploration, new searches, tracking updates and missing person details. Opening saved records, changing application or marker visibility does not call AI.')])+
- example('cleanup',t('캐릭터 공용 지도 데이터 정리','Character-shared map data cleanup'),t('정리할 캐릭터를 선택하고 삭제 범위를 확인하세요.','Choose a character and review what will be cleared.'))+
+ example('cleanup',t('캐릭터 공용 지도 데이터 정리','Character-shared map data cleanup'),t('정리할 캐릭터를 선택하고 삭제 범위를 확인하세요. 디버그 로그도 여기서 열 수 있어요.','Choose a character and review what will be cleared. Open debug logs here as well.'))+
  note([t('정리 범위','Cleanup scope'),t('선택한 캐릭터의 수첩, 반영, 인물 상세, 추적과 검색 기록을 지웁니다. 채팅별 현재·직전 지도와 발견 표식, 테마와 API 설정은 유지됩니다.','Clears the chosen character’s notebook, application, person details, tracking and search history. Chat maps, previous maps, discovery markers, theme and API settings remain.')],[t('🐞 디버그 로그','🐞 Debug logs'),t('확장 설정 맨 아래의 디버그 로그 버튼에서 오류 기록을 복사해 제보하세요.','Open Debug logs at the bottom of extension settings and copy the error log when reporting an issue.')]))+
  sec(t('끝','The end'),note([t('지도와 RP','Map and RP'),t('주변 장소와 퀘스트는 AI가 제안할 수 있으며 확정 설정은 아닙니다. 마음에 드는 정보만 반영하세요. 응답이 없으면 연결 프로필과 연결 상태를 확인하세요.','Nearby places and quests can be AI proposals, not established canon. Apply what you like. If generation fails, check the connection profile and status.')]))+
  '<p>Copyright © 2026 AmbasaS2<br>Licensed under the GNU Affero General Public License v3.0.</p>';

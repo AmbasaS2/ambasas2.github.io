@@ -69,3 +69,24 @@
 [data-map-preview] .mp-budget{line-height:1.5}
 [data-map-preview] button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @container(max-width:580px){[data-map-preview] .mp-layout{grid-template-columns:1fr}[data-map-preview] .mp-detail{max-height:none}[data-map-preview] .mp-canvas{aspect-ratio:1.13}[data-map-preview] .mp-marker-icon{width:32px;height:32px;font-size:19px}[data-map-preview] .mp-marker{max-width:34%;font-size:calc(var(--mp-font)*.8)}}
+
+/* Contextual map guide examples do not repeat the entire workspace. */
+[data-map-preview] .mg-focused-frame{max-width:570px;margin:0 auto;padding:10px;box-shadow:none}
+[data-map-preview] .mg-focused-frame .mp-detail{min-height:0;max-height:none;overflow:visible}
+[data-map-preview] .mg-context-tools{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+[data-map-preview] .mg-context-tools button{border:1px solid var(--mp-line);border-radius:7px;background:var(--mp-card);color:var(--mp-ink);font:inherit;padding:5px 9px}
+[data-map-preview] .mg-context-tools .sc-icon{padding:5px}
+[data-map-preview] .mg-settings-preview-toggle{display:flex;justify-content:flex-end;margin:7px 0}
+[data-map-preview] .mg-settings-preview-toggle button{border:1px solid var(--line);background:var(--paper);color:var(--text);border-radius:7px;padding:6px 10px;font:inherit;font-size:13px}
+[data-map-preview] .mg-setting-sample{box-shadow:none}
+[data-map-preview] .mg-theme-sample{border:1px solid var(--mp-line);background:var(--mp-card);border-radius:9px;padding:10px}
+[data-map-preview] .mg-theme-sample p{font-size:var(--mp-font);line-height:1.55;margin:5px 0;color:var(--mp-ink)}
+[data-map-preview] .mg-theme-sample small{font-size:11px;color:var(--mp-soft)}
+[data-map-preview] .mg-opening-controls{margin:0 0 8px}
+[data-map-preview] .mg-cleanup-result{margin-top:8px;box-shadow:none}
+[data-map-preview] .mg-cleanup-controls{margin-top:0}
+[data-map-preview] .mg-cleanup-summary{font-size:13px;line-height:1.65}
+[data-map-preview] .mg-cleanup-result .mg-dialog{margin-top:0}
+.doc .mg-hint,.doc .mg-notes p{font-size:15px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+.doc .mg-notes p+p{margin-top:7px}
+.doc .mg-notes strong{font-size:16px}

@@ -47,7 +47,8 @@ const empty=()=>'<p class="sc-empty">'+t('기록이 없습니다.','No records.'
 const opts=(items)=>items.map(([a,b])=>[a,b]);
 function map(root){
  const preset=root.dataset.mapPreview||'quick';
- const s={theme:'marauder',mode:'basic',font:13,profile:'main',current:'square',selected:'square',view:'location',person:'sirius',find:'envelope',apply:'place/library',returnView:'location',records:{},track:{},history:[],shown:['remus','sirius','james'],positions:{},discoveries:['envelope'],hidden:[],showPeople:true,showFinds:true,searchKind:'person',query:'',results:[],time:18,rev:0,placeRev:{},prev:null,notice:'',modal:'',stage:'board',saved:true,auth:false,route:false,historyOpen:false,height:0,markers:false,debug:false,cleanup:'remus',includeQuest:false,active:true,searchPlaces:[]};
+ const focused=['location','person','quests','apply','search-person','search-place','notebook','tracking','toolbar'].includes(preset);
+ const s={theme:'marauder',mode:'basic',font:13,profile:'main',current:'square',selected:'square',view:'location',person:'sirius',find:'envelope',apply:'place/library',returnView:'location',records:{},track:{},history:[],shown:['remus','sirius','james'],positions:{},discoveries:['envelope'],hidden:[],showPeople:true,showFinds:true,searchKind:'person',query:'',results:[],time:18,rev:0,placeRev:{},prev:null,notice:'',modal:'',stage:'board',saved:true,auth:false,route:false,historyOpen:false,height:0,markers:false,debug:false,cleanup:'remus',includeQuest:false,active:true,searchPlaces:[],boardOpen:false};
  const snap=()=>({time:s.time,rev:s.rev,placeRev:{...s.placeRev},selected:s.selected,discoveries:[...s.discoveries],hidden:[...s.hidden],shown:[...s.shown],positions:{...s.positions}});
  const setNotice=(a,b)=>s.notice=t(a,b);
  const tell=msg=>s.notice=msg;
@@ -91,17 +92,18 @@ function map(root){
  }
  const selectTheme=()=>field(t('지도 테마','Map theme'),sel('theme',themes,s.theme));
  const budget=()=>s.mode==='economy'?t('장소 4~7개 / 퀘스트 2~3개 · 지도 4,000 / 탐색 2,500 / 인물 1,500 토큰','4–7 locations / 2–3 quests · Map 4,000 / Explore 2,500 / Person 1,500 tokens'):t('장소 6~9개 / 퀘스트 3~5개 · 지도 8,000 / 탐색 5,000 / 인물 2,500 토큰','6–9 locations / 3–5 quests · Map 8,000 / Explore 5,000 / Person 2,500 tokens');
- const settings=()=>'<div class="sc-footer mg-settings">'+field(t('연결 프로필','Connection profile'),sel('profile',[['main',t('메인 API','Main API')],['separate',t('별도 연결 프로필','Separate connection profile')]],s.profile))+selectTheme()+field(t('출력 모드','Output mode'),sel('mode',[['basic',t('기본','Basic')],['economy',t('절약','Saver')]],s.mode))+field(t('지도 글씨 크기','Map font size'),'<input type="range" min="10" max="24" value="'+s.font+'" data-sc-field="font" aria-label="'+t('지도 글씨 크기','Map font size')+'"><output class="mp-font-output">'+s.font+'px</output>')+'<small class="mp-budget">'+budget()+'</small></div>';
+ const settings=()=>'<div class="sc-footer mg-settings" data-map-common>'+field(t('연결 프로필','Connection profile'),sel('profile',[['main',t('메인 API','Main API')],['separate',t('별도 연결 프로필','Separate connection profile')]],s.profile))+selectTheme()+field(t('출력 모드','Output mode'),sel('mode',[['basic',t('기본','Basic')],['economy',t('절약','Saver')]],s.mode))+field(t('지도 글씨 크기','Map font size'),'<input type="range" min="10" max="24" value="'+s.font+'" data-sc-field="font" aria-label="'+t('지도 글씨 크기','Map font size')+'"><output class="mp-font-output">'+s.font+'px</output>')+'<small class="mp-budget">'+budget()+'</small></div>';
  const header=()=>'<div class="mp-header"><div><strong>'+e(themeName())+'</strong><small>'+t('호그와트','Hogwarts')+' / '+s.time+':30'+(s.theme==='shield'?' · '+t('마지막 확인','Last scan')+' '+s.time+':30':'')+'</small></div>'+ib('close','close',t('닫기','Close'))+'</div>';
  const exploreLabel=()=>s.theme==='marauder'?'🪄 Revelio':s.theme==='shield'?t('📡 주변 상황 탐색','📡 Nearby Scan'):t('🔎 주변 탐색','🔎 Explore nearby');
  function routeSvg(){if(!s.route||!s.track[s.person])return '';let pts=s.track[s.person].map(place);return '<svg class="mg-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+pts.slice(1).map((p,i)=>'<line x1="'+pts[i].x+'" y1="'+pts[i].y+'" x2="'+p.x+'" y2="'+p.y+'" '+(i%2===0?'stroke-dasharray="2 2"':'')+'/>').join('')+'</svg>'}
+ const toolbar=()=>'<div class="sc-tools mg-toolbar">'+ib('refresh','refresh',t('이어서 갱신','Continue and refresh'))+ib('fresh','newmap',t('새 지도 생성','Generate fresh map'))+ib('restore','back',t('직전 지도 복구','Restore previous map'),!s.prev)+ib('search','search',t('검색','Search'))+ib('notebook','book',t('수첩','Notebook'))+ib('memory','brain',t('지도 메모리','Map memory'))+'</div>';
  function board(){
   const prefix='../assets/map-preview/';
   const markers=places.map(x=>'<button type="button" class="mp-marker '+(x.id===s.current?'current ':'')+(x.id===s.selected?'selected':'')+'" style="left:'+x.x+'%;top:'+x.y+'%" data-sc="place:'+x.id+'" aria-pressed="'+(s.selected===x.id)+'"><span class="mp-marker-icon">'+x.icon+(x.quest?'<small>1</small>':'')+'</span><span>'+e(x.name)+'</span></button>').join('');
   const persons=s.showPeople?s.shown.map((id,i)=>{const x=place(personAt(id));return '<button type="button" class="mp-person" data-sc="person:'+id+'" style="left:'+Math.min(x.x+9,88)+'%;top:'+Math.max(x.y-12-i%2*2,11)+'%" aria-label="'+e(people[id].name)+'"><span aria-hidden="true">'+(s.theme==='marauder'?'👣':s.theme==='shield'?'◉':'📍')+'</span><small>'+e(people[id].name)+'</small></button>'}).join(''):'';
   const visibleFinds=s.discoveries.filter(id=>!s.hidden.includes(id));
   const discovered=s.showFinds?visibleFinds.map(id=>{const x=finds[id];return '<button type="button" class="mp-discovery" data-sc="find:'+id+'" style="left:'+x.x+'%;top:'+x.y+'%" aria-label="'+e(x.name)+'">'+x.icon+'</button>'}).join(''):'';
-  const tools='<div class="sc-tools mg-toolbar">'+ib('refresh','refresh',t('이어서 갱신','Continue and refresh'))+ib('fresh','newmap',t('새 지도 생성','Generate fresh map'))+ib('restore','back',t('직전 지도 복구','Restore previous map'),!s.prev)+ib('search','search',t('검색','Search'))+ib('notebook','book',t('수첩','Notebook'))+ib('memory','brain',t('지도 메모리','Map memory'))+'</div>';
+  const tools=toolbar();
   return header()+'<p class="mp-summary">'+e(t('저녁 무렵, 리무스와 당신은 그리핀도르 휴게실에 있습니다.','Early evening. Remus and you are in the Gryffindor common room.'))+'</p>'+tools+(s.modal==='fresh'?confirmation():'')+(s.notice?'<p class="mg-live" role="status">'+e(s.notice)+'</p>':'')+'<div class="mp-layout"><div class="mp-map-column"><div class="mp-canvas" style="background-image:url('+prefix+s.theme+'.svg)'+(s.height?';height:'+s.height+'px;aspect-ratio:auto':'')+'">'+routeSvg()+markers+persons+discovered+'<button type="button" class="mg-explore" data-sc="explore">'+e(exploreLabel())+'</button></div><button type="button" class="mg-resize" data-sc="resize" aria-label="'+t('지도판 높이 조절','Resize map board')+'">━━━━</button><div class="mp-filters">'+act('people',t('인물','People')+' '+s.shown.length,s.showPeople)+act('discoveries',t('발견','Discoveries')+' '+visibleFinds.length,s.showFinds)+act('quests',t('퀘스트','Quests')+' '+Object.keys(quests).length,s.view==='quests')+act('current',t('현재 위치','Current location'))+act('markers',t('표식 목록','Marker list'),s.markers)+'</div>'+(s.markers?'<div class="mg-marker-list">'+(s.showPeople?s.shown.map(id=>row('person:'+id,people[id].name,place(personAt(id)).name)).join(''):'')+(s.showFinds?visibleFinds.map(id=>row('find:'+id,finds[id].name,finds[id].icon)).join(''):'')+'</div>':'')+'</div><div class="mp-detail">'+detail()+'</div></div>';
  }
  function start(){
@@ -112,9 +114,26 @@ function map(root){
  const confirmation=()=>s.modal?'<div class="mg-dialog" role="group" aria-label="'+e(t('확인','Confirm'))+'"><strong>'+e(s.modal==='fresh'?t('새 지도를 생성할까요?','Generate a fresh map?'):t('캐릭터 공용 지도 데이터를 정리할까요?','Clear character-shared map data?'))+'</strong><p>'+e(s.modal==='fresh'?t('수첩과 반영 정보는 유지됩니다. 직전 지도는 한 번 복구할 수 있습니다.','Notebook and application remain. You can restore the previous map once.'):t('선택 캐릭터의 수첩, 반영, 추적과 검색 기록만 정리합니다. 현재·직전 지도와 발견 표식은 남습니다.','Clear notebook, application, tracking and search history for the chosen character. Current and previous maps and discovery markers remain.'))+'</p>'+actions(act('cancel',t('취소','Cancel')),act('confirm',t('확인','Confirm')))+'</div>':'';
  function draw(){
   const active=document.activeElement?.closest?.('[data-sc]');const focus=active&&root.contains(active)?active.dataset.sc:null;
-  const isSettings=preset==='settings'||preset==='quick'||preset==='opening'||preset==='cleanup';
-  const cleanup=preset==='cleanup'?'<div class="sc-footer mg-settings">'+field(t('정리할 캐릭터','Character to clear'),sel('cleanup',Object.entries(people).map(([id,p])=>[id,p.name]),s.cleanup))+btn('cleanup',t('캐릭터 공용 지도 데이터 정리','Clear character-shared map data'))+btn('debug',t('🐞 디버그 로그','🐞 Debug logs'))+'</div>':'';
-  root.innerHTML=(preset==='settings'?settings():'')+ '<div class="mp-frame" data-mp-theme="'+s.theme+'" style="--mp-font:'+s.font+'px">'+(s.stage==='board'?board():start())+(s.modal==='fresh'?'':confirmation())+(s.debug?'<div class="mg-dialog"><strong>'+t('디버그 로그','Debug logs')+'</strong><pre>'+e(t('[지도] 저장된 지도 열기\n[지도] 수첩 기록 확인','[Map] Open saved map\n[Map] Inspect notebook records'))+'</pre>'+actions(act('copylog',t('로그 복사','Copy log')),act('debug',t('닫기','Close')))+(s.notice?'<p>'+e(s.notice)+'</p>':'')+'</div>':'')+'</div>'+(isSettings&&preset!=='settings'&&preset!=='cleanup'?settings():'')+(preset==='opening'?'<div class="sc-footer">'+check('saved',t('저장된 지도 있음','Saved map exists'),s.saved)+'</div>':'')+cleanup;
+  const log=s.debug?'<div class="mg-dialog"><strong>'+t('디버그 로그','Debug logs')+'</strong><pre>'+e(t('[지도] 저장된 지도 열기\n[지도] 수첩 기록 확인','[Map] Open saved map\n[Map] Inspect notebook records'))+'</pre>'+actions(act('copylog',t('로그 복사','Copy log')),act('debug-close',t('닫기','Close')))+(s.notice?'<p>'+e(s.notice)+'</p>':'')+'</div>':'';
+  const notice=s.notice?'<p class="mg-live" role="status">'+e(s.notice)+'</p>':'';
+  const frame=(content,cls='')=>'<div class="mp-frame '+cls+'" data-mp-theme="'+s.theme+'" style="--mp-font:'+s.font+'px">'+content+'</div>';
+  if(preset==='settings'){
+   // One full settings area. A small real map view can be opened here to
+   // compare a theme and font without repeating settings in other panels.
+   root.innerHTML=settings()+'<div class="mg-settings-preview-toggle">'+act('toggle-board',s.boardOpen?t('지도 미리보기 닫기','Close map preview'):t('지도 미리보기','Preview map'),s.boardOpen)+'</div>'+frame(s.boardOpen?board(): '<div class="mg-theme-sample"><strong>'+e(themeName())+'</strong><p>'+e(t('그리핀도르 휴게실','Gryffindor common room'))+'</p><small>'+t('현재 상황','Situation')+'</small><p>'+e(place('square').desc)+'</p></div>')+(s.modal==='fresh'?'':confirmation())+log,'mg-setting-sample');
+  }else if(preset==='cleanup'){
+   const controls='<div class="sc-footer mg-cleanup-controls">'+field(t('정리할 캐릭터','Character to clear'),sel('cleanup',Object.entries(people).map(([id,p])=>[id,p.name]),s.cleanup))+btn('cleanup',t('캐릭터 공용 지도 데이터 정리','Clear character-shared map data'))+btn('debug',t('🐞 디버그 로그','🐞 Debug logs'))+'</div>';
+   root.innerHTML=controls+frame(notice+confirmation()+log+(!s.modal&&!s.debug&&!s.notice?'<div class="mg-cleanup-summary">'+t('현재 리무스의 수첩 기록 3개, 추적 인물 1명, 검색 기록 1개가 저장되어 있습니다.','Remus has three notebook records, one tracked person and one search record.')+'</div>':''),'mg-cleanup-result');
+  }else if(focused&&!s.boardOpen&&!s.route){
+   const top=preset==='toolbar'?toolbar():'<div class="mg-context-tools">'+ib('notebook','book',t('수첩','Notebook'))+ib('toggle-board','location',t('지도판 보기','Show map board'))+'</div>';
+   root.innerHTML=frame(top+confirmation()+notice+'<div class="mp-detail">'+detail()+'</div>'+log,'mg-focused-frame');
+  }else{
+   const opener=preset==='opening'&&s.stage!=='board'?'<div class="sc-footer mg-opening-controls">'+selectTheme()+check('saved',t('저장된 지도 있음','Saved map exists'),s.saved)+'</div>':'';
+   const toggle=focused?'<div class="mg-context-tools">'+act('toggle-board',t('상세 화면만 보기','Show details only'))+'</div>':'';
+   // The main quick view and board are already complete interactive maps.
+   // No settings/footer duplicated beneath them.
+   root.innerHTML=opener+frame(toggle+(s.stage==='board'?board():start())+(s.modal==='fresh'&&s.stage==='board'?'':confirmation())+log,focused?'mg-expanded-frame':'');
+  }
   if(focus){const next=Array.from(root.querySelectorAll('[data-sc]')).find(b=>b.dataset.sc===focus&&!b.disabled);next?.focus({preventScroll:true})}
  }
  function search(){
@@ -130,8 +149,9 @@ function map(root){
   const b=ev.target.closest('[data-sc]');if(!b||b.disabled||!root.contains(b))return;const [a,v]=b.dataset.sc.split(':');s.notice='';
   if(a==='open'){s.stage='opening';s.auth=false}
   else if(a==='launch'){if(s.theme==='shield'&&!s.auth)s.auth=true;else{s.stage='board';setNotice(s.saved?'저장된 지도를 다시 열었습니다.':'최근 RP를 바탕으로 새 지도를 열었습니다.',s.saved?'Saved map reopened.':'New map opened from recent RP.');s.saved=true}}
-  else if(a==='close'){s.stage='menu';s.auth=false}
-  else if(a==='place'){s.selected=v;s.view='location';s.route=false}
+  else if(a==='close'){if(focused||preset==='settings'){s.boardOpen=false;s.route=false}else{s.stage='menu';s.auth=false}}
+  else if(a==='toggle-board'){s.boardOpen=!s.boardOpen;s.route=false}
+  else if(a==='place'){s.selected=v;s.view='location';s.route=false;if(focused&&s.view==='location'&&preset==='search-place')s.boardOpen=true}
   else if(a==='current'){s.selected=s.current;s.view='location';s.route=false}
   else if(a==='people')s.showPeople=!s.showPeople;
   else if(a==='discoveries')s.showFinds=!s.showFinds;
@@ -150,7 +170,7 @@ function map(root){
   else if(a==='searchkind'){s.searchKind=v;s.query='';s.results=[]}
   else if(a==='category'){s.query={food:t('맛집','Food'),date:t('데이트 명소','Date spots'),popular:t('요즘 핫플레이스','Popular spots'),walk:t('산책 코스','Walks')}[v];search()}
   else if(a==='result'){const [k,id]=v.split('/');if(k==='person'){s.person=id;s.selected=personAt(id);s.view='person'}else{s.selected=id;s.view='place-result'}}
-  else if(a==='showperson'){if(!s.shown.includes(v))s.shown.push(v);s.showPeople=true;s.selected=personAt(v);setNotice('지도에 인물 위치를 표시했습니다.','Person location marked on the map.')}
+  else if(a==='showperson'){if(!s.shown.includes(v))s.shown.push(v);s.showPeople=true;s.selected=personAt(v);if(focused)s.boardOpen=true;setNotice('지도에 인물 위치를 표시했습니다.','Person location marked on the map.')}
   else if(a==='track'){trackPerson(v);setNotice('수첩의 추적 인물에 추가했습니다.','Added to tracked people in the notebook.')}
   else if(a==='tracked'){s.person=v;s.historyOpen=false;s.route=false}
   else if(a==='untrack'){delete s.track[v];s.route=false;s.historyOpen=false}
@@ -162,14 +182,15 @@ function map(root){
   else if(a==='delete-record'){delete s.records[v];s.view='notebook'}
   else if(a==='applymenu'){s.apply=v||'place/'+s.selected;s.returnView=s.view;s.view='apply';s.includeQuest=false}
   else if(a==='apply'){record(s.apply,v);if(s.includeQuest&&v==='notebook'&&s.apply.startsWith('place/')){const q=place(s.apply.split('/')[1]).quest;if(q)record('quest/'+q,v)}s.view=s.returnView==='record'?'notebook':s.returnView;tell(method(v))}
-  else if(a==='refresh'){s.prev=snap();s.time=(s.time+1)%24;s.rev++;s.view='location';setNotice('기존 지도와 최근 RP를 이어 갱신했습니다.','Continued the map using the existing map and recent RP.')}
+  else if(a==='refresh'){s.prev=snap();if(focused)s.boardOpen=true;s.time=(s.time+1)%24;s.rev++;s.view='location';setNotice('기존 지도와 최근 RP를 이어 갱신했습니다.','Continued the map using the existing map and recent RP.')}
   else if(a==='localrefresh'){s.prev=snap();s.placeRev[s.selected]=(s.placeRev[s.selected]||0)+1;setNotice('선택한 장소만 갱신했습니다.','Only the selected location was refreshed.')}
   else if(a==='fresh')s.modal='fresh';
   else if(a==='cleanup')s.modal='cleanup';
   else if(a==='cancel')s.modal='';
-  else if(a==='confirm'){if(s.modal==='fresh'){s.prev=snap();s.time=(s.time+1)%24;s.rev++;s.placeRev={};s.discoveries=[];s.hidden=[];s.shown=['remus','sirius','james'];s.selected=s.current;s.view='location';setNotice('새 지도를 생성했습니다. 수첩은 유지됩니다.','Fresh map generated. Notebook preserved.')}else if(s.modal==='cleanup'){if(s.cleanup==='remus'){s.records={};s.track={};s.history=[];s.route=false;}s.view='notebook';tell(people[s.cleanup].name+' · '+t('공용 데이터 정리 완료','Shared data cleared'))}s.modal=''}
-  else if(a==='restore'&&s.prev){Object.assign(s,s.prev);s.prev=null;s.view='location';setNotice('직전 지도를 복구했습니다. 수첩은 그대로입니다.','Previous map restored. Notebook unchanged.')}
+  else if(a==='confirm'){if(s.modal==='fresh'){s.prev=snap();if(focused)s.boardOpen=true;s.time=(s.time+1)%24;s.rev++;s.placeRev={};s.discoveries=[];s.hidden=[];s.shown=['remus','sirius','james'];s.selected=s.current;s.view='location';setNotice('새 지도를 생성했습니다. 수첩은 유지됩니다.','Fresh map generated. Notebook preserved.')}else if(s.modal==='cleanup'){if(s.cleanup==='remus'){s.records={};s.track={};s.history=[];s.route=false;}s.view='notebook';tell(people[s.cleanup].name+' · '+t('공용 데이터 정리 완료','Shared data cleared'))}s.modal=''}
+  else if(a==='restore'&&s.prev){Object.assign(s,s.prev);if(focused)s.boardOpen=true;s.prev=null;s.view='location';setNotice('직전 지도를 복구했습니다. 수첩은 그대로입니다.','Previous map restored. Notebook unchanged.')}
   else if(a==='debug')s.debug=!s.debug;
+  else if(a==='debug-close')s.debug=false;
   else if(a==='copylog'){try{await navigator.clipboard.writeText(root.querySelector('.mg-dialog pre').textContent);setNotice('로그 복사 완료','Log copied')}catch{setNotice('로그를 선택해서 복사해 주세요.','Select and copy the log.')} }
   else return;
   draw()

@@ -305,8 +305,10 @@ fs.mkdirSync(out,{recursive:true});
     }
     await visit('ko/map.html');
     const map=page.locator('[data-showcase="map"]');
-    await map.locator('[data-sc-field="theme"]').selectOption('around');
-    assert.match(await map.locator('.mp-canvas').evaluate(x=>getComputedStyle(x).backgroundImage),/around\.svg/);
+    const mapSettings=page.locator('[data-map-preview="settings"]');
+    await mapSettings.locator('[data-sc-field="theme"]').selectOption('around');
+    await mapSettings.locator('[data-sc="toggle-board"]').click();
+    assert.match(await mapSettings.locator('.mp-canvas').evaluate(x=>getComputedStyle(x).backgroundImage),/around\.svg/);
     await map.locator('.mp-marker[data-sc="place:library"]').click();
     assert.match(await map.locator('.mp-detail').innerText(),/도서관/);
     await map.locator('[data-sc="applymenu:place/library"]').click();
@@ -317,8 +319,8 @@ fs.mkdirSync(out,{recursive:true});
     assert.match(await map.locator('.mp-detail').innerText(),/그리핀도르 휴게실/);
     await map.locator('[data-sc="people"]').click();
     assert.equal(await map.locator('.mp-person').count(),0);
-    await map.locator('[data-sc-field="font"]').evaluate(x=>{x.value='18';x.dispatchEvent(new Event('input',{bubbles:true}))});
-    assert.equal(await map.locator('.mp-font-output').innerText(),'18px');
+    await mapSettings.locator('[data-sc-field="font"]').evaluate(x=>{x.value='18';x.dispatchEvent(new Event('input',{bubbles:true}))});
+    assert.equal(await mapSettings.locator('.mp-font-output').innerText(),'18px');
     await map.screenshot({path:out+'/map.png'});
 
     for(const lang of ['ko','en']){
@@ -326,6 +328,9 @@ fs.mkdirSync(out,{recursive:true});
       const ids=['quick','settings','opening','board','toolbar','location','person','quests','apply','discover','search-person','search-place','notebook','tracking','recovery','cleanup'];
       assert.equal(await page.locator('[data-map-preview]').count(),ids.length);
       for(const id of ids)assert.ok((await page.locator('[data-map-preview="'+id+'"]').innerText()).trim().length>0,lang+'/'+id+' empty');
+      assert.equal(await page.locator('[data-map-common]').count(),1,lang+' duplicated settings');
+      assert.equal(await page.locator('[data-map-preview="quick"] [data-sc-field="profile"]').count(),0);
+      for(const id of ['settings','opening','toolbar','location','person','quests','apply','search-person','search-place','notebook','tracking','cleanup'])assert.equal(await page.locator('[data-map-preview="'+id+'"] .mp-canvas').count(),0,lang+'/'+id+' repeats map board');
       assert.equal(await page.locator('article.doc img[src*="/assets/notion/"],article.doc img[src*="/assets/github/"]').count(),0);
     }
     await visit('ko/map.html');
@@ -338,7 +343,9 @@ fs.mkdirSync(out,{recursive:true});
     const discovery=mg('discover');await discovery.locator('[data-sc="explore"]').click();assert.ok(await discovery.locator('.mp-discovery').count()>0);await discovery.locator('[data-sc="hidefind:envelope"]').click();assert.equal(await discovery.locator('.mp-discovery[data-sc="find:envelope"]').count(),0);
     const recovery=mg('recovery');await recovery.locator('[data-sc="fresh"]').click();await recovery.locator('[data-sc="cancel"]').click();await recovery.locator('[data-sc="refresh"]').click();await recovery.locator('[data-sc="restore"]').click();assert.ok(await recovery.locator('[data-sc="restore"]').isDisabled());
     const tracking=mg('tracking');await tracking.locator('[data-sc="track-refresh:peter"]').click();await tracking.locator('[data-sc="track-history"]').click();await tracking.locator('[data-sc="route"]').click();assert.ok(await tracking.locator('.mg-route line').count()>0);
-    console.log('MAP PASS: contextual states, opening, person search, markers, discovery, recovery and tracking');
+    const apply=mg('apply');await apply.locator('[data-sc-field="includeQuest"]').check();await apply.locator('[data-sc="apply:notebook"]').click();await apply.locator('[data-sc="notebook"]').click();assert.match(await apply.locator('.mp-detail').innerText(),/도서관/);assert.match(await apply.locator('.mp-detail').innerText(),/주인 없는 편지/);
+    const cleanup=mg('cleanup');await cleanup.locator('[data-sc="cleanup"]').click();await cleanup.locator('[data-sc="confirm"]').click();assert.match(await cleanup.innerText(),/공용 데이터 정리 완료/);await cleanup.locator('[data-sc="debug"]').click();assert.ok(await cleanup.locator('.mg-dialog pre').isVisible());
+    console.log('MAP PASS: one shared settings area, focused contexts, opening, person search, markers, discovery, recovery, application, cleanup and on-demand route map');
 
     await require('./memory-guide-check.cjs')({page,visit,out});
     for(const lang of ['ko','en']){
@@ -456,6 +463,9 @@ fs.mkdirSync(out,{recursive:true});
     const mobileKong=await m.locator('[data-kong-preview="guest"]').screenshot({type:'jpeg',quality:65,path:out+'/mobile-kong.jpg'});
     console.log('KONG_MOBILE_JPEG '+mobileKong.toString('base64'));
     await m.goto(base+'ko/map.html');
+    assert.equal(await m.locator('[data-map-common]').count(),1);
+    assert.equal(await m.locator('[data-map-preview="search-person"] .mp-canvas').count(),0);
+    assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile map overflow');
     await m.locator('[data-showcase="map"] .mp-marker[data-sc="place:library"]').click();
     assert.match(await m.locator('[data-showcase="map"] .mp-detail').innerText(),/도서관/);
     await m.locator('[data-showcase="map"]').screenshot({path:out+'/mobile-map.png'});
