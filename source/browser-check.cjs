@@ -333,6 +333,12 @@ fs.mkdirSync(out,{recursive:true});
     await page.locator('[data-ir-palette="Plum_Milk"]').click();
     await page.locator('[data-ir-variant="highlighter"]').click();
     await native.locator('#preview-root[data-ready=true][data-palette="Plum_Milk"][data-variant="highlighter"]').waitFor();
+    const order=await native.locator('#leftSendForm > div').evaluateAll(xs=>xs.slice().sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left).map(x=>x.id||x.className));
+    assert.equal(order[0],'options_button');
+    assert.equal(order[1],'extensionsMenuButton');
+    assert.ok(order[2].includes('fa-chevron-up'));
+    const inlineHeader=await native.locator('#chat .ch_name').first().evaluate(x=>{const a=x.querySelector('.name_text').getBoundingClientRect(),b=x.querySelector('.preview-msg-actions').getBoundingClientRect();return Math.abs((a.top+a.bottom)/2-(b.top+b.bottom)/2)<15;});
+    assert.ok(inlineHeader,'message actions should stay in the name row');
     const chatShot=await page.locator('#iriver-native-frame').screenshot({type:'jpeg',quality:55,path:out+'/iriver-native-chat.jpg'});
     console.log('IRIVER_NATIVE_CHAT_JPEG '+chatShot.toString('base64'));
     for(const tab of ['openai','profiles','format','world','user','backgrounds','extensions','persona','characters']){
