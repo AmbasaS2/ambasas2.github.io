@@ -59,7 +59,7 @@ export function mountSettings(host,{data,prefs,panel,notify,dialog,library,book,
  $('slb-test-profile').onclick=()=>{inform(t('연결 프로필: ','Connection profile: ')+s.profile);$('slb-ai-status').textContent=t('선택한 프로필: ','Selected profile: ')+s.profile};
  root.querySelectorAll('.slb-settings-info').forEach(b=>b.onclick=()=>{const old=b.parentElement.querySelector('.lm-help');if(old){old.remove();return}const p=document.createElement('p');p.className='lm-help';p.textContent=b.dataset.slbHelp;b.after(p)});
  const availableBooks=()=>Object.keys(books).filter(name=>!s.linked||name!=='Quidditch');
- const selectedBooks=()=>Object.keys(books).map(name=>check('book:'+name,name,name===chosen)).join('<br>');
+ const selectedBooks=()=>Object.keys(books).map(name=>check('book:'+name,name,name===chosen)).join('');
  const selectNames=values=>Object.keys(books).filter(name=>values['book:'+name]===true);
  const progress=$('slb-bulk-status'),run=$('slb-translate-book');
  async function bulkTranslate(){

@@ -1,7 +1,7 @@
 import {createStandaloneLibrary} from './library-shelf.js';
 import {configureUiLocale} from './ui-language.js';
 import {fixtures} from './fixtures.js';
-import {mountSettings} from './settings-ui.js';
+import {mountSettings} from './settings-ui.js?v=dialog2';
 const params=new URLSearchParams(location.search),panel=params.get('panel')||'shelf',ko=params.get('lang')!=='en',t=(k,en)=>ko?k:en;
 document.documentElement.lang=ko?'ko':'en';configureUiLocale(()=>ko?'ko':'en');
 const data=fixtures(),{books,translations,prepared,types,tags}=data;
@@ -12,7 +12,7 @@ let toastTimer;
 function notify(message,type){toast.textContent=message;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,type==='error'?4500:2300)}
 function dialog(title,content,actions){
  return new Promise(resolve=>{
-  const d=document.createElement('dialog');d.className='lm-popup';d.innerHTML='<h3>'+e(title)+'</h3>'+content+'<div class="lm-actions"></div>';const area=d.querySelector('.lm-actions');
+  const d=document.createElement('dialog');d.className='lm-popup';d.innerHTML='<h3>'+e(title)+'</h3><div class="lm-popup-body">'+content+'</div><div class="lm-actions"></div>';const area=d.querySelector('.lm-actions');
   for(const [label,value] of actions){const b=document.createElement('button');b.type='button';b.className='menu_button';b.textContent=label;b.onclick=()=>{const values=Object.fromEntries([...d.querySelectorAll('[name]')].map(x=>[x.name,x.type==='checkbox'?x.checked:x.value]));d.close();d.remove();resolve({value,values})};area.append(b)}
   d.addEventListener('cancel',ev=>{ev.preventDefault();d.close();d.remove();resolve({value:null,values:{}})});document.body.append(d);d.showModal();
  })
