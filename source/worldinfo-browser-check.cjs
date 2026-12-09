@@ -6,6 +6,10 @@ async function check(page,visit,out){
   assert.equal(await page.locator('[data-wii-preview]').count(),ids.length);
   for(const id of ids){const el=page.locator('[data-wii-preview="'+id+'"]');await el.locator('.wi-native').waitFor();assert.ok((await el.innerText()).trim().length>20,lang+'/'+id)}
   assert.equal(await page.locator('article.doc img').count(),0);
+  for(const id of ['reader','settings','translation','reasons','order','insight','excluded','report','commands','debug'])assert.equal(await page.locator('[data-wii-preview="'+id+'"] .wi-chat').count(),0,lang+'/'+id+' unrelated chat');
+  assert.equal(await page.locator('.suite-feature-heading').count(),13);
+  assert.equal(await page.locator('#wii-settings + .suite-guide-notes .suite-option').count(),8);
+  assert.ok(await page.locator('.suite-guide-hint,.suite-guide-notes p').evaluateAll(xs=>xs.every(x=>parseFloat(getComputedStyle(x).fontSize)>=15)),lang+' small guide text');
   assert.equal(await page.locator('[data-complete^="wii-"]').count(),0);
   assert.ok(await page.locator('#preview-wii-reader').count());
   assert.ok(await page.locator('#preview-wii-insight').count());
@@ -36,7 +40,7 @@ async function check(page,visit,out){
  assert.ok(await dock.locator('.stwii--list-panel:not(.stwii--list-docked)').isVisible());
  const reasons=panel('reasons');await reasons.locator('[data-wi="entry:library"]').click();
  assert.match(await reasons.locator('.stwii--reader-activation').innerText(),/벡터화.*키워드 일치/);
- const translation=panel('translation');await translation.locator('[data-wi-field="library"]').check();await book(translation).click();await translation.locator('[data-wi="entry:james"]').click();assert.match(await translation.locator('.wi-library-crumb').innerText(),/독립 서재/);
+ const translation=panel('translation');await translation.locator('[data-wi-field="library"]').check();await book(translation).click();await translation.locator('[data-wi="entry:james"]').click();assert.match(await translation.locator('.wi-library-crumb').innerText(),/독립 서재/);const linked=translation.locator('iframe.wi-library-frame').contentFrame();await linked.locator('html[data-ready="true"]').waitFor({state:'attached',timeout:15000});await linked.locator('.slb-library-reader-frame').waitFor();assert.match(await linked.locator('.slb-library-shell').innerText(),/제임스 포터|James Potter/);
  const order=panel('order');assert.ok(await order.locator('.stwii--messages').isVisible());assert.ok(await order.locator('.stwii--note').isVisible());
  await book(order).click({button:'right'});await order.locator('[data-wi-field="group"]').check();await book(order).click();assert.equal(await order.locator('.stwii--messages').count(),0);
  const insight=panel('insight');
@@ -52,11 +56,24 @@ async function check(page,visit,out){
  assert.match(await report.locator('.stwii-report-table').innerText(),/제임스 포터/);
  const commands=panel('commands');await commands.locator('[data-wi="command:/wi-triggered"]').click();assert.match(await commands.locator('.wi-output').innerText(),/Nexus/);
  await commands.locator('[data-wi="command:/wi-position-reset"]').click();assert.match(await commands.locator('.wi-output').innerText(),/초기화/);
- const debug=panel('debug');await debug.locator('[data-wi="debug"]').click();assert.match(await debug.locator('.wi-debug pre').innerText(),/verified: 6/);
+ const debug=panel('debug');assert.match(await debug.locator('.wi-debug pre').innerText(),/verified: 6/);await debug.locator('[data-wi="close-debug"]').click();await debug.locator('[data-wi="debug"]').click();assert.match(await debug.locator('.wi-debug pre').innerText(),/verified: 6/);
  await insight.screenshot({path:out+'/worldinfo-insight.png'});await dock.screenshot({path:out+'/worldinfo-floating.png'});await reasons.screenshot({path:out+'/worldinfo-reader.png'});
  console.log('WORLDINFO PASS: bilingual 13 presets, settings, book, chat, docking, lore reader, translations, injection order, insight, evidence, keyword report, commands, debug');
 }
-module.exports={check};
+async function checkMobile(page,base,out){
+ for(const lang of ['ko','en']){
+  await page.goto(base+lang+'/worldinfo-info.html');await page.locator('[data-wii-preview="quick"] .wi-native').waitFor();
+  const q=page.locator('[data-wii-preview="quick"]'),b=q.locator('[data-wi="book"]');
+  await b.click();let box=await q.locator('.stwii--list-panel').boundingBox(),frame=await q.locator('.wi-native').boundingBox();
+  assert.ok(box.y>=frame.y-1&&box.x>=frame.x-1&&box.x+box.width<=frame.x+frame.width+1,lang+' list clipped');
+  await b.click({button:'right'});box=await q.locator('.stwii--config-panel').boundingBox();frame=await q.locator('.wi-native').boundingBox();
+  assert.ok(box.y>=frame.y-1&&box.x>=frame.x-1&&box.x+box.width<=frame.x+frame.width+1,lang+' settings clipped');
+  const bad=await page.locator('.wi-native,.suite-guide-notes').evaluateAll(xs=>xs.filter(x=>x.scrollWidth>x.clientWidth+3).map(x=>x.closest('.wi-doc-example')?.id||x.className));
+  assert.deepEqual(bad,[],lang+' WorldInfo mobile overflow');
+ }
+ if(out)await page.locator('[data-wii-preview="settings"]').screenshot({path:out+'/worldinfo-mobile-settings.png'});
+}
+module.exports={check,checkMobile};
 if(require.main===module)(async()=>{
  const {chromium}=require('playwright'),fs=require('node:fs');
  const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{}),args:['--no-sandbox']});

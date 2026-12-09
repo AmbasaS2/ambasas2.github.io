@@ -47,6 +47,7 @@ const bar=(n)=>'<div class="stwii--insight-bar" aria-hidden="true"><div class="s
 const term=(label,help,icon=false)=>'<button type="button" class="stwii--insight-term'+(icon?' stwii--insight-reason-icon':'')+'" data-wi-term="'+e(help)+'" aria-expanded="false">'+e(label)+'</button>';
 function mount(root){
  const preset=root.dataset.wiiPreview;
+ const contextual=!['quick','chat','docked'].includes(preset);
  const s={group:true,order:true,messages:true,tokens:false,original:false,library:false,top:false,drag:false,hasTop:true,libraryAvailable:true,screen:'closed',entry:'james',count:preset==='chat'?0:main.length,extra:preset==='reasons',input:'',messagesList:[],output:'',notice:'',pos:null,viewerPos:{x:0,y:0},prev:'list',log:'',generating:false};
  if(s.extra)s.count=all.length;
  if(['docked','order','reasons'].includes(preset))s.screen='list';
@@ -54,10 +55,11 @@ function mount(root){
  if(preset==='order')s.group=false;
  if(preset==='reader'){s.screen='reader';s.entry='james'}
  if(preset==='reasons')s.entry='library';
- if(['translation','settings','debug'].includes(preset))s.screen='settings';
+ if(['translation','settings'].includes(preset))s.screen='settings';
+ if(preset==='debug')s.screen='debug';
  if(['insight','excluded'].includes(preset))s.screen='insight';
  if(preset==='report'){s.screen='report';s.input='/wi-report'}
- if(preset==='commands'){s.input='/wi-position-reset';s.drag=true;s.pos={left:52,bottom:48}}
+ if(preset==='commands'){s.screen='commands';s.input='/wi-position-reset';s.drag=true;s.pos={left:52,bottom:48}}
  const visible=()=>s.count?(s.extra?all:main):[];
  const title=x=>s.original?x.en:t(x.k,x.en);
  const total=()=>visible().reduce((a,x)=>a+(x.tokens||0),0);
@@ -94,14 +96,19 @@ function mount(root){
   return '<div class="stwii--panel stwii--config-panel stwii--isActive"'+panelPos(true)+'><div class="stwii--config-heading">'+t('게으름뱅이 월드인포인포 설정','WorldInfo Info (Sloth) settings')+'</div>'+settingRows.filter(([id])=>!(id==='drag'&&s.top)&&!(id==='top'&&!s.hasTop)).map(([id,icon,name])=>'<label class="stwii--configRow"><i aria-hidden="true">'+icon+'</i><div>'+e(name)+'</div><input type="checkbox" role="switch" data-wi-field="'+id+'"'+(s[id]?' checked':'')+'></label>').join('')+btn('insight','▥ '+t('로어 인사이트 보기','View Lore Insight'),'stwii--insight-button')+btn('debug','🐞 '+t('디버그 로그','Debug logs'),'stwii--insight-button')+'</div>';
  }
  function bodyFor(x,original){
-  const content=original?x.body:t(x.kr,x.body);
-  return '<h3>'+e(original?x.en:t(x.k,x.en))+'</h3><p>'+e(content)+'</p><h4>'+t('관계 및 현재 상황','Relationships and current situation')+'</h4><ul><li>'+t('친구: 리무스, 시리우스, 제임스, 피터 파커','Friends: Remus, Sirius, James, Peter Parker')+'</li><li>'+t('호그와트에서 함께 생활한다.','They live together at Hogwarts.')+'</li></ul>';
+  return '<p>'+e(original?x.body:t(x.kr,x.body))+'</p>';
+ }
+ function linkedReader(x){
+  const record={book:x.book,title:x.en,translatedTitle:x.k,original:x.body,translation:x.kr,keys:x.keys,mode:x.mode};
+  const src='../assets/lore-manager-native/preview.html?v=layout4&panel=linked&lang='+(ko?'ko':'en')+'&record='+encodeURIComponent(JSON.stringify(record));
+  return '<div class="wi-linked-library"><div class="wi-linked-heading"><span class="wi-library-crumb">'+t('독립 서재','Independent library')+' › '+e(x.book)+'</span>'+btn('close-reader',t('닫기','Close'),'wi-menu-button')+'</div><iframe title="'+e(t('로어북 매니저 독립 서재','Lorebook Manager library'))+'" class="wi-library-frame" src="'+e(src)+'"></iframe></div>';
  }
  function reader(){
-  const x=find(s.entry),linked=s.screen==='library',original=linked?false:s.original;
+  const x=find(s.entry),original=s.original;
+  if(s.screen==='library')return linkedReader(x);
   const reason=icons[x.reason]+' '+texts[x.reason]+(x.keys.length?' ('+x.keys.join(', ')+')':'')+(x.id==='outlet'?' + '+t('아웃렛 경유','Via outlet'):'')+(x.id==='james'?' / '+t('보조 조건: 친구','Secondary condition: friend'):'');
   const mode={constant:t('상시 활성화','Constant'),keyword:t('일반 키워드','Normal'),vector:t('벡터화','Vectorized')}[x.mode];
-  return '<div class="stwii--reader-overlay wi-reader-layer" data-wi-backdrop="reader"><section class="stwii--reader-dialog" role="dialog" aria-label="'+e(t('로어 항목','Lore entry'))+'" style="transform:translate('+s.viewerPos.x+'px,'+s.viewerPos.y+'px)"><div class="stwii--reader-header" data-wi-drag="reader"><div class="stwii--reader-title">'+e(original?x.en:t(x.k,x.en))+'</div>'+btn('close-reader','×','stwii--reader-close','aria-label="'+t('닫기','Close')+'"')+'</div>'+(linked?'<div class="wi-library"><div class="wi-library-crumb">'+t('독립 서재','Independent library')+' › '+e(x.book)+' › '+e(title(x))+'</div><div class="stwii--reader-body mes_text">'+bodyFor(x,original)+'</div></div>':'<div class="stwii--reader-activation wii-activation">'+e(t('설정','Mode')+': '+mode+' / '+t('실제 발동','Actual activation')+': '+reason)+'</div><div class="stwii--reader-body mes_text" tabindex="0">'+bodyFor(x,original)+'</div>')+'</section></div>';
+  return '<div class="stwii--reader-overlay wi-reader-layer" data-wi-backdrop="reader"><section class="stwii--reader-dialog" role="dialog" aria-label="'+e(t('로어 항목','Lore entry'))+'"'+(!contextual?' style="transform:translate('+s.viewerPos.x+'px,'+s.viewerPos.y+'px)"':'')+'><div class="stwii--reader-header"'+(!contextual?' data-wi-drag="reader"':'')+'><div class="stwii--reader-title">'+e(original?x.en:t(x.k,x.en))+'</div>'+btn('close-reader','×','stwii--reader-close','aria-label="'+t('닫기','Close')+'"')+'</div><div class="stwii--reader-activation wii-activation"><div><strong>'+t('설정','Mode')+'</strong> '+e(mode)+'</div><div><strong>'+t('실제 발동','Actual activation')+'</strong> '+e(reason)+'</div></div><div class="stwii--reader-body mes_text" tabindex="0">'+bodyFor(x,original)+'</div></section></div>';
  }
  function groupSection(label,fn){
   let groups=new Map();visible().forEach(x=>{let k=fn(x);let v=groups.get(k)||[];v.push(x);groups.set(k,v)});
@@ -129,15 +136,29 @@ function mount(root){
   const dock=s.top&&s.screen==='list';
   return '<div class="wi-chat"><div class="wi-topbar"><span class="wi-icon" aria-hidden="true">☰</span>'+(s.top?'<span aria-hidden="true">▣</span>'+badge():'')+'<strong>'+t('제임스 포터','James Potter')+'</strong><span aria-hidden="true">⚙</span></div>'+(dock?list(true):'')+'<div class="wi-messages"><div class="wi-msg user"><div class="wi-avatar">'+t('나','You')+'</div><div><strong>'+t('나','You')+'</strong><p>'+t('제임스, 도서관에 갈래? 시리우스가 찾던 책을 확인하자.','James, shall we go to the library? Let’s check the book Sirius was looking for.')+'</p></div></div><div class="wi-msg"><div class="wi-avatar">J</div><div><strong>'+t('제임스 포터','James Potter')+'</strong><p>'+t('“좋아! 리무스한테도 말하자. 피터는 또 부엉이한테 거미줄을 설명하고 있겠지?”','“Sure! Let’s tell Remus. Peter’s probably explaining webs to an owl again.”')+'</p></div></div>'+s.messagesList.map(m=>'<div class="wi-msg '+(m.user?'user':'')+'"><div class="wi-avatar">'+(m.user?t('나','You'):'J')+'</div><div><strong>'+e(m.user?t('나','You'):t('제임스 포터','James Potter'))+'</strong><p>'+e(m.text)+'</p></div></div>').join('')+'</div><form class="wi-composer"><input data-wi-field="input" aria-label="'+t('채팅 입력','Chat input')+'" value="'+e(s.input)+'" placeholder="'+t('메시지를 입력하세요','Type a message')+'"><button type="submit" aria-label="'+t('전송','Send')+'">➤</button></form>'+(!s.top?badge():'')+(!s.top&&s.screen==='list'?list(false):'')+(s.screen==='settings'?config():'')+(['reader','library'].includes(s.screen)?reader():'')+'</div>';
  }
+ function commandsPanel(){
+  const onlyReport=preset==='report';
+  return '<div class="wi-context-toolbar"><strong>'+t('채팅 명령어','Chat commands')+'</strong></div><form class="wi-composer"><input data-wi-field="input" aria-label="'+t('채팅 입력','Chat input')+'" value="'+e(s.input)+'" placeholder="/wi-report"><button type="submit" aria-label="'+t('전송','Send')+'">➤</button></form><div class="wi-command-shortcuts">'+(onlyReport?['/wi-report']:['/wi-report','/wi-triggered','/wi-position-reset']).map(k=>btn('command:'+k,k,'wi-menu-button')).join('')+'</div>';
+ }
+ function contextBody(){
+  if(s.screen==='reader'||s.screen==='library')return reader();
+  if(s.screen==='insight')return insight();
+  if(s.screen==='report')return report();
+  if(s.screen==='debug')return debug();
+  if(preset==='commands'||preset==='report')return commandsPanel();
+  return '<div class="wi-context-toolbar">'+badge()+'<strong>'+t('주입 확인 로어','Verified inserted lore')+'</strong></div><div class="wi-context-body">'+(s.screen==='settings'?config():s.screen==='list'?list(s.top):'<div class="wi-context-reopen">'+btn('book-open',t('로어 목록 열기','Open lore list'),'wi-menu-button')+btn('settings-open',t('책 버튼 설정','Book settings'),'wi-menu-button')+'</div>')+'</div>';
+ }
  function draw(){
-  const direct=['insight','excluded'].includes(preset)&&s.screen==='insight'||preset==='report'&&s.screen==='report';
-  root.innerHTML='<div class="wi-native">'+(direct?'':chat())+(s.screen==='insight'?insight():s.screen==='report'?report():s.screen==='debug'?debug():'')+(preset==='commands'||preset==='report'?'<div class="wi-command-shortcuts">'+['/wi-report','/wi-triggered','/wi-position-reset'].map(k=>btn('command:'+k,k,'wi-menu-button')).join('')+'</div>':'')+(s.output?'<pre class="wi-output" role="status">'+e(s.output)+'</pre>':'')+'</div>';
+  const standalone=contextual||['insight','report','debug','library'].includes(s.screen);
+  const focused=document.activeElement,field=root.contains(focused)?focused?.dataset?.wiField:null;
+  root.innerHTML='<div class="wi-native'+(standalone?' wi-context':'')+'">'+(standalone?contextBody():chat())+(s.output?'<pre class="wi-output" role="status">'+e(s.output)+'</pre>':'')+'</div>';
+  if(field)root.querySelector('[data-wi-field="'+field+'"]')?.focus({preventScroll:true});
  }
  function command(value){
   const v=value.trim();
   if(v==='/wi-report'){s.screen='report';s.output=''}
-  else if(v==='/wi-triggered'){s.output=JSON.stringify(visible().map(x=>({world:x.book,title:x.en,activation:x.reason})),null,2)}
-  else if(v==='/wi-position-reset'){s.pos=null;s.output=t('책 버튼 위치를 초기화했습니다.','Book position reset.')}
+  else if(v==='/wi-triggered'){s.output=JSON.stringify(visible().map(x=>({world:x.book,title:x.en,activation:x.reason})),null,2);if(contextual&&preset==='commands')s.screen='commands'}
+  else if(v==='/wi-position-reset'){s.pos=null;s.output=t('책 버튼 위치를 초기화했습니다.','Book position reset.');if(contextual&&preset==='commands')s.screen='commands'}
   else if(v){s.messagesList.push({user:true,text:v});s.messagesList.push({user:false,text:t('“그러자. 지도도 가져갈게!” 제임스가 씩 웃었다.','“Let’s do it. I’ll bring the map!” James grinned.')});s.count=s.extra?all.length:main.length;s.output='';s.screen='closed'}
   s.input='';
  }
@@ -149,7 +170,7 @@ function mount(root){
  root.addEventListener('contextmenu',ev=>{if(ev.target.closest('[data-wi="book"]')){ev.preventDefault();clearTimeout(hold);if(!suppress)settings()}});
  root.addEventListener('pointerdown',ev=>{
   const book=ev.target.closest('[data-wi="book"]'),header=ev.target.closest('[data-wi-drag="reader"]');
-  if(book&&ev.button===0){suppress=false;hold=setTimeout(()=>{suppress=true;settings()},550);if(s.drag&&!s.top){const chatBox=book.closest('.wi-chat').getBoundingClientRect(),r=book.getBoundingClientRect();drag={el:book,kind:'book',x:ev.clientX,y:ev.clientY,left:r.left-chatBox.left,bottom:chatBox.bottom-r.bottom,maxX:Math.max(0,chatBox.width-r.width),maxY:Math.max(0,chatBox.height-r.height)};book.setPointerCapture(ev.pointerId)}}
+  if(book&&ev.button===0){suppress=false;hold=setTimeout(()=>{suppress=true;settings()},550);if(s.drag&&!s.top&&book.closest('.wi-chat')){const chatBox=book.closest('.wi-chat').getBoundingClientRect(),r=book.getBoundingClientRect();drag={el:book,kind:'book',x:ev.clientX,y:ev.clientY,left:r.left-chatBox.left,bottom:chatBox.bottom-r.bottom,maxX:Math.max(0,chatBox.width-r.width),maxY:Math.max(0,chatBox.height-r.height)};book.setPointerCapture(ev.pointerId)}}
   else if(header&&!ev.target.closest('button')){drag={el:header,kind:'reader',x:ev.clientX,y:ev.clientY,left:s.viewerPos.x,bottom:s.viewerPos.y};header.setPointerCapture(ev.pointerId)}
  });
  root.addEventListener('pointermove',ev=>{if(!drag)return;let dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;if(Math.hypot(dx,dy)<5&&!drag.moved)return;clearTimeout(hold);drag.moved=true;suppress=true;if(drag.kind==='book'){s.pos={left:Math.min(drag.maxX,Math.max(0,drag.left+dx)),bottom:Math.min(drag.maxY,Math.max(0,drag.bottom-dy))};drag.el.style.left=s.pos.left+'px';drag.el.style.bottom=s.pos.bottom+'px'}else{s.viewerPos={x:Math.min(30,Math.max(-30,drag.left+dx)),y:Math.min(28,Math.max(-28,drag.bottom+dy))};drag.el.closest('.stwii--reader-dialog').style.transform='translate('+s.viewerPos.x+'px,'+s.viewerPos.y+'px)'}});
@@ -162,11 +183,13 @@ function mount(root){
   if(!b){if(s.screen==='settings'&&!ev.target.closest('.stwii--config-panel')){s.screen='closed';draw()}else if(ev.target.matches('[data-wi-backdrop]')){s.screen='list';draw()}return}
   let [id,v]=b.dataset.wi.split(':');
   if(id==='book'){if(suppress){suppress=false;return}if(s.screen==='settings'){s.screen='list'}else s.screen=s.screen==='list'?'closed':'list'}
+  else if(id==='book-open')s.screen='list';
+  else if(id==='settings-open')s.screen='settings';
   else if(id==='entry'){s.entry=v;s.screen=s.library&&s.libraryAvailable?'library':'reader'}
   else if(id==='close-reader')s.screen='list';
   else if(id==='insight')s.screen='insight';
-  else if(id==='close-insight')s.screen='closed';
-  else if(id==='close-report')s.screen='closed';
+  else if(id==='close-insight')s.screen=contextual?'settings':'closed';
+  else if(id==='close-report')s.screen=contextual?'commands':'closed';
   else if(id==='debug'){s.screen='debug';s.notice=''}
   else if(id==='close-debug')s.screen='settings';
   else if(id==='command')command(v);

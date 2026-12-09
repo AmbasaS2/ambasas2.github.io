@@ -35,4 +35,17 @@ async function checkLoreManager(page,visit,out){
  const tokens=await get('tokens');await tokens.locator('#slb-token-strip').waitFor();assert.equal(await tokens.locator('#slb-ai-tools').isVisible(),false);
  console.log('LORE MANAGER PASS: native frames, search, theme, edit, translation, backup and settings');
 }
-module.exports={checkLoreManager};
+async function checkMobile(page,base,out){
+ for(const lang of ['ko','en']){
+  await page.goto(base+lang+'/lore-manager.html');
+  const iframe=page.locator('iframe[data-lm-preview="quick"]');await iframe.scrollIntoViewIfNeeded();
+  const quick=iframe.contentFrame();await quick.locator('html[data-ready="true"]').waitFor({state:'attached'});
+  await quick.locator('#lm-extension-toggle').click();await quick.locator('#lm-open').click();
+  const shell=quick.locator('.slb-library-shell');await shell.waitFor();
+  assert.ok(await shell.evaluate(x=>{const r=x.getBoundingClientRect();return r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1}),lang+' mobile library bounds');
+  await quick.locator('[data-action="select-book"][data-book="Nexus"]').click();await quick.locator('.slb-library-reader-frame').waitFor();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),lang+' mobile guide width');
+ }
+ if(out)await page.locator('iframe[data-lm-preview="quick"]').screenshot({path:out+'/lore-manager-mobile-open.png'});
+}
+module.exports={checkLoreManager,checkMobile};
