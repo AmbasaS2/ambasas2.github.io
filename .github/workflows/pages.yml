@@ -57,6 +57,8 @@ jobs:
         run: |
           node --check site/assets/complete-showcase.js
           node --check site/assets/lore-showcase.js
+          node --check site/assets/kong-guide.js
+          node --check source/kong-guide.mjs
           npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund playwright
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
           CHROME="$(command -v google-chrome || command -v chromium || true)"

@@ -12,7 +12,7 @@ export function kongGuide($,l){
  $('aside.callout,p').each((_,n)=>{
    const q=$(n),s=q.text().trim();
    if(/^(?:지금 대화 중인 캐릭터를 별도의 채팅방으로 데려오자|Bring (?:the|your) (?:current|RP)|Bring the character you are)/i.test(s)&&s.length<900)q.remove();
-   else if(/^(?:캐릭터별로 여러 채팅방을 만들고|You can create multiple chat rooms|Create multiple rooms per character|Konggomul Talk conversations are saved separately)/i.test(s)&&s.length<500)q.remove();
+   else if(/^(?:캐릭터별로 여러 채팅방을 만들고|You can create (?:multiple|several) (?:chat )?rooms|Create multiple rooms per character|Konggomul Talk conversations are saved separately)/i.test(s)&&s.length<500)q.remove();
  });
  // More robust English boundary: preserve audience list, remove adjacent marketing prose only.
  if(!ko){
@@ -42,7 +42,7 @@ export function kongGuide($,l){
    facts([t('새로고침하면 마지막 방이 아닌 홈에서 시작합니다.','After refreshing, the panel opens at Home rather than the last room.'),t('방 이름과 참여 캐릭터 이름으로 검색합니다. 고정한 방은 가장 위에 표시됩니다.','Search by room or participant name. Pinned rooms appear first.')])+
    sub(t('플로팅과 도킹','Floating and docked layouts'),
      sample('dock',t('모드와 도킹 위치','Panel mode and dock position'),t('모드를 바꾸고 패널을 접거나 상단바의 빈 부분을 끌어 보십시오.','Change the mode, collapse the panel, or drag the empty area of its header.'))+
-     facts([t('플로팅은 독립 창입니다. 상단바를 잡아 이동하고 오른쪽 아래 모서리로 크기를 조절합니다.','Floating is a separate window. Drag its header to move it and its bottom-right corner to resize.'),t('도킹 위치는 RP 입력창 위 또는 아래입니다. 마지막 위치를 기억하며, 상단바만 남도록 접을 수 있습니다.','Dock above or below the RP composer. The last position is remembered; the panel can shrink to its header.'),t('모드 선택은 실리태번 확장 설정의 콩고물 톡에서 변경합니다.','Change the mode in Konggomul Talk under SillyTavern extension settings.')]))+
+     facts([t('플로팅은 독립 창입니다. 상단바를 잡아 이동하고 오른쪽 아래 모서리로 크기를 조절합니다.','Floating is a separate window. Drag its header to move it and its bottom-right corner to resize.'),t('도킹 위치는 RP 입력창 위 또는 아래입니다. 마지막 위치를 기억하며, 상단바만 남도록 접을 수 있습니다.','Dock above or below the RP composer. The last position is remembered; the panel can shrink to its header.'),t('모드 선택은 실리태번 확장 설정의 콩고물 톡에서 변경합니다. 일반 도킹은 실리태번의 채팅 높이를 따르며 키보드에 가려질 때만 높이를 일시적으로 제한합니다.','Change the mode in Konggomul Talk under extension settings. Normal docking follows the existing SillyTavern chat height; keyboard obstruction temporarily constrains it.')]))+
    sub(t('상단바 버튼들','Header buttons'),
      sample('toolbar',t('방 안에서 버튼 눌러보기','Try the controls inside a room'),t('집, −, ⚙, ×, 방 제목과 ⋯을 직접 누르면 각 동작에 대한 안내가 표시됩니다.','Try Home, −, Settings, ×, the room title and ⋯ to see what each control does.'))+
      facts([t('최소화(−)는 이전 방을 기억하며, 작은 테마 아이콘을 누르면 복원합니다. 닫기(×)는 아이콘까지 숨기므로 확장 메뉴에서 다시 엽니다.','Minimize remembers the room; the small theme icon restores it. Close hides even the icon, so reopen from the extensions menu.'),t('도킹에서는 ☰ 또는 방 제목으로 목록을 열고, ＋로 새 방을 만듭니다. 홈에서는 ☰로 검색창을 열고 닫습니다.','Docking uses ☰ or the room title for the list, and ＋ for new rooms. At Home, ☰ toggles the search box.')]))

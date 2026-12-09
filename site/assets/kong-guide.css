@@ -193,3 +193,8 @@
  .kg-modal-body{padding:9px 10px}.kg-feedback{padding:7px 5px;font-size:11px}.kg-global-settings{padding:9px}
 }
 @media(prefers-reduced-motion:reduce){.kg-typing>span{animation:none}}
+
+.kg-stage[hidden],.kg-feedback[hidden]{display:none!important}
+.kg-feedback{border-top:0;border-bottom:1px solid var(--line);padding:0 7px 8px;margin:1px auto 7px;min-height:0;color:var(--accent-strong);font-size:12px;font-weight:500}
+.kg-workspace:has(.kg-modal) .kg-feedback{opacity:.85}
+.kg-live-appearance .kg-bubble{font-size:inherit}

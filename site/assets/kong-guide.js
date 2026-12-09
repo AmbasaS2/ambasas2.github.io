@@ -66,6 +66,7 @@ function preview(root){
  if(!ko)s.lang='en';
  const conf={opening:{closed:true},dock:{screen:'home',dock:'left'},toolbar:{screen:'chat'},roles:{screen:'picker'},rooms:{screen:'home',menu:'room'},guest:{screen:'guest'},group:{screen:'group'},'group-chat':{active:4,screen:'chat'},'group-manage':{active:4,screen:'settings',setting:'manage'},chat:{screen:'chat'},message:{screen:'chat',menu:'message'},context:{screen:'settings',setting:'personal'},'context-group':{active:4,screen:'settings',setting:'group'},'reply-settings':{screen:'settings',setting:'reply'},appearance:{screen:'settings',setting:'common'},backup:{screen:'settings',setting:'data'},cleanup:{screen:'global'}};
  Object.assign(s,conf[id]||{});
+ if(s.screen==='settings')s.prior='chat';
  const room=()=>s.rooms.find(r=>r.id===s.active)||s.rooms[0];
  const th=()=>themes.find(x=>x[0]===s.theme)||themes[0];
  const labelRoom=r=>r.title||mode(r.mode)[2],currentPerson=()=>room()?.mode==='guestOoc'?room().members[0]:'remus';
@@ -74,7 +75,7 @@ function preview(root){
  const msgText=m=>str(m.versions[m.index]||m.versions[0]);
  const avatar=(who)=>{let p=person(who);return '<span class="kg-avatar" style="--kg-avatar:'+s.avatar+'px;--person-color:'+p.color+';--person-hair:'+p.hair+'" title="'+E(p.name)+'"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="'+p.color+'"/><path d="M0 48q3-15 24-15t24 15" fill="#e1d8cb"/><ellipse cx="24" cy="21" rx="10" ry="13" fill="#e8cbb7"/><path d="M13 24Q7 2 24 3Q43 3 35 26L31 12L24 9L17 16Z" fill="'+p.hair+'"/><path d="M18 21h3m6 0h3" stroke="#58473f" stroke-width="1.5" stroke-linecap="round"/><path d="M20 28q4 2 8 0" fill="none" stroke="#9e7267" stroke-width="1"/></svg></span>'};
  const searchBox=(n,v,ph)=>'<div class="kg-search">'+ico('search')+T(n,v,ph,'search')+B('clear:'+n,'×','bare',false,'aria-label="'+t('검색 지우기','Clear search')+'"')+'</div>';
- const noticeBox=()=>'<div class="kg-feedback" role="status" aria-live="polite">'+E(s.notice||t('패널의 버튼과 설정을 직접 조작할 수 있습니다.','Use the panel controls to try the feature.'))+'</div>';
+ const noticeBox=()=>'<div class="kg-feedback" role="status" aria-live="polite"'+(s.notice?'':' hidden')+'>'+E(s.notice)+'</div>';
  const menuBtns=(items)=>'<div class="kg-context-menu" role="group">'+items.map(([a,n,l,disabled])=>'<button type="button" data-sc="'+E(a)+'"'+(disabled?' disabled':'')+(n==='trash'?' class="danger"':'')+'>'+ico(n)+'<span>'+E(l)+'</span></button>').join('')+'</div>';
  function roomMenu(r){if(!r)return '';return menuBtns([
   ['room-pin:'+r.id,'pin',r.pin?t('고정 해제','Unpin'):t('고정','Pin')],
@@ -113,7 +114,7 @@ function preview(root){
  function profileField(){return row(t('연결 프로필','Connection profile'),S('profile',[['',t('현재 메인 연결','Current main connection')],['example',t('콩톡 전용 (예시)','Kongtalk profile (sample)')],['missing',t('삭제된 프로필 (예시)','Deleted profile (sample)')]],s.profile))}
  function dataSettings(){return title(t('데이터 관리 고급 설정','Data management'))+B('context-preview',t('요청 맥락 미리보기','Preview request context'),'wide')+row(t('관리 대상','Scope'),S('scope',[['character',t('현재 RP 캐릭터 / 리무스','Current RP character / Remus')],['guest',t('게스트톡 전체','All Guest Talk')],['group',t('그룹톡 전체','All Group Talk')]],s.scope))+buttons(B('data:export',t('내보내기','Export')),B('data:import',t('가져오기','Import')),B('data:reset',t('초기화','Reset'),'danger'))}
  function settings(){let q=s.setting==='common'?common():s.setting==='group'?groupSettings():s.setting==='manage'?manage():s.setting==='data'?dataSettings():personal()+(s.setting==='reply'?'<div class="kg-global-profile">'+title(t('확장 설정','Extension settings'))+profileField()+'</div>':'');return title(th()[1]+' '+t('콩고물 톡 설정','Konggomul Talk settings'))+settingsTabs()+q+buttons(B('back-settings',t('대화로 돌아가기','Return to conversation'),'primary'))}
- function globalSettings(){return '<div class="kg-global-settings"><strong>🐕 '+t('콩고물 톡','Konggomul Talk')+'</strong>'+row(t('모드 선택','Display mode'),S('dock',[['floating',t('플로팅 모드','Floating')],['left',t('도킹 모드 (아이콘 왼쪽)','Docked (icon left)')],['right',t('도킹 모드 (아이콘 오른쪽)','Docked (icon right)')]],s.dock))+(s.dock!=='floating'?row(t('도킹 위치','Dock position'),S('position',[['above',t('입력창 위','Above composer')],['below',t('입력창 아래','Below composer')]],s.position)):'')+profileField()+buttons(B('cleanup-menu',t('대화 데이터 정리','Conversation data cleanup')),B('debug',t('디버그 로그','Debug logs')))+'</div>'}
+ function globalSettings(){return '<div class="kg-global-settings"><strong>🐕 '+t('콩고물 톡','Konggomul Talk')+'</strong>'+row(t('모드 선택','Display mode'),S('dock',[['floating',t('플로팅 모드','Floating')],['left',t('도킹 모드 (아이콘 왼쪽)','Docked (icon left)')],['right',t('도킹 모드 (아이콘 오른쪽)','Docked (icon right)')]],s.dock))+(s.dock!=='floating'?row(t('도킹 위치','Dock position'),S('position',[['above',t('입력창 위','Above composer')],['below',t('입력창 아래','Below composer')]],s.position)):'')+profileField()+buttons(B('cleanup-menu',t('대화 데이터 정리','Conversation data cleanup')),B('debug',t('디버그 로그','Debug logs')),...(s.screen==='global'&&id!=='cleanup'?[B('open-panel',t('콩톡 열기','Open Kongtalk'),'primary')]:[]))+'</div>'}
  function modalContent(){let m=s.modal;if(!m)return '';let text='',body='',actions='';
   if(m.type==='rename'){text=t('대화방 이름 변경','Rename room');body=row(t('새 이름','New name'),T('modalName',m.value));actions=buttons(B('modal-cancel',t('취소','Cancel')),B('modal-confirm',t('저장','Save'),'primary'))}
   else if(m.type==='edit'){text=t('메시지 수정','Edit message');body=A('modalText',m.value,t('메시지','Message'),4);actions=buttons(B('modal-cancel',t('취소','Cancel')),B('modal-confirm',t('저장','Save'),'primary'))}
@@ -134,24 +135,29 @@ function preview(root){
  }
  function panel(){
   if(s.closed)return '';
-  if(s.collapsed)return '<button class="kg-launcher" data-sc="min" data-drag-mini aria-label="'+t('콩톡 복원','Restore Kongtalk')+'">'+th()[1]+'</button>';
+  if(s.collapsed)return '<button class="kg-launcher" data-sc="min" data-drag-mini style="'+(s.dock==='floating'?'transform:translate('+s.x+'px,'+s.y+'px)':'')+'" aria-label="'+t('콩톡 복원','Restore Kongtalk')+'">'+th()[1]+'</button>';
   let content=s.screen==='home'?home():s.screen==='picker'?picker():s.screen==='guest'?guest():s.screen==='group'?group():s.screen==='settings'?settings():s.screen==='global'?globalSettings():chatContent();
   const chat=s.screen==='chat',docked=s.dock!=='floating';
-  return '<div class="kt-frame kg-frame" data-kt-theme="'+s.theme+'" style="--kg-width:'+s.width+'px;--kg-height:'+s.height+'px;--kg-dock-height:'+s.dockHeight+'px;--kg-x:'+s.x+'px;--kg-y:'+s.y+'px">'+header()+(!s.barOnly?'<div class="kt-content kg-content '+(chat?'chat':'')+' '+(s.screen==='settings'?'settings':'')+'">'+content+'</div>'+(chat?composer():''):'')+(!docked?'<div class="kg-resize" data-resize aria-label="'+t('패널 크기 조절','Resize panel')+'"></div>':'')+'</div>';
+  return '<div class="kt-frame kg-frame" data-screen="'+E(s.screen)+'" data-kt-theme="'+s.theme+'" style="--kg-width:'+s.width+'px;--kg-height:'+s.height+'px;--kg-dock-height:'+s.dockHeight+'px;--kg-x:'+s.x+'px;--kg-y:'+s.y+'px">'+header()+(!s.barOnly?'<div class="kt-content kg-content '+(chat?'chat':'')+' '+(s.screen==='settings'?'settings':'')+'">'+content+'</div>'+(chat?composer():''):'')+(!docked?'<div class="kg-resize" data-resize aria-label="'+t('패널 크기 조절','Resize panel')+'"></div>':'')+'</div>';
  }
  function rpInput(restore){return '<div class="kg-rp-input"><button type="button" class="kg-rp-menu" data-sc="extension-menu" aria-label="'+t('확장 메뉴','Extensions menu')+'">'+ico('menu')+'</button>'+(restore&&s.dock==='left'?panel():'')+'<span>'+t('RP 입력창','RP composer')+'</span>'+(restore&&s.dock==='right'?panel():'')+'<span class="kg-rp-send">▶</span></div>'}
  function stage(){let r='<div class="kg-rp"><small>RP / '+E(person('remus').name)+'</small><p>'+t('리무스는 읽던 책을 덮고 차를 한 모금 마셨다.','Remus closed his book and took a sip of tea.')+'</p></div>',isDock=s.dock!=='floating',restore=s.collapsed&&isDock&&!s.closed;
   let extMenu=s.menu==='extension'?'<div class="kg-extension-menu">'+B('open-panel','🐕 '+t('콩고물 톡','Konggomul Talk'),'wide')+B('open-global',t('확장 설정','Extension settings'),'wide')+'</div>':'';
   let f=restore?'':panel();
-  return '<div class="kg-stage '+(isDock?'docked':'floating')+' '+(s.closed?'closed':'')+' '+(s.scrollbar?'fixed-scrollbar':'')+'">'+(isDock?r+(s.position==='above'?f+rpInput(restore):rpInput(restore)+f):s.closed?r+rpInput(false):f)+extMenu+(s.closed||id==='opening'?'<div class="kg-open-area">'+B('extension-menu',t('확장 메뉴','Extensions menu'))+'</div>':'')+'</div>';
+  return '<div class="kg-stage '+(isDock?'docked':'floating')+' '+(s.closed?'closed':'')+' '+(s.scrollbar?'fixed-scrollbar':'')+'">'+(isDock?r+(s.position==='above'?f+rpInput(restore):rpInput(restore)+f):s.closed?r+rpInput(false):f)+extMenu+'</div>';
  }
  function draw({scroll=false}={}){
-  const prev=root.querySelector('.kg-messages'),scrollTop=prev?.scrollTop||0;
+  const prev=root.querySelector('.kg-messages'),scrollTop=prev?.scrollTop||0,prevFrame=root.querySelector('.kg-frame'),prevContent=root.querySelector('.kg-content'),same=prevFrame?.dataset.screen===s.screen,contentTop=same?prevContent?.scrollTop||0:0;
+  const focused=document.activeElement,focusField=root.contains(focused)&&focused.matches('textarea,input:not([type=checkbox],[type=range])')?focused.dataset.scField:null,caret=focusField?focused.selectionStart:null;
+  const wasModal=!!root.querySelector('.kg-modal');
   const showGlobal=id==='dock'||id==='cleanup'||s.screen==='global';
-  root.innerHTML='<div class="kg-workspace">'+(showGlobal?globalSettings():'')+stage()+(s.modal?'<div class="kg-modal-wrap">'+modalContent()+'</div>':'')+noticeBox()+'</div>';
-  if(id==='cleanup'&&s.screen==='global'){const frame=root.querySelector('.kg-stage');if(frame)frame.hidden=true;}
+  root.innerHTML='<div class="kg-workspace">'+(showGlobal?globalSettings():'')+noticeBox()+stage()+(s.modal?'<div class="kg-modal-wrap">'+modalContent()+'</div>':'')+'</div>';
+  if(s.screen==='global'){const frame=root.querySelector('.kg-stage');if(frame)frame.hidden=true;}
   if(id==='dock')root.querySelector('.kg-stage')?.classList.add('kg-dock-demo');
+  const content=root.querySelector('.kg-content');if(content&&same)content.scrollTop=contentTop;
   const msgs=root.querySelector('.kg-messages');if(msgs)msgs.scrollTop=scroll?msgs.scrollHeight:scrollTop;
+  if(s.modal&&!wasModal){const dialog=root.querySelector('.kg-modal');dialog?.scrollIntoView({block:'nearest'});dialog?.querySelector('input[type=text],textarea')?.focus({preventScroll:true})}
+  else if(focusField&&same&&!s.modal){const input=root.querySelector('[data-sc-field="'+focusField+'"]');if(input){input.focus({preventScroll:true});try{if(caret!==null)input.setSelectionRange(caret,caret)}catch{}}}
  }
  function create(k,members=['remus'],nm=''){
   if(s.editingMode){let r=s.rooms.find(x=>x.id===s.target);if(r){r.mode=k;s.active=r.id;s.editingMode=false;s.screen='chat';say('이 방의 모드를 변경했습니다. 이전 기록은 유지합니다.','Changed the room role. Existing history is retained.');draw({scroll:true});return}}
@@ -283,7 +289,7 @@ function preview(root){
   else if(n==='lang'){say('출력 언어를 변경했습니다.','Changed output language.');draw()}
   else if(n==='profile'){say(s.profile==='missing'?'삭제된 프로필은 다른 연결로 자동 전환하지 않습니다.':'연결 프로필 예시 설정을 변경했습니다.',s.profile==='missing'?'A deleted profile does not fall back automatically.':'Changed the sample connection profile.')}
   else if(x.type==='checkbox'){if(n==='enter')say(s.enter?'Enter로 전송합니다.':'Enter는 줄바꿈, 전송 버튼으로만 보냅니다.',s.enter?'Enter sends.':'Enter adds a line; use Send.');if(n==='scrollbar')root.querySelector('.kg-stage')?.classList.toggle('fixed-scrollbar',s.scrollbar)}
-  const live=root.querySelector('.kg-feedback');if(live)live.textContent=s.notice||live.textContent;
+  const live=root.querySelector('.kg-feedback');if(live){live.textContent=s.notice||live.textContent;if(s.notice)live.hidden=false;}
  });
  let hold=null,drag=null,suppressClick=false;
  function suppress(){suppressClick=true;setTimeout(()=>suppressClick=false,200)}
