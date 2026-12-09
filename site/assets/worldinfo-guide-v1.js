@@ -68,6 +68,7 @@ function mount(root){
   let mark=x.reason==='jev'?'🔮':icons[x.mode];
   return '<button type="button" class="stwii--entry stwii--actionable wii-lore-row" data-wi="entry:'+x.id+'"><span class="stwii--strategy'+(dot?' stwii--dock-dot stwii--dock-dot-'+(x.mode==='keyword'?'normal':'constant'):'')+'">'+mark+'</span><span class="stwii--title">'+e(title(x))+(!s.group&&!docked?' <small class="stwii--title-meta">'+e(x.book)+'</small>':'')+'</span>'+(x.reason==='sticky'?'<span class="stwii--sticky" title="'+t('앞으로 3회 더 고정 활성화','3 more sticky activations')+'">📌 3</span>':'')+'</button>';
  }
+ const panelPos=(config=false)=>!s.top&&s.pos?' style="left:min('+s.pos.left+'px,max(8px,calc(100% - '+(config?248:253)+'px)));bottom:min('+(s.pos.bottom+41)+'px,calc(100% - '+(config?355:285)+'px))"':'';
  const tokenFooter=()=>'<div class="stwii--token-total"><span>'+t('주입 로어 토큰 합계','Injected lore token total')+'</span><strong class="stwii--token-total-value">'+(s.generating?t('미계산','Unmeasured'):token(total()))+'</strong></div>';
  const messageMarker=()=>'<div class="stwii--entry stwii--messages"><span class="stwii--dock-message-label">'+t('☏ 대화 메시지','☏ Chat messages')+'</span><span class="stwii--strategy">'+t('3개','3')+'</span><span class="stwii--title"><span class="stwii--first">'+t('제임스, 도서관에 갈래?','James, shall we go to the library?')+'</span><span class="stwii--sep">…</span><span class="stwii--last">'+t('좋아. 시리우스도 데려가자.','Sure. Let’s bring Sirius too.')+'</span></span></div>';
  const author=()=>'<div class="stwii--entry stwii--note"><span class="stwii--strategy">▤</span><span class="stwii--title">'+t('작가 노트','Author’s Note')+'</span></div>';
@@ -87,10 +88,10 @@ function mount(root){
    }
   }else xs.forEach((x,i)=>{if(s.order&&s.messages&&i===2)body+=messageMarker();if(s.order&&s.messages&&i===4)body+=author();body+=item(x,false)});
   if(!xs.length)body='<div class="stwii--entry">'+t('주입 확인 로어가 없습니다.','No verified inserted lore.')+'</div>';
-  return '<div class="stwii--panel stwii--list-panel stwii--isActive'+(docked?' stwii--list-docked':'')+'">'+(docked?'<div class="stwii--dock-header"><strong>'+t('주입 확인 로어','Verified inserted lore')+' ('+s.count+')</strong>'+(s.tokens?tokenFooter():'')+'</div>':'')+body+(!docked&&s.tokens?tokenFooter():'')+'</div>';
+  return '<div class="stwii--panel stwii--list-panel stwii--isActive'+(docked?' stwii--list-docked':'')+'"'+(docked?'':panelPos())+'>'+(docked?'<div class="stwii--dock-header"><strong>'+t('주입 확인 로어','Verified inserted lore')+' ('+s.count+')</strong>'+(s.tokens?tokenFooter():'')+'</div>':'')+body+(!docked&&s.tokens?tokenFooter():'')+'</div>';
  }
  function config(){
-  return '<div class="stwii--panel stwii--config-panel stwii--isActive"><div class="stwii--config-heading">'+t('게으름뱅이 월드인포인포 설정','WorldInfo Info (Sloth) settings')+'</div>'+settingRows.filter(([id])=>!(id==='drag'&&s.top)&&!(id==='top'&&!s.hasTop)).map(([id,icon,name])=>'<label class="stwii--configRow"><i aria-hidden="true">'+icon+'</i><div>'+e(name)+'</div><input type="checkbox" role="switch" data-wi-field="'+id+'"'+(s[id]?' checked':'')+'></label>').join('')+btn('insight','▥ '+t('로어 인사이트 보기','View Lore Insight'),'stwii--insight-button')+btn('debug','🐞 '+t('디버그 로그','Debug logs'),'stwii--insight-button')+'</div>';
+  return '<div class="stwii--panel stwii--config-panel stwii--isActive"'+panelPos(true)+'><div class="stwii--config-heading">'+t('게으름뱅이 월드인포인포 설정','WorldInfo Info (Sloth) settings')+'</div>'+settingRows.filter(([id])=>!(id==='drag'&&s.top)&&!(id==='top'&&!s.hasTop)).map(([id,icon,name])=>'<label class="stwii--configRow"><i aria-hidden="true">'+icon+'</i><div>'+e(name)+'</div><input type="checkbox" role="switch" data-wi-field="'+id+'"'+(s[id]?' checked':'')+'></label>').join('')+btn('insight','▥ '+t('로어 인사이트 보기','View Lore Insight'),'stwii--insight-button')+btn('debug','🐞 '+t('디버그 로그','Debug logs'),'stwii--insight-button')+'</div>';
  }
  function bodyFor(x,original){
   const content=original?x.body:t(x.kr,x.body);
@@ -144,8 +145,8 @@ function mount(root){
  root.addEventListener('input',ev=>{if(ev.target.dataset.wiField==='input')s.input=ev.target.value});
  root.addEventListener('change',ev=>{const k=ev.target.dataset.wiField;if(!settingRows.some(x=>x[0]===k))return;s[k]=ev.target.checked;if(k==='top')s.screen='closed';draw()});
  let suppress=false,hold=null,drag=null;
- const settings=()=>{s.screen=s.screen==='settings'?'closed':'settings';draw()};
- root.addEventListener('contextmenu',ev=>{if(ev.target.closest('[data-wi="book"]')){ev.preventDefault();clearTimeout(hold);suppress=false;settings()}});
+ const settings=()=>{s.screen='settings';draw()};
+ root.addEventListener('contextmenu',ev=>{if(ev.target.closest('[data-wi="book"]')){ev.preventDefault();clearTimeout(hold);if(!suppress)settings()}});
  root.addEventListener('pointerdown',ev=>{
   const book=ev.target.closest('[data-wi="book"]'),header=ev.target.closest('[data-wi-drag="reader"]');
   if(book&&ev.button===0){suppress=false;hold=setTimeout(()=>{suppress=true;settings()},550);if(s.drag&&!s.top){const chatBox=book.closest('.wi-chat').getBoundingClientRect(),r=book.getBoundingClientRect();drag={el:book,kind:'book',x:ev.clientX,y:ev.clientY,left:r.left-chatBox.left,bottom:chatBox.bottom-r.bottom,maxX:Math.max(0,chatBox.width-r.width),maxY:Math.max(0,chatBox.height-r.height)};book.setPointerCapture(ev.pointerId)}}

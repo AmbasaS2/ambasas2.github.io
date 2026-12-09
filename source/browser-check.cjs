@@ -108,7 +108,6 @@ fs.mkdirSync(out,{recursive:true});
     const expected={
       'phrase-desk':['pd-chat','pd-composer','pd-notebook','pd-vocabulary','pd-study','pd-calendar'],
       'lorebook-ordering':['stlo-budget','stlo-jev','stlo-report','stlo-tendency'],
-      'worldinfo-info':['wii-reader','wii-insight'],
       'lore-manager':['library-shelf','library-reading','library-theme','library-bulk','library-backup'],
       'sloth-guide':['sloth-workflow','sloth-metrics']
     };
@@ -180,20 +179,7 @@ fs.mkdirSync(out,{recursive:true});
     await tendency.locator('[data-cpf="bonus"]').check();
     assert.equal(await tendency.locator('.evidence.yes').count(),2);
     await report.screenshot({path:out+'/stlo-report.png'});
-    await visit('ko/worldinfo-info.html');
-    const wii=page.locator('[data-complete="wii-reader"]');
-    await wii.locator('[data-cp="book"]').click();
-    assert.equal(await wii.locator('.wii-lore-row').count(),3);
-    await wii.locator('[data-cp="entry:scene"]').click();
-    assert.match(await wii.locator('.wii-activation').innerText(),/Jev/);
-    await wii.locator('[data-cp="original"]').click();
-    assert.match(await wii.locator('.wii-reader-body').innerText(),/Timeline: Day 3/);
-    const insight=page.locator('[data-complete="wii-insight"]');
-    await insight.locator('[data-cp="detail:yes"]').click();
-    await insight.locator('[data-cp="filter:unknown"]').click();
-    assert.match(await insight.innerText(),/미확인은 미주입이라는 뜻이 아닙니다/);
-    assert.equal(await insight.locator('.cp-detail').count(),1);
-    await insight.screenshot({path:out+'/worldinfo-insight.png'});
+    await require('./worldinfo-browser-check.cjs').check(page,visit,out);
     await visit('ko/lore-manager.html');
     const library=page.locator('[data-complete="library-shelf"]');
     await library.locator('[data-cp="settings"]').click();

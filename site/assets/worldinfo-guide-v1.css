@@ -795,3 +795,15 @@ html:not([data-theme=dark]) .wi-native{--SmartThemeBodyColor:#3d4356;--SmartThem
 .wi-native .wi-command-shortcuts{display:flex;flex-wrap:wrap;gap:5px;padding:7px 10px;background:var(--SmartThemeBlurTintColor)}
 .wi-native .wi-command-shortcuts button{font-size:11px}
 @container(max-width:360px){.wi-native .stwii--insight-grid{grid-template-columns:1fr}.wi-native .stwii--insight-line{grid-template-columns:minmax(0,1fr) auto}.wi-native .stwii--insight-line strong{grid-column:1/-1}.wi-native .stwii--reader-dialog{padding:10px}.wi-native .stwii--reader-overlay{padding:8px}}
+
+.wi-native:has(.stwii--list-panel:not(.stwii--list-docked)) .wi-chat{min-height:390px}
+.wi-native:has(.stwii--config-panel) .wi-chat{min-height:460px}
+.wi-native:has(.wi-reader-layer) .wi-chat{min-height:400px}
+.wi-native:has(.stwii--trigger-docked) .stwii--config-panel{inset:45px auto auto 8px}
+.wi-native .stwii--configRow>i{font-style:normal;text-align:center}
+.wi-native .stwii--insight-section .stwii--insight-bar{margin:2px 0 5px}
+.wi-native .stwii--reader-dialog .stwii--insight-title{font-size:1.08em}
+.wi-native .wi-command-shortcuts button{overflow-wrap:anywhere;max-width:100%}
+.wi-native .wi-output{max-height:240px;overflow:auto}
+.wi-native .wi-library-crumb{border-bottom:1px solid var(--SmartThemeBorderColor);padding-bottom:6px}
+@container(max-width:360px){.wi-native .stwii--list-panel:not(.stwii--list-docked){max-width:calc(100% - 16px)!important}.wi-native .wi-topbar{padding:7px 8px;gap:6px}.wi-native .wi-msg{padding:7px}.wi-native .wi-msg p{font-size:12px}}
