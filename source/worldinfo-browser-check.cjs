@@ -41,6 +41,12 @@ async function check(page,visit,out){
  const reasons=panel('reasons');await reasons.locator('[data-wi="entry:library"]').click();
  const activation=await reasons.locator('.stwii--reader-activation').innerText();assert.match(activation,/설정 벡터화/);assert.match(activation,/실제 발동.*키워드 일치/);
  const translation=panel('translation');await translation.locator('[data-wi-field="library"]').check();await book(translation).click();await translation.locator('[data-wi="entry:james"]').click();assert.match(await translation.locator('.wi-library-crumb').innerText(),/독립 서재/);const linked=translation.locator('iframe.wi-library-frame').contentFrame();await linked.locator('html[data-ready="true"]').waitFor({state:'attached',timeout:15000});await linked.locator('.slb-library-reader-frame').waitFor();assert.match(await linked.locator('.slb-library-shell').innerText(),/제임스 포터|James Potter/);
+ const pageTheme=await page.locator('html').getAttribute('data-theme');
+ await linked.locator('html[data-theme="'+pageTheme+'"]').waitFor({state:'attached'});
+ await page.locator('#theme').click();
+ await linked.locator('html[data-theme="'+(pageTheme==='dark'?'light':'dark')+'"]').waitFor({state:'attached'});
+ assert.match(await linked.locator('.slb-library-shell').innerText(),/제임스 포터|James Potter/);
+ await page.locator('#theme').click();await linked.locator('html[data-theme="'+pageTheme+'"]').waitFor({state:'attached'});
  const order=panel('order');assert.ok(await order.locator('.stwii--messages').isVisible());assert.ok(await order.locator('.stwii--note').isVisible());
  await book(order).click({button:'right'});await order.locator('[data-wi-field="group"]').check();await book(order).click();assert.equal(await order.locator('.stwii--messages').count(),0);
  const insight=panel('insight');

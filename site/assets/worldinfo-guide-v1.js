@@ -100,7 +100,7 @@ function mount(root){
  }
  function linkedReader(x){
   const record={book:x.book,title:x.en,translatedTitle:x.k,original:x.body,translation:x.kr,keys:x.keys,mode:x.mode};
-  const src='../assets/lore-manager-native/preview.html?v=layout4&panel=linked&lang='+(ko?'ko':'en')+'&record='+encodeURIComponent(JSON.stringify(record));
+  const src='../assets/lore-manager-native/preview.html?v=theme5&panel=linked&lang='+(ko?'ko':'en')+'&record='+encodeURIComponent(JSON.stringify(record));
   return '<div class="wi-linked-library"><div class="wi-linked-heading"><span class="wi-library-crumb">'+t('독립 서재','Independent library')+' › '+e(x.book)+'</span>'+btn('close-reader',t('닫기','Close'),'wi-menu-button')+'</div><iframe title="'+e(t('로어북 매니저 독립 서재','Lorebook Manager library'))+'" class="wi-library-frame" src="'+e(src)+'"></iframe></div>';
  }
  function reader(){

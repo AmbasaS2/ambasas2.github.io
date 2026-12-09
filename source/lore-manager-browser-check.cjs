@@ -1,6 +1,20 @@
 const assert=require('node:assert/strict');
 const ids=['quick','settings','shelf','search','book-search','tags','card','timeline','world','people','contents','continuous','page','reader','theme','mac','blackberry','ebook','antique','window','translation','ai-edit','bulk','integrated','bulk-edit','tokens','backup','restore','export','reset'];
 const settingsIds=new Set(['settings','translation','bulk','integrated','bulk-edit','tokens','backup','restore','export','reset']);
+async function assertPreviewTheme(fr,mode){
+ await fr.locator('html[data-theme="'+mode+'"]').waitFor({state:'attached'});
+ const result=await fr.locator('body').evaluate(body=>{
+  const rgb=value=>(value.match(/[\d.]+/g)||[]).slice(0,3).map(Number);
+  const luminance=value=>{const a=rgb(value).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});return a[0]*.2126+a[1]*.7152+a[2]*.0722};
+  const s=getComputedStyle(body),bg=luminance(s.backgroundColor),fg=luminance(s.color);
+  const input=body.querySelector('#slb-provider')||body.querySelector('#lm-extension-toggle')||body.querySelector('.lm-panel');
+  const inputBg=input?luminance(getComputedStyle(input).backgroundColor):null;
+  return {scheme:getComputedStyle(document.documentElement).colorScheme,bg,fg,inputBg,contrast:(Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05)};
+ });
+ assert.equal(result.scheme,mode);
+ assert.ok(mode==='light'?result.bg>.55:result.bg<.18,mode+' preview canvas '+JSON.stringify(result));
+ assert.ok(result.contrast>=4.5,mode+' preview text contrast '+JSON.stringify(result));
+}
 async function checkLoreManager(page,visit,out){
  for(const lang of ['ko','en']){
   await visit(lang+'/lore-manager.html');
@@ -11,6 +25,7 @@ async function checkLoreManager(page,visit,out){
    const iframe=page.locator('iframe[data-lm-preview="'+id+'"]');
    await iframe.scrollIntoViewIfNeeded();const fr=iframe.contentFrame();
    await fr.locator('html[data-ready="true"]').waitFor({timeout:15000,state:'attached'});
+   await assertPreviewTheme(fr,await page.locator('html').getAttribute('data-theme'));
    if(id==='quick'){
     await fr.locator('#lm-extension-toggle').waitFor();
     assert.equal(await fr.locator('#lm-open').isVisible(),false,lang+' opening menu should be closed');
@@ -29,7 +44,20 @@ async function checkLoreManager(page,visit,out){
  const reader=await get('reader');await reader.locator('[data-action="more-tools"]').first().click();await reader.locator('[data-action="edit"]').first().click();await reader.locator('.slb-library-editor-text').fill('수정한 기록');await reader.locator('[data-action="save-edit"]').click();await reader.locator('.slb-library-prose').filter({hasText:'수정한 기록'}).first().waitFor();
  const timeline=await get('timeline');await timeline.locator('[data-action="memory-toggle-full"]').first().click();await timeline.locator('.slb-library-memory-expanded:not([hidden])').first().waitFor();
  for(const theme of ['mac','blackberry','ebook','antique']){const frame=await get(theme);await frame.locator('#slb-library-overlay[data-library-theme="'+theme+'"]').waitFor();await page.locator('iframe[data-lm-preview="'+theme+'"]').screenshot({path:out+'/lore-manager-'+theme+'.png'})}
- const settings=await get('settings');await settings.locator('#slb-settings-tab-translation').click();await settings.locator('#slb-provider').selectOption('google');assert.equal(await settings.locator('#slb-provider').inputValue(),'google');await settings.locator('#slb-settings-tab-data').click();await settings.locator('#slb-backup-now').click();await settings.locator('.slb-backup-row').first().waitFor();
+ const settings=await get('settings');await settings.locator('#slb-settings-tab-translation').click();await settings.locator('#slb-provider').selectOption('google');assert.equal(await settings.locator('#slb-provider').inputValue(),'google');
+ const initialTheme=await page.locator('html').getAttribute('data-theme');
+ const flipTheme=initialTheme==='dark'?'light':'dark';
+ const mac=await get('mac'),blackberry=await get('blackberry');
+ const skinState=await mac.locator('.slb-library-shell').evaluate(x=>getComputedStyle(x).backgroundColor);
+ const berryState=await blackberry.locator('.slb-library-shell').evaluate(x=>getComputedStyle(x).backgroundColor);
+ await page.locator('#theme').click();
+ for(const fr of [settings,quick,mac,blackberry])await assertPreviewTheme(fr,flipTheme);
+ assert.equal(await settings.locator('#slb-provider').inputValue(),'google','theme switch reset translation setting');
+ assert.equal(await mac.locator('.slb-library-shell').evaluate(x=>getComputedStyle(x).backgroundColor),skinState,'native Mac skin changed');
+ assert.equal(await blackberry.locator('.slb-library-shell').evaluate(x=>getComputedStyle(x).backgroundColor),berryState,'native BlackBerry skin changed');
+ if(out)await page.locator('iframe[data-lm-preview="settings"]').screenshot({path:out+'/lore-manager-settings-'+flipTheme+'.png'});
+ await page.locator('#theme').click();await assertPreviewTheme(settings,initialTheme);
+ if(out)await page.locator('iframe[data-lm-preview="settings"]').screenshot({path:out+'/lore-manager-settings-'+initialTheme+'.png'});await settings.locator('#slb-settings-tab-data').click();await settings.locator('#slb-backup-now').click();await settings.locator('.slb-backup-row').first().waitFor();
  const bulk=await get('bulk');assert.equal(await bulk.locator('[data-settings-group="translation-basic"]').isVisible(),false);await bulk.locator('#slb-translate-book').click();await bulk.locator('dialog [name="book:Nexus"]').check();const start=bulk.locator('dialog').getByRole('button',{name:'번역 시작'});assert.ok(await start.evaluate(b=>{const r=b.getBoundingClientRect(),d=b.closest('dialog').getBoundingClientRect();return r.width>0&&r.height>0&&r.top>=d.top&&r.bottom<=d.bottom&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth}),'Bulk translation action is clipped');await page.locator('iframe[data-lm-preview="bulk"]').evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));await start.click();await bulk.locator('#slb-bulk-status').filter({hasText:'완료'}).waitFor();
  const restore=await get('restore');await restore.locator('[data-lm-action="copy:0"]').click();await restore.locator('dialog [name="name"]').fill('Memory restored QA');await page.locator('iframe[data-lm-preview="restore"]').evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));await restore.locator('dialog').getByRole('button',{name:'확인'}).click();await restore.locator('#lm-backup-book option').filter({hasText:'Memory restored QA'}).waitFor({state:'attached'});
  const tokens=await get('tokens');await tokens.locator('#slb-token-strip').waitFor();assert.equal(await tokens.locator('#slb-ai-tools').isVisible(),false);
@@ -40,6 +68,9 @@ async function checkMobile(page,base,out){
   await page.goto(base+lang+'/lore-manager.html');
   const iframe=page.locator('iframe[data-lm-preview="quick"]');await iframe.scrollIntoViewIfNeeded();
   const quick=iframe.contentFrame();await quick.locator('html[data-ready="true"]').waitFor({state:'attached'});
+  const mode=await page.locator('html').getAttribute('data-theme');await assertPreviewTheme(quick,mode);
+  await page.locator('#theme').click();await assertPreviewTheme(quick,mode==='dark'?'light':'dark');
+  await page.locator('#theme').click();await assertPreviewTheme(quick,mode);
   await quick.locator('#lm-extension-toggle').click();await quick.locator('#lm-open').click();
   const shell=quick.locator('.slb-library-shell');await shell.waitFor();
   assert.ok(await shell.evaluate(x=>{const r=x.getBoundingClientRect();return r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1}),lang+' mobile library bounds');

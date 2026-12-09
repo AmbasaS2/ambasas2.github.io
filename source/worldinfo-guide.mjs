@@ -75,5 +75,5 @@ export function worldinfoGuide($,l){
  start.replaceWith('<h2>'+t('📖 사용 설명서','📖 How to use')+'</h2>'+body);
  $('figure').has('img').remove();$('a.image-link').remove();
  $('p').each((_,n)=>{const q=$(n);if(!q.text().trim()&&!q.find('input,button,a,code').length)q.remove()});
- $.root().append('<link rel="stylesheet" href="../assets/worldinfo-guide-v1.css?v=layout4"><link rel="stylesheet" href="../assets/library-guide-layout.css?v=layout4"><script defer src="../assets/worldinfo-guide-v1.js?v=layout4"></script>');
+ $.root().append('<link rel="stylesheet" href="../assets/worldinfo-guide-v1.css?v=layout4"><link rel="stylesheet" href="../assets/library-guide-layout.css?v=layout4"><script defer src="../assets/worldinfo-guide-v1.js?v=theme5"></script>');
 }
