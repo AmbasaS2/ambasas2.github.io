@@ -52,16 +52,7 @@ export function completeGuides($,d,l){
   if(inserted.has('wii-reader')){removeSettings('worldinfo-settings');removeImages('wii-reader',/worldinfo-info-00[235]-|docked-lore-mobile|lore-reader-mobile-wide|message-count-mobile-wide/i);}
   if(inserted.has('wii-insight')){removeDemo('insertion');removeImages('wii-insight',/worldinfo-info-006-|lore-insight-mobile-wide/i);}
  }
- if(d.slug==='lore-manager'){
-  add(/서재 열고 책 고르기|Open the library and choose a book/i,'library-shelf',t('독립 서재','Lorebook library'),t('가상 로어북을 검색하고 책을 열어 읽기 방식과 서재 테마를 변경합니다.','Search sample lorebooks, open a book and switch reading modes and library themes.'));
-  add(/책마다 어울리는 읽기 방식|Choose a reading format/i,'library-reading',t('원문과 번역문 열람 및 편집','Read and edit original / translated lore'));
-  add(/번역, 일괄 편집, 토큰 통계|Translation, bulk editing and token statistics/i,'library-bulk',t('번역 및 일괄 편집','Translation and bulk editing'),t('변경은 예시 항목에만 적용합니다. AI 번역은 미리 작성한 번역을 사용합니다.','Changes apply only to sample entries. Translation uses prepared text.'));
-  add(/로어북과 번역 백업하기|Back up lorebooks and translations/i,'library-backup',t('백업과 원본 내보내기','Backup and original export'));
-  if(inserted.has('library-shelf')){removeDemo('library');removeImages('library-shelf',/lore-manager-00[12]-|shelf-mac\.webp|library-settings\.webp/i);}
-  if(inserted.has('library-reading')){removeSettings('library-reading');removeImages('library-reading',/lore-manager-00[3-9]-|lore-manager-01[01]-|reading-general|memory-format|reading-world|reading-people|memory-timeline-detail|memory-continuous|memory-page|library-reader(?:-menu)?\.webp/i);}
-  add(/로어북 서재 꾸미기|Decorate your lore library/i,'library-theme',t('서재 테마 선택','Choose the library theme'),t('테마를 바꾸고 책을 열거나 최소화해 각 테마의 화면을 비교합니다.','Switch themes, open books, and minimize the library to compare appearances.'));
-  removeImages('library-backup',/lore-manager-023-|data-settings\.webp/i);
- }
+ if(d.slug==='lore-manager')loreManagerGuide($,l);
  if(d.slug==='sloth-guide'){
   add(/평소 롤플할 때는 이렇게|Now go roleplay/i,'sloth-workflow',t('기억 수집부터 열람까지','From collection to reading'),t('같은 예시 사건으로 네 확장의 역할을 이어서 체험합니다. 모든 연동은 선택 사항입니다.','Follow one sample event through the four extensions. All integrations are optional.'));
   add(/각 확장에서 확인할 수 있는 토큰 정보|Which number should I look at/i,'sloth-metrics',t('네 종류의 토큰 수치','Four different token measures'),t('서로 다른 집계 범위를 보여주는 예시 수치입니다.','Illustrative counts with different measurement scopes.'));
@@ -75,3 +66,5 @@ export function completeGuides($,d,l){
  // Convert explicit in-guide step headings to a more legible outline while retaining IDs/content.
  $('section.guide-section').each((_,n)=>{const q=$(n);const h=q.children('h2,h3').first();if(h.length)q.addClass('structured-guide-section')});
 }
+
+import {loreManagerGuide} from './lore-manager-guide.mjs';
