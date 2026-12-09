@@ -1,6 +1,7 @@
 // Bilingual manual copy; separate from simulator state and controls.
 export const stloGuideCopy={
   "budget": [
+    ["전체 로어북 예산", "Total lorebook budget", [[null,null,"맨 위의 예산 비율과 상한은 실리태번 기본 월드 인포 설정에 즉시 반영됩니다. 상한 0은 토큰 상한만 없다는 뜻입니다. 최대 컨텍스트는 RP 프리셋을 따릅니다. Jev 주입 예산은 별개로 설정합니다.","The percentage and cap at the top immediately update native World Info settings. A cap of 0 removes only the token ceiling. Maximum context follows the RP preset. Jev injection budget is separate."]]],
     [
       "🎚️ 두 숫자만 먼저 기억하세요",
       "🎚️ Two numbers to start with",

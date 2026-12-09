@@ -3,10 +3,12 @@
 const ko=document.documentElement.lang==='ko',t=(a,b)=>ko?a:b,e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clone=x=>structuredClone(x),num=x=>Number(x).toLocaleString(ko?'ko-KR':'en-US'),dash='—';
 const memoryDefaults={nexus:'nexus',memory:'memory',link:true,profile:'memory',prompt:'default',verify:false,core:'constant',current:'constant',anchor:'vector',npc:'vector',older:'vector',hide:true,keep:0};
-const state={memory:{...memoryDefaults},books:null,jev:{on:true,connection:'profile',profile:'nano',budget:10000,scope:'all',reading:'full',tendency:'balanced'},wi:{group:true,order:true,messages:true,tokens:false,original:false,library:false,top:false,drag:false},saved:null,run:null,age:'older',nativeHit:false};
+const state={globalPercent:25,globalCap:0,memory:{...memoryDefaults},books:null,jev:{on:true,connection:'profile',profile:'nano',budget:10000,scope:'all',reading:'full',tendency:'balanced'},wi:{group:true,order:true,messages:true,tokens:false,original:false,library:false,top:false,drag:false},saved:null,run:null,age:'older',nativeHit:false};
 const get=()=>state;
 const notify=(kind,source)=>{refresh();window.dispatchEvent(new CustomEvent('sloth-demo-update',{detail:{kind,source}}))};
 const configureMemory=(patch,source)=>{for(const k of Object.keys(memoryDefaults))if(k in patch)state.memory[k]=patch[k];notify('memory-config',source)};
+const totalBudget=()=>Math.min(Math.round(32000*state.globalPercent/100),state.globalCap>0?state.globalCap:Infinity);
+const setGlobalBudget=(percent,cap,source)=>{state.globalPercent=percent;state.globalCap=cap;notify('global-budget',source)};
 const setBooks=(books,source)=>{state.books=clone(books);notify('budget',source)};
 const setJev=(jev,source)=>{state.jev=clone(jev);notify('jev',source)};
 const setWi=(patch,source)=>{for(const k of Object.keys(state.wi))if(k in patch)state.wi[k]=patch[k];notify('wi',source)};
@@ -24,8 +26,8 @@ const saveMemories=(payload,source,example=false)=>{
  notify('saved',source);
 };
 const maxFor=book=>{
- if(!book||book.mode==='none'||book.mode==='ignore')return 8000;
- return book.mode==='tokens'?Number(book.cap):Math.round((book.mode==='percent'?8000:32000)*Number(book.cap)/100);
+ if(!book||book.mode==='none'||book.mode==='ignore')return totalBudget();
+ return book.mode==='tokens'?Number(book.cap):Math.floor((book.mode==='percent'?totalBudget():32000)*Number(book.cap)/100);
 };
 function run(source,example=false){
  const settings=clone(state.jev),books=state.books||[{id:'Nexus',priority:5,mode:'none'},{id:'World',priority:4,mode:'none'},{id:'Memory',priority:3,mode:'tokens',cap:2000}];
@@ -51,7 +53,7 @@ function run(source,example=false){
   const b=r.bookInfo,ignore=b.mode==='ignore',protect=r.mode==='constant'&&b.protect==='guarantee',exempt=r.mode==='constant'&&b.protect==='exempt',charge=ignore||exempt?0:r.tokens;
   const jevCharge=settings.on&&!b.exclude?r.tokens:0;
   const used=usage[r.book]||0;
-  if((!protect&&(spent+charge>8000||used+charge>maxFor(b)))||jevSpent+jevCharge>Number(settings.budget||10000)){r.proof='budget';continue}
+  if((!protect&&(spent+charge>totalBudget()||used+charge>maxFor(b)))||jevSpent+jevCharge>Number(settings.budget||10000)){r.proof='budget';continue}
   spent+=charge;usage[r.book]=used+charge;jevSpent+=jevCharge;
   r.proof=r.fixtureProof||'yes';r.evidence=r.proof;
  }
@@ -109,6 +111,6 @@ document.addEventListener('click',async ev=>{const copy=ev.target.closest('[data
  if(!records.length)return;
  const frame=document.createElement('iframe');frame.className='lm-guide-frame lm-reader-frame sloth-library-frame';frame.title=t('독립 서재','Independent library');frame.style.height='640px';frame.src='../assets/lore-manager-native/preview.html?v=suite7&panel=suite&lang='+(ko?'ko':'en')+'&records='+encodeURIComponent(JSON.stringify(records));root.replaceChildren(frame);
 });
-window.slothFlow={get,configureMemory,setBooks,setJev,setWi,saveMemories,run,maxFor,prepareExample};
+window.slothFlow={get,configureMemory,setGlobalBudget,setBooks,setJev,setWi,saveMemories,run,maxFor,prepareExample};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});else refresh();
 })();

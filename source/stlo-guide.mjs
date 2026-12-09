@@ -23,9 +23,9 @@ export function stloGuide($,l){
  a.nextUntil(z).remove();
  a.replaceWith('<h2>'+t('📖 사용 설명서','📖 How to use')+'</h2>'+
   tabSection('budget',t('1. ⚖️ 예산 관리','1. ⚖️ Budget'),p('어떤 로어북을 먼저 처리하고 얼마나 넣을지 정하는 탭입니다. Jev 없이도 예산 관리만 사용할 수 있어요.','Start in the Budget tab with total budget, book priorities and maximum injection. Budget management works without Jev.'),
- ex('budget',t('전체 예산과 우선 점수','Total budget and priority'),'Memory의 최대 주입량과 우선 점수를 바꾼 뒤 설정 저장을 눌러 보세요.','Change Memory’s cap and priority, then save settings.')+
+ ex('budget',t('전체 예산과 우선 점수','Total budget and priority'),'맨 위에서 실리태번 공통 예산 비율과 상한을 조절하세요. 현재 컨텍스트와 전체 예산은 자동 환산됩니다. 책별 설정은 설정 저장을 누르세요.','Adjust the shared World Info percentage and cap at the top. The current context and total budget are calculated automatically. Save Settings applies per-book changes.')+
  ex('list',t('관리할 책 추가·제거','Manage the book list'),'책 추가, 모든 로어북 보기, 자물쇠와 ≡ 핸들을 사용해 보세요.','Try Add lorebook, Show all lorebooks, the lock and the reorder handle.')+
- ex('cap',t('책별 최대 주입량','Per-book maximum injection'),'단위를 바꾸면 전체 예산 8,000, 최대 컨텍스트 32,000 기준으로 토큰 수가 환산됩니다.','Change the unit to convert tokens using an 8,000 budget and 32,000 context.')+
+ ex('cap',t('책별 최대 주입량','Per-book maximum injection'),'단위를 바꾸면 현재 전체 예산이나 최대 컨텍스트를 기준으로 토큰 수가 환산됩니다.','Change the unit to convert tokens using the current total budget or context.')+
  '<h4 class="sg-subheading">'+t('⚙️ 로어북별 세부 설정','⚙️ Per-book advanced settings')+'</h4>'+p('Memory의 세부 설정을 펼치면 아래 순서로 다섯 영역이 나타납니다. 필요한 항목만 바꾸고 설정 저장을 누르세요.','Expand Memory’s advanced settings to find these five sections in order. Adjust only what you need and save.')+
  ex('order',t('순서 및 예산','Order and budget'),'세부 순서 조정을 켜고 숫자와 무작위 제외를 바꿔 보세요.','Enable fine order, change its value and try random trimming.')+
  ex('protection',t('🔵 상시 주입 항목 관리','🔵 Always-on entries'),'파란불 6,000토큰, 예산 5,000토큰일 때 네 방식의 차이를 확인하세요.','Compare the four policies with 6,000 always-on tokens and a 5,000-token budget.')+

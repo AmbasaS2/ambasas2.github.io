@@ -54,7 +54,7 @@ function mount(root,index){
  'report-jev':t('검색 결과','Search results'),'report-budget':t('검색 결과','Search results'),debug:t('로어북 예산 관리기','Lorebook Budget Management')
  }[preset];
  let books=freshBooks(),jev=baseJev(),savedBooks=JSON.stringify(books),savedJev=JSON.stringify(jev);
- const s={tab:'budget',menu:preset==='quick',closed:false,open:new Set(),all:false,add:'NPC',notice:'',debug:false,report:preset==='report-budget'?'budget':'jev',entry:'',speaker:'remus',drag:'',confirm:'',promptAction:'',promptImportError:'',groupEdit:false};
+ const s={globalPercent:25,globalCap:0,tab:'budget',menu:preset==='quick',closed:false,open:new Set(),all:false,add:'NPC',notice:'',debug:false,report:preset==='report-budget'?'budget':'jev',entry:'',speaker:'remus',drag:'',confirm:'',promptAction:'',promptImportError:'',groupEdit:false};
  if(['connection','injection','advanced','tendency','prompts','adaptive','partial'].includes(preset))s.tab='jev';
  if(preset.startsWith('report-'))s.tab='report';
  if(['protection','book-jev','vector','order','group'].includes(preset))s.open.add('book:Memory');
@@ -69,9 +69,10 @@ function mount(root,index){
  if(preset==='report-budget')s.open.add('usage:Memory');
  if(preset==='list')books.push(baseBook('NPC',false));
  if(preset==='protection'){books[2].cap=5000;books[2].values.tokens=5000}
- if(flow){books=flow.get().books?structuredClone(flow.get().books):books;jev={...baseJev(),...structuredClone(flow.get().jev)};if(linkedReport)s.open.delete('recall')}
+ if(flow){s.globalPercent=flow.get().globalPercent??25;s.globalCap=flow.get().globalCap??0;books=flow.get().books?structuredClone(flow.get().books):books;jev={...baseJev(),...structuredClone(flow.get().jev)};if(linkedReport)s.open.delete('recall')}
  savedBooks=JSON.stringify(books);savedJev=JSON.stringify(jev);
- const cap=b=>b.mode==='none'||b.mode==='ignore'?null:b.mode==='tokens'?Number(b.cap):Math.round((b.mode==='percent'?8000:32000)*Number(b.cap)/100);
+ const total=()=>Math.min(Math.round(32000*s.globalPercent/100),s.globalCap>0?s.globalCap:Infinity);
+ const cap=b=>b.mode==='none'||b.mode==='ignore'?null:b.mode==='tokens'?Number(b.cap):Math.floor((b.mode==='percent'?total():32000)*Number(b.cap)/100);
  const labelMode=id=>modes.find(x=>x[0]===id)?.[1]||id;
  const fold=(id,title,body,sub='')=>disclosure(id,title,body,s.open.has(id),sub);
  const bfield=(b,k)=>'b:'+b.id+':'+k;
@@ -111,7 +112,7 @@ function mount(root,index){
  function budget(){
   const available=['NPC','Quidditch','Hogsmeade','Weave'].filter((id,i)=>!books.some(b=>b.id===id)&&(s.all||i<2));
   if(!available.includes(s.add))s.add=available[0]||'';
-  return '<div class="sg-total"><span>'+t('전체 로어북 예산','Total lorebook budget')+'</span><strong>8,000 '+t('토큰','tokens')+'</strong>'+info(t('실리태번 최대 컨텍스트와 월드 인포 설정 기준. 책마다 최대치를 정하고 남는 공간은 공유합니다.','Based on max context and World Info settings. Unused capacity is shared.'))+'</div><div class="sg-list-head"><span>'+t('로어북','Lorebook')+'</span><span>'+t('우선 점수','Priority score')+' '+info(priorityHelp)+'</span><span>'+t('최대 주입량','Maximum injection')+'</span></div>'+(bookFocus&&bookFocus!=='order'?books.filter(b=>b.id==='Memory'):books).map(bookCard).join('')+
+  return '<div class="sg-callout"><div class="sg-between"><span>'+t('현재 RP 최대 컨텍스트','Current RP context')+'</span><strong>32,000 '+t('토큰','tokens')+'</strong></div><div class="sg-pair">'+field(t('컨텍스트 대비 예산 (%)','Context budget (%)'),input('globalPercent',s.globalPercent,t('컨텍스트 대비 예산 (%)','Context budget (%)'),1,100))+field(t('예산 상한 (토큰, 0 = 상한 없음)','Budget cap (tokens; 0 = no cap)'),input('globalCap',s.globalCap,t('예산 상한','Budget cap'),0,65536))+'</div><small>'+t('변경 즉시 실리태번 공통 로어북 예산에 반영됩니다.','Changes immediately update the shared World Info settings.')+'</small></div><div class="sg-total"><span>'+t('전체 로어북 예산','Total lorebook budget')+'</span><strong data-global-total>'+n(total())+' '+t('토큰','tokens')+'</strong>'+info(t('실리태번 최대 컨텍스트와 월드 인포 설정 기준. 책마다 최대치를 정하고 남는 공간은 공유합니다.','Based on max context and World Info settings. Unused capacity is shared.'))+'</div><div class="sg-list-head"><span>'+t('로어북','Lorebook')+'</span><span>'+t('우선 점수','Priority score')+' '+info(priorityHelp)+'</span><span>'+t('최대 주입량','Maximum injection')+'</span></div>'+(bookFocus&&bookFocus!=='order'?books.filter(b=>b.id==='Memory'):books).map(bookCard).join('')+
   check('all',t('모든 로어북 보기','Show all lorebooks'),s.all)+
   '<div class="sg-add-row">'+sel('add',available.length?available.map(id=>[id,id]):[['',t('추가할 책 없음','No available books')]],s.add,t('로어북 선택','Choose lorebook'))+btn('add',t('＋ 로어북 추가','＋ Add lorebook'),'',!s.add)+'</div>'+actions(btn('save',t('설정 저장','Save Settings'),'primary'));
  }
@@ -132,7 +133,7 @@ function mount(root,index){
   const conn=field(t('연결 방식','Connection method'),sel('j:connection',[['profile',t('연결 프로필','Connection profile')],['direct',t('TypeSafe 직접 연결','TypeSafe direct')]],jev.connection,t('연결 방식','Connection method')))+(direct?
    field(t('TypeSafe API 키','TypeSafe API key'),'<input type="password" disabled value="'+(jev.keySaved?'demo-key':'')+'" placeholder="'+e(t('키 저장 버튼으로 확인','Try the Save key button'))+'" aria-label="'+e(t('TypeSafe API 키','TypeSafe API key'))+'">')+actions(btn('key-save',t('키 저장','Save key')),btn('key-test',t('직접 연결 테스트','Test direct connection'),'',!jev.keySaved))+(jev.keySaved?status(t('키 저장됨','Key saved')):''):
    field(t('Jev 연결 프로필','Jev connection profile'),sel('j:profile',[['',t('프로필 선택','Select a profile')],['nano','NanoGPT Subscription'],['pay','NanoGPT Pay-as-you-go'],['typesafe','TypeSafe Custom']],jev.profile,t('연결 프로필','Connection profile'))));
-  const injection=field(t('Jev 전체 주입 예산 (토큰)','Total Jev injection budget (tokens)'),input('j:budget',jev.budget,t('Jev 전체 주입 예산','Total Jev budget'),1),t('상시 주입을 포함한 최대 주입량입니다.','Maximum injected lore, including always-on entries.'))+
+  const injection='<div class="sg-between"><span>'+t('전체 로어북 예산','Total lorebook budget')+'</span><strong>'+n(total())+' '+t('토큰','tokens')+'</strong></div>'+field(t('Jev 전체 주입 예산 (토큰)','Total Jev injection budget (tokens)'),input('j:budget',jev.budget,t('Jev 전체 주입 예산','Total Jev budget'),1),t('상시 주입을 포함한 최대 주입량입니다.','Maximum injected lore, including always-on entries.'))+
    '<strong class="sg-label">'+t('Jev 검토 범위','Jev review scope')+'</strong>'+jradio('scope',scopes)+(jev.scope==='adaptive'?field(t('자동 전환 기준 (예상 입력 토큰)','Switching threshold (estimated input tokens)'),input('j:threshold',jev.threshold,t('자동 전환 기준','Switching threshold'),1)):'')+
    '<strong class="sg-label">'+t('읽기 방식','Reading method')+'</strong>'+jradio('reading',readModes)+
    '<strong class="sg-label">'+t('요청 방식','Request mode')+'</strong>'+jradio('request',direct?[['split',t('자동 분할 (기본값)','Automatic splitting (default)'),t('56K 추정 토큰 기준','56K estimated tokens')],['single',t('단일 요청 우선','Prefer single request'),t('필요 시 최대 230K 추정 토큰','Up to 230K estimated tokens when needed')]]:[['split',t('자동 분할 (기본값)','Automatic splitting (default)')]])+(!direct?'<small>'+t('단일 요청 우선은 TypeSafe 직접 연결에서만 사용할 수 있습니다.','Single-request preference is available only through TypeSafe direct.')+'</small>':'');
@@ -182,7 +183,7 @@ function mount(root,index){
   const wrap=(title,body)=>'<div class="sg-comparison"><div class="sg-comparison-head">'+e(title)+'</div>'+body+'</div>';
   if(preset==='protection'){
    const p=books.find(b=>b.id==='Memory')?.protect||'normal',m=books.find(b=>b.id==='Memory')?.mode;
-   const book=books.find(b=>b.id==='Memory'),available=Math.min(8000,cap(book)??8000),units=Math.floor(available/1000),blue=p==='guarantee'||p==='exempt'||m==='ignore'?6000:p==='protect'?Math.min(6000,units*1000):Math.min(6000,Math.ceil(units*.6)*1000);
+   const book=books.find(b=>b.id==='Memory'),available=Math.min(total(),cap(book)??total()),units=Math.floor(available/1000),blue=p==='guarantee'||p==='exempt'||m==='ignore'?6000:p==='protect'?Math.min(6000,units*1000):Math.min(6000,Math.ceil(units*.6)*1000);
    const general=p==='exempt'||m==='ignore'?Math.min(5000,units*1000):Math.max(0,Math.min(5000,units*1000-blue));
    const charged=m==='ignore'?0:p==='exempt'?general:blue+general;
    return wrap(t('보호 방식별 예산 비교 (Jev 미사용)','Budget comparison without Jev'),stats(stat(t('파란불 주입','Always-on inserted'),n(blue)+' t'),stat(t('일반 로어 주입','Other lore inserted'),n(general)+' t'),stat(t('예산 차감','Budget charged'),n(charged)+' t'))+'<div class="sg-comparison-bars"><div class="sg-between"><small>'+t('파란불','Always-on')+'</small><strong>'+n(blue)+' t</strong></div>'+bar(blue,11000)+'<div class="sg-between"><small>'+t('일반 로어','Other lore')+'</small><strong>'+n(general)+' t</strong></div><div class="sg-green">'+bar(general,11000)+'</div></div><small>'+t('1,000토큰씩 발동한 항목을 가정합니다. 모델 및 Jev 한도는 별도입니다.','Assumes activated entries in 1,000-token units. Model and Jev limits are separate.')+'</small>');
@@ -286,6 +287,11 @@ function mount(root,index){
   if(f.startsWith('b:')){const [,id,...parts]=f.split(':'),b=books.find(x=>x.id===id),k=parts.join(':');if(!b)return;updateBook(b,k,val)}
   else if(f.startsWith('j:')){let k=f.slice(2);jev[k]=val;if(k==='connection'&&val!=='direct')jev.request='split';if(k==='prompt'){jev.promptBody=jev.custom.find(p=>p.id===val)?.body||'';}if(k==='tendency'){jev.prompt='builtin';jev.promptBody='';}}
   else s[f]=val;
+  if(f==='globalPercent'||f==='globalCap'){
+   const out=root.querySelector('[data-global-total]');if(out)out.textContent=n(total())+' '+t('토큰','tokens');
+   for(const b of books){const c=root.querySelector('[data-conversion="'+b.id+'"]');if(c&&b.mode==='percent')c.textContent=n(cap(b))+' '+t('토큰','tokens')}
+   if(!live&&flow)flow.setGlobalBudget(s.globalPercent,s.globalCap,root);
+  }
   if(!live&&x.type==='number'&&String(val)!==x.value)x.value=val;
   if(live||x.type==='number'||x.type==='text'||x.tagName==='TEXTAREA'){
    if(f.startsWith('b:')&&f.endsWith(':cap')){const b=books.find(b=>b.id===f.split(':')[1]),out=root.querySelector('[data-conversion="'+b.id+'"]');if(out)out.textContent=n(cap(b))+' '+t('토큰','tokens')}
@@ -340,7 +346,7 @@ function mount(root,index){
   else return;
   render();
  });
- if(flow)window.addEventListener('sloth-demo-update',ev=>{if(ev.detail.source===root)return;if(ev.detail.kind==='run'&&linkedReport){s.entry='';render()}else if(ev.detail.kind==='budget'&&s.tab==='budget'){books=structuredClone(flow.get().books);savedBooks=JSON.stringify(books);render()}else if(ev.detail.kind==='jev'&&s.tab==='jev'){jev={...baseJev(),...structuredClone(flow.get().jev)};savedJev=JSON.stringify(jev);render()}});
+ if(flow)window.addEventListener('sloth-demo-update',ev=>{if(ev.detail.source===root)return;if(ev.detail.kind==='run'&&linkedReport){s.entry='';render()}else if(ev.detail.kind==='global-budget'){s.globalPercent=flow.get().globalPercent;s.globalCap=flow.get().globalCap;render()}else if(ev.detail.kind==='budget'&&s.tab==='budget'){books=structuredClone(flow.get().books);savedBooks=JSON.stringify(books);render()}else if(ev.detail.kind==='jev'&&s.tab==='jev'){jev={...baseJev(),...structuredClone(flow.get().jev)};savedJev=JSON.stringify(jev);render()}});
  render();
 }
 document.querySelectorAll('[data-stlo-preview]').forEach(mount);

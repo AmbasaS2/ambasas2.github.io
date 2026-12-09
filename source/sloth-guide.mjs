@@ -56,7 +56,7 @@ export function slothGuide($,l){
  preview('sloth-skip','mb','skip','기존 요약 범위 등록','Register ranges already summarized','0-18, 22-25처럼 실제 저장한 구간만 등록합니다.','Register only ranges already saved, such as 0-18, 22-25.'))+
  manual('mb','#preview-memory-settings'))+
  sec('sloth-budget-setup','③ ⚖️ 로어북 예산','③ ⚖️ Lorebook budgets',
- preview('sloth-budget','st','budget','예산 관리','Budget management','Memory의 최대 주입량이나 책별 우선 점수를 바꾼 뒤 설정 저장을 누르세요.','Change the Memory cap or book priorities, then Save Settings.','budget')+
+ preview('sloth-budget','st','budget','예산 관리','Budget management','전체 로어북 예산 비율과 상한은 실리태번 공통 설정과 바로 연동됩니다. 책별 최대 주입량과 우선 점수는 설정 저장을 누르세요.','The global World Info budget percentage and cap sync immediately with SillyTavern. Use Save Settings for per-book limits and priorities.','budget')+
  opts('💡 전체 예산이 8,000토큰이라면','💡 Example: an 8,000-token budget',[
  ['Nexus','Nexus','우선 점수 5 / 전체 예산 공유','Priority 5 / shared total'],
  ['World','World','우선 점수 4 / 전체 예산 공유','Priority 4 / shared total'],
@@ -108,7 +108,7 @@ export function slothGuide($,l){
  '<div class="sl-flow-status" data-flow-status="collection" aria-live="polite"></div>'+
  preview('sloth-collect','mb','mini','입력창의 메모리북 미니 메뉴','Memory Books mini menu','책 버튼 → 기억 수집 → 수집 내용 확인 → 저장. 두 Scene과 Nexus의 변화가 다음 단계에 반영됩니다.','Book button → Collect memories → Review collection → Save. The Scenes and Nexus update carry forward.','collect')+
  note(['📕 완료 사건은 Memory, 현재 상태는 Nexus','📕 Completed events to Memory, continuity to Nexus',['미수집 범위 120~145번에서 완료 사건 120~141번을 저장하는 예시입니다. 142~145번은 아직 끝나지 않았으므로 원문에 남습니다.','수집 AI, 프롬프트, 저장 대상과 Hide를 확인합니다. 이번 요청에만 적용할 지시도 추가할 수 있어요.','수집 결과를 펼쳐 번역으로 확인한 뒤 저장하거나 취소하세요. 취소하면 기억과 Hide는 그대로입니다.'],['In this example, completed events from messages 120–141 are saved out of 120–145. The unfinished 142–145 remain in chat.','Check AI, prompt, destination and Hide. A one-time instruction is optional.','Expand and translate results, then save or cancel. Cancellation changes neither memories nor Hide.']])+
- preview('sloth-range','mb','range','구간 수집','Collect a range','특정 메시지 번호나 표시한 장면만 수집해 보세요.','Try collecting only a chosen range or marked scene.')+
+ preview('sloth-range','mb','range','구간 수집','Collect a range','특정 메시지 번호나 표시한 장면만 수집해 보세요. 긴 범위는 안전 입력 한도에 맞춰 자동 분할하고 마지막에 검토합니다.','Try collecting a chosen range or marked scene. Long ranges are split to fit the safe input budget, then reviewed together.')+
  details('⚙️ Hide와 수집 시작점','⚙️ Hide and collection start',
  preview('sloth-hide','mb','chat-settings','채팅 및 기억 관리','Chat and memory management','Hide와 남길 최근 수집 메시지 수를 바꿔 보세요.','Adjust Hide and the number of recent collected messages retained.','memory-config')+
  preview('sloth-start','mb','start','수집 시작점 지정 / 해제','Set or clear the collection start','120번부터 수집하도록 지정해 보세요.','Try starting collection at message 120.')+

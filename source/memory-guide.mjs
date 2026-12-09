@@ -33,7 +33,7 @@ export function memoryGuide($,l){
  ex('injection','주입 설정','Injection settings','역할 옆 아이콘을 눌러 주입 방식을 선택하세요.','Press the icon beside each role to choose recall.'))+
  sec('3. 📥 기억 수집하기','3. 📥 Collect memories',
  ex('mini','입력창의 미니 메뉴','Mini menu beside chat input','책 버튼을 눌러 다섯 가지 기능을 열어 보세요.','Click the book to reveal the five actions.')+
- ex('collect','기억 수집','Collect memories','수집 범위와 설정을 확인하고 이번 요청을 추가한 뒤 시작하세요.','Check range and settings, add a one-time request, then start.')+
+ ex('collect','기억 수집','Collect memories','수집 범위와 설정을 확인하고 시작하세요. 긴 채팅은 안전 한도에 맞춰 자동 분할됩니다.','Check the range and settings, then start. Long chats are automatically split to fit the safe input budget.')+
  ex('range','구간 수집','Collect a range','120-145처럼 번호를 입력하거나 표시한 장면을 사용하세요.','Enter a range such as 120-145 or use a marked scene.')+
  ex('progress','수집 중 미니 메뉴','Collection in progress','진행 상태를 확인하고 취소하거나 결과 창으로 이동하세요.','Inspect progress, cancel or open the result.')+
  ex('review','수집 내용 확인','Review collected memories','각 기억의 제목을 펼치고 번역 버튼을 누르세요. 저장과 취소도 해 볼 수 있어요.','Expand individual memories, toggle translation, save or cancel.')+
@@ -43,7 +43,7 @@ export function memoryGuide($,l){
    ['/nextmemory',t('기억 수집','Collect memories')],['/scenememory 120-145',t('120~145번 구간 수집','Collect messages 120–145')],['/sideprompt 120-145',t('120~145번 사이드 프롬프트','Run Side Prompts for 120–145')],['/stmb-set-highest 119',t('120번부터 수집','Start at message 120')],['/stmb-set-highest -1',t('0번부터 수집','Start at message 0')],['/stmb-set-highest none',t('수집 시작점 해제','Clear collection start')]
   ].map(([c,label])=>'<div><code>'+esc(c)+'</code><p>'+esc(label)+'</p></div>').join('')+'</div>'+
   '<strong>'+t('🤖 수집 AI가 읽는 것','🤖 What the collection AI reads')+'</strong>'+
-  blocks(t(['기본적으로 구간당 AI 요청 한 번입니다.','미수집 원문, 대상 Nexus, 캐릭터 정보, 최근 완료 Scene 3개의 제목과 Result를 사용합니다.','보호 및 아카이브 항목은 제외합니다. 이전 Scene의 전문은 보내지 않아요.','긴 입력은 나누어 처리하거나 안전하게 중단합니다.','일반 수집은 결과 검토 후 저장 또는 취소하는 방식이며, 별도 본문 편집 단계는 없습니다.'],['Normally one AI request per range.','Uses uncollected source, eligible Nexus, character information and titles/results of the latest three completed Scenes.','Excludes protected and archived records; does not send old Scene bodies.','Long input may be split or safely stopped.','Ordinary collection has save/cancel review, not a separate body-edit stage.']))))+
+  blocks(t(['기본적으로 구간당 AI 요청 한 번입니다.','미수집 원문, 대상 Nexus, 캐릭터 정보, 최근 완료 Scene 3개의 제목과 Result를 사용합니다.','보호 및 아카이브 항목은 제외합니다. 이전 Scene의 전문은 보내지 않아요.','안전 입력 한도를 넘는 일반 수집과 구간 수집은 AI 요청을 안전한 분량으로 자동 분할합니다. 이전 구간의 미완료 사건은 다음 구간에서 이어서 확인하며, 최종 검토 전에는 기억을 저장하거나 Hide하지 않습니다. 단일 메시지와 필수 배경도 한도에 맞지 않으면 안전하게 중단합니다.','일반 수집은 결과 검토 후 저장 또는 취소하는 방식이며, 별도 본문 편집 단계는 없습니다.'],['Normally one AI request per range.','Uses uncollected source, eligible Nexus, character information and titles/results of the latest three completed Scenes.','Excludes protected and archived records; does not send old Scene bodies.','If the safe input budget is exceeded, ordinary and range collection automatically split into smaller AI requests. Unfinished incidents carry forward to the next window; nothing is saved or hidden before final review. If even one message plus required context cannot fit, collection stops safely.','Ordinary collection has save/cancel review, not a separate body-edit stage.']))))+
  sec('4. ⏰ 자동 수집','4. ⏰ Automatic collection',
  ex('auto','자동 수집','Automatic collection','자동 수집을 켜고 토큰 또는 메시지 간격을 설정하세요.','Enable auto collection and set its interval.','memory-side'))+
  sec('5. 📔 사이드 프롬프트','5. 📔 Side Prompts',
