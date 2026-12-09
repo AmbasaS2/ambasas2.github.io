@@ -2,7 +2,7 @@
 // IDs refer to the original Notion order (ko) and the corresponding README asset name (en).
 // Keep the archived source files and upstream READMEs unchanged.
 const keep={
- 'konggomul-talk':{ko:[6,9,10,13,16,17,20,21,22],en:/^(?:dock-collapsed|n03|n04|n07|n10|n11|n14|n15|n16)\.webp$/i},
+ 'konggomul-talk':{ko:[],en:/^$/},
  'map':{ko:[2,6,12,13,14,15,16,17,18,19],en:/^(?:map-guide-n02|mobile-map-settings|mobile-map-discover|mobile-map-discovery|map-guide-n1[3-8])\.webp$/i},
  'phrase-desk':{ko:[15,16,17],en:/^n1[567]-v1648\.svg$/i},
  'folio':{ko:[2,10],en:/^(?:02-recent-chats\.png|10-common-settings-v1622\.svg)$/i},
