@@ -1,0 +1,49 @@
+/* The workflow uses existing native-style preview panels. The document only
+   supplies the step hierarchy, small handoff/status rows and reading layout. */
+.doc .sl-intro{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:17px;margin:0 0 26px}
+.doc .sl-intro>strong{display:block;font-size:20px;line-height:1.45;margin-bottom:8px}
+.doc .sl-intro p{font-size:15px;line-height:1.75;margin:8px 0}
+.doc .sl-flow-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:14px 0}
+.doc .sl-flow-nav a{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:center;text-align:center;min-width:0;font-size:13px;line-height:1.4;font-weight:700;background:var(--paper);border:1px solid var(--line);padding:10px 5px;border-radius:8px}
+.doc .sl-flow-nav a>span{font-size:21px}
+.doc .sl-role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 30px}
+.doc .sl-role-card{display:flex;flex-direction:column;gap:7px;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px}
+.doc .sl-role-card>strong{font-size:17px}
+.doc .sl-role-card>b{font-size:15px;color:var(--accent-strong)}
+.doc .sl-role-card p{font-size:15px;line-height:1.7;margin:0 0 5px}
+.doc .sl-role-links{display:flex;gap:13px;flex-wrap:wrap;margin-top:auto}
+.doc .sl-install-url{display:flex;flex-wrap:wrap;align-items:center;gap:5px;border-top:1px solid var(--line);padding-top:9px}
+.doc .sl-install-url code{display:block;white-space:normal;overflow-wrap:anywhere;font-size:12px;min-width:0;flex:1 1 150px}
+.doc .sl-install-url button,.doc .sl-library-entry button{font:inherit;font-size:13px;border:1px solid var(--line);color:var(--accent-strong);background:var(--paper);border-radius:7px;padding:6px 10px}
+.doc .sl-example{margin:22px 0 27px;container-type:inline-size;min-width:0;scroll-margin-top:calc(var(--bar) + 14px)}
+.doc .sl-example>.suite-feature-heading{font-size:17px;margin:0 0 7px}
+.doc .sl-feature-ext{font-size:13px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.doc .sl-section p{word-break:keep-all;overflow-wrap:anywhere;line-height:1.75}
+.doc .sl-manual-link{font-size:14px;margin:13px 0 0}
+.doc .sl-optional{margin:15px 0}
+.doc .sl-optional>summary{font-size:15px;font-weight:700;line-height:1.6}
+.doc .sl-ready,.doc .sl-story{border:1px solid var(--line);border-radius:11px;padding:15px 17px;background:var(--soft);margin:20px 0 32px}
+.doc .sl-ready strong,.doc .sl-story strong{font-size:17px;color:var(--text)}
+.doc .sl-ready p,.doc .sl-story p{font-size:15px;margin:6px 0 0;line-height:1.75}
+.doc .sl-story small{display:block;font-size:13px;line-height:1.6;margin-top:10px;color:var(--muted)}
+.doc .sl-flow-status{display:grid;gap:4px;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:11px 13px;margin:10px 0}
+.doc .sl-flow-status strong{font-size:15px;color:var(--accent-strong)}
+.doc .sl-flow-status span{font-size:14px;line-height:1.6}
+.doc .sl-scenario{display:grid;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.doc .sl-scenario label{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px;line-height:1.6;flex-wrap:wrap}
+.doc .sl-scenario select{min-width:0;max-width:100%;flex:1;font:inherit;color:var(--text);border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px}
+.doc .sl-scenario-links{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}
+.doc .sl-library-entry{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;background:var(--surface);min-height:80px;padding:12px;font-size:14px}
+.doc .sl-library-entry button{font-size:15px}
+.doc .sl-metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.doc .sl-metric{display:flex;flex-direction:column;gap:8px;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:13px}
+.doc .sl-metric strong{font-size:15px;line-height:1.5}
+.doc .sl-metric b{font-size:21px;line-height:1.4;color:var(--text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.doc .sl-metric a{font-size:13px;line-height:1.5}
+.doc .sl-command-list,.doc .sl-endpoints,.doc .sl-credit-list{display:grid;gap:8px;min-width:0}
+.doc .sl-command-list>div,.doc .sl-endpoints>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
+.doc .sl-command-list code,.doc .sl-endpoints code{white-space:normal;overflow-wrap:anywhere}
+.doc .sl-credit-list>div{padding:12px;border:1px solid var(--line);background:var(--surface);border-radius:9px}
+.doc .sl-credit-list>div>div{display:flex;flex-wrap:wrap;gap:7px 13px;font-size:14px;margin-top:6px}
+.doc .sl-example [data-memory-preview],.doc .sl-example [data-stlo-preview],.doc .sl-example [data-wii-preview]{min-width:0}
+@media(max-width:650px){.doc .sl-role-grid{grid-template-columns:1fr}.doc .sl-flow-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.doc .sl-intro,.doc .sl-story,.doc .sl-ready{padding:12px 13px}.doc .sl-metric b{font-size:18px}.doc .sl-command-list>div,.doc .sl-endpoints>div{grid-template-columns:1fr}.doc .sl-example>.suite-feature-heading{font-size:17px}}

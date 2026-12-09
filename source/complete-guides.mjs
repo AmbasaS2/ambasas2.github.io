@@ -53,12 +53,6 @@ export function completeGuides($,d,l){
   if(inserted.has('wii-insight')){removeDemo('insertion');removeImages('wii-insight',/worldinfo-info-006-|lore-insight-mobile-wide/i);}
  }
  if(d.slug==='lore-manager')loreManagerGuide($,l);
- if(d.slug==='sloth-guide'){
-  add(/평소 롤플할 때는 이렇게|Now go roleplay/i,'sloth-workflow',t('기억 수집부터 열람까지','From collection to reading'),t('같은 예시 사건으로 네 확장의 역할을 이어서 체험합니다. 모든 연동은 선택 사항입니다.','Follow one sample event through the four extensions. All integrations are optional.'));
-  add(/각 확장에서 확인할 수 있는 토큰 정보|Which number should I look at/i,'sloth-metrics',t('네 종류의 토큰 수치','Four different token measures'),t('서로 다른 집계 범위를 보여주는 예시 수치입니다.','Illustrative counts with different measurement scopes.'));
-  if(inserted.has('sloth-workflow'))removeDemo('workflow');
-  removeImages('sloth-metrics',/sloth-guide-024-|ui-four-metrics/i);
- }
  // Remove empty image-only wrappers, not captions, setup instructions, or warning blocks.
  $('figure').each((_,n)=>{const q=$(n);if(!q.find('img').length&&!q.text().trim())q.remove()});
  $('p').each((_,n)=>{const q=$(n);if(!q.text().trim()&&!q.find('img,input,a,button,svg').length&&!q.closest('.settings-preview,.demo,.guide-showcase').length)q.remove()});

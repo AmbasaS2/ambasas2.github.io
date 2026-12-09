@@ -118,6 +118,7 @@ function collection(root){
   else if(a==='save'){if(s.kind!=='side'){if(!eligibleScenes().length||!validBooks())return;s.saved=true;if(flow)flow.saveMemories({scenes:eligibleScenes(),core:nexusRows[0],range:savedSpan(),remaining:remaining(),count:savedMessages(),hidden:hideSpan()},root)}s.screen='result'}
   draw()
  });
+ if(flow)window.addEventListener('sloth-demo-update',ev=>{if(ev.detail.kind==='memory-config'&&(s.screen==='setup'||s.screen==='review'))draw()});
  root.addEventListener('input',ev=>{if(ev.target.dataset.mbf==='range'){const v=root.querySelector('[data-range-value]'),n=root.querySelector('[data-range-count]'),b=root.querySelector('[data-mb="review"]');if(v)v.textContent=rangeLabel();if(n)n.textContent=count()+t('개',' messages');if(b&&s.kind!=='side')b.disabled=!ranges()||!validBooks()}});
 }
 function settings(root){

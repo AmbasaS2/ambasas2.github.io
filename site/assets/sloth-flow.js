@@ -89,7 +89,7 @@ function refresh(){
  }
 }
 document.addEventListener('change',ev=>{const x=ev.target;if(x.dataset.flowField==='age'){state.age=x.value;notify('scenario',x)}else if(x.dataset.flowField==='native-hit'){state.nativeHit=x.checked;notify('scenario',x)}});
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-flow-open-library]');if(!b)return;
+document.addEventListener('click',async ev=>{const copy=ev.target.closest('[data-flow-copy]');if(copy){try{await navigator.clipboard.writeText(copy.dataset.flowCopy);copy.textContent=t('복사 완료','Copied')}catch{copy.textContent=t('주소를 직접 복사','Copy the URL manually')}return}const b=ev.target.closest('[data-flow-open-library]');if(!b)return;
  const root=b.closest('[data-sloth-library]'),records=(state.saved?.records||[]).map(r=>({book:r.book,title:r.en,translatedTitle:r.k,original:r.body,translation:r.kr,keys:r.keys,mode:r.mode}));
  if(!records.length)return;
  const frame=document.createElement('iframe');frame.className='lm-guide-frame lm-reader-frame sloth-library-frame';frame.title=t('독립 서재','Independent library');frame.style.height='640px';frame.src='../assets/lore-manager-native/preview.html?v=suite6&panel=suite&lang='+(ko?'ko':'en')+'&records='+encodeURIComponent(JSON.stringify(records));root.replaceChildren(frame);

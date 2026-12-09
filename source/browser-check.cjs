@@ -70,13 +70,6 @@ fs.mkdirSync(out,{recursive:true});
     await page.locator('#search-results .search-result').first().waitFor();
     assert.ok(await page.locator('#search-results .search-result').count()>0);
     await page.keyboard.press('Escape');
-    const expected={
-      'sloth-guide':['sloth-workflow','sloth-metrics']
-    };
-    for(const lang of ['ko','en'])for(const [slug,ids] of Object.entries(expected)){
-      await visit(lang+'/'+slug+'.html');
-      for(const id of ids){const el=page.locator('[data-complete="'+id+'"]');assert.equal(await el.count(),1,lang+'/'+slug+' missing '+id);assert.ok((await el.innerText()).trim().length>15,lang+'/'+slug+' empty '+id);}
-    }
     for(const lang of ['ko','en']){
       await visit(lang+'/folio.html');
       const ids=['quick','recent','home','filter','sort','drawer','chat-actions','memo','pin','settings','appearance','font','cleanup','debug'];
@@ -136,15 +129,7 @@ fs.mkdirSync(out,{recursive:true});
     await require('./stlo-browser-check.cjs').checkSTLO(page,visit,out);
     await require('./worldinfo-browser-check.cjs').check(page,visit,out);
     await require('./lore-manager-browser-check.cjs').checkLoreManager(page,visit,out);
-    await visit('ko/sloth-guide.html');
-    const workflow=page.locator('[data-complete="sloth-workflow"]');
-    await workflow.locator('[data-cp="collect"]').click();
-    await workflow.locator('[data-cp="next"]').click();
-    await workflow.locator('[data-cp="next"]').click();
-    assert.match(await workflow.innerText(),/주입 확인/);
-    await workflow.locator('[data-cpf="linked"]').check();
-    await workflow.locator('[data-cp="next"]').click();
-    assert.match(await workflow.innerText(),/화해/);
+    await require('./sloth-guide-check.cjs').check(page,visit,out);
     {
     // Every manual section must have a self-contained, immediately usable workspace.
     const kongIds=['quick','opening','dock','toolbar','roles','rooms','guest','group','group-chat','group-manage','chat','message','context','context-group','reply-settings','appearance','backup','cleanup'];
@@ -509,6 +494,7 @@ fs.mkdirSync(out,{recursive:true});
     await require('./stlo-browser-check.cjs').checkSTLOMobile(m,base,out);
     await require('./worldinfo-browser-check.cjs').checkMobile(m,base,out);
     await require('./lore-manager-browser-check.cjs').checkMobile(m,base,out);
+    await require('./sloth-guide-check.cjs').checkMobile(m,base,out);
     assert.deepEqual(errors,[],'browser JavaScript errors');
     console.log('PASS: all eight extension guides, the integration guide, bilingual pages, interactive workflows, zoom where screenshots remain, navigation, mobile overflow and JavaScript errors.');
   }finally{await browser.close()}
