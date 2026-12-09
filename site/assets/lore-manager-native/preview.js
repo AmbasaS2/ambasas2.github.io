@@ -13,7 +13,7 @@ function notify(message,type){toast.textContent=message;toast.hidden=false;clear
 function dialog(title,content,actions){
  return new Promise(resolve=>{
   const d=document.createElement('dialog');d.className='lm-popup';d.innerHTML='<h3>'+e(title)+'</h3>'+content+'<div class="lm-actions"></div>';const area=d.querySelector('.lm-actions');
-  for(const [label,value] of actions){const b=document.createElement('button');b.type='button';b.className='menu_button';b.textContent=label;b.onclick=()=>{const values=Object.fromEntries([...d.querySelectorAll('[name]')].map(x=>[x.name,x.value]));d.close();d.remove();resolve({value,values})};area.append(b)}
+  for(const [label,value] of actions){const b=document.createElement('button');b.type='button';b.className='menu_button';b.textContent=label;b.onclick=()=>{const values=Object.fromEntries([...d.querySelectorAll('[name]')].map(x=>[x.name,x.type==='checkbox'?x.checked:x.value]));d.close();d.remove();resolve({value,values})};area.append(b)}
   d.addEventListener('cancel',ev=>{ev.preventDefault();d.close();d.remove();resolve({value:null,values:{}})});document.body.append(d);d.showModal();
  })
 }
@@ -30,7 +30,7 @@ function imageSave(map,key,file){if(map[key])URL.revokeObjectURL(map[key]);if(fi
 const safeCopy=v=>structuredClone(v);
 const translate=(book,entry)=>{const r=prepared[book]?.[entry.uid];if(!r)throw Error(t('저장된 번역을 찾을 수 없습니다.','No prepared translation is available.'));translations[book]??={};translations[book][entry.uid]=safeCopy(r);return translations[book][entry.uid]};
 function translateOriginal(book,entry){if(prefs.retranslate)translate(book,entry)}
-function libraryTranslation(book,entry){const x=translations[book]?.[entry.uid];if(!x)return null;if(ko)return x;return {...x,title:entry.comment,text:entry.content,pair:{sourceLanguage:'English',translationLanguage:'English'}}}
+function libraryTranslation(book,entry){const x=translations[book]?.[entry.uid];if(!x)return null;return x}
 async function reviseDraft({text,start,end,kind,stillCurrent,onStart}){
  const selected=end>start?text.slice(start,end):text;
  const request=await dialog(t('AI 수정','AI editing'),'<label>'+t('수정 지시','Editing instruction')+'<textarea class="text_pole" name="instruction" placeholder="'+e(t('문장을 간결하게 다듬어 줘','Make the text more concise'))+'"></textarea></label>',[cancel,[t('미리보기','Preview'),true]]);
