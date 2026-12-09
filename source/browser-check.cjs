@@ -214,6 +214,7 @@ fs.mkdirSync(out,{recursive:true});
     await workflow.locator('[data-cpf="linked"]').check();
     await workflow.locator('[data-cp="next"]').click();
     assert.match(await workflow.innerText(),/화해/);
+    {
     // Every manual section must have a self-contained, immediately usable workspace.
     const kongIds=['quick','opening','dock','toolbar','roles','rooms','guest','group','group-chat','group-manage','chat','message','context','context-group','reply-settings','appearance','backup','cleanup'];
     for(const lang of ['ko','en']){
@@ -369,6 +370,7 @@ fs.mkdirSync(out,{recursive:true});
     const roleShot=await kg('group').screenshot({type:'jpeg',quality:65,path:out+'/kong-group.jpg'});
     console.log('KONG_GROUP_JPEG '+roleShot.toString('base64'));
     console.log('KONG PASS: all contextual starting states, room/guest/group workflows, message variants, local settings and scoped backup/cleanup.');
+    }
     await visit('ko/map.html');
     const map=page.locator('[data-showcase="map"]');
     await map.locator('[data-sc-field="theme"]').selectOption('around');
