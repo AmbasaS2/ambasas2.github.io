@@ -34,7 +34,7 @@ function folio(root){
  const cfg=()=>configs[s.device],character=()=>chars.find(c=>c.id===s.drawer);
  const allTags=[...new Set(chars.flatMap(c=>c.tags))];
  const demoRows=()=>{configs.pc.rows=1;configs.mobile.rows=2};
- if(['home','filter','sort','memo','pin','appearance','font','settings','cleanup','debug'].includes(preset))demoRows();
+ if(['home','filter','sort','memo','pin','appearance','font','settings','cleanup','debug','drawer','chat-actions'].includes(preset))demoRows();
  if(preset==='home')configs[s.device].view='grid';
  if(preset==='filter')s.tags=['Hogwarts'];
  if(preset==='sort')s.sort='az';
