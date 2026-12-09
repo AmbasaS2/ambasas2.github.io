@@ -30,13 +30,13 @@ const config={
  'folio':{
   example:'.fg-example',panel:'data-folio-preview',chapter:'.fg-guide-section',notes:'.fg-notes',hint:'.fg-hint',prefix:'folio-',
   nav:[
-   ['home','🗂️','메인 화면','Welcome screen'],['filter','🔍','캐릭터 찾기','Find characters'],['drawer','💬','채팅 열기','Open chats'],['memo','📝','메모와 고정','Notes and pins'],['appearance','🎨','카드 꾸미기','Customize cards'],['settings','⚙️','공통·기기별 설정','Common and device settings'],['recent','⚡','Recent Chats 설정','Recent Chats settings']
+   ['home','🗂️','메인 화면','Welcome screen'],['filter','🔍','캐릭터 찾기','Find characters'],['drawer','💬','채팅 열기','Open chats'],['memo','📝','메모와 고정','Notes and pins'],['character-manage','👤','캐릭터·페르소나 관리','Manage characters and personas'],['appearance','🎨','카드 꾸미기','Customize cards'],['settings','⚙️','공통·기기별 설정','Common and device settings'],['recent','⚡','Recent Chats 설정','Recent Chats settings']
   ],
   chapters:[
    ['🗂️','채팅을 선택하지 않은 메인 화면에서 캐릭터를 고릅니다.','Choose a character from the welcome screen.'],
    ['🔎','검색과 태그로 목록을 좁힌 뒤 원하는 방식으로 정렬합니다.','Narrow the list with search and tags, then sort it.'],
    ['💬','초상화를 눌러 캐릭터의 채팅 목록을 엽니다.','Open the selected character’s chat drawer.'],
-   ['📝','다시 찾기 쉽도록 메모를 남기고 자주 쓰는 캐릭터를 고정합니다.','Leave notes and pin frequently used characters.'],
+   ['📝','자주 쓰는 인물을 고정하고 시트와 태그를 관리합니다.','Pin frequently used people and manage their sheets and tags.'],
    ['🎨','PC와 모바일에 맞는 카드 모양과 글씨 크기를 정합니다.','Choose card layout and font size for each device.']
   ],
   flows:[
