@@ -198,3 +198,27 @@
 .kg-feedback{border-top:0;border-bottom:1px solid var(--line);padding:0 7px 8px;margin:1px auto 7px;min-height:0;color:var(--accent-strong);font-size:12px;font-weight:500}
 .kg-workspace:has(.kg-modal) .kg-feedback{opacity:.85}
 .kg-live-appearance .kg-bubble{font-size:inherit}
+
+/* Context-specific controls; instructions use the same reading size as the guide. */
+.doc .kg-example-head{margin:0 0 7px}.doc .kg-example-head strong{font-size:16px;line-height:1.5}
+.doc .kg-instruction{font-size:15px!important;line-height:1.65;color:var(--text);margin:0 0 12px!important}
+.doc .kg-notes{margin:12px 0 22px;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--text);font-size:15px;line-height:1.7}
+.doc .kg-notes p{font-size:inherit;line-height:inherit;margin:0!important;color:inherit}.doc .kg-notes>p+p{margin-top:9px!important}
+.doc .kg-key-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}.doc .kg-key-notes>div{min-width:0}
+.doc .kg-key-notes strong{display:block;font-size:15px;line-height:1.45;margin:0 0 5px;color:var(--accent-strong)}.doc .kg-key-notes p{font-size:15px}
+.doc .kg-guide-section>p{font-size:15px;line-height:1.7}
+.kg-workspace{padding:12px;background:var(--surface);border-radius:12px}.kg-stage.kg-closed-control{padding:2px 0;display:block;width:100%}
+.kg-open-control{display:flex;justify-content:center;align-items:center;padding:3px 0}.kg-open-control .kg-key{font-size:14px;min-height:40px;padding:9px 20px;border-radius:8px}
+.kg-global-settings{max-width:540px;padding:10px 12px;margin:0 auto 10px}.kg-global-settings .kg-field{margin:5px 0;padding:7px 0;font-size:13px}.kg-global-settings>strong{font-size:14px}
+.kg-global-data{display:flex;gap:6px;flex-wrap:wrap}.kg-global-data .kg-key{flex:1;margin:4px 0;min-width:120px}
+.kg-rp-host{display:flex;flex-direction:column;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px;min-width:0}.kg-rp-host>.kg-frame{max-width:100%}
+.kg-rp-host .kg-rp{border:0;background:transparent;border-bottom:1px solid var(--line);border-radius:0;padding:8px 9px 11px;font-size:13px;min-width:0}.kg-rp-speaker{display:flex;align-items:center;gap:7px;margin-bottom:8px}.kg-rp-speaker strong{font-size:12px}
+.doc .kg-rp p{font-size:13px;line-height:1.65;margin:5px 0 0!important}
+.kg-rp-host .kg-rp-input{display:flex;min-height:37px;background:var(--surface);width:100%;gap:5px;align-items:center;padding:5px 6px}
+.kg-rp-input textarea{font:inherit;min-width:0;width:100%;flex:1 1 0;resize:none;border:1px solid var(--line);color:var(--text);background:var(--paper);border-radius:6px;padding:6px 8px;line-height:1.4}
+.kg-rp-input .kg-rp-send{font-size:13px;min-width:18px;text-align:center}
+.kg-settings-heading{font-size:14px;font-weight:700;margin:0 0 12px}
+.kg-advanced{margin:7px 0;border:1px solid var(--kt-line);border-radius:8px;background:var(--kt-card)}.kg-advanced summary{font-size:12px;font-weight:700;padding:9px 10px;cursor:pointer}.kg-advanced-inner{padding:2px 9px 9px}.kg-advanced-inner>.kg-label:first-child{display:none}
+.kg-frame .kg-content.settings{max-height:min(510px,74vh)}.kg-frame[data-screen=group] .kg-content,.kg-frame[data-screen=picker] .kg-content,.kg-frame[data-screen=guest] .kg-content{max-height:min(500px,72vh)}.kg-frame[data-screen=home] .kg-content{max-height:min(355px,60vh)}.kg-stage.docked .kg-frame .kg-content:not(.chat){max-height:var(--kg-dock-height,250px)}
+.kg-feedback{font-size:13px;color:var(--text);border:0;background:var(--paper);border-radius:7px;padding:7px 10px;margin:0 auto 8px;max-width:540px;line-height:1.5}
+@media(max-width:760px){.doc .kg-instruction{font-size:14px!important}.doc .kg-notes{padding:11px 13px;font-size:14px;line-height:1.65;margin-bottom:19px}.doc .kg-key-notes{grid-template-columns:1fr;gap:11px}.doc .kg-key-notes p,.doc .kg-key-notes strong,.doc .kg-guide-section>p{font-size:14px}.kg-workspace{padding:8px}.kg-rp-host{padding:5px}.kg-global-settings .kg-field{font-size:12px}.kg-feedback{font-size:12px}}

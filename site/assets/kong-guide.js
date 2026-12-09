@@ -66,6 +66,7 @@ function preview(root){
  if(!ko)s.lang='en';
  const conf={opening:{closed:true},dock:{screen:'home',dock:'left'},toolbar:{screen:'chat'},roles:{screen:'picker'},rooms:{screen:'home',menu:'room'},guest:{screen:'guest'},group:{screen:'group'},'group-chat':{active:4,screen:'chat'},'group-manage':{active:4,screen:'settings',setting:'manage'},chat:{screen:'chat'},message:{screen:'chat',menu:'message'},context:{screen:'settings',setting:'personal'},'context-group':{active:4,screen:'settings',setting:'group'},'reply-settings':{screen:'settings',setting:'reply'},appearance:{screen:'settings',setting:'common'},backup:{screen:'settings',setting:'data'},cleanup:{screen:'global'}};
  Object.assign(s,conf[id]||{});
+ s.openSections=new Set();
  if(s.screen==='settings')s.prior='chat';
  const room=()=>s.rooms.find(r=>r.id===s.active)||s.rooms[0];
  const th=()=>themes.find(x=>x[0]===s.theme)||themes[0];
@@ -113,8 +114,23 @@ function preview(root){
  function manage(){let r=room();return title(t('이 그룹톡방 관리','Manage this group'))+'<div class="kg-participants">'+r.members.map(n=>'<div>'+avatar(n)+'<small>'+E(person(n).short)+'</small></div>').join('')+'</div>'+B('edit-members',t('참여 캐릭터 변경','Edit participants'),'wide')+'<div class="kg-rp-state">'+t('RP 연결: ','RP link: ')+E(r.rp==='none'?t('연결 해제','Unlinked'):r.rp==='saved'?t('저장한 참고 맥락','Saved context'):t('현재 RP / 리무스','Current RP / Remus'))+'</div>'+buttons(B('link-rp',t('현재 RP 연결','Link current RP')),B('unlink-rp',t('연결 해제','Unlink')))+B('rp-change',t('RP / 페르소나 변경 시 예시','Example after RP / persona change'),'wide')}
  function profileField(){return row(t('연결 프로필','Connection profile'),S('profile',[['',t('현재 메인 연결','Current main connection')],['example',t('콩톡 전용 (예시)','Kongtalk profile (sample)')],['missing',t('삭제된 프로필 (예시)','Deleted profile (sample)')]],s.profile))}
  function dataSettings(){return title(t('데이터 관리 고급 설정','Data management'))+B('context-preview',t('요청 맥락 미리보기','Preview request context'),'wide')+row(t('관리 대상','Scope'),S('scope',[['character',t('현재 RP 캐릭터 / 리무스','Current RP character / Remus')],['guest',t('게스트톡 전체','All Guest Talk')],['group',t('그룹톡 전체','All Group Talk')]],s.scope))+buttons(B('data:export',t('내보내기','Export')),B('data:import',t('가져오기','Import')),B('data:reset',t('초기화','Reset'),'danger'))}
- function settings(){let q=s.setting==='common'?common():s.setting==='group'?groupSettings():s.setting==='manage'?manage():s.setting==='data'?dataSettings():personal()+(s.setting==='reply'?'<div class="kg-global-profile">'+title(t('확장 설정','Extension settings'))+profileField()+'</div>':'');return title(th()[1]+' '+t('콩고물 톡 설정','Konggomul Talk settings'))+settingsTabs()+q+buttons(B('back-settings',t('대화로 돌아가기','Return to conversation'),'primary'))}
- function globalSettings(){return '<div class="kg-global-settings"><strong>🐕 '+t('콩고물 톡','Konggomul Talk')+'</strong>'+row(t('모드 선택','Display mode'),S('dock',[['floating',t('플로팅 모드','Floating')],['left',t('도킹 모드 (아이콘 왼쪽)','Docked (icon left)')],['right',t('도킹 모드 (아이콘 오른쪽)','Docked (icon right)')]],s.dock))+(s.dock!=='floating'?row(t('도킹 위치','Dock position'),S('position',[['above',t('입력창 위','Above composer')],['below',t('입력창 아래','Below composer')]],s.position)):'')+profileField()+buttons(B('cleanup-menu',t('대화 데이터 정리','Conversation data cleanup')),B('debug',t('디버그 로그','Debug logs')),...(s.screen==='global'&&id!=='cleanup'?[B('open-panel',t('콩톡 열기','Open Kongtalk'),'primary')]:[]))+'</div>'}
+ function settings(){
+  const label=(k,en)=>title(t(k,en));
+  const advanced=(key,heading,content)=>'<details class="kg-advanced" data-advanced="'+key+'"'+(s.openSections?.has(key)?' open':'')+'><summary>'+E(heading)+'</summary><div class="kg-advanced-inner">'+content+'</div></details>';
+  const wrap=(body)=>'<div class="kg-settings-heading">'+th()[1]+' '+t('콩고물 톡 설정','Konggomul Talk settings')+'</div>'+body+buttons(B('back-settings',t('대화로 돌아가기','Return to conversation'),'primary'));
+  if(id==='appearance')return wrap(label('공통 설정','Common settings')+common());
+  if(id==='context')return wrap(personal());
+  if(id==='context-group')return wrap(groupSettings());
+  if(id==='group-manage')return wrap(manage());
+  if(id==='backup')return wrap(dataSettings());
+  if(id==='reply-settings')return wrap(row(t('출력 언어','Output language'),S('lang',[['auto',t('자동 (UI 언어)','Auto (UI language)')],['ko','한국어'],['en','English'],['bilingual',t('영한 병기','English + Korean')]],s.lang))+personal()+'<div class="kg-global-profile">'+label('확장 설정','Extension settings')+profileField()+'</div>');
+  return wrap(label('공통 설정','Common settings')+common()+advanced('personal',t('일반 대화 고급 설정','Personal Talk advanced settings'),personal())+advanced('group',t('그룹톡 고급 설정','Group Talk advanced settings'),groupSettings())+(room()?.mode==='groupTalk'?manage():'')+advanced('data',t('데이터 관리 고급 설정','Data management'),dataSettings()));
+ }
+ function globalSettings(){
+  const modeFields=row(t('모드 선택','Display mode'),S('dock',[['floating',t('플로팅 모드','Floating')],['left',t('도킹 모드 (아이콘 왼쪽)','Docked (icon left)')],['right',t('도킹 모드 (아이콘 오른쪽)','Docked (icon right)')]],s.dock))+(s.dock!=='floating'?row(t('도킹 위치','Dock position'),S('position',[['above',t('입력창 위','Above input')],['below',t('입력창 아래','Below input')]],s.position)):'');
+  const dataButtons='<div class="kg-global-data">'+B('cleanup-menu',t('대화 데이터 정리','Conversation data cleanup'),'wide')+B('debug',t('디버그 로그','Debug logs'),'wide')+'</div>';
+  return '<div class="kg-global-settings"><strong>🐕 '+t('콩고물 톡','Konggomul Talk')+'</strong>'+(id==='dock'?modeFields:id==='cleanup'?dataButtons:modeFields+profileField()+dataButtons)+(s.screen==='global'&&id!=='cleanup'?buttons(B('open-panel',t('콩톡 열기','Open Kongtalk'),'primary')):'')+'</div>';
+ }
  function modalContent(){let m=s.modal;if(!m)return '';let text='',body='',actions='';
   if(m.type==='rename'){text=t('대화방 이름 변경','Rename room');body=row(t('새 이름','New name'),T('modalName',m.value));actions=buttons(B('modal-cancel',t('취소','Cancel')),B('modal-confirm',t('저장','Save'),'primary'))}
   else if(m.type==='edit'){text=t('메시지 수정','Edit message');body=A('modalText',m.value,t('메시지','Message'),4);actions=buttons(B('modal-cancel',t('취소','Cancel')),B('modal-confirm',t('저장','Save'),'primary'))}
@@ -140,16 +156,21 @@ function preview(root){
   const chat=s.screen==='chat',docked=s.dock!=='floating';
   return '<div class="kt-frame kg-frame" data-screen="'+E(s.screen)+'" data-kt-theme="'+s.theme+'" style="--kg-width:'+s.width+'px;--kg-height:'+s.height+'px;--kg-dock-height:'+s.dockHeight+'px;--kg-x:'+s.x+'px;--kg-y:'+s.y+'px">'+header()+(!s.barOnly?'<div class="kt-content kg-content '+(chat?'chat':'')+' '+(s.screen==='settings'?'settings':'')+'">'+content+'</div>'+(chat?composer():''):'')+(!docked?'<div class="kg-resize" data-resize aria-label="'+t('패널 크기 조절','Resize panel')+'"></div>':'')+'</div>';
  }
- function rpInput(restore){return '<div class="kg-rp-input"><button type="button" class="kg-rp-menu" data-sc="extension-menu" aria-label="'+t('확장 메뉴','Extensions menu')+'">'+ico('menu')+'</button>'+(restore&&s.dock==='left'?panel():'')+'<span>'+t('RP 입력창','RP composer')+'</span>'+(restore&&s.dock==='right'?panel():'')+'<span class="kg-rp-send">▶</span></div>'}
- function stage(){let r='<div class="kg-rp"><small>RP / '+E(person('remus').name)+'</small><p>'+t('리무스는 읽던 책을 덮고 차를 한 모금 마셨다.','Remus closed his book and took a sip of tea.')+'</p></div>',isDock=s.dock!=='floating',restore=s.collapsed&&isDock&&!s.closed;
-  let extMenu=s.menu==='extension'?'<div class="kg-extension-menu">'+B('open-panel','🐕 '+t('콩고물 톡','Konggomul Talk'),'wide')+B('open-global',t('확장 설정','Extension settings'),'wide')+'</div>':'';
+ function rpInput(restore){return '<div class="kg-rp-input"><button type="button" class="kg-rp-menu" data-sc="extension-menu" aria-label="'+t('확장 메뉴','Extensions menu')+'">'+ico('menu')+'</button>'+(restore&&s.dock==='left'?panel():'')+'<textarea rows="1" aria-label="'+t('메인 채팅 메시지','Main chat message')+'" placeholder="'+t('메시지를 입력합니다...','Type a message...')+'"></textarea>'+(restore&&s.dock==='right'?panel():'')+'<span class="kg-rp-send" aria-hidden="true">▶</span></div>'}
+ function openControl(){return '<div class="kg-open-control">'+B('open-panel','🐕 '+t('콩고물 톡','Konggomul Talk'),'primary')+'</div>'}
+ function stage(){
+  if(s.closed&&s.dock==='floating')return '<div class="kg-stage kg-closed-control">'+openControl()+'</div>';
+  const isDock=s.dock!=='floating',restore=s.collapsed&&isDock&&!s.closed;
+  const story='<div class="kg-rp"><div class="kg-rp-speaker">'+avatar('remus')+'<strong>'+E(person('remus').name)+'</strong></div><p><em>'+t('리무스는 읽던 책을 덮고 차를 한 모금 마셨다.','Remus closed his book and took a sip of tea.')+'</em></p><p>'+t('“오늘은 무슨 이야기를 하고 싶어?”','“What would you like to talk about today?”')+'</p></div>';
+  const extMenu=s.menu==='extension'?'<div class="kg-extension-menu">'+B('open-panel','🐕 '+t('콩고물 톡','Konggomul Talk'),'wide')+'</div>':'';
   let f=restore?'':panel();
-  return '<div class="kg-stage '+(isDock?'docked':'floating')+' '+(s.closed?'closed':'')+' '+(s.scrollbar?'fixed-scrollbar':'')+'">'+(isDock?r+(s.position==='above'?f+rpInput(restore):rpInput(restore)+f):s.closed?r+rpInput(false):f)+extMenu+'</div>';
+  return '<div class="kg-stage '+(isDock?'docked':'floating')+' '+(s.closed?'closed':'')+' '+(s.scrollbar?'fixed-scrollbar':'')+'">'+(isDock?'<div class="kg-rp-host">'+story+(s.position==='above'?f+rpInput(restore):rpInput(restore)+f)+'</div>':f)+extMenu+'</div>';
  }
  function draw({scroll=false}={}){
   const prev=root.querySelector('.kg-messages'),scrollTop=prev?.scrollTop||0,prevFrame=root.querySelector('.kg-frame'),prevContent=root.querySelector('.kg-content'),same=prevFrame?.dataset.screen===s.screen,contentTop=same?prevContent?.scrollTop||0:0;
   const focused=document.activeElement,focusField=root.contains(focused)&&focused.matches('textarea,input:not([type=checkbox],[type=range])')?focused.dataset.scField:null,caret=focusField?focused.selectionStart:null;
   const wasModal=!!root.querySelector('.kg-modal');
+ root.querySelectorAll('details[data-advanced]').forEach(d=>{if(d.open)s.openSections.add(d.dataset.advanced);else s.openSections.delete(d.dataset.advanced)});
   const showGlobal=id==='dock'||id==='cleanup'||s.screen==='global';
   root.innerHTML='<div class="kg-workspace">'+(showGlobal?globalSettings():'')+noticeBox()+(s.screen==='global'?'':stage())+(s.modal?'<div class="kg-modal-wrap">'+modalContent()+'</div>':'')+'</div>';
   if(id==='dock')root.querySelector('.kg-stage')?.classList.add('kg-dock-demo');
@@ -167,9 +188,9 @@ function preview(root){
  function stopGen(clear=true){clearTimeout(s.timer);s.timer=null;if(clear)s.pending=[];s.generating=false}
  function takePending(all=false){
   if(!s.generating)return;
-  if(all){room().msg.push(...s.pending);s.pending=[];stopGen();say('남은 예시 발언을 모두 표시했습니다.','Displayed all remaining sample contributions.');draw({scroll:true});return}
+  if(all){room().msg.push(...s.pending);s.pending=[];stopGen();say('남은 발언을 모두 표시했습니다.','Displayed all remaining contributions.');draw({scroll:true});return}
   if(s.pending.length)room().msg.push(s.pending.shift());
-  if(s.pending.length){draw({scroll:true});s.timer=setTimeout(()=>takePending(),1100)}else{stopGen();say('예시 답변 표시가 끝났습니다.','Sample reply finished.');draw({scroll:true})}
+  if(s.pending.length){draw({scroll:true});s.timer=setTimeout(()=>takePending(),1100)}else{stopGen();say('답변 표시가 끝났습니다.','Reply finished.');draw({scroll:true})}
  }
  function makeReply(r,input,regen=false){
   let q=input.toLowerCase(),ooc=/^\s*ooc:/i.test(input),variant=regen?1:r.msg.length%2;
@@ -202,10 +223,10 @@ function preview(root){
  function ensureDefault(){if(!s.rooms.some(r=>!['guestOoc','groupTalk'].includes(r.mode)))s.rooms.push({id:s.next++,title:t('콩톡','Kongtalk'),mode:'kongtalk',members:['remus'],pin:false,last:0,msg:[],transient:true});if(!s.rooms.some(x=>x.id===s.active))s.active=s.rooms[0].id;}
  async function copyText(text){try{await navigator.clipboard.writeText(text);say('클립보드에 복사했습니다.','Copied to clipboard.')}catch{say('복사 권한을 사용할 수 없습니다. 텍스트를 직접 선택해 복사하십시오.','Clipboard unavailable. Select and copy the text manually.')}draw()}
  function confirmModal(){let m=s.modal;if(!m)return;
-  if(m.type==='rename'){let r=s.rooms.find(x=>x.id===m.id);if(r&&m.value.trim()){r.title=m.value.trim().slice(0,90);say('예시 방 이름을 변경했습니다.','Renamed the sample room.')}}
-  else if(m.type==='edit'){let r=room(),msg=r.msg[m.i];if(msg&&m.value.trim()){let v=L(m.value,m.value);if(msg.who==='me'||r.mode==='groupTalk'){msg.versions[msg.index]=v}else{msg.versions.push(v);msg.index=msg.versions.length-1;}say('수정한 예시 메시지를 저장했습니다.','Saved the edited sample message.')}}
-  else if(m.type==='room-delete'){stopGen();s.rooms=s.rooms.filter(x=>x.id!==m.id);ensureDefault();s.screen='home';say('예시 방을 삭제했습니다.','Deleted the sample room.')}
-  else if(m.type==='msg-delete'){room().msg.splice(m.i,1);say('예시 메시지를 삭제했습니다.','Deleted the sample message.')}
+  if(m.type==='rename'){let r=s.rooms.find(x=>x.id===m.id);if(r&&m.value.trim()){r.title=m.value.trim().slice(0,90);say('방 이름을 변경했습니다.','Renamed the room.')}}
+  else if(m.type==='edit'){let r=room(),msg=r.msg[m.i];if(msg&&m.value.trim()){let v=L(m.value,m.value);if(msg.who==='me'||r.mode==='groupTalk'){msg.versions[msg.index]=v}else{msg.versions.push(v);msg.index=msg.versions.length-1;}say('수정한 메시지를 저장했습니다.','Saved the edited message.')}}
+  else if(m.type==='room-delete'){stopGen();s.rooms=s.rooms.filter(x=>x.id!==m.id);ensureDefault();s.screen='home';say('방을 삭제했습니다.','Deleted the room.')}
+  else if(m.type==='msg-delete'){room().msg.splice(m.i,1);say('메시지를 삭제했습니다.','Deleted the message.')}
   else if(m.type==='data'){if(m.action==='reset'){s.rooms=s.rooms.filter(r=>!inScope(r,s.scope));ensureDefault();say('선택 범위의 예시 데이터만 초기화했습니다.','Reset sample data in the selected scope.')}else if(m.action==='import'){s.rooms=s.rooms.filter(r=>!inScope(r,s.scope));for(let r of seedRooms().filter(r=>inScope(r,s.scope))){r.id=s.next++;s.rooms.push(r)}ensureDefault();say('준비된 예시 데이터를 가져왔습니다. 실제 파일은 읽지 않습니다.','Imported prepared sample data. No real file was read.')}else say('선택 범위의 JSON 내보내기 안내입니다. 실제 파일을 생성하지 않았습니다.','JSON export preview. No file was generated.')}
   else if(m.type==='cleanup-confirm'){if(m.scope==='all'||s.cleanupChar==='remus'){s.rooms=s.rooms.filter(r=>!inScope(r,m.scope==='all'?'all':'character'));ensureDefault();}say('선택 범위의 예시 기록만 삭제했습니다. 실제 서버 기록은 변경되지 않았습니다.','Deleted only the selected sample records. Server records are unchanged.')}
   s.modal=null;s.menu='';draw({scroll:true});
@@ -214,8 +235,8 @@ function preview(root){
  function openMessageMenu(i){s.msgTarget=Number(i);s.menu='message';say('메시지 메뉴입니다. 개인톡의 마지막 AI 답변은 다시 생성할 수 있습니다.','Message actions. The latest eligible personal reply can be regenerated.');draw()}
  function act(a){
   let [k,...parts]=a.split(':'),v=parts.join(':'),r=room(),rid=Number(v),target=s.rooms.find(x=>x.id===rid),m=r?.msg[rid];
-  if(k==='open-panel'){s.closed=false;s.collapsed=false;s.barOnly=false;s.screen='home';s.menu='';say('확장 메뉴에서 콩톡을 열었습니다.','Opened Kongtalk from the extensions menu.')}
-  else if(k==='extension-menu'){s.menu=s.menu==='extension'?'':'extension';say('확장 메뉴에서 콩고물 톡을 선택합니다.','Choose Konggomul Talk from the extensions menu.')}
+  if(k==='open-panel'){s.closed=false;s.collapsed=false;s.barOnly=false;s.screen='home';s.menu='';say('홈에서 대화방을 선택하거나 새로운 대화를 만듭니다.','Choose a saved room or create a new conversation at Home.')}
+  else if(k==='extension-menu'){s.menu=s.menu==='extension'?'':'extension';}
   else if(k==='open-global'){s.screen='global';s.closed=false;s.menu=''}
   else if(k==='home'){stopGen();s.screen='home';s.search='';s.menu='';s.roomList=false;s.editingMode=false;say('홈으로 돌아왔습니다. 이전 방의 대화는 유지됩니다.','Returned home. Previous room history is retained.')}
   else if(k==='new'){stopGen();s.screen='picker';s.editingMode=false;s.menu='';s.barOnly=false;say('새로운 대화의 역할을 고릅니다.','Choose a role for the new room.')}
@@ -226,9 +247,9 @@ function preview(root){
   else if(k==='roombar'){s.roombar=!s.roombar;say(s.roombar?'새 방, 고정, 삭제 버튼을 펼쳤습니다.':'방 관리 버튼을 접었습니다.',s.roombar?'Expanded New, Pin and Delete.':'Collapsed room actions.')}
   else if(k==='min'){s.collapsed=!s.collapsed;s.menu='';say(s.collapsed?'패널을 최소화했습니다. 작은 아이콘을 누르면 이전 방으로 돌아옵니다.':'이전 패널과 방을 복원했습니다.',s.collapsed?'Minimized. Click the small theme icon to restore the room.':'Restored the previous panel and room.')}
   else if(k==='close'){stopGen();s.closed=true;s.collapsed=false;s.menu='';say('패널을 닫았습니다. 확장 메뉴에서 다시 엽니다.','Closed the panel. Reopen from the extensions menu.')}
-  else if(k==='settings'){if(s.screen==='settings'){s.screen=s.prior==='home'?'home':'chat';}else{s.prior=s.screen;s.screen='settings';s.setting='common'}s.menu='';s.barOnly=false;say('공통 설정과 모드별 고급 설정입니다.','Common and mode-specific advanced settings.')}
+  else if(k==='settings'){if(s.screen==='settings'){s.screen=s.prior==='home'?'home':'chat';}else{s.prior=s.screen;s.screen='settings';s.setting='common'}s.menu='';s.barOnly=false;say(s.screen==='settings'?'공통 설정과 고급 설정을 변경합니다.':'설정을 닫았습니다.',s.screen==='settings'?'Change common and advanced settings.':'Closed settings.')}
   else if(k==='settings-tab'){s.setting=v;s.menu=''}
-  else if(k==='back-settings'){s.screen='chat';s.menu='';say('설정 변경이 이 예시 채팅에 반영됩니다.','Settings changes apply to this sample chat.');draw({scroll:true});return}
+  else if(k==='back-settings'){s.screen='chat';s.menu='';say('변경한 설정이 대화창에 반영됩니다.','Settings are applied to the chat window.');draw({scroll:true});return}
   else if(k==='theme'){s.theme=v;say('테마를 '+th()[3]+'로 변경했습니다.','Theme changed to '+th()[3]+'.')}
   else if(k==='mode'){if(s.editingMode)return create(v);if(v==='guestOoc'){s.screen='guest';s.guestSearch='';s.allGuests=false}else if(v==='groupTalk'){s.screen='group';s.groupSearch='';s.members=[];s.groupName=gname;s.editingGroup=false}else return create(v);}
   else if(k==='guest')return create('guestOoc',[v]);
