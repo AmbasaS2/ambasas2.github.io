@@ -25,20 +25,20 @@ module.exports=async function checkMemory({page,visit,out}){
  assert.match(await p('quick').locator('[data-record="scene0"]').innerText(),/붉은 편지/);
  assert.equal(await p('quick').locator('[data-record="scene0"]').evaluate(x=>x.open),true);
  await b('quick','cancel').click();await b('quick','confirm').click();
- assert.match(await p('quick').locator('.mb-info').innerText(),/취소/);
+ assert.match(await p('quick').locator('.mb-info').last().innerText(),/취소/);
  await b('mini','menu').click();assert.equal(await p('mini').locator('.mb-mini-item').count(),5);
  await f('range','range').fill('120-130');
  await b('range','review').click();await b('range','finish').click();
  assert.equal(await p('range').locator('.mb-native-record').count(),2);
- await b('range','save').click();assert.match(await p('range').locator('.mb-info').innerText(),/Scene 1개/);
- await b('review','save').click();assert.match(await p('review').locator('.mb-info').innerText(),/Scene 2개/);
- await b('progress','cancel').click();await b('progress','confirm').click();assert.match(await p('progress').locator('.mb-info').innerText(),/취소/);
- await f('books','nexus').selectOption('none');assert.match(await p('books').locator('.mb-info').innerText(),/첫 수집/);
- await f('prompts','prompt').selectOption('compact');assert.match(await p('prompts').locator('.mb-info').innerText(),/300/);
+ await b('range','save').click();assert.match(await p('range').locator('.mb-info').last().innerText(),/Scene 1개/);
+ await b('review','save').click();assert.match(await p('review').locator('.mb-info').last().innerText(),/Scene 2개/);
+ await b('progress','cancel').click();await b('progress','confirm').click();assert.match(await p('progress').locator('.mb-info').last().innerText(),/취소/);
+ await f('books','nexus').selectOption('none');assert.match(await p('books').locator('.mb-info').last().innerText(),/첫 수집/);
+ await f('prompts','prompt').selectOption('compact');assert.match(await p('prompts').locator('.mb-info').last().innerText(),/300/);
  await p('injection').locator('.mb-recall-picker summary').first().click();await b('injection','recall:core:vector').click();
  assert.match(await p('injection').locator('.mb-recall-picker summary').first().innerText(),/벡터/);
  await f('auto','auto').check();await f('auto','unit').selectOption('messages');assert.equal(await f('auto','messages').inputValue(),'50');
- await b('auto','tab:side').click();await b('auto','run').click();await b('auto','save').click();assert.match(await p('auto').locator('.mb-info').innerText(),/저장/);
+ await b('auto','tab:side').click();await b('auto','run').click();await b('auto','save').click();assert.match(await p('auto').locator('.mb-info').last().innerText(),/저장/);
  await b('side-run','source:scene').click();await b('side-run','review').click();await b('side-run','save').click();
  await f('npc','book').selectOption('new');await b('npc','review').click();await b('npc','save').click();assert.match(await p('npc').locator('.mb-info').last().innerText(),/등록/);
  assert.equal(await p('workshop').locator('.mb-work-row').count(),12);
@@ -53,7 +53,7 @@ module.exports=async function checkMemory({page,visit,out}){
  await b('workshop','open:undo-work').click();await b('workshop','restore').click();
  await b('individual','more').click();assert.equal(await p('individual').locator('.mb-recall-entry').count(),8);
  await f('individual','all').check();await b('individual','bulk:keyword').click();await b('individual','review-individual').click();
- assert.match(await p('individual').locator('.mb-info').innerText(),/키워드/);
+ assert.match(await p('individual').locator('.mb-info').last().innerText(),/키워드/);
  await b('stats','tab:usage').click();assert.match(await p('stats').locator('.mb-summary-strip').innerText(),/24,100/);
  await b('debug','debug').click();assert.ok(await p('debug').locator('.mb-native-log').isVisible());
  if(out){fs.mkdirSync(out,{recursive:true});await p('workshop').screenshot({path:out+'/memory-workshop.png'});await p('collect').screenshot({path:out+'/memory-collection.png'});}
