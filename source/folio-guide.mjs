@@ -26,11 +26,11 @@ export function folioGuide($,l){
  ex('home','',t('정렬과 그리드·목록 버튼을 눌러 보세요. 페이지도 넘겨 볼 수 있어요.','Try sorting, grid/list view and paging.'))+
  notes([t('메인 화면','Welcome screen'),t('활성화된 Folio는 채팅을 선택하지 않은 메인에 표시됩니다. 태그는 실리태번에서 이미 붙인 태그를 사용합니다.','Enabled Folio appears when no chat is selected. It uses existing SillyTavern tags.')]))+
  sec(t('2. 캐릭터를 검색/태그/정렬로 찾습니다','2. Find characters with search, tags and sorting'),
- ex('filter',t('검색과 태그','Search and tags'),t('리무스 또는 Remus를 검색하거나 태그를 두 개 이상 선택하세요. 전체를 누르면 선택이 해제됩니다.','Search Remus, or choose multiple tags. All clears the selection.'))+
- ex('sort',t('캐릭터 정렬','Character sorting'),t('정렬 방식을 바꾸거나 랜덤을 다시 골라 보세요.','Change the sort order or select Random again to reshuffle.'))+
+ ex('filter',t('검색과 태그','Search and tags'),t('리무스 또는 Remus를 검색하거나 태그 메뉴를 열어 두 개 이상 선택하세요. 전체를 누르면 선택이 해제됩니다.','Search Remus, or choose multiple tags. All clears the selection.'))+
+ ex('sort',t('캐릭터 정렬','Character sorting'),t('정렬 메뉴에서 방식을 바꾸거나 랜덤을 다시 골라 보세요.','Change the sort order or select Random again to reshuffle.'))+
  notes([t('검색과 태그','Search and tags'),t('선택한 태그를 모두 가진 캐릭터만 표시합니다. 같은 세션에서 채팅을 나와 메인으로 돌아오면 검색어, 태그와 페이지를 유지합니다.','Only characters with every selected tag appear. Search, tags and page survive a return from chat in the same session.')],[t('대화량과 랜덤','Chat size and random'),t('대화량은 실리태번 캐릭터 목록에 있는 chat size이며 채팅방 개수가 아닙니다. 랜덤 순서는 페이지 이동과 필터 변경에도 유지됩니다.','Chat size uses SillyTavern’s character metadata, not room counts. Random order survives paging and filtering.')]))+
  sec(t('3. 초상화를 누르면 채팅 서랍이 열립니다','3. Open the chat drawer'),
- ex('drawer',t('채팅 서랍','Chat drawer'),t('리무스의 채팅 서랍을 열어 두었어요. 제목 검색, 정렬, 페이지 이동, 이어하기와 새 대화 시작을 눌러 보세요.','Remus’s drawer is open. Try title search, sorting, pagination, Continue and New chat.'))+
+ ex('drawer',t('채팅 서랍','Chat drawer'),t('리무스의 채팅 서랍을 열어 두었어요. 제목 검색, 정렬, 페이지 이동, 채팅 제목과 새 대화 시작을 눌러 보세요.','Remus’s drawer is open. Try title search, sorting, pagination, a chat title and New chat.'))+
  notes([t('마지막 채팅','Last chat'),t('시계 아이콘과 옅은 테마색 배경으로 표시됩니다. 이어하기는 확인된 마지막 대화로 이동합니다. 마지막 채팅이 없다면 목록을 보여 줍니다.','A clock and tinted background indicate the last chat. Continue opens the verified last chat, or shows the list if none exists.')],[t('채팅 목록','Chat list'),t('선택한 캐릭터의 제목만 검색하며 본문은 읽지 않습니다. 고정한 채팅은 맨 위에 표시됩니다.','Search only titles for the chosen character. Chat contents are not read; pinned chats appear first.')])+
  ex('chat-actions',t('채팅방 고정, 이름 변경 및 삭제','Pin, rename and delete chats'),t('PC에서는 제목을 우클릭하거나 연필·휴지통을 누르세요. 모바일에서는 길게 누르거나 ⋯를 누릅니다.','Right-click a title or use its edit/delete controls on PC. On mobile, long-press or use ⋯.')))+
  sec(t('4. 메모를 남기고 자주 쓰는 캐릭터를 고정합니다','4. Leave notes and pin characters'),
