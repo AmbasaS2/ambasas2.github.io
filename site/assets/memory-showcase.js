@@ -294,7 +294,7 @@ function stats(root){
 }
 
 const roots=document.querySelectorAll('[data-memory-preview]');
-if(roots.length){const link=document.createElement('link');link.rel='stylesheet';link.href='../assets/memory-guide-v1.css?v=readable2';document.head.append(link)}
+if(roots.length){const link=document.createElement('link');link.rel='stylesheet';link.href='../assets/memory-guide-v1.css?v=readflow3';document.head.append(link)}
 for(const root of roots){
  const p=preset(root);
  const fn=['quick','mini','collect','range','progress','review','start','side-run','side-review'].includes(p)?collection:['auto','side-config'].includes(p)?side:['npc','npc-review'].includes(p)?npc:['workshop','overview','nexus','retcon','retcon-review','scene-merge','scene-split','scene-shorten','inject','undo-collect','undo-work','skip'].includes(p)?workshop:p==='stats'?stats:settings;

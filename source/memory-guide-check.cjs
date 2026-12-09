@@ -6,6 +6,16 @@ module.exports=async function checkMemory({page,visit,out}){
   await visit(lang+'/memory-books.html');
   await page.locator('[data-memory-preview] .mb-frame').last().waitFor();
   assert.equal(await page.locator('[data-memory-preview]').count(),ids.length,lang+' contextual panels');
+  assert.deepEqual(await page.locator('[data-memory-preview]').evaluateAll(xs=>xs.map(x=>x.dataset.memoryPreview)),ids,lang+' document order');
+  assert.equal(await page.locator('.mb-manual-section').count(),8,lang+' section count');
+  assert.equal(await page.locator('.mb-feature-icon').count(),38,lang+' feature headings');
+  assert.equal(await page.locator('.mb-structured-notes').count(),37,lang+' detail groups');
+  assert.equal(await page.locator('#preview-memory-retcon .mb-request-example').count(),3,lang+' all three request examples');
+  assert.equal(await page.locator('#preview-memory-overview-books .mb-option').count(),5,lang+' memory role comparison');
+  assert.equal(await page.locator('#preview-memory-prompts .mb-option').count(),4,lang+' summary presets');
+  assert.equal(await page.locator('#preview-memory-retcon-review .mb-option').count(),9,lang+' review walkthrough');
+  assert.equal(await page.locator('.mb-command-list > div').count(),6,lang+' command reference');
+  assert.ok(await page.locator('.mb-option-label').evaluateAll(xs=>xs.every(x=>parseFloat(getComputedStyle(x).fontSize)>=15)),lang+' small option labels');
   for(const id of ids)assert.equal(await page.locator('[data-memory-preview="'+id+'"] .mb-frame').count(),1,lang+' '+id);
   assert.equal(await page.locator('article.doc img').count(),0,lang+' redundant screenshots');
   assert.equal(await page.locator('article.doc .showcase-note').count(),0);

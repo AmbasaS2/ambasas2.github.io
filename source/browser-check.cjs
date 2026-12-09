@@ -488,6 +488,13 @@ fs.mkdirSync(out,{recursive:true});
     assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2),'mobile iRiver overflow');
     await m.locator('.ir-gallery').screenshot({path:out+'/mobile-iriver.png'});
     await require('./phrase-guide-check.cjs').checkPhraseMobile(m,base,out);
+    for(const lang of ['ko','en']){
+      await m.goto(base+lang+'/memory-books.html');await m.locator('[data-memory-preview] .mb-frame').last().waitFor();
+      assert.equal(await m.locator('.mb-structured-notes').count(),37,lang+' mobile memory guide notes');
+      assert.ok(await m.locator('.mb-option').evaluateAll(xs=>xs.every(x=>getComputedStyle(x).display==='block')),lang+' mobile memory option labels');
+      const bad=await m.locator('.mb-structured-notes').evaluateAll(xs=>xs.filter(x=>x.scrollWidth>x.clientWidth+3).map(x=>x.closest('.mb-guide-example').id));
+      assert.deepEqual(bad,[],lang+' memory notes overflow');
+    }
     await m.goto(base+'ko/memory-books.html');
     if(await m.locator('article.doc .image-link:visible').count()){
       await m.locator('article.doc .image-link:visible').first().click();
