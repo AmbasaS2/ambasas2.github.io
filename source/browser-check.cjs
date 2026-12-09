@@ -34,7 +34,7 @@ fs.mkdirSync(out,{recursive:true});
         assert.equal(await page.locator('.demo-reference').count(),0,lang+'/'+slug+' obsolete image disclosure');
         assert.equal(await page.locator('#zoom-original').count(),0,lang+'/'+slug+' original image button');
         assert.equal(await page.locator('article.doc a').filter({hasText:/^(?:원본 화면 보기|전체 화면 보기|원래 설명 이미지 보기|View original screen|View full screen|View original illustration)$/i}).count(),0,lang+'/'+slug+' duplicate original link');
-        const maxImages={'konggomul-talk':0,'map':10,'phrase-desk':3,'folio':2,'memory-books':3,'lorebook-ordering':3,'worldinfo-info':0,'lore-manager':2,'sloth-guide':0};
+        const maxImages={'konggomul-talk':0,'map':0,'phrase-desk':3,'folio':2,'memory-books':3,'lorebook-ordering':3,'worldinfo-info':0,'lore-manager':2,'sloth-guide':0};
         if(slug in maxImages){const n=await page.locator('article.doc img[src*="/assets/notion/"],article.doc img[src*="/assets/github/"]').count();assert.ok(n<=maxImages[slug],lang+'/'+slug+' redundant images: '+n);console.log('IMAGE_AUDIT '+lang+'/'+slug+' '+n);}
         const broken=await page.locator('article.doc img').evaluateAll(async imgs=>{
           const first=imgs[0];if(!first)return [];
@@ -387,17 +387,37 @@ fs.mkdirSync(out,{recursive:true});
     assert.match(await map.locator('.mp-canvas').evaluate(x=>getComputedStyle(x).backgroundImage),/around\.svg/);
     await map.locator('.mp-marker[data-sc="place:library"]').click();
     assert.match(await map.locator('.mp-detail').innerText(),/도서관/);
-    await map.locator('[data-sc="applymenu"]').click();
+    await map.locator('[data-sc="applymenu:place/library"]').click();
     await map.locator('[data-sc="apply:notebook"]').click();
     await map.locator('[data-sc="notebook"]').click();
     assert.match(await map.locator('.mp-detail').innerText(),/도서관/);
     await map.locator('[data-sc="current"]').click();
-    assert.match(await map.locator('.mp-detail').innerText(),/중앙 광장/);
+    assert.match(await map.locator('.mp-detail').innerText(),/그리핀도르 휴게실/);
     await map.locator('[data-sc="people"]').click();
     assert.equal(await map.locator('.mp-person').count(),0);
     await map.locator('[data-sc-field="font"]').evaluate(x=>{x.value='18';x.dispatchEvent(new Event('input',{bubbles:true}))});
     assert.equal(await map.locator('.mp-font-output').innerText(),'18px');
     await map.screenshot({path:out+'/map.png'});
+
+    for(const lang of ['ko','en']){
+      await visit(lang+'/map.html');
+      const ids=['quick','settings','opening','board','toolbar','location','person','quests','apply','discover','search-person','search-place','notebook','tracking','recovery','cleanup'];
+      assert.equal(await page.locator('[data-map-preview]').count(),ids.length);
+      for(const id of ids)assert.ok((await page.locator('[data-map-preview="'+id+'"]').innerText()).trim().length>0,lang+'/'+id+' empty');
+      assert.equal(await page.locator('article.doc img[src*="/assets/notion/"],article.doc img[src*="/assets/github/"]').count(),0);
+    }
+    await visit('ko/map.html');
+    const mg=id=>page.locator('[data-map-preview="'+id+'"]');
+    const opening=mg('opening');await opening.locator('[data-sc="open"]').click();await opening.locator('[data-sc="launch"]').click();
+    assert.ok(await opening.locator('.mp-canvas').isVisible());
+    const searchMap=mg('search-person');await searchMap.locator('.mg-search-form button').click();await searchMap.locator('[data-sc="result:person/peter"]').click();assert.match(await searchMap.locator('.mp-detail').innerText(),/피터 파커/);
+    await searchMap.locator('[data-sc="showperson:peter"]').click();assert.equal(await searchMap.locator('.mp-person[data-sc="person:peter"]').count(),1);
+    await searchMap.locator('[data-sc="track:peter"]').click();await searchMap.locator('[data-sc="notebook"]').click();await searchMap.locator('[data-sc="tracking"]').click();assert.match(await searchMap.locator('.mp-detail').innerText(),/피터 파커/);
+    const discovery=mg('discover');await discovery.locator('[data-sc="explore"]').click();assert.ok(await discovery.locator('.mp-discovery').count()>0);await discovery.locator('[data-sc="hidefind:envelope"]').click();assert.equal(await discovery.locator('.mp-discovery[data-sc="find:envelope"]').count(),0);
+    const recovery=mg('recovery');await recovery.locator('[data-sc="fresh"]').click();await recovery.locator('[data-sc="cancel"]').click();await recovery.locator('[data-sc="refresh"]').click();await recovery.locator('[data-sc="restore"]').click();assert.ok(await recovery.locator('[data-sc="restore"]').isDisabled());
+    const tracking=mg('tracking');await tracking.locator('[data-sc="track-refresh:peter"]').click();await tracking.locator('[data-sc="track-history"]').click();await tracking.locator('[data-sc="route"]').click();assert.ok(await tracking.locator('.mg-route line').count()>0);
+    console.log('MAP PASS: contextual states, opening, person search, markers, discovery, recovery and tracking');
+
     for(const lang of ['ko','en']){
       await visit(lang+'/memory-books.html');
       for(const id of ['collect','side','npc','workshop','stats'])assert.equal(await page.locator('[data-showcase="memory-'+id+'"]').count(),1,lang+' memory '+id);
@@ -548,8 +568,8 @@ fs.mkdirSync(out,{recursive:true});
     const mobileKong=await m.locator('[data-kong-preview="guest"]').screenshot({type:'jpeg',quality:65,path:out+'/mobile-kong.jpg'});
     console.log('KONG_MOBILE_JPEG '+mobileKong.toString('base64'));
     await m.goto(base+'ko/map.html');
-    await m.locator('.mp-marker[data-sc="place:library"]').click();
-    assert.match(await m.locator('.mp-detail').innerText(),/도서관/);
+    await m.locator('[data-showcase="map"] .mp-marker[data-sc="place:library"]').click();
+    assert.match(await m.locator('[data-showcase="map"] .mp-detail').innerText(),/도서관/);
     await m.locator('[data-showcase="map"]').screenshot({path:out+'/mobile-map.png'});
     await m.goto(base+'ko/folio.html');
     await m.locator('[data-complete="folio-shelf"] .fo-portrait').first().click();
