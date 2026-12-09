@@ -34,8 +34,8 @@ const lore=[
  {id:'peter',book:'NPC',title:t('피터 파커의 카메라','Peter Parker’s camera'),body:t('피터는 카메라를 들고 다니며 부엉이에게 거미줄을 설명하려다 실패했다.','Peter carries a camera and once failed to explain web fluid to an owl.'),tokens:110,why:'Jev',proof:'unknown'},
  {id:'pitch',book:'World',title:t('퀴디치 경기장 규칙','Quidditch pitch rules'),body:t('연습 시간에는 관중석 출입이 제한된다.','The stands are restricted during practice.'),tokens:260,why:'Jev',proof:'no'}
 ];
-const baseBook=(id,linked=true)=>({id,linked,priority:3,mode:'none',cap:2000,protect:'normal',orderOn:false,order:0,groupOnly:false,random:false,exclude:false,reading:'inherit',threshold:'',only:false,overrides:[]});
-const freshBooks=()=>[Object.assign(baseBook('Nexus'),{priority:5}),Object.assign(baseBook('World'),{priority:4}),Object.assign(baseBook('Memory'),{mode:'tokens',cap:2000})];
+const baseBook=(id,linked=true)=>({id,linked,priority:3,mode:'none',cap:500,values:{tokens:500,percent:25,context:25},protect:'normal',orderOn:false,order:0,groupOnly:false,random:false,exclude:false,reading:'inherit',threshold:'',only:false,overrides:[]});
+const freshBooks=()=>[Object.assign(baseBook('Nexus'),{priority:5}),Object.assign(baseBook('World'),{priority:4}),Object.assign(baseBook('Memory'),{mode:'tokens',cap:2000,values:{tokens:2000,percent:25,context:25}})];
 const baseJev=()=>({on:false,connection:'profile',profile:'',keySaved:false,budget:10000,scope:'all',threshold:56000,reading:'full',request:'split',recent:20,messageLimit:0,loreLimit:0,tendency:'balanced',bonus:false,partial:false,prompt:'builtin',custom:[],promptName:'',promptBody:'',estimated:72000,vectors:true,hits:true,structured:true,confident:true});
 function mount(root,index){
  const preset=root.dataset.stloPreview,prefix='sg-'+index;
@@ -53,7 +53,7 @@ function mount(root,index){
  if(preset==='report-jev')s.open.add('recall');
  if(preset==='report-budget')s.open.add('usage:Memory');
  if(preset==='list')books.push(baseBook('NPC',false));
- if(preset==='protection'){books[2].cap=5000}
+ if(preset==='protection'){books[2].cap=5000;books[2].values.tokens=5000}
  savedBooks=JSON.stringify(books);savedJev=JSON.stringify(jev);
  const cap=b=>b.mode==='none'||b.mode==='ignore'?null:b.mode==='tokens'?Number(b.cap):Math.round((b.mode==='percent'?8000:32000)*Number(b.cap)/100);
  const labelMode=id=>modes.find(x=>x[0]===id)?.[1]||id;
@@ -143,8 +143,8 @@ function mount(root,index){
   const wrap=(title,body)=>'<div class="sg-comparison"><div class="sg-comparison-head">'+e(title)+'</div>'+body+'</div>';
   if(preset==='protection'){
    const p=books.find(b=>b.id==='Memory')?.protect||'normal',m=books.find(b=>b.id==='Memory')?.mode;
-   const available=5000,blue=p==='guarantee'||p==='exempt'||m==='ignore'?6000:p==='protect'?5000:3000;
-   const general=p==='exempt'||m==='ignore'?5000:p==='guarantee'||p==='protect'?0:2000;
+   const book=books.find(b=>b.id==='Memory'),available=Math.min(8000,cap(book)??8000),units=Math.floor(available/1000),blue=p==='guarantee'||p==='exempt'||m==='ignore'?6000:p==='protect'?Math.min(6000,units*1000):Math.min(6000,Math.ceil(units*.6)*1000);
+   const general=p==='exempt'||m==='ignore'?Math.min(5000,units*1000):Math.max(0,Math.min(5000,units*1000-blue));
    const charged=m==='ignore'?0:p==='exempt'?general:blue+general;
    return wrap(t('보호 방식별 예산 비교 (Jev 미사용)','Budget comparison without Jev'),stats(stat(t('파란불 주입','Always-on inserted'),n(blue)+' t'),stat(t('일반 로어 주입','Other lore inserted'),n(general)+' t'),stat(t('예산 차감','Budget charged'),n(charged)+' t'))+'<div class="sg-comparison-bars"><div class="sg-between"><small>'+t('파란불','Always-on')+'</small><strong>'+n(blue)+' t</strong></div>'+bar(blue,11000)+'<div class="sg-between"><small>'+t('일반 로어','Other lore')+'</small><strong>'+n(general)+' t</strong></div><div class="sg-green">'+bar(general,11000)+'</div></div><small>'+t('1,000토큰씩 발동한 항목을 가정합니다. 모델 및 Jev 한도는 별도입니다.','Assumes activated entries in 1,000-token units. Model and Jev limits are separate.')+'</small>');
   }
@@ -158,7 +158,7 @@ function mount(root,index){
    return wrap(t('그룹 발언에 따른 적용','Applied to group speaker'),field(t('이번 발언 캐릭터','Speaking character'),sel('speaker',characters,s.speaker,t('발언 캐릭터','Speaking character')))+status(!o&&b.only?t('이 발언에서는 Memory 제외','Memory excluded for this turn'):t('적용 우선 점수: ','Applied priority: ')+(o?.priority??b.priority)));
   }
   if(preset==='order'){
-   const order=books.slice().sort((a,b)=>(b.priority*1000+(b.orderOn&&!b.groupOnly?b.order:0))-(a.priority*1000+(a.orderOn&&!a.groupOnly?a.order:0)));
+   const order=books.slice().sort((a,b)=>(b.priority*10000+(b.orderOn&&!b.groupOnly?b.order:0))-(a.priority*10000+(a.orderOn&&!a.groupOnly?a.order:0)));
    return wrap(t('처리 순서 비교 (1:1 채팅)','Processing order comparison (1:1)'),order.map((b,i)=>'<div class="sg-entry"><strong>'+(i+1)+'. '+e(b.id)+'</strong><small>'+t('우선 점수','Priority')+' '+b.priority+(b.orderOn&&!b.groupOnly?' / '+b.order:'')+'</small></div>').join('')+'<small>'+t('다른 발동 조건과 Jev 선별 결과는 고려하지 않은 순서 비교입니다.','Compares ordering only, not other activation or Jev decisions.')+'</small>');
   }
   if(preset==='tendency'){
@@ -184,7 +184,8 @@ function mount(root,index){
   if(focus){const next=[...root.querySelectorAll('[data-st],[data-sf]')].find(x=>!x.disabled&&(focus.a&&x.dataset.st===focus.a||focus.n&&x.dataset.sf===focus.n&&(focus.value===null||x.value===focus.value)));next?.focus({preventScroll:true})}
  }
  function updateBook(b,k,v){
-  if(k==='mode'){b.mode=v;if(v==='percent'||v==='context')b.cap=25;if(v==='tokens')b.cap=2000}
+  if(k==='mode'){if(b.values[b.mode]!==undefined)b.values[b.mode]=b.cap;b.mode=v;if(b.values[v]!==undefined)b.cap=b.values[v]}
+  else if(k==='cap'){b.cap=v;if(b.values[b.mode]!==undefined)b.values[b.mode]=v}
   else if(k.startsWith('group')&&k.includes(':')){const [key,i]=k.split(':'),o=b.overrides[Number(i)];if(!o)return;o[{groupId:'id',groupPriority:'priority',groupOn:'on',groupOrder:'order'}[key]]=v;}
   else b[k]=v;
  }
@@ -196,9 +197,9 @@ function mount(root,index){
   if(f.startsWith('b:')){const [,id,...parts]=f.split(':'),b=books.find(x=>x.id===id),k=parts.join(':');if(!b)return;updateBook(b,k,val)}
   else if(f.startsWith('j:')){let k=f.slice(2);jev[k]=val;if(k==='connection'&&val!=='direct')jev.request='split';if(k==='prompt'){jev.promptBody=jev.custom.find(p=>p.id===val)?.body||'';}if(k==='tendency'){jev.prompt='builtin';jev.promptBody='';}}
   else s[f]=val;
-  if(live){
+  if(live||x.type==='number'||x.type==='text'||x.tagName==='TEXTAREA'){
    if(f.startsWith('b:')&&f.endsWith(':cap')){const b=books.find(b=>b.id===f.split(':')[1]),out=root.querySelector('[data-conversion="'+b.id+'"]');if(out)out.textContent=n(cap(b))+' '+t('토큰','tokens')}
-   if(['protection','order','vector','group','adaptive','partial'].includes(preset)&&root.querySelector('.sg-comparison')&&!['j:estimated','speaker'].includes(f)){const a=root.querySelector('.sg-comparison');a.outerHTML=companion()}
+   if(['protection','order','vector','group','adaptive','partial'].includes(preset)&&root.querySelector('.sg-comparison')&&f!=='speaker'){const a=root.querySelector('.sg-comparison');if(f==='j:estimated'){const d=document.createElement('div');d.innerHTML=companion();a.querySelector('.sg-status').textContent=d.querySelector('.sg-status').textContent}else a.outerHTML=companion()}
    return;
   }
   render();
@@ -229,7 +230,7 @@ function mount(root,index){
   else if(a==='group-add'){const book=books.find(x=>x.id===id),next=characters.find(([k])=>!book.overrides.some(x=>x.id===k));if(next)book.overrides.push({id:next[0],priority:book.priority,on:false,order:0})}
   else if(a==='group-remove')books.find(b=>b.id===id).overrides.splice(Number(i),1);
   else if(a==='key-save'){jev.keySaved=true;s.notice=t('키 저장됨','Key saved')}
-  else if(a==='key-test'){s.notice=t('연결 테스트 결과: 정상','Connection test: ready')}
+  else if(a==='key-test'){s.notice=t('연결 테스트 결과: 연결 가능 (연습)','Connection test result: ready (practice)')}
   else if(a==='reset-jev'){const old=jev;jev={...baseJev(),on:old.on,connection:old.connection,profile:old.profile,keySaved:old.keySaved,custom:old.custom};s.notice=t('기본값 복원','Defaults restored')}
   else if(a==='entry')s.entry=id;
   else if(a==='entry-close')s.entry='';

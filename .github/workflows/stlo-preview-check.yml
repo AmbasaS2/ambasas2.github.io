@@ -22,6 +22,11 @@ jobs:
           node --check source/stlo-guide.mjs
           node --check site/assets/stlo-guide-v1.js
           node source/build.mjs
+          node source/stlo-preview-export.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stlo-interactive-html
+          path: stlo-preview/
       - name: Browser checks (local only)
         env:
           SITE_URL: http://localhost:8765/

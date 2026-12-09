@@ -18,7 +18,7 @@ async function checkSTLO(page,visit,out){
  await b(p('quick'),'tab:report').click();assert.match(await p('quick').innerText(),/예산 보고서/);
  const cap=p('cap');await f(cap,'b:Memory:mode').selectOption('percent');assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/2,000/);
  await f(cap,'b:Memory:cap').fill('50');assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/4,000/);
- await f(cap,'b:Memory:mode').selectOption('context');assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/8,000/);
+ await f(cap,'b:Memory:mode').selectOption('context');assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/8,000/);await f(cap,'b:Memory:mode').selectOption('percent');assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/4,000/);
  await f(cap,'b:Memory:mode').selectOption('ignore');assert.equal(await f(cap,'b:Memory:cap').count(),0);
  assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/제외/);
  const list=p('list');assert.ok(await b(list,'remove:Nexus').isDisabled());
