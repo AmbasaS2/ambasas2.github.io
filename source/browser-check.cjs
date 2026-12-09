@@ -136,6 +136,7 @@ fs.mkdirSync(out,{recursive:true});
     await require('./worldinfo-browser-check.cjs').check(page,visit,out);
     await require('./lore-manager-browser-check.cjs').checkLoreManager(page,visit,out);
     await require('./sloth-guide-check.cjs').check(page,visit,out);
+    await require('./suite-reading-check.cjs').checkReading(page,visit);
     {
     // Every manual section must have a self-contained, immediately usable workspace.
     const kongIds=['quick','opening','dock','toolbar','roles','rooms','guest','group','group-chat','group-manage','chat','message','context','context-group','reply-settings','appearance','backup','cleanup'];
@@ -513,6 +514,7 @@ fs.mkdirSync(out,{recursive:true});
     await require('./worldinfo-browser-check.cjs').checkMobile(m,base,out);
     await require('./lore-manager-browser-check.cjs').checkMobile(m,base,out);
     await require('./sloth-guide-check.cjs').checkMobile(m,base,out);
+    await require('./suite-reading-check.cjs').checkReading(m,p=>m.goto(base+p),true);
     assert.deepEqual(errors,[],'browser JavaScript errors');
     console.log('PASS: all eight extension guides, the integration guide, bilingual pages, interactive workflows, zoom where screenshots remain, navigation, mobile overflow and JavaScript errors.');
   }finally{await browser.close()}

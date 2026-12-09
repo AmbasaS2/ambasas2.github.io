@@ -1,5 +1,13 @@
 const assert=require('node:assert/strict');
 const ids=["quick","theme","mac","blackberry","ebook","antique","window","shelf","search","book-search","tags","card","timeline","world","people","contents","continuous","page","reader","settings","translation","ai-edit","bulk","integrated","bulk-edit","tokens","backup","restore","export","reset"];
+const themeIds=new Set(['mac','blackberry','ebook','antique']);
+async function showTheme(page,id){
+ if(themeIds.has(id)){
+  const tab=page.locator('[data-guide-theme="'+id+'"]');
+  await tab.click();
+  await page.locator('[data-guide-theme-pane="'+id+'"]:not([hidden])').waitFor();
+ }
+}
 const settingsIds=new Set(['settings','translation','bulk','integrated','bulk-edit','tokens','backup','restore','export','reset']);
 async function assertPreviewTheme(fr,mode){
  await fr.locator('html[data-theme="'+mode+'"]').waitFor({state:'attached'});
@@ -22,7 +30,9 @@ async function checkLoreManager(page,visit,out){
   assert.deepEqual(await page.locator('iframe[data-lm-preview]').evaluateAll(xs=>xs.map(x=>x.dataset.lmPreview)),ids,lang+' theme-first document order');
   assert.equal(await page.locator('article.doc img').count(),0);
   assert.equal(await page.locator('#preview-library-shelf').count(),1);
+  assert.equal(await page.locator('[data-guide-theme-pane]:not([hidden])').count(),1,lang+' only one library theme visible');
   for(const id of ids){
+   await showTheme(page,id);
    const iframe=page.locator('iframe[data-lm-preview="'+id+'"]');
    await iframe.scrollIntoViewIfNeeded();const fr=iframe.contentFrame();
    await fr.locator('html[data-ready="true"]').waitFor({timeout:15000,state:'attached'});
@@ -37,7 +47,7 @@ async function checkLoreManager(page,visit,out){
   }
  }
  await visit('ko/lore-manager.html');
- const get=async id=>{const iframe=page.locator('iframe[data-lm-preview="'+id+'"]');await iframe.scrollIntoViewIfNeeded();const fr=iframe.contentFrame();await fr.locator('html[data-ready="true"]').waitFor({state:'attached'});return fr};
+ const get=async id=>{await showTheme(page,id);const iframe=page.locator('iframe[data-lm-preview="'+id+'"]');await iframe.scrollIntoViewIfNeeded();const fr=iframe.contentFrame();await fr.locator('html[data-ready="true"]').waitFor({state:'attached'});return fr};
  const quick=await get('quick');await quick.locator('#lm-extension-toggle').click();await quick.locator('#lm-open').click();await quick.locator('[data-action="select-book"][data-book="Nexus"]').waitFor();await quick.locator('[data-action="select-book"][data-book="Nexus"]').click();await quick.locator('.slb-library-reader-frame').waitFor();
  const shelf=await get('shelf');await shelf.locator('[data-action="settings"]').click();await shelf.locator('#slb-library-theme-mode').selectOption('blackberry');await shelf.locator('#slb-library-overlay[data-library-theme="blackberry"]').waitFor();await shelf.locator('[data-action="settings"]').click();
  await shelf.locator('[data-action="select-book"][data-book="Memory"]').click();await shelf.locator('.slb-library-memory-record').first().waitFor();await shelf.locator('#slb-library-reader-memory-view').selectOption('page');await shelf.locator('[data-action="diary-next"]').first().click();await shelf.locator('[data-action="minimize"]').click();await shelf.locator('[data-action="restore"]').click();await shelf.locator('.slb-library-shell').waitFor();
@@ -68,6 +78,8 @@ async function checkMobile(page,base,out){
  for(const lang of ['ko','en']){
   await page.goto(base+lang+'/lore-manager.html');
   assert.deepEqual(await page.locator('iframe[data-lm-preview]').evaluateAll(xs=>xs.map(x=>x.dataset.lmPreview)),ids,lang+' mobile theme-first order');
+  await showTheme(page,'ebook');
+  assert.equal(await page.locator('[data-guide-theme-pane]:not([hidden])').count(),1);
   const iframe=page.locator('iframe[data-lm-preview="quick"]');await iframe.scrollIntoViewIfNeeded();
   const quick=iframe.contentFrame();await quick.locator('html[data-ready="true"]').waitFor({state:'attached'});
   const mode=await page.locator('html').getAttribute('data-theme');await assertPreviewTheme(quick,mode);
