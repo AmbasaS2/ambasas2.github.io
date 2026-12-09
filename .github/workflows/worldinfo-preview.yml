@@ -34,6 +34,7 @@ jobs:
           curl --fail --retry 5 --retry-connrefused --retry-delay 1 http://127.0.0.1:8765/ko/worldinfo-info.html -o /tmp/worldinfo.html
           node source/worldinfo-browser-check.cjs
       - name: Create downloadable offline previews
+        if: always()
         run: |
           mkdir -p worldinfo-preview
           python3 - <<'PY'

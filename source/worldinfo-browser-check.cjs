@@ -32,7 +32,7 @@ async function check(page,visit,out){
  await book(dock).click();assert.ok(await dock.locator('.stwii--list-docked').isVisible());
  await book(dock).click({button:'right'});
  assert.equal(await dock.locator('[data-wi-field="drag"]').count(),0);
- await dock.locator('[data-wi-field="top"]').uncheck();await book(dock).click();
+ await dock.locator('[data-wi-field="top"]').click();assert.equal(await dock.locator('.stwii--trigger-docked').count(),0);await book(dock).click();
  assert.ok(await dock.locator('.stwii--list-panel:not(.stwii--list-docked)').isVisible());
  const reasons=panel('reasons');await reasons.locator('[data-wi="entry:library"]').click();
  assert.match(await reasons.locator('.stwii--reader-activation').innerText(),/벡터화.*키워드 일치/);
@@ -63,7 +63,7 @@ if(require.main===module)(async()=>{
  const base=process.env.SITE_URL||'http://127.0.0.1:8765/',out='qa-worldinfo';
  fs.mkdirSync(out,{recursive:true});const errors=[];
  try{
-  const page=await browser.newPage({viewport:{width:1440,height:900}});
+  const page=await browser.newPage({viewport:{width:1440,height:900}});page.setDefaultTimeout(8000);
   page.on('pageerror',e=>errors.push(e.message));
   const visit=async p=>{const res=await page.goto(base+p,{waitUntil:'domcontentloaded'});assert.equal(res.status(),200);await page.locator('main').waitFor()};
   await check(page,visit,out);
