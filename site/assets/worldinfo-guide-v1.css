@@ -1,0 +1,809 @@
+/* WorldInfo Info (Sloth) 1.7.1-ambasa.38: upstream extension CSS, AGPL-3.0; source: AmbasaS2/SillyTavern-WorldInfoInfo master/style.css. */
+.stwii--trigger {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  position: fixed;
+  bottom: 0.125em;
+  left: 0.25em;
+  font-size: 2em;
+  opacity: 0.25;
+  transition: opacity 200ms;
+  cursor: pointer;
+  z-index: 99999;
+  filter: none;
+  display: block;
+}
+.stwii--trigger[data-stwii--badge-count]:not([data-stwii--badge-count=""]):not([data-stwii--badge-count="0"]):hover::after {
+  opacity: 1;
+}
+.stwii--trigger[data-stwii--badge-count]:not([data-stwii--badge-count=""]):not([data-stwii--badge-count="0"])::after {
+  content: attr(data-stwii--badge-count);
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-size: calc(0.65 * var(--mainFontSize));
+  font-weight: bold;
+  font-family: var(--mainFontFamily);
+  color: white;
+  background: #ff0000;
+  line-height: 1;
+  padding: 0.25em;
+  border-radius: 50%;
+  /* Apply the aspect ratio to the padded badge in WebKit as well. */
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: max-content;
+  min-width: 1.5em;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  white-space: nowrap;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 200ms;
+}
+.stwii--trigger[data-stwii--badge-count]:not([data-stwii--badge-count=""]):not([data-stwii--badge-count="0"]).stwii--badge-in::after {
+  animation: stwii--badge-popin 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.stwii--trigger[data-stwii--badge-count]:not([data-stwii--badge-count=""]):not([data-stwii--badge-count="0"]).stwii--badge-out::after {
+  animation: stwii--badge-popin 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) reverse;
+}
+.stwii--trigger[data-stwii--badge-count]:not([data-stwii--badge-count=""]):not([data-stwii--badge-count="0"]).stwii--badge-bounce::after {
+  animation: stwii--badge-bounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation-iteration-count: 2;
+}
+
+.stwii--panel {
+  filter: none;
+  border: 1px solid var(--SmartThemeBorderColor, currentColor);
+  border-color: color-mix(in srgb, var(--SmartThemeBodyColor, currentColor) 34%, transparent);
+  z-index: 30000;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  border-radius: 10px;
+  aspect-ratio: unset;
+  padding: 0.5em;
+  display: none;
+  flex-direction: column;
+  width: max-content;
+  right: 3.5em;
+  top: 1em;
+  font-size: small;
+  max-width: min(480px, 80dvw) !important;
+  max-height: 70dvh !important;
+  background-color: var(--secondaryBg, var(--SmartThemeBlurTintColor));
+  position: fixed;
+  margin-bottom: -10px !important;
+}
+.stwii--panel.stwii--isActive {
+  display: flex;
+}
+.stwii--token-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .3em .75em;
+  min-width: 0;
+  margin: .45em .15em 0;
+  padding: .55em .15em .15em;
+  border-top: 1px solid color-mix(in srgb, var(--SmartThemeBodyColor, currentColor) 25%, transparent);
+  font-size: .95em;
+  opacity: .85;
+}
+.stwii--token-total-value {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.stwii--list-panel {
+  width: 245px;
+  max-width: min(245px, calc(100dvw - 6px)) !important;
+  max-height: min(280px, calc(100dvh - 6px)) !important;
+  line-height: 1.4;
+}
+.stwii--list-panel:not(:has(> *)) {
+  width: max-content;
+  overflow-wrap: anywhere;
+}
+.stwii--list-panel > * {
+  flex-shrink: 0;
+}
+.stwii--list-panel .stwii--actionable > .stwii--title {
+  white-space: normal;
+}
+.stwii--world {
+  font-weight: 600;
+  padding: .45em .3em .25em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stwii--world:not(:first-child) {
+  border-top: 1px solid color-mix(in srgb, var(--SmartThemeBodyColor, currentColor) 18%, transparent);
+  margin-top: .3em;
+}
+.stwii--entry {
+  gap: .55em;
+  padding: .32em .45em .32em .8em;
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  opacity: .9;
+  border-radius: 5px;
+  transition: opacity 200ms;
+}
+.stwii--entry > .stwii--title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stwii--entry > .stwii--strategy,
+.stwii--entry > .stwii--sticky {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.stwii--entry > :is(.stwii--strategy,.stwii--sticky):empty {
+  display: none;
+}
+.stwii--entry:hover {
+  opacity: 1;
+}
+.stwii--entry.stwii--actionable:hover {
+  background: color-mix(in srgb, var(--SmartThemeBodyColor, currentColor) 8%, transparent);
+}
+.stwii--entry.stwii--actionable {
+  cursor: pointer;
+}
+.stwii--entry.stwii--actionable:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.stwii--entry.stwii--isBroken {
+  background-color: rgba(255, 0, 0, 0.5);
+}
+.stwii--note .stwii--strategy::before {
+  opacity: 0.5;
+}
+.stwii--messages .stwii--strategy {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stwii--messages .stwii--title {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  font-size: .72em;
+  width: 0;
+}
+.stwii--messages .stwii--title .stwii--first,
+.stwii--messages .stwii--title .stwii--last {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stwii--messages .stwii--title .stwii--sep {
+  opacity: 0.75;
+  flex: 0 0 auto;
+  line-height: 0.125em;
+  padding-bottom: 0.6em;
+}
+.stwii--config-panel {
+  width: 240px;
+  max-width: min(240px, 80dvw) !important;
+  padding: 7px;
+  gap: 0;
+}
+.stwii--config-heading {
+  font-weight: 600;
+  line-height: 1.4;
+  flex: 0 0 auto;
+  padding: 2px 4px 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--SmartThemeBodyColor, currentColor) 22%, transparent);
+  overflow-wrap: anywhere;
+}
+.stwii--configRow {
+  display: grid;
+  grid-template-columns: 1.15em minmax(0, 1fr) 28px;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: 3px 4px;
+  min-height: 30px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  cursor: pointer;
+  line-height: 1.35;
+}
+.stwii--configRow > i {
+  grid-column: 1;
+  grid-row: 1;
+  opacity: .76;
+}
+.stwii--configRow > div {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stwii--configRow:hover {
+  background: color-mix(in srgb, var(--SmartThemeBodyColor, currentColor) 8%, transparent);
+}
+/* A scoped visual switch; the native checkbox still owns checked state,
+   label activation, focus, keyboard handling and the existing event paths. */
+.stwii--configRow > input[type="checkbox"] {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  width: 26px;
+  height: 16px;
+  border: 1px solid color-mix(in srgb, var(--SmartThemeBodyColor, currentColor) 55%, transparent);
+  border-radius: 12px;
+  padding: 0;
+  margin: 0;
+  background: color-mix(in srgb, var(--SmartThemeBodyColor, currentColor) 15%, transparent);
+  box-shadow: none;
+  outline: none;
+  filter: none;
+  transform: none;
+}
+.stwii--configRow > input[type="checkbox"]::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  clip-path: none;
+  background: var(--SmartThemeBodyColor, currentColor);
+  box-shadow: none;
+  transform: none;
+  transition: transform 120ms ease-out;
+}
+.stwii--configRow > input[type="checkbox"]:checked {
+  background: #648a77;
+  border-color: #648a77;
+}
+.stwii--configRow > input[type="checkbox"]:checked::before {
+  background: #fff;
+  transform: translateX(10px);
+}
+.stwii--configRow > input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--SmartThemeEmColor, currentColor);
+  outline-offset: 2px;
+}
+.stwii--configRow > input[type="checkbox"]:disabled {
+  opacity: .5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stwii--configRow > input[type="checkbox"]::before { transition: none; }
+}
+@keyframes stwii--badge-popin {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  48% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+}
+@keyframes stwii--badge-bounce {
+  0% {
+    opacity: 0.5;
+    transform: scale(1) translateY(0);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1.1) translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(0.95) translateY(-0.5em);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05) translateY(0);
+  }
+  57% {
+    opacity: 1;
+    transform: scale(1) translateY(-0.125em);
+  }
+  64% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  90% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0.5;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Popups use one fixed visual-viewport positioning path (no CSS anchor). */
+/* WI Report popup content (declared styles, no inline) */
+.popup.stwii-report-popup {
+  box-sizing: border-box;
+  width: min(680px, calc(100dvw - 24px)) !important;
+  max-width: min(680px, calc(100dvw - 24px)) !important;
+  max-height: calc(100dvh - 24px);
+  min-height: 0;
+}
+.popup.stwii-report-popup .popup-body,
+.popup.stwii-report-popup .popup-content {
+  min-width: 0;
+  min-height: 0;
+}
+.stwii-report-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.stwii-report-title {
+  font-weight: 600;
+  font-size: 1.08em;
+}
+.stwii-report-summary {
+  opacity: 0.8;
+}
+.stwii-report-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--monospace-font, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+}
+
+.stwii-report-subtitle {
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: .95em;
+  opacity: 0.9;
+}
+
+.stwii-report-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.stwii-report-table th,
+.stwii-report-table td {
+  padding: 6px 7px;
+  border: 1px solid var(--SmartThemeBorderColor);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.stwii-report-table th {
+  background-color: var(--SmartThemeBlurTintColor);
+  font-weight: 600;
+}
+
+.stwii-report-table .stwii-report-table-count {
+  width: 4em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.stwii-report-drawer {
+  margin: 0;
+  padding: 0;
+}
+
+.stwii-report-drawer > summary {
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+.stwii-report-drawer[open] > summary {
+  opacity: 1;
+}
+
+.stwii-report-drawer > ul {
+  margin: 6px 0 0;
+  padding-inline-start: 1.1em;
+  list-style: disc;
+}
+
+/* Minimal, read-only lore viewer respecting the active SillyTavern theme. */
+.stwii--reader-overlay {
+  position: fixed; inset: 0; z-index: 250000;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; border: 0; color: inherit;
+  align-items: center; justify-content: center;
+  box-sizing: border-box;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(0,0,0,.52);
+}
+.stwii--reader-overlay[open] { display: flex; }
+.stwii--reader-overlay::backdrop { background: transparent; }
+.stwii--reader-dialog {
+  /* Live theme variables follow body scope; opening matches chat typography. */
+  font-family: var(--mainFontFamily, inherit);
+  font-size: var(--mainFontSize, inherit);
+  display: flex; flex-direction: column; gap: 12px;
+  box-sizing: border-box; width: min(660px, 100%); max-height: min(82dvh, 900px);
+  min-width: 0; padding: 16px;
+  border: 1px solid var(--SmartThemeBorderColor, currentColor);
+  border-color: color-mix(in srgb, var(--SmartThemeBodyColor, currentColor) 38%, transparent);
+  border-radius: 12px;
+  background: var(--secondaryBg, var(--SmartThemeBlurTintColor));
+  color: var(--SmartThemeBodyColor, inherit);
+  box-shadow: 0 12px 40px rgba(0,0,0,.38);
+}
+.stwii--reader-header {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  flex: 0 0 auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.stwii--reader-dialog.stwii--reader-dragging .stwii--reader-header { cursor: grabbing; }
+.stwii--reader-activation {
+  flex: 0 0 auto;
+  min-width: 0;
+  margin-top: -6px;
+  font-size: .85em;
+  line-height: 1.4;
+  opacity: .82;
+  overflow-wrap: anywhere;
+}
+.stwii--reader-activation:empty { display: none; }
+.stwii--reader-title { font: inherit; min-width: 0; overflow-wrap: anywhere; }
+.stwii--reader-close {
+  flex: 0 0 32px; height: 32px; font-size: 24px; line-height: 1;
+  cursor: pointer; border: 1px solid var(--SmartThemeBorderColor, currentColor);
+  border-radius: 8px; background: var(--SmartThemeBlurTintColor, transparent); color: inherit;
+}
+.stwii--reader-body {
+  box-sizing: border-box; display: block; width: 100%; min-height: 0;
+  flex: 1 1 auto; height: min(56dvh, 550px); max-height: 100%; margin: 0; padding: 12px;
+  white-space: normal; overflow-wrap: anywhere; overflow-y: auto;
+  cursor: default; caret-color: transparent;
+  border: 1px solid var(--SmartThemeBorderColor, currentColor);
+  /* SillyTavern's character-message fill, NOT the transparent chat container or border tint. */
+  border-radius: 8px;
+  background-color: var(--SmartThemeBotMesBlurTintColor, var(--SmartThemeBlurTintColor, transparent));
+  color: inherit;
+}
+/* Display decorated title and bracketed section labels in the reader only. */
+.stwii--reader-body :is(h3,h4) {
+  font-family: inherit;
+  font-size: 1em;
+  line-height: inherit;
+  margin: .6em 0 .5em;
+  overflow-wrap: anywhere;
+}
+.stwii--reader-body h3 {
+  padding: 0 0 .35em;
+  border-bottom: 1px solid color-mix(in srgb, var(--SmartThemeBorderColor, currentColor) 45%, transparent);
+}
+.stwii--reader-body h4 {
+  font-size: .95em;
+  color: var(--SmartThemeUnderlineColor, inherit);
+}
+/* Avoid theme-default list indentation consuming mobile reading width. */
+.stwii--reader-body :is(ul,ol) {
+  margin-inline: 0 !important;
+  padding-inline-start: 1.25em !important;
+}
+.stwii--reader-body li {
+  margin-inline: 0 !important;
+  padding-inline-start: 0 !important;
+}
+/* Reuse native .mes_text Markdown typography, including theme-specific rules.
+   Keep only scrolling/layout protections here; no forced font, size or weight. */
+.stwii--reader-body :is(img,video,table) { max-width: 100%; }
+.stwii--reader-body a { overflow-wrap: anywhere; }
+@media (max-width:600px) {
+  .stwii--reader-dialog { padding: 12px; max-height: 86dvh; }
+  .stwii--reader-body { min-height: 0; height: 62dvh; }
+}
+
+/* Separate Lore Insight dialog; scoped to its own UI. */
+.stwii--insight-button {
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  width:100%; min-height:30px; flex:0 0 auto; box-sizing:border-box; margin:4px 0 0;
+  padding:4px 8px; border:1px solid var(--SmartThemeBorderColor,currentColor);
+  border-radius:7px; color:inherit; cursor:pointer; font:inherit;
+  background:var(--SmartThemeBlurTintColor,transparent);
+}
+.stwii--insight-button:focus-visible,.stwii--insight-measure:focus-visible {
+  outline:2px solid var(--SmartThemeEmColor,currentColor);outline-offset:2px;
+}
+.stwii--insight-dialog {width:min(640px,100%);max-height:min(86dvh,900px);gap:9px;}
+.stwii--insight-header {align-items:center;cursor:default;touch-action:auto;}
+.stwii--insight-title {margin:0;font-size:1.08em;font-weight:600;}
+.stwii--insight-body {min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:10px;line-height:1.45;}
+.stwii--insight-report {display:flex;flex-direction:column;gap:9px;}
+.stwii--insight-note {margin:0;font-size:.8em;opacity:.8;line-height:1.45;}
+.stwii--insight-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.stwii--insight-card,.stwii--insight-section {
+  border:1px solid var(--SmartThemeBorderColor,currentColor);border-radius:8px;
+  padding:9px;min-width:0;background:var(--SmartThemeBlurTintColor,transparent);
+}
+.stwii--insight-card {display:flex;flex-direction:column;gap:4px;}
+.stwii--insight-card strong {font-size:1.2em;font-variant-numeric:tabular-nums;}
+.stwii--insight-card small,.stwii--insight-section small {opacity:.84;overflow-wrap:anywhere;min-width:0;}
+.stwii--insight-section h4 {margin:0 0 7px;font-size:.95em;}
+.stwii--insight-line {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,auto);gap:7px;align-items:baseline;padding:6px 0;}
+.stwii--insight-line + .stwii--insight-line,.stwii--insight-entry + .stwii--insight-entry {
+  border-top:1px solid color-mix(in srgb,var(--SmartThemeBorderColor,currentColor) 65%,transparent);
+}
+.stwii--insight-line strong,.stwii--insight-entry-tokens {font-variant-numeric:tabular-nums;font-size:.85em;text-align:right;}
+.stwii--insight-entry {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:4px 8px;padding:8px 0;}
+.stwii--insight-entry-copy {min-width:0;display:flex;flex-direction:column;gap:3px;}
+.stwii--insight-entry-heading {min-width:0;display:flex;align-items:baseline;gap:5px;line-height:1.45;}
+.stwii--insight-entry-name {min-width:0;overflow-wrap:anywhere;}
+.stwii--insight-entry-meta {overflow-wrap:anywhere;line-height:1.4;}
+.stwii--insight-entry-tokens {grid-column:2;grid-row:1;align-self:start;max-width:11em;overflow-wrap:anywhere;}
+.stwii--insight-terms {display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-width:0;}
+.stwii--insight-term {appearance:none;background:transparent;border:0;border-radius:3px;color:inherit;font:inherit;font-size:.8em;line-height:1.4;min-width:0;padding:3px 1px;text-align:left;white-space:normal;overflow-wrap:anywhere;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;}
+.stwii--insight-term[aria-expanded=true] {color:var(--SmartThemeQuoteColor,var(--SmartThemeEmColor,currentColor));}
+.stwii--insight-term:focus-visible {outline:2px solid var(--SmartThemeEmColor,currentColor);outline-offset:2px;}
+.stwii--insight-reason-icon {flex-shrink:0;font-size:1em;padding:1px;text-decoration:none;}
+.stwii--insight-term-help {margin:3px 0 0;padding:6px 8px;border-left:2px solid var(--SmartThemeEmColor,currentColor);font-size:.8em;line-height:1.45;overflow-wrap:anywhere;}
+.stwii--insight-term-help[hidden] {display:none;}
+.stwii--insight-measure {min-height:36px;width:100%;box-sizing:border-box;flex-shrink:0;}
+@media(max-width:600px){.stwii--insight-dialog{padding:12px;max-height:86dvh}.stwii--insight-line{gap:5px}}
+
+/* Request evidence and collapsible entry details, scoped to Lore Insight. */
+.stwii--insight-source{align-self:flex-start;padding:4px 8px;border:1px solid var(--SmartThemeBorderColor,currentColor);border-radius:6px;font-size:.83em;font-weight:600;}
+.stwii--insight-details>summary{cursor:pointer;font-size:.95em;font-weight:600;padding:5px 2px;line-height:1.4;overflow-wrap:anywhere;}
+.stwii--insight-details[open]>summary{margin-bottom:7px;}
+.stwii--insight-measure:disabled{opacity:.55;cursor:default;}
+
+/* Lore Insight: compact summary, theme-colored bars, separate evidence. */
+.stwii--insight-card{gap:5px;}
+.stwii--insight-card strong{font-size:1.5em;line-height:1.25;}
+.stwii--insight-bar{width:100%;height:6px;border-radius:999px;overflow:hidden;background:color-mix(in srgb,var(--SmartThemeBodyColor,currentColor) 13%,transparent);}
+.stwii--insight-bar-fill{height:100%;border-radius:inherit;background:var(--SmartThemeQuoteColor,var(--SmartThemeEmColor,currentColor));}
+.stwii--insight-section>.stwii--insight-bar{margin:1px 0 7px;}
+.stwii--insight-status:empty{display:none;}
+.stwii--insight-status{min-width:0;text-align:center;}
+.stwii--insight-help{font-size:.82em;opacity:.83;min-width:0;}
+.stwii--insight-help>summary{cursor:pointer;padding:2px 0;}
+.stwii--insight-help>p{margin:6px 0 0;font-size:1em;line-height:1.45;}
+.stwii--insight-entry:not(:has(>.stwii--insight-entry-tokens)){grid-template-columns:minmax(0,1fr);}
+
+/* Keep information legible on narrow viewports without rebuilding the dialog. */
+@media (max-width:380px) {
+  .stwii--insight-grid {grid-template-columns:1fr;}
+  .stwii--insight-line {grid-template-columns:minmax(0,1fr) auto;}
+  .stwii--insight-line strong {grid-column:1/-1;text-align:right;}
+  .stwii--insight-entry-tokens {max-width:8em;}
+  .stwii-report-table .stwii-report-table-count {width:3.5em;}
+  .stwii-report-table th,.stwii-report-table td {padding:5px 4px;}
+}
+
+/* Compact mobile lore list only; the desktop list and other panels retain their layout. */
+@media (max-width: 600px) {
+  .stwii--list-panel { line-height: 1.25; padding: .4em; }
+  .stwii--list-panel .stwii--world { padding: .35em .25em .2em; }
+  .stwii--list-panel .stwii--entry.stwii--actionable {
+    gap: .35em; padding: .18em .25em .18em .15em;
+  }
+  .stwii--list-panel .stwii--actionable > .stwii--strategy,
+  .stwii--list-panel .stwii--actionable > .stwii--sticky {
+    font-size: .82em; line-height: 1.5;
+  }
+  .stwii--list-panel .stwii--actionable > .stwii--title {
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .stwii--list-panel .stwii--title-meta {
+    display: block; font-size: .8em; line-height: 1.2; opacity: .78;
+  }
+  .stwii--list-panel .stwii--title-separator { display: none; }
+  .stwii--list-panel .stwii--title-name { display: block; }
+}
+
+
+/* Reuse the existing book button inside the optional Chat Top Bar. */
+#extensionTopBar .stwii--trigger.stwii--trigger-docked {
+    position: relative;
+    inset: auto !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    font-size: inherit;
+    opacity: .85;
+    z-index: auto;
+    touch-action: manipulation;
+}
+#extensionTopBar .stwii--trigger.stwii--trigger-docked::after {
+    bottom: -.32em;
+    right: -.35em;
+    font-size: .65em;
+}
+
+/* Docked lore list: an in-flow drawer immediately after Chat Top Bar,
+   like the Memory Books jobs panel. The floating list is unchanged. */
+.stwii--list-panel.stwii--list-docked {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    flex: 0 0 auto;
+    align-self: stretch;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100% !important;
+    max-height: min(40dvh, 420px) !important;
+    margin: 0 !important;
+    padding: .45em .65em;
+    border: 1px solid var(--SmartThemeBorderColor, currentColor);
+    border-radius: 0 0 10px 10px;
+    background-color: var(--SmartThemeBlurTintColor);
+    font-size: calc(var(--mainFontSize) * .9);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Only the docked drawer uses compact, ordered callouts. */
+.stwii--list-docked { gap: .35em; }
+.stwii--list-docked > .stwii--dock-header {
+    display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
+    gap:.2em .6em; min-width:0; padding:.1em .2em .2em;
+}
+.stwii--list-docked > .stwii--dock-header > strong {
+    font-size:.96em; font-weight:600; overflow-wrap:anywhere;
+}
+.stwii--list-docked .stwii--dock-header > .stwii--token-total {
+    flex:0 1 auto; margin:0; padding:0; border:0; font-size:.84em;
+    margin-inline-start:auto; text-align:end;
+}
+.stwii--list-docked > .stwii--dock-lore-card,
+.stwii--list-docked > :is(.stwii--messages,.stwii--note) {
+    min-width:0; box-sizing:border-box; border:0; border-radius:7px;
+    background:color-mix(in srgb,var(--SmartThemeBodyColor,currentColor) 7%,transparent);
+    padding:.3em .5em;
+}
+.stwii--list-docked .stwii--dock-lore-heading {
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline;
+    gap:.15em .6em; padding:.15em .1em .22em; font-size:.9em; font-weight:600;
+    border:0; margin:0;
+}
+.stwii--list-docked .stwii--dock-lore-heading > span:first-child {
+    min-width:0; overflow-wrap:anywhere;
+}
+.stwii--list-docked .stwii--dock-count {
+    flex:0 0 auto; font-weight:400; font-size:.87em; opacity:.82;
+    margin-inline-start:auto; font-variant-numeric:tabular-nums;
+}
+.stwii--list-docked .stwii--dock-lore-card > .stwii--entry {
+    gap:.45em; padding:.15em .12em; line-height:1.35; min-width:0;
+}
+.stwii--list-docked .stwii--actionable > .stwii--strategy {
+    font-size:.82em; line-height:1.5;
+}
+.stwii--list-docked .stwii--actionable > .stwii--dock-dot {
+    flex:0 0 8px; width:8px; height:8px; border-radius:50%;
+    margin-block-start:calc(var(--mainFontSize,1rem) * .35);
+    font-size:0; line-height:0;
+}
+.stwii--list-docked .stwii--dock-dot-normal { background:#4aa66a; }
+.stwii--list-docked .stwii--dock-dot-constant { background:#4b88ce; }
+.stwii--list-docked > .stwii--messages {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.2em .5em;
+    align-items:baseline; opacity:1; line-height:1.35;
+}
+.stwii--list-docked .stwii--dock-message-label {
+    display:flex; align-items:center; gap:.35em; min-width:0;
+    font-size:.9em; font-weight:600; overflow-wrap:anywhere;
+}
+.stwii--list-docked > .stwii--messages > .stwii--strategy {
+    font-size:.85em; opacity:.82; text-align:end;
+}
+.stwii--list-docked > .stwii--messages > .stwii--title {
+    grid-column:1/-1; width:auto; min-width:0; font-size:.82em; opacity:.85;
+}
+.stwii--list-docked > .stwii--messages .stwii--sep { line-height:1; padding:0; }
+.stwii--list-docked > .stwii--note {
+    gap:.4em; align-items:center; opacity:1; font-size:.9em; font-weight:600;
+}
+
+.stwii--config-panel .stwii--configRow[hidden] { display: none !important; }
+.stwii--trigger:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Confine native fixed-position elements to each simulated chat. */
+.wi-doc-example{margin:18px 0 26px;min-width:0;container-type:inline-size}
+.doc .wi-doc-example h4{margin:0 0 8px}
+.doc .wi-doc-hint{margin:0 0 9px;font-size:14px;line-height:1.6}
+.doc .wi-doc-notes{display:grid;gap:10px;margin:12px 0 22px}
+.doc .wi-doc-notes>div+div{border-top:1px solid var(--line);padding-top:10px}
+.doc .wi-doc-notes p{font-size:13px;line-height:1.65;margin:4px 0 0}
+.wi-native{--mainFontSize:14px;--mainFontFamily:inherit;--SmartThemeBodyColor:#dce0e8;--SmartThemeBorderColor:#626b7b;--SmartThemeBlurTintColor:#252a35;--SmartThemeBotMesBlurTintColor:#303744;--SmartThemeQuoteColor:#c2b9ef;--SmartThemeEmColor:#b8a9e4;--SmartThemeUnderlineColor:#d0b8e8;--secondaryBg:#333945;background:#20242d;color:var(--SmartThemeBodyColor);font-size:var(--mainFontSize);line-height:1.45;position:relative;isolation:isolate;border:1px solid var(--SmartThemeBorderColor);border-radius:12px;overflow:hidden;min-width:0}
+html:not([data-theme=dark]) .wi-native{--SmartThemeBodyColor:#3d4356;--SmartThemeBorderColor:#c0c4d4;--SmartThemeBlurTintColor:#eeedf5;--SmartThemeBotMesBlurTintColor:#e6e5ef;--SmartThemeQuoteColor:#69548d;--SmartThemeEmColor:#70588f;--SmartThemeUnderlineColor:#674d91;--secondaryBg:#f8f6fc;background:#e9e8f0}
+.wi-native *{box-sizing:border-box}
+.wi-native button,.wi-native input{font:inherit;color:inherit}
+.wi-native button{cursor:pointer}
+.wi-native button:focus-visible{outline:2px solid var(--SmartThemeEmColor);outline-offset:2px}
+.wi-native .wi-chat{position:relative;min-height:270px;display:flex;flex-direction:column;overflow:hidden}
+.wi-native .wi-topbar{display:flex;align-items:center;gap:9px;padding:8px 12px;background:var(--secondaryBg);border-bottom:1px solid var(--SmartThemeBorderColor)}
+.wi-native .wi-topbar strong{flex:1;font-size:13px}
+.wi-native .wi-topbar .wi-icon{opacity:.8}
+.wi-native .wi-messages{padding:12px 12px 55px;display:grid;gap:8px;flex:1}
+.wi-native .wi-msg{display:flex;gap:9px;padding:9px 10px;border-radius:8px;background:var(--SmartThemeBotMesBlurTintColor)}
+.wi-native .wi-msg.user{background:var(--SmartThemeBlurTintColor)}
+.wi-native .wi-avatar{flex:0 0 30px;height:30px;border:1px solid var(--SmartThemeBorderColor);border-radius:5px;background:var(--secondaryBg);display:grid;place-items:center;font-size:12px;font-weight:700}
+.wi-native .wi-msg strong{font-size:12px;display:block}
+.wi-native .wi-msg p{margin:3px 0 0;font-size:13px;line-height:1.5}
+.wi-native .wi-composer{display:flex;gap:7px;padding:7px 9px;background:var(--secondaryBg);border-top:1px solid var(--SmartThemeBorderColor)}
+.wi-native .wi-composer input{min-width:0;flex:1;background:var(--SmartThemeBlurTintColor);border:1px solid var(--SmartThemeBorderColor);border-radius:6px;padding:6px 8px}
+.wi-native .wi-composer button,.wi-native .wi-menu-button{background:var(--SmartThemeBlurTintColor);border:1px solid var(--SmartThemeBorderColor);border-radius:6px;padding:5px 9px}
+.wi-native .stwii--trigger{position:absolute;bottom:48px;left:8px;z-index:4;opacity:.85;border:0;background:transparent;padding:2px;width:37px;height:37px;color:inherit;display:grid;place-items:center;touch-action:none}
+.wi-native .stwii--trigger svg{width:26px;height:26px;fill:currentColor}
+.wi-native .stwii--trigger.stwii--trigger-docked{position:relative;inset:auto;width:27px;height:27px;display:inline-grid;flex:0 0 auto;font-size:1em;touch-action:manipulation}
+.wi-native .stwii--trigger-docked svg{width:19px;height:19px}
+.wi-native .stwii--panel{position:absolute;inset:auto auto 89px 8px;z-index:5;margin:0!important;max-width:calc(100% - 16px)!important;box-shadow:0 5px 18px #0002;color:inherit}
+.wi-native .stwii--list-panel{width:245px;max-height:280px!important}
+.wi-native .stwii--config-panel{width:240px;max-height:350px!important}
+.wi-native:has(.stwii--config-panel){min-height:410px}
+.wi-native:has(.stwii--config-panel) .wi-chat{min-height:410px}
+.wi-native .stwii--list-docked{position:relative;inset:auto;max-width:100%!important;width:100%;max-height:300px!important;box-shadow:none;z-index:1}
+.wi-native button.stwii--entry{font:inherit;border:0;text-align:left;background:transparent;color:inherit;width:100%;margin:0}
+.wi-native .stwii--entry.stwii--actionable:hover{background:color-mix(in srgb,var(--SmartThemeBodyColor) 8%,transparent)}
+.wi-native .stwii--title-meta{opacity:.77;font-size:.8em}
+.wi-native .stwii--reader-overlay{position:relative;inset:auto;z-index:6;width:100%;height:auto;min-height:0;padding:12px;background:rgba(0,0,0,.18)}
+.wi-native .stwii--reader-overlay.wi-reader-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.wi-native:has(.wi-reader-layer) .wi-chat{min-height:365px}
+.wi-native .stwii--reader-dialog{max-height:100%;font-family:inherit;font-size:14px;gap:9px;box-shadow:0 8px 22px #0004;min-width:0}
+.wi-native .stwii--reader-body{height:clamp(155px,40cqw,260px);padding:10px;font-size:13px;line-height:1.6}
+.wi-native .stwii--reader-body p{margin:6px 0}
+.wi-native .stwii--reader-body h3,.wi-native .stwii--reader-body h4{font-family:inherit;font-size:1em;margin:6px 0;color:inherit}
+.wi-native .stwii--reader-body ul{font-size:inherit;margin:6px 0}
+.wi-native .stwii--reader-close{display:grid;place-items:center;padding:0}
+.wi-native .stwii--insight-dialog{width:100%;max-width:640px;margin:auto;max-height:620px}
+.wi-native .stwii--insight-body{overflow:auto;max-height:540px}
+.wi-native .stwii--insight-body h4,.wi-native .stwii--insight-body p{margin:0;font-size:inherit;line-height:1.45}
+.wi-native .stwii--insight-card small{font-size:11px}
+.wi-native .stwii--insight-term{font-size:11px}
+.wi-native .stwii--insight-term-help{font-size:11px}
+.wi-native .stwii--insight-details>summary{color:inherit}
+.wi-native .stwii--insight-section h4{margin:0 0 6px}
+.wi-native .stwii-report-container{max-height:470px;overflow:auto;font-size:13px}
+.wi-native .stwii-report-table{font-size:12px;margin:0}
+.wi-native .stwii-report-table th,.wi-native .stwii-report-table td{color:inherit}
+.wi-native .stwii-report-drawer{border:0;padding:0;background:none}
+.wi-native .wi-library{border:1px solid var(--SmartThemeBorderColor);border-radius:8px;padding:8px;background:var(--SmartThemeBlurTintColor)}
+.wi-native .wi-library-crumb{font-size:11px;margin-bottom:8px;opacity:.8}
+.wi-native .wi-debug pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--SmartThemeBlurTintColor);color:inherit;border:1px solid var(--SmartThemeBorderColor);padding:10px;font-size:11px}
+.wi-native .wi-output{padding:8px 10px;font-size:12px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wi-native .wi-command-shortcuts{display:flex;flex-wrap:wrap;gap:5px;padding:7px 10px;background:var(--SmartThemeBlurTintColor)}
+.wi-native .wi-command-shortcuts button{font-size:11px}
+@container(max-width:360px){.wi-native .stwii--insight-grid{grid-template-columns:1fr}.wi-native .stwii--insight-line{grid-template-columns:minmax(0,1fr) auto}.wi-native .stwii--insight-line strong{grid-column:1/-1}.wi-native .stwii--reader-dialog{padding:10px}.wi-native .stwii--reader-overlay{padding:8px}}
+
+.wi-native:has(.stwii--list-panel:not(.stwii--list-docked)) .wi-chat{min-height:390px}
+.wi-native:has(.stwii--config-panel) .wi-chat{min-height:460px}
+.wi-native:has(.wi-reader-layer) .wi-chat{min-height:400px}
+.wi-native:has(.stwii--trigger-docked) .stwii--config-panel{inset:45px auto auto 8px}
+.wi-native .stwii--configRow>i{font-style:normal;text-align:center}
+.wi-native .stwii--insight-section .stwii--insight-bar{margin:2px 0 5px}
+.wi-native .stwii--reader-dialog .stwii--insight-title{font-size:1.08em}
+.wi-native .wi-command-shortcuts button{overflow-wrap:anywhere;max-width:100%}
+.wi-native .wi-output{max-height:240px;overflow:auto}
+.wi-native .wi-library-crumb{border-bottom:1px solid var(--SmartThemeBorderColor);padding-bottom:6px}
+@container(max-width:360px){.wi-native .stwii--list-panel:not(.stwii--list-docked){max-width:calc(100% - 16px)!important}.wi-native .wi-topbar{padding:7px 8px;gap:6px}.wi-native .wi-msg{padding:7px}.wi-native .wi-msg p{font-size:12px}}

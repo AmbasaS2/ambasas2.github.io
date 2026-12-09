@@ -1,0 +1,68 @@
+name: WorldInfo guide branch preview
+on:
+  push:
+    branches: ['docs/worldinfo-*']
+permissions:
+  contents: read
+concurrency:
+  group: worldinfo-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build bilingual guide
+        run: |
+          cp source/build-package.json source/package.json
+          npm install --prefix source --no-audit --no-fund
+          node --check site/assets/worldinfo-guide-v1.js
+          node --check source/worldinfo-guide.mjs
+          node source/build.mjs
+      - name: Test WorldInfo desktop and mobile
+        env:
+          SITE_URL: http://127.0.0.1:8765/
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund playwright
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          if [ -n "$CHROME" ]; then export CHROME_BIN="$CHROME"; else "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install chromium; fi
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/worldinfo-preview.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          curl --fail --retry 5 --retry-connrefused --retry-delay 1 http://127.0.0.1:8765/ko/worldinfo-info.html -o /tmp/worldinfo.html
+          node source/worldinfo-browser-check.cjs
+      - name: Create downloadable offline previews
+        if: always()
+        run: |
+          mkdir -p worldinfo-preview
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          site=Path('site')
+          for lang in ['ko','en']:
+              source=site/lang/'worldinfo-info.html'
+              html=source.read_text(encoding='utf-8')
+              def inline_css(m):
+                  p=(source.parent/m.group(1)).resolve()
+                  return '<style>'+p.read_text(encoding='utf-8')+'</style>' if p.is_file() else ''
+              def inline_js(m):
+                  p=(source.parent/m.group(1)).resolve()
+                  return '<script>'+p.read_text(encoding='utf-8').replace('</script','<\\/script')+'</script>' if p.is_file() else ''
+              # Defer the guide script until after its own markup; leave unrelated navigation scripts out.
+              html=re.sub(r'<link rel="stylesheet" href="([^"]+)">',inline_css,html)
+              html=re.sub(r'<script(?: defer)? src="([^"]+)"></script>',lambda m:inline_js(m) if m.group(1).endswith(('worldinfo-guide-v1.js','theme-init.js')) else '',html)
+              html=html.replace('href="worldinfo-info.html"','href="https://ambasas2.github.io/'+lang+'/worldinfo-info.html"')
+              html=re.sub(r'<a([^>]*?)href="(?:\.\./)?(?:ko/|en/)?([\w-]+\.html)"',lambda m:'<a'+m.group(1)+'href="https://ambasas2.github.io/'+lang+'/'+m.group(2)+'"',html)
+              (Path('worldinfo-preview')/('worldinfo-'+lang+'.html')).write_text(html,encoding='utf-8')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: worldinfo-preview
+          path: |
+            worldinfo-preview/
+            qa-worldinfo/
+          if-no-files-found: ignore
+          retention-days: 14

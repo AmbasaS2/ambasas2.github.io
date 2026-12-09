@@ -1,0 +1,48 @@
+name: Phrase Desk guide preview
+on:
+  pull_request:
+    paths:
+      - 'source/phrase-guide.mjs'
+      - 'site/assets/phrase-guide-v1.*'
+      - 'source/phrase-guide-check.cjs'
+      - '.github/workflows/phrase-guide-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build bilingual guide
+        run: |
+          cp source/build-package.json source/package.json
+          npm install --prefix source --no-audit --no-fund
+          node --check site/assets/phrase-guide-v1.js
+          node source/build.mjs
+      - name: Check Phrase Desk desktop and mobile
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund playwright
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          if [ -n "$CHROME" ]; then export CHROME_BIN="$CHROME"; else "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install chromium; fi
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/preview.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          curl --fail --retry 5 --retry-connrefused --retry-delay 1 http://localhost:8765/ko/phrase-desk.html -o /tmp/phrase.html
+          node - <<'NODE'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
+          const {checkPhrase,checkPhraseMobile}=require('./source/phrase-guide-check.cjs');
+          (async()=>{const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{}),args:['--no-sandbox']});try{const errors=[];fs.mkdirSync('qa-screenshots',{recursive:true});const p=await browser.newPage({viewport:{width:1440,height:900}});p.on('pageerror',e=>errors.push(e.message));await checkPhrase(p,'http://localhost:8765/','qa-screenshots');const m=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});m.on('pageerror',e=>errors.push(e.message));await checkPhraseMobile(m,'http://localhost:8765/','qa-screenshots');assert.deepEqual(errors,[])}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phrase-desk-preview
+          path: |
+            qa-screenshots/
+            site/ko/phrase-desk.html
+            site/en/phrase-desk.html
+            site/assets/phrase-guide-v1.*
+          if-no-files-found: ignore
+          retention-days: 7

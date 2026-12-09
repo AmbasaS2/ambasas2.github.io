@@ -1,0 +1,48 @@
+name: STLO branch preview
+on:
+  push:
+    branches: [docs/stlo-interactive-guide]
+  pull_request:
+    paths:
+      - 'source/stlo-guide.mjs'
+      - 'source/stlo-browser-check.cjs'
+      - 'site/assets/stlo-guide-v1.*'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build bilingual guides
+        run: |
+          cp source/build-package.json source/package.json
+          npm install --prefix source --no-audit --no-fund
+          node --check source/stlo-guide.mjs
+          node --check site/assets/stlo-guide-v1.js
+          node source/build.mjs
+          node source/stlo-preview-export.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stlo-interactive-html
+          path: stlo-preview/
+      - name: Browser checks (local only)
+        env:
+          SITE_URL: http://localhost:8765/
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund playwright
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          if [ -n "$CHROME" ]; then export CHROME_BIN="$CHROME"; else "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install chromium; fi
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/stlo-preview.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          curl --fail --retry 5 --retry-connrefused --retry-delay 1 http://localhost:8765/ko/lorebook-ordering.html -o /tmp/stlo.html
+          node source/stlo-browser-check.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stlo-browser-preview
+          path: qa-screenshots/
+          if-no-files-found: ignore
