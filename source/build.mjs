@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {marked} from 'marked';
+import {worldinfoGuide} from './worldinfo-guide.mjs';
 import * as cheerio from 'cheerio';
 import sanitizeHtml from 'sanitize-html';
 import {enhanceGuide} from './presentation.mjs';
@@ -123,6 +124,7 @@ function render(d,l){
  if(d.slug==='map')mapGuide($,l);
  if(d.slug==='folio')folioGuide($,l);
  if(d.slug==='iriver-theme')compactIriverGuide($,d,l);
+ if(d.slug==='worldinfo-info')worldinfoGuide($,l);
  const toc=[],seen=new Map();
  $('h1,h2,h3,h4').each((_,el)=>{let h=$(el),name=h.text().trim();if(!name)return;let k=slugify(name),n=seen.get(k)||0;seen.set(k,n+1);let id=n?k+'-'+(n+1):k;h.attr('id',id);if(!h.parents('details').length&&el.tagName!=='h4')toc.push({id,name,level:el.tagName});});
  const body=$.html();const searchText=$.root().text().replace(/\s+/g,' ').trim();
