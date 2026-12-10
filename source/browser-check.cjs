@@ -424,6 +424,27 @@ fs.mkdirSync(out,{recursive:true});
       assert.equal(await page.locator('article.doc h2').count(),1);
       assert.ok(await page.locator('article.doc a[href$="/LICENSE"]').isVisible());
     }
+    for(const lang of ['ko','en']){
+      for(const [slug,name] of [['nacre-theme','Nacre'],['vitrail-theme','Vitrail']]){
+        await visit(lang+'/'+slug+'.html');
+        assert.equal(await page.locator('h1').textContent(),name);
+        const frame=page.frameLocator('#iriver-native-frame');
+        await frame.locator('#preview-root[data-ready=true][data-theme="'+name+'"]').waitFor();
+        assert.equal(await frame.locator('#top-settings-holder .drawer-icon').count(),9);
+        await frame.locator('[data-ir-tab="openai"]').click();
+        assert.ok(await frame.locator('#openai_api-presets').isVisible());
+        const toggle=frame.locator('.prompt-manager-toggle-action').first();
+        const before=await toggle.getAttribute('class');await toggle.click();
+        assert.notEqual(await toggle.getAttribute('class'),before);
+        await frame.locator('[data-ir-tab="user"]').click();
+        assert.ok(await frame.locator('#user-settings-block.openDrawer').isVisible());
+        await page.locator('[data-decor-close]').click();
+        assert.equal(await frame.locator('.drawer-content.openDrawer').count(),0);
+        assert.ok(await frame.locator('#chat').isVisible());
+        const json=await page.request.get(base+'assets/iriver-native/themes/'+name+'.json');
+        assert.equal(json.status(),200);assert.ok((await json.json()).name.endsWith(name));
+      }
+    }
     await visit('en/iriver-theme.html');
     assert.equal(await page.locator('.palette-card').count(),12);
     await page.locator('[data-filter=light]').click();
