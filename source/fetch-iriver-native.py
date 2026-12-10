@@ -56,7 +56,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision in [("Nacre","nacre-theme","b824047d26b4a4f70954822f4be17613cdbd11a6"),("Vitrail","vitrail-theme","b709c56f43498ad92f8f315fb170fef3bd495c3b")]:
+for name,slug,revision in [("Nacre","nacre-theme","2bf698766531fa297013af0b605d08e1bf175c21"),("Vitrail","vitrail-theme","f6aa9e23f509662d2044d7fa3bd840644064ef72")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
     j=json.loads(data)
     assert j["name"].endswith(name) and name+" v1.0" in j["custom_css"]
@@ -66,8 +66,10 @@ for name,slug,revision in [("Nacre","nacre-theme","b824047d26b4a4f70954822f4be17
     assert "flex-basis:calc(100% - var(--iriver-send-control-size) - 5px)" not in composer[1], "Unexpected composer width override"
     assert all("--composer-object-"+role+":" in composer[1] for role in ("menu","extensions","send"))
     assert "--composer-surround:" in composer[1], "Missing surrounding ornamental art"
-    assert "center bottom 1px / min(64%,240px) 5px" in composer[1], "Ornaments must stay below toolbar controls"
-    assert "var(--decor-top-bg),var(--decor-panel)" in composer[1], "Composer must match theme chrome"
+    assert "center bottom 1px / 168px 6px repeat-x" in composer[1], "Bottom inlay must fit existing padding"
+    assert "center top / 168px 2px repeat-x" in composer[1], "Top rim must fit existing padding"
+    assert "left center / 6px 168px repeat-y" in composer[1] and "right center / 6px 168px repeat-y" in composer[1], "Side inlays must stay within existing padding"
+    assert "--composer-material:" in composer[1], "Missing dedicated material backing"
     assert "right 9px top 3px" not in composer[1], "No upper toolbar ornament"
     assert "border-radius:"+("5px" if name=="Nacre" else "6px")+" !important;" in composer[1], "Composer corner radius"
     assert j["border_color"].endswith(",0.39)"), "Repeated UI outlines must remain subdued"

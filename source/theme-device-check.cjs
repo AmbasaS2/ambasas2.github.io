@@ -20,8 +20,9 @@ async function checkObjects(frame,slug){
  assert.equal(values.field.radius,slug==='nacre-theme'?5:6,slug+' non-capsule field');
  assert.ok(values.field.surround.includes('data:image/svg+xml')&&values.field.texture.includes('data:image/svg+xml'),slug+' ornamental surround and side inlays');
  assert.match(values.field.surroundPosition.split(',')[0].trim(), /^(?:50%|center) (?:calc\(100% - 1px\)|bottom 1px)$/,slug+' ornament confined to bottom padding');
- assert.match(values.field.surroundSize.trim(), /^(?:min\([^)]*\)|[\d.]+(?:px|%))\s+5px(?:,|$)/,slug+' thin ornament');
- assert.ok(values.field.surroundPadding>=6,slug+' ornament fits existing bottom padding');
+ const layers=values.field.surroundSize.split(',').map(x=>x.trim());
+ assert.deepEqual(layers.slice(0,5),['168px 6px','168px 2px','6px 168px','6px 168px','240px 120px'],slug+' outer material and edge layers');
+ assert.ok(values.field.surroundPadding>=7,slug+' bottom inlay fits existing padding');
  assert.ok(values.field.padding>0&&values.field.backgroundSize.includes('100%'),slug+' native text clearance');
  if(slug==='nacre-theme')assert.ok(!decodeURIComponent(values.buttons.find(x=>x.id==='send_but').image).includes('rotate(-9 32 32)'),slug+' upright butterfly');
  assert.ok(Math.abs(values.field.gap)<=2,slug+' iRiver send alignment '+JSON.stringify({height:values.field.height,gap:values.field.gap}));
@@ -30,13 +31,13 @@ async function checkObjects(frame,slug){
    const row=el.querySelector('#leftSendForm');
    const probes=Array.from({length:5},(_,i)=>{const b=document.createElement('div');b.className='fa-solid fa-star interactable';b.style.setProperty('color','rgb(123, 145, 167)','important');b.textContent='';b.title='Test extension '+i;row.append(b);return b;});
    try {
-    const formRect=el.getBoundingClientRect(),artTop=formRect.bottom-6;
+    const formRect=el.getBoundingClientRect(),artTop=formRect.bottom-7;
     for(const p of probes){const rect=p.getBoundingClientRect();if(rect.width<=0||rect.height<=0||rect.bottom>artTop+1)throw Error('Extension control obscured by ornament');}
    } finally {probes.forEach(b=>b.remove());}
    const buttons=['options_button','extensionsMenuButton','send_but'];
    const backgrounds=[...buttons.map(id=>getComputedStyle(el.querySelector('#'+id),'::before').backgroundImage),getComputedStyle(el).backgroundImage,getComputedStyle(el.querySelector('#send_textarea')).backgroundImage];
    const images=backgrounds.flatMap(css=>Array.from(css.matchAll(/url\("(data:image\/svg\+xml,[^"]+)"\)/g),m=>m[1]));
-   if(images.length!==6)throw Error('Expected 3 buttons, 2 field ornaments and 1 surround; got '+images.length);
+   if(images.length!==10)throw Error('Expected 3 buttons, 2 field ornaments and 5 outer material layers; got '+images.length);
    for(const src of images){
     const img=new Image();img.src=src;await img.decode();
     if(!img.naturalWidth||!img.naturalHeight)throw Error('Invalid composer artwork');
