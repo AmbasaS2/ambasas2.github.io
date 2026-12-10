@@ -1,5 +1,5 @@
 """Restore source screenshots and verify the published site."""
-import concurrent.futures, json, pathlib, shutil, time, urllib.request
+import concurrent.futures, json, pathlib, shutil, time, urllib.request, zipfile
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 root = pathlib.Path("public").resolve()
@@ -32,6 +32,15 @@ for dest, source in manifest["copies"]:
     target = root / dest
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(root / source, target)
+# Package original persona images for bulk download without duplicating binaries in Git.
+for image_dir in sorted((root / "persona").glob("*/images")):
+    pack = image_dir.parent
+    images = sorted(image_dir.glob("*.webp"))
+    if not images:
+        continue
+    with zipfile.ZipFile(pack / f"{pack.name}-persona-pack.zip", "w", compression=zipfile.ZIP_STORED) as archive:
+        for image in images:
+            archive.write(image, image.name)
 class Links(HTMLParser):
     def __init__(self, page):
         super().__init__()
