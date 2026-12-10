@@ -4,7 +4,7 @@ async function checkObjects(frame,slug){
  const values=await frame.locator('#send_form').evaluate(el=>{
   const roles=['options_button','extensionsMenuButton','send_but'];
   const field=getComputedStyle(el.querySelector('#send_textarea'));
-  return {field:{color:field.color,background:field.backgroundColor,texture:field.backgroundImage,placeholder:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').opacity},buttons:roles.map(id=>{
+  return {field:{color:field.color,background:field.backgroundColor,texture:field.backgroundImage,placeholder:el.querySelector('#send_textarea').getAttribute('placeholder'),placeholderOpacity:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').opacity,placeholderColor:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').color},buttons:roles.map(id=>{
    const x=el.querySelector('#'+id),style=getComputedStyle(x),before=getComputedStyle(x,'::before'),after=getComputedStyle(x,'::after'),rect=x.getBoundingClientRect();
    return {id,width:parseFloat(before.width),height:parseFloat(before.height),w:rect.width,h:rect.height,image:before.backgroundImage,content:before.content,after:after.content,background:style.backgroundColor,border:style.borderTopWidth,borderImage:style.borderImageSource};
   })};
@@ -12,7 +12,8 @@ async function checkObjects(frame,slug){
  assert.ok(values.buttons.every(x=>x.width>=12&&x.height>=12&&x.width<=26.1&&x.height<=26.1&&x.width<=x.w+1&&x.height<=x.h+1),slug+' object dimensions '+JSON.stringify(values.buttons.map(({image,...x})=>x)));
  assert.ok(values.buttons.every(x=>x.image.startsWith('url("data:image/svg+xml,')&&x.content==='""'&&x.after==='none'&&x.background==='rgba(0, 0, 0, 0)'&&x.border==='0px'&&x.borderImage==='none'),slug+' object-only buttons');
  assert.equal(new Set(values.buttons.map(x=>x.image)).size,3,slug+' distinct ornaments');
- assert.equal(values.field.placeholder,'0',slug+' placeholder hidden');
+ assert.ok(values.field.placeholder,slug+' fixture has native placeholder');
+ assert.ok(values.field.placeholderOpacity==='0'||values.field.placeholderColor==='rgba(0, 0, 0, 0)',slug+' placeholder hidden');
  assert.equal(values.field.background,slug==='nacre-theme'?'rgb(25, 21, 30)':'rgb(248, 241, 230)',slug+' input surface');
  assert.ok(values.field.texture.includes('data:image/svg+xml'),slug+' field end ornament');
  await frame.locator('#send_form').evaluate(async el=>{
