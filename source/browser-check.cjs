@@ -445,6 +445,7 @@ fs.mkdirSync(out,{recursive:true});
         assert.equal(json.status(),200);assert.ok((await json.json()).name.endsWith(name));
       }
     }
+    await require('./theme-device-check.cjs')({page,visit,out});
     await visit('en/iriver-theme.html');
     assert.equal(await page.locator('.palette-card').count(),12);
     await page.locator('[data-filter=light]').click();

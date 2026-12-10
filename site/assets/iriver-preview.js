@@ -4,11 +4,11 @@ const gallery=document.querySelector('.ir-gallery'),data=window.iRiverPalettes;i
 const root=document.querySelector('#iriver-preview'),ko=document.documentElement.lang==='ko',t=(k,en)=>ko?k:en;
 const buttons=[...gallery.querySelectorAll('[data-ir-palette]')],base=gallery.dataset.irBase;
 let s={palette:'Plum_Milk',variant:'default',device:'mobile'},loaded=false;
-const frame=document.createElement('iframe');frame.id='iriver-native-frame';frame.title=t('아이리버 실리태번 테마 체험','iRiver SillyTavern theme preview');frame.src='../assets/iriver-native/index.html?v=20261210-compact-ui&lang='+(ko?'ko':'en');root.append(frame);
+const frame=document.createElement('iframe');frame.id='iriver-native-frame';frame.title=t('아이리버 실리태번 테마 체험','iRiver SillyTavern theme preview');frame.src='../assets/iriver-native/index.html?v=20261210-desktop-layout&lang='+(ko?'ko':'en');const viewport=window.mountThemePreviewViewport(root,frame,gallery);
 function apply(){
  const p=data[s.palette];if(!p)return;
  root.dataset.palette=s.palette;root.dataset.variant=s.variant;
- root.classList.toggle('mobile',s.device==='mobile');root.classList.toggle('desktop',s.device==='desktop');
+ viewport.setDevice(s.device);
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.irPalette===s.palette)));
  gallery.querySelectorAll('[data-ir-variant]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.irVariant===s.variant)));
  gallery.querySelectorAll('[data-ir-device]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.irDevice===s.device)));

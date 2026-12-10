@@ -9,3 +9,12 @@
 .ir-downloads{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}.ir-downloads>a{font-size:11px}.ir-preview-note{font-size:11px;color:var(--muted);line-height:1.5;margin:9px 0 0}.ir-guide-install .step-list{padding-top:1px}
 @media(max-width:1100px){.ir-layout{grid-template-columns:1fr}.ir-palette-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.ir-swatch strong{font-size:11px}.ir-swatch-colors{height:20px}}
 @media(max-width:760px){.ir-gallery{margin-bottom:20px}.ir-picker,.ir-workbench{padding:9px;border-radius:10px}.ir-layout{gap:9px}.ir-palette-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.ir-palette-grid .ir-swatch{padding:5px}.ir-swatch strong{font-size:10px}.ir-swatch-colors{height:18px;margin-bottom:3px}.ir-picker .filter-row{margin-bottom:7px}.ir-selected strong{font-size:14px}.ir-toolbar{gap:5px}.ir-toggle button,.ir-toolbar .ir-close-tab{font-size:10px;padding:6px}.ir-device{padding:4px;border-radius:8px}#iriver-native-frame,.ir-device.desktop #iriver-native-frame{height:600px}.ir-downloads>a{flex:1;text-align:center;justify-content:center;white-space:normal}.ir-downloads .primary{flex:1.25}}
+
+/* Real 1440 × 900 desktop viewport, scaled visually without changing media queries. */
+.ir-viewport{display:flex;justify-content:center;min-width:0;width:100%}
+.ir-device.desktop{display:block}
+.ir-device.desktop .ir-viewport{position:relative;display:block;overflow:hidden;height:var(--ir-frame-height,0px)}
+.ir-device.desktop #iriver-native-frame{position:absolute;left:0;top:0;width:1440px;min-width:1440px;max-width:none;height:900px;max-height:none;transform-origin:top left;transform:scale(var(--ir-frame-scale,1));border-radius:0}
+.ir-device.desktop.actual-size .ir-viewport{height:min(72vh,900px);overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y}
+.ir-device.desktop.actual-size #iriver-native-frame{position:relative;display:block;transform:none}
+.ir-toolbar .ir-zoom-toggle[hidden]{display:none!important}

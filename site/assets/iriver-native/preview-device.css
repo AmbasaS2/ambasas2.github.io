@@ -1,0 +1,17 @@
+/* Device geometry only; the installed themes are unchanged. */
+body[data-preview-device="desktop"]{--sheldWidth:var(--preview-chat-width,58vw)}
+body[data-preview-device="desktop"] #preview-root #sheld,
+body[data-preview-device="desktop"] #preview-root #top-bar,
+body[data-preview-device="desktop"] #preview-root #top-settings-holder{width:var(--sheldWidth)!important;max-width:100vw!important;min-width:0!important;margin-inline:auto!important;left:0;right:0}
+body[data-preview-device="desktop"] #preview-root #sheld{height:calc(100dvh - var(--topBarBlockSize) - 1px)}
+body[data-preview-device="desktop"] #preview-root .drawer-content.openDrawer{position:fixed!important;inset:var(--topBarBlockSize) 0 auto!important;width:max(450px,var(--sheldWidth))!important;max-width:100vw!important;min-width:0!important;height:auto!important;max-height:calc(100dvh - var(--topBarBlockSize) - 1px)!important;margin:0 auto!important;overflow:auto!important}
+body[data-preview-device="desktop"] #preview-root :is(#left-nav-panel,#right-nav-panel).drawer-content.openDrawer{width:max(450px,calc((100vw - var(--sheldWidth))/2))!important;max-width:100vw!important;height:calc(100dvh - var(--topBarBlockSize) - 1px)!important;margin:0!important}
+body[data-preview-device="desktop"] #preview-root #left-nav-panel.drawer-content.openDrawer{inset:var(--topBarBlockSize) auto 0 0!important}
+body[data-preview-device="desktop"] #preview-root #right-nav-panel.drawer-content.openDrawer{inset:var(--topBarBlockSize) 0 0 auto!important}
+body[data-preview-device="desktop"] #preview-root :is(#options,#extensionsMenu){left:calc((100vw - var(--sheldWidth))/2 + 7px)!important}
+body[data-preview-device="desktop"] #preview-root .ctx-blocker .ctx-menu{left:calc((100vw - var(--sheldWidth))/2 + 7px)}
+body[data-preview-device="desktop"] #preview-root #UI-Theme-Block{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+body[data-preview-device="desktop"] #preview-root #UI-Theme-Block>.preview-user-fields{min-width:0}
+body[data-preview-device="desktop"] #preview-root #UI-Theme-Block>.preview-user-checks{min-width:0;margin:0}
+body[data-preview-device="desktop"] #preview-root #UI-Theme-Block>.preview-user-separator{display:none}
+body:not([data-preview-device="desktop"]) #preview-root .preview-user-fields{display:contents}
