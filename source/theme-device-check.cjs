@@ -38,6 +38,11 @@ async function checkObjects(frame,slug){
    const backgrounds=[...buttons.map(id=>getComputedStyle(el.querySelector('#'+id),'::before').backgroundImage),getComputedStyle(el).backgroundImage,getComputedStyle(el.querySelector('#send_textarea')).backgroundImage];
    const images=backgrounds.flatMap(css=>Array.from(css.matchAll(/url\("(data:image\/svg\+xml,[^"]+)"\)/g),m=>m[1]));
    if(images.length!==10)throw Error('Expected 3 buttons, 2 field ornaments and 5 outer material layers; got '+images.length);
+   if(el.ownerDocument.documentElement.querySelector('#decorative-theme')?.textContent.includes('--decor-nav0: url("data:image/svg+xml,') || el.ownerDocument.documentElement.querySelector('#decorative-theme')?.textContent.includes('--decor-nav0:url("data:image/svg+xml,')){
+    const nav=[...el.ownerDocument.querySelectorAll('#top-settings-holder .drawer-icon')].map(b=>getComputedStyle(b,'::before').backgroundImage);
+    if(nav.length!==9||new Set(nav).size!==9||!nav.every(v=>v.startsWith('url("data:image/svg+xml,')))throw Error('Vitrail court jewelry navigation icons');
+    images.push(...nav.map(v=>v.slice(5,-2)));
+   }
    for(const src of images){
     const img=new Image();img.src=src;await img.decode();
     if(!img.naturalWidth||!img.naturalHeight)throw Error('Invalid composer artwork');
