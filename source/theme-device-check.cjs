@@ -4,7 +4,8 @@ async function checkObjects(frame,slug){
  const values=await frame.locator('#send_form').evaluate(el=>{
   const roles=['options_button','extensionsMenuButton','send_but'];
   const input=el.querySelector('#send_textarea'),field=getComputedStyle(input),inputRect=input.getBoundingClientRect(),sendRect=el.querySelector('#send_but').getBoundingClientRect();
-  return {field:{color:field.color,background:field.backgroundColor,texture:field.backgroundImage,backgroundSize:field.backgroundSize,padding:parseFloat(field.paddingInlineStart),height:inputRect.height,gap:sendRect.left-inputRect.right,placeholder:el.querySelector('#send_textarea').getAttribute('placeholder'),placeholderOpacity:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').opacity,placeholderColor:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').color},buttons:roles.map(id=>{
+  const form=getComputedStyle(el),row=getComputedStyle(el.querySelector('#nonQRFormItems')),send=getComputedStyle(el.querySelector('#send_but'));
+  return {layout:{formPadding:form.padding,rowDisplay:row.display,rowWrap:row.flexWrap,inputOrder:field.order,menuOrder:getComputedStyle(el.querySelector('#leftSendForm')).order,sendPosition:send.position,sendRight:send.right,sendBottom:send.bottom},field:{color:field.color,background:field.backgroundColor,texture:field.backgroundImage,backgroundSize:field.backgroundSize,padding:parseFloat(field.paddingInlineStart),height:inputRect.height,gap:sendRect.left-inputRect.right,placeholder:el.querySelector('#send_textarea').getAttribute('placeholder'),placeholderOpacity:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').opacity,placeholderColor:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').color},buttons:roles.map(id=>{
    const x=el.querySelector('#'+id),style=getComputedStyle(x),before=getComputedStyle(x,'::before'),after=getComputedStyle(x,'::after'),rect=x.getBoundingClientRect();
    return {id,width:parseFloat(before.width),height:parseFloat(before.height),w:rect.width,h:rect.height,image:before.backgroundImage,content:before.content,after:after.content,background:style.backgroundColor,border:style.borderTopWidth,borderImage:style.borderImageSource};
   })};
@@ -15,9 +16,10 @@ async function checkObjects(frame,slug){
  assert.ok(values.field.placeholder,slug+' fixture has native placeholder');
  assert.ok(values.field.placeholderOpacity==='0'||values.field.placeholderColor==='rgba(0, 0, 0, 0)',slug+' placeholder hidden');
  assert.equal(values.field.background,slug==='nacre-theme'?'rgb(25, 21, 30)':'rgb(248, 241, 230)',slug+' input surface');
- assert.ok(values.field.texture.includes('data:image/svg+xml'),slug+' field end ornament');
- assert.ok(values.field.backgroundSize.includes('100%')&&values.field.padding>=19,slug+' visible inlay and text clearance');
- assert.ok(values.field.height>=30&&values.field.gap>=1,slug+' composer breathing room '+JSON.stringify({height:values.field.height,gap:values.field.gap}));
+ assert.deepEqual(values.layout,{formPadding:'3px 8px 8px',rowDisplay:'flex',rowWrap:'wrap',inputOrder:'1',menuOrder:'0',sendPosition:'absolute',sendRight:'0px',sendBottom:'0px'},slug+' iRiver composer layout');
+ if(slug==='nacre-theme')assert.ok(values.field.texture.includes('data:image/svg+xml')&&values.field.backgroundSize.includes('100%')&&values.field.padding>0,slug+' compact inlay and text clearance');
+ else assert.ok(values.field.padding>=0,slug+' native text clearance');
+ assert.ok(Math.abs(values.field.gap)<=2,slug+' iRiver send alignment '+JSON.stringify({height:values.field.height,gap:values.field.gap}));
  await frame.locator('#send_form').evaluate(async el=>{
    const buttons=['options_button','extensionsMenuButton','send_but'];
    for(const id of buttons){
@@ -32,6 +34,10 @@ module.exports=async({page,visit,out})=>{
  try{
  for(const width of [1440,390]){
   await page.setViewportSize({width,height:900});
+  await visit('ko/index.html');
+  const cards=await page.locator('.theme-index-card').evaluateAll(xs=>xs.map(x=>{const p=x.querySelector('.theme-card-preview').getBoundingClientRect(),t=x.lastElementChild.getBoundingClientRect();return {w:p.width,h:p.height,side:t.left>=p.right-1}}));
+  assert.equal(cards.length,3,'three theme cards');
+  assert.ok(cards.every(x=>x.side&&Math.abs(x.w-cards[0].w)<1&&Math.abs(x.h-cards[0].h)<1),'unified theme preview columns');
   for(const slug of ['iriver-theme','nacre-theme','vitrail-theme']){
    await visit('ko/'+slug+'.html');
    const frame=page.frameLocator('#iriver-native-frame'),root=frame.locator('#preview-root');
