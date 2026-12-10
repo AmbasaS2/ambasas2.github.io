@@ -9,10 +9,12 @@ module.exports=async({page,visit,out})=>{
    const frame=page.frameLocator('#iriver-native-frame'),root=frame.locator('#preview-root');
    await frame.locator('#preview-root[data-ready=true][data-device=mobile]').waitFor();
    const geom=()=>root.evaluate(el=>{const rect=id=>{const r=el.querySelector(id).getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}};return {vw:innerWidth,vh:innerHeight,desktop:matchMedia('(min-width:1001px)').matches,chat:rect('#sheld'),nav:rect('#top-settings-holder')}});
+   assert.equal(await frame.locator('#qr--bar').count(),0,slug+' mobile Quick Reply bar absent');
    const mobile=await geom();assert.ok(mobile.vw<=375&&!mobile.desktop,slug+' mobile viewport '+JSON.stringify(mobile));
    assert.ok(Math.abs(mobile.chat.w-mobile.vw)<3,slug+' mobile chat width');
    await page.locator('[data-ir-device=desktop],[data-decor-device=desktop]').click();
    await frame.locator('#preview-root[data-ready=true][data-device=desktop]').waitFor();
+   assert.equal(await frame.locator('#qr--bar').count(),0,slug+' desktop Quick Reply bar absent');
    const desktop=await geom();
    assert.equal(desktop.vw,1440,slug+' desktop viewport');assert.equal(desktop.vh,900,slug+' desktop height');assert.ok(desktop.desktop,slug+' desktop media query');
    const widthValue=await root.evaluate(()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--preview-chat-width')));
@@ -38,6 +40,7 @@ module.exports=async({page,visit,out})=>{
    if(width===1440)await page.locator('.ir-device').screenshot({path:out+'/'+slug+'-desktop-viewport.png'});
    await page.locator('[data-ir-device=mobile],[data-decor-device=mobile]').click();
    await frame.locator('#preview-root[data-ready=true][data-device=mobile]').waitFor();
+   assert.equal(await frame.locator('#qr--bar').count(),0,slug+' Quick Reply bar remains absent after switching back');
    const back=await geom();assert.ok(back.vw<=375&&!back.desktop&&Math.abs(back.chat.w-back.vw)<3,slug+' mobile restoration');
   }
  }

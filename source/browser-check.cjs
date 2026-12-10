@@ -488,21 +488,8 @@ fs.mkdirSync(out,{recursive:true});
     assert.ok(await native.locator('#chat .mes_timer').first().isVisible(),'message timer default');
     assert.ok(await native.locator('#chat .timestamp').first().isVisible(),'timestamp default');
     assert.equal(await native.locator('#send_form').evaluate(x=>getComputedStyle(x).paddingTop),'3px');
-    const checkIriverQuickReplyLayout=async frame=>{
-      const result=await frame.locator('#qr--bar').evaluate(bar=>{
-        const group=bar.querySelector('.qr--buttons'),bounds=bar.getBoundingClientRect();
-        const buttons=[...bar.querySelectorAll('.qr--button')],labels=[...bar.querySelectorAll('.qr--button-label')];
-        return {count:buttons.length,overflow:bar.scrollWidth-bar.clientWidth,contained:buttons.every(b=>{const r=b.getBoundingClientRect();return r.left>=bounds.left-2&&r.right<=bounds.right+2}),labels:labels.map(el=>{const r=document.createRange();r.selectNodeContents(el);const style=getComputedStyle(el),rect=el.getBoundingClientRect();return {text:el.textContent,wrap:style.whiteSpace,lines:new Set([...r.getClientRects()].map(x=>Math.round(x.top))).size,height:rect.height,lineHeight:parseFloat(style.lineHeight)}}),gap:getComputedStyle(group).gap};
-      });
-      assert.ok(result.count===3&&result.overflow<=2&&result.contained&&result.labels.every(x=>x.wrap==='nowrap'&&x.lines===1&&x.height<=x.lineHeight+2)&&result.gap==='3px','iRiver Quick Reply layout '+JSON.stringify(result));
-    };
-    await checkIriverQuickReplyLayout(native);
-    await native.locator('#qr--bar .qr--button-expander').click();
-    assert.ok(await native.locator('.ctx-blocker .ctx-menu').isVisible(),'Quick Reply group menu');
-    assert.equal(await native.locator('.ctx-blocker .ctx-header').count(),2);
-    await native.locator('.ctx-blocker .ctx-item').first().click();
-    assert.equal(await native.locator('#send_textarea').inputValue(),'I want to rest a little today.');
-    await native.locator('#send_textarea').fill('');
+    assert.equal(await native.locator('#qr--bar').count(),0,'Quick Reply bar omitted from guide preview');
+    assert.ok(await native.locator('#send_textarea').isVisible(),'Composer remains visible');
     const inlineHeader=await native.locator('#chat .ch_name').first().evaluate(x=>{const a=x.querySelector('.name_text').getBoundingClientRect(),b=x.querySelector('.preview-msg-actions').getBoundingClientRect();return Math.abs((a.top+a.bottom)/2-(b.top+b.bottom)/2)<15;});
     assert.ok(inlineHeader,'message actions should stay in the name row');
     const chatShot=await page.locator('#iriver-native-frame').screenshot({type:'jpeg',quality:55,path:out+'/iriver-native-chat.jpg'});
@@ -615,7 +602,7 @@ fs.mkdirSync(out,{recursive:true});
     const mn=m.frameLocator('#iriver-native-frame');
     await mn.locator('#preview-root[data-ready=true][data-palette="Ravenclaw_Dark"][data-variant="highlighter"]').waitFor();
     assert.equal(await mn.locator('#leftSendForm > div').count(),2);
-    await checkIriverQuickReplyLayout(mn);
+    assert.equal(await mn.locator('#qr--bar').count(),0,'Quick Reply bar omitted on mobile');
     await mn.locator('#top-settings-holder [data-ir-tab="openai"]').click();
     {const panel=mn.locator('.drawer-content.openDrawer[data-panel="openai"]');const geometry=await panel.locator('.preview-preset-customize').evaluate(x=>{const r=x.getBoundingClientRect(),label=x.querySelector('span').getBoundingClientRect(),style=getComputedStyle(x);return {width:r.width,height:r.height,labelWidth:label.width,labelHeight:label.height,nowrap:style.whiteSpace,writing:style.writingMode}});assert.ok(geometry.width>geometry.height*2&&geometry.labelWidth>geometry.labelHeight*2&&geometry.nowrap==='nowrap'&&geometry.writing==='horizontal-tb',JSON.stringify(geometry));}
     await mn.locator('#top-settings-holder [data-ir-tab="openai"]').click();
