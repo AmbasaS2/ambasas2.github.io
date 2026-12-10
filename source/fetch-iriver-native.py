@@ -56,7 +56,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision in [("Nacre","nacre-theme","4db6a398283a953ebc8401b2601a7549bd14dc4a"),("Vitrail","vitrail-theme","7d5de6524be7e686f1bb3a5b1843da694bea7b56")]:
+for name,slug,revision in [("Nacre","nacre-theme","ef984aae75a893e04eec545d4d80d8fe4a717e04"),("Vitrail","vitrail-theme","6d6749aa9c15ddb44b93f03304b607b409f1d016")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
     j=json.loads(data)
     assert j["name"].endswith(name) and name+" v1.0" in j["custom_css"]
@@ -64,5 +64,10 @@ for name,slug,revision in [("Nacre","nacre-theme","4db6a398283a953ebc8401b2601a7
     assert len(composer) == 2, "Missing final composer section"
     assert "padding:3px 8px 8px !important;" in composer[1], "iRiver composer spacing missing"
     assert "flex-basis:calc(100% - var(--iriver-send-control-size) - 5px)" not in composer[1], "Unexpected composer width override"
-    assert all("--composer-object-"+role+":" in j["custom_css"] for role in ("menu","extensions","send"))
+    assert all("--composer-object-"+role+":" in composer[1] for role in ("menu","extensions","send"))
+    assert "--composer-surround:" in composer[1], "Missing surrounding ornamental art"
+    assert "border-radius:"+("5px" if name=="Nacre" else "6px")+" !important;" in composer[1], "Composer corner radius"
+    assert j["border_color"].endswith(",0.39)"), "Repeated UI outlines must remain subdued"
+    if name == "Nacre":
+        assert "rotate(-9%2032%2032)" not in composer[1], "Butterfly must be upright"
     save("themes/"+name+".json",data)

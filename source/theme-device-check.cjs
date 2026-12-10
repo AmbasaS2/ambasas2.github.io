@@ -5,7 +5,7 @@ async function checkObjects(frame,slug){
   const roles=['options_button','extensionsMenuButton','send_but'];
   const input=el.querySelector('#send_textarea'),field=getComputedStyle(input),inputRect=input.getBoundingClientRect(),sendRect=el.querySelector('#send_but').getBoundingClientRect();
   const form=getComputedStyle(el),row=getComputedStyle(el.querySelector('#nonQRFormItems')),send=getComputedStyle(el.querySelector('#send_but'));
-  return {layout:{formPadding:form.padding,rowDisplay:row.display,rowWrap:row.flexWrap,inputOrder:field.order,menuOrder:getComputedStyle(el.querySelector('#leftSendForm')).order,sendPosition:send.position,sendRight:send.right,sendBottom:send.bottom},field:{color:field.color,background:field.backgroundColor,texture:field.backgroundImage,backgroundSize:field.backgroundSize,padding:parseFloat(field.paddingInlineStart),height:inputRect.height,gap:sendRect.left-inputRect.right,placeholder:el.querySelector('#send_textarea').getAttribute('placeholder'),placeholderOpacity:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').opacity,placeholderColor:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').color},buttons:roles.map(id=>{
+  return {layout:{formPadding:form.padding,rowDisplay:row.display,rowWrap:row.flexWrap,inputOrder:field.order,menuOrder:getComputedStyle(el.querySelector('#leftSendForm')).order,sendPosition:send.position,sendRight:send.right,sendBottom:send.bottom},field:{color:field.color,radius:parseFloat(field.borderTopLeftRadius),surround:form.backgroundImage,background:field.backgroundColor,texture:field.backgroundImage,backgroundSize:field.backgroundSize,padding:parseFloat(field.paddingInlineStart),height:inputRect.height,gap:sendRect.left-inputRect.right,placeholder:el.querySelector('#send_textarea').getAttribute('placeholder'),placeholderOpacity:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').opacity,placeholderColor:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').color},buttons:roles.map(id=>{
    const x=el.querySelector('#'+id),style=getComputedStyle(x),before=getComputedStyle(x,'::before'),after=getComputedStyle(x,'::after'),rect=x.getBoundingClientRect();
    return {id,width:parseFloat(before.width),height:parseFloat(before.height),w:rect.width,h:rect.height,image:before.backgroundImage,content:before.content,after:after.content,background:style.backgroundColor,border:style.borderTopWidth,borderImage:style.borderImageSource};
   })};
@@ -17,15 +17,19 @@ async function checkObjects(frame,slug){
  assert.ok(values.field.placeholderOpacity==='0'||values.field.placeholderColor==='rgba(0, 0, 0, 0)',slug+' placeholder hidden');
  assert.equal(values.field.background,slug==='nacre-theme'?'rgb(25, 21, 30)':'rgb(248, 241, 230)',slug+' input surface');
  assert.deepEqual(values.layout,{formPadding:'3px 8px 8px',rowDisplay:'flex',rowWrap:'wrap',inputOrder:'1',menuOrder:'0',sendPosition:'absolute',sendRight:'0px',sendBottom:'0px'},slug+' iRiver composer layout');
- if(slug==='nacre-theme')assert.ok(values.field.texture.includes('data:image/svg+xml')&&values.field.backgroundSize.includes('100%')&&values.field.padding>0,slug+' compact inlay and text clearance');
- else assert.ok(values.field.padding>=0,slug+' native text clearance');
+ assert.equal(values.field.radius,slug==='nacre-theme'?5:6,slug+' non-capsule field');
+ assert.ok(values.field.surround.includes('data:image/svg+xml')&&values.field.texture.includes('data:image/svg+xml'),slug+' ornamental surround and side inlays');
+ assert.ok(values.field.padding>0&&values.field.backgroundSize.includes('100%'),slug+' native text clearance');
+ if(slug==='nacre-theme')assert.ok(!decodeURIComponent(values.buttons.find(x=>x.id==='send_but').image).includes('rotate(-9 32 32)'),slug+' upright butterfly');
  assert.ok(Math.abs(values.field.gap)<=2,slug+' iRiver send alignment '+JSON.stringify({height:values.field.height,gap:values.field.gap}));
  await frame.locator('#send_form').evaluate(async el=>{
    const buttons=['options_button','extensionsMenuButton','send_but'];
-   for(const id of buttons){
-    const css=getComputedStyle(el.querySelector('#'+id),'::before').backgroundImage;
-    const src=css.slice(5,-2),img=new Image();img.src=src;await img.decode();
-    if(!img.naturalWidth||!img.naturalHeight)throw Error('Invalid composer SVG: '+id);
+   const backgrounds=[...buttons.map(id=>getComputedStyle(el.querySelector('#'+id),'::before').backgroundImage),getComputedStyle(el).backgroundImage,getComputedStyle(el.querySelector('#send_textarea')).backgroundImage];
+   const images=backgrounds.flatMap(css=>Array.from(css.matchAll(/url\("(data:image\/svg\+xml,[^"]+)"\)/g),m=>m[1]));
+   if(images.length!==6)throw Error('Expected 3 buttons, 2 field ornaments and 1 surround; got '+images.length);
+   for(const src of images){
+    const img=new Image();img.src=src;await img.decode();
+    if(!img.naturalWidth||!img.naturalHeight)throw Error('Invalid composer artwork');
    }
  });
 }
