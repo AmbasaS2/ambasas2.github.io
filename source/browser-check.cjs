@@ -477,6 +477,19 @@ fs.mkdirSync(out,{recursive:true});
     assert.ok(inlineHeader,'message actions should stay in the name row');
     const chatShot=await page.locator('#iriver-native-frame').screenshot({type:'jpeg',quality:55,path:out+'/iriver-native-chat.jpg'});
     console.log('IRIVER_NATIVE_CHAT_JPEG '+chatShot.toString('base64'));
+    const checkIriverCharacterLayout=async panel=>{
+      const layout=await panel.evaluate(el=>{
+        const list=el.querySelector('#rm_print_characters_block'),search=el.querySelector('[data-character-search]'),controls=el.querySelector('#avatar_controls');
+        const bounds=list.getBoundingClientRect(),rows=[...list.querySelectorAll('.preview-character')].map(x=>x.getBoundingClientRect()),buttons=[...controls.children].map(x=>x.getBoundingClientRect()),input=search.getBoundingClientRect();
+        return {rows:rows.length,stacked:rows.every((r,i)=>i===0||r.top>=rows[i-1].bottom-1),contained:rows.every(r=>r.left>=bounds.left-1&&r.right<=bounds.right+1),overflow:list.scrollWidth-list.clientWidth,buttonCount:buttons.length,toolbar:buttons.length===2&&buttons[1].left>=buttons[0].right-1&&Math.abs((buttons[0].top+buttons[0].bottom)/2-(buttons[1].top+buttons[1].bottom)/2)<3&&Math.abs((input.top+input.bottom)/2-(buttons[0].top+buttons[0].bottom)/2)<5,inputWidth:input.width};
+      });
+      assert.ok(layout.rows===3&&layout.stacked&&layout.contained&&layout.overflow<=2&&layout.toolbar&&layout.inputWidth>80,'iRiver character layout '+JSON.stringify(layout));
+      assert.equal(await panel.locator('#world_button').evaluate(x=>getComputedStyle(x).userSelect),'none');
+      await panel.locator('[data-character-search]').fill('Jamie');
+      assert.equal(await panel.locator('.preview-character:visible').count(),1);
+      await panel.locator('[data-character-search]').fill('');
+      assert.equal(await panel.locator('.preview-character:visible').count(),3);
+    };
     for(const tab of ['openai','profiles','format','world','user','backgrounds','extensions','persona','characters']){
       await native.locator('#top-settings-holder [data-ir-tab="'+tab+'"]').click();
       const panel=native.locator('.drawer-content.openDrawer[data-panel="'+tab+'"]');
@@ -486,7 +499,7 @@ fs.mkdirSync(out,{recursive:true});
       if(tab==='openai')assert.equal(await panel.locator('#completion_prompt_manager_list').evaluate(x=>getComputedStyle(x).borderTopLeftRadius),'6px');
       if(tab==='world')assert.equal(await panel.locator('.wi-card-entry').first().evaluate(x=>getComputedStyle(x).borderTopLeftRadius),'6px');
       if(tab==='extensions')assert.equal(await panel.locator('h3[data-i18n="Extensions"]').evaluate(x=>getComputedStyle(x).whiteSpace),'nowrap');
-      if(tab==='characters')assert.equal(await panel.locator('#world_button').evaluate(x=>getComputedStyle(x).userSelect),'none');
+      if(tab==='characters')await checkIriverCharacterLayout(panel);
       if(tab==='persona')assert.equal(await panel.locator('#persona_lore_button').evaluate(x=>getComputedStyle(x).userSelect),'none');
       if(tab==='user'){
         assert.equal(await panel.locator('#themes').inputValue(),'Plum_Milk|highlighter');
@@ -575,6 +588,9 @@ fs.mkdirSync(out,{recursive:true});
     assert.ok(await mn.locator('#user-settings-block.openDrawer').isVisible());
     await mn.locator('#top-settings-holder [data-ir-tab="user"]').click();
     assert.ok(await mn.locator('#chat').isVisible());
+    await mn.locator('#top-settings-holder [data-ir-tab="characters"]').click();
+    await checkIriverCharacterLayout(mn.locator('.drawer-content.openDrawer[data-panel="characters"]'));
+    await mn.locator('#top-settings-holder [data-ir-tab="characters"]').click();
     assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2),'mobile iRiver overflow');
     await m.locator('.ir-gallery').screenshot({path:out+'/mobile-iriver.png'});
     await require('./phrase-guide-check.cjs').checkPhraseMobile(m,base,out);

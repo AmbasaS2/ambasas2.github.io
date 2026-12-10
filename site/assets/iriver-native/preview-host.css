@@ -114,3 +114,13 @@ body[data-preview-dark=true]{color-scheme:dark}
 #preview-root #rm_extensions_block .extensions_block>.flex-container:has(>#extensions_details){margin:3px 0 6px}
 #preview-root #rm_extensions_block :is(#extensions_details,#third_party_extension_button){min-height:24px}
 #preview-root #rm_extensions_block :is(#extensions_details,#third_party_extension_button)>span{min-width:0}
+
+/* The preview's simplified character list does not use the native editor's vertical avatar toolbar. */
+#preview-root #right-nav-panel .preview-character-search-row{display:flex;flex-wrap:nowrap;align-items:center;min-width:0;width:100%;gap:5px}
+#preview-root #right-nav-panel .preview-character-search-row>input{flex:1 1 0;min-width:0;width:0}
+#preview-root #right-nav-panel #avatar_controls.preview-lore-actions{display:flex;flex:0 0 auto;flex-flow:row nowrap;align-items:center;justify-content:flex-end;width:auto;height:auto;min-height:0;padding:0;margin:0;gap:4px}
+#preview-root #right-nav-panel #avatar_controls.preview-lore-actions>.menu_button{flex:0 0 auto;margin:0;min-width:24px;min-height:24px;align-items:center;justify-content:center}
+#preview-root #right-nav-panel #rm_print_characters_block{display:flex;flex:0 0 auto;flex-direction:column;align-items:stretch;box-sizing:border-box;width:100%;min-width:0;height:auto;overflow:visible}
+#preview-root #right-nav-panel #rm_print_characters_block>.preview-character{flex:0 0 auto;box-sizing:border-box;width:100%;min-width:0}
+#preview-root #right-nav-panel .preview-char-name{display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#preview-root #right-nav-panel .preview-character>.fa-solid{flex:0 0 auto}
