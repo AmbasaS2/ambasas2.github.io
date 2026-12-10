@@ -56,7 +56,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision in [("Nacre","nacre-theme","ef984aae75a893e04eec545d4d80d8fe4a717e04"),("Vitrail","vitrail-theme","6d6749aa9c15ddb44b93f03304b607b409f1d016")]:
+for name,slug,revision in [("Nacre","nacre-theme","b824047d26b4a4f70954822f4be17613cdbd11a6"),("Vitrail","vitrail-theme","b709c56f43498ad92f8f315fb170fef3bd495c3b")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
     j=json.loads(data)
     assert j["name"].endswith(name) and name+" v1.0" in j["custom_css"]
@@ -66,6 +66,9 @@ for name,slug,revision in [("Nacre","nacre-theme","ef984aae75a893e04eec545d4d80d
     assert "flex-basis:calc(100% - var(--iriver-send-control-size) - 5px)" not in composer[1], "Unexpected composer width override"
     assert all("--composer-object-"+role+":" in composer[1] for role in ("menu","extensions","send"))
     assert "--composer-surround:" in composer[1], "Missing surrounding ornamental art"
+    assert "center bottom 1px / min(64%,240px) 5px" in composer[1], "Ornaments must stay below toolbar controls"
+    assert "var(--decor-top-bg),var(--decor-panel)" in composer[1], "Composer must match theme chrome"
+    assert "right 9px top 3px" not in composer[1], "No upper toolbar ornament"
     assert "border-radius:"+("5px" if name=="Nacre" else "6px")+" !important;" in composer[1], "Composer corner radius"
     assert j["border_color"].endswith(",0.39)"), "Repeated UI outlines must remain subdued"
     if name == "Nacre":

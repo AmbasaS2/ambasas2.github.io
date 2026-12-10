@@ -5,7 +5,7 @@ async function checkObjects(frame,slug){
   const roles=['options_button','extensionsMenuButton','send_but'];
   const input=el.querySelector('#send_textarea'),field=getComputedStyle(input),inputRect=input.getBoundingClientRect(),sendRect=el.querySelector('#send_but').getBoundingClientRect();
   const form=getComputedStyle(el),row=getComputedStyle(el.querySelector('#nonQRFormItems')),send=getComputedStyle(el.querySelector('#send_but'));
-  return {layout:{formPadding:form.padding,rowDisplay:row.display,rowWrap:row.flexWrap,inputOrder:field.order,menuOrder:getComputedStyle(el.querySelector('#leftSendForm')).order,sendPosition:send.position,sendRight:send.right,sendBottom:send.bottom},field:{color:field.color,radius:parseFloat(field.borderTopLeftRadius),surround:form.backgroundImage,background:field.backgroundColor,texture:field.backgroundImage,backgroundSize:field.backgroundSize,padding:parseFloat(field.paddingInlineStart),height:inputRect.height,gap:sendRect.left-inputRect.right,placeholder:el.querySelector('#send_textarea').getAttribute('placeholder'),placeholderOpacity:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').opacity,placeholderColor:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').color},buttons:roles.map(id=>{
+  return {layout:{formPadding:form.padding,rowDisplay:row.display,rowWrap:row.flexWrap,inputOrder:field.order,menuOrder:getComputedStyle(el.querySelector('#leftSendForm')).order,sendPosition:send.position,sendRight:send.right,sendBottom:send.bottom},field:{color:field.color,radius:parseFloat(field.borderTopLeftRadius),surround:form.backgroundImage,surroundPosition:form.backgroundPosition,surroundSize:form.backgroundSize,surroundPadding:parseFloat(form.paddingBottom),background:field.backgroundColor,texture:field.backgroundImage,backgroundSize:field.backgroundSize,padding:parseFloat(field.paddingInlineStart),height:inputRect.height,gap:sendRect.left-inputRect.right,placeholder:el.querySelector('#send_textarea').getAttribute('placeholder'),placeholderOpacity:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').opacity,placeholderColor:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').color},buttons:roles.map(id=>{
    const x=el.querySelector('#'+id),style=getComputedStyle(x),before=getComputedStyle(x,'::before'),after=getComputedStyle(x,'::after'),rect=x.getBoundingClientRect();
    return {id,width:parseFloat(before.width),height:parseFloat(before.height),w:rect.width,h:rect.height,image:before.backgroundImage,content:before.content,after:after.content,background:style.backgroundColor,border:style.borderTopWidth,borderImage:style.borderImageSource};
   })};
@@ -19,10 +19,20 @@ async function checkObjects(frame,slug){
  assert.deepEqual(values.layout,{formPadding:'3px 8px 8px',rowDisplay:'flex',rowWrap:'wrap',inputOrder:'1',menuOrder:'0',sendPosition:'absolute',sendRight:'0px',sendBottom:'0px'},slug+' iRiver composer layout');
  assert.equal(values.field.radius,slug==='nacre-theme'?5:6,slug+' non-capsule field');
  assert.ok(values.field.surround.includes('data:image/svg+xml')&&values.field.texture.includes('data:image/svg+xml'),slug+' ornamental surround and side inlays');
+ assert.match(values.field.surroundPosition.split(',')[0].trim(), /^(?:50%|center) (?:calc\(100% - 1px\)|bottom 1px)$/,slug+' ornament confined to bottom padding');
+ assert.match(values.field.surroundSize.split(',')[0].trim(), / 5px$/,slug+' thin ornament');
+ assert.ok(values.field.surroundPadding>=6,slug+' ornament fits existing bottom padding');
  assert.ok(values.field.padding>0&&values.field.backgroundSize.includes('100%'),slug+' native text clearance');
  if(slug==='nacre-theme')assert.ok(!decodeURIComponent(values.buttons.find(x=>x.id==='send_but').image).includes('rotate(-9 32 32)'),slug+' upright butterfly');
  assert.ok(Math.abs(values.field.gap)<=2,slug+' iRiver send alignment '+JSON.stringify({height:values.field.height,gap:values.field.gap}));
  await frame.locator('#send_form').evaluate(async el=>{
+   // Stress the existing toolbar using test-only buttons, not runtime UI changes.
+   const row=el.querySelector('#leftSendForm');
+   const probes=Array.from({length:5},(_,i)=>{const b=document.createElement('div');b.className='fa-solid fa-star interactable';b.style.setProperty('color','rgb(123, 145, 167)','important');b.textContent='';b.title='Test extension '+i;row.append(b);return b;});
+   try {
+    const formRect=el.getBoundingClientRect(),artTop=formRect.bottom-6;
+    for(const p of probes){const rect=p.getBoundingClientRect();if(rect.width<=0||rect.height<=0||rect.bottom>artTop+1)throw Error('Extension control obscured by ornament');}
+   } finally {probes.forEach(b=>b.remove());}
    const buttons=['options_button','extensionsMenuButton','send_but'];
    const backgrounds=[...buttons.map(id=>getComputedStyle(el.querySelector('#'+id),'::before').backgroundImage),getComputedStyle(el).backgroundImage,getComputedStyle(el.querySelector('#send_textarea')).backgroundImage];
    const images=backgrounds.flatMap(css=>Array.from(css.matchAll(/url\("(data:image\/svg\+xml,[^"]+)"\)/g),m=>m[1]));
