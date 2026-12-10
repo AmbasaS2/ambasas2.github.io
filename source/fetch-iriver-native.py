@@ -60,6 +60,9 @@ for name,slug,revision in [("Nacre","nacre-theme","4db6a398283a953ebc8401b2601a7
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
     j=json.loads(data)
     assert j["name"].endswith(name) and name+" v1.0" in j["custom_css"]
-    assert "final sculpted composer objects" in j["custom_css"] and "Airy ornamental composer" in j["custom_css"]
+    composer = j["custom_css"].rsplit("/* v1.0 — selected A finish: final sculpted composer objects.", 1)
+    assert len(composer) == 2, "Missing final composer section"
+    assert "padding:3px 8px 8px !important;" in composer[1], "iRiver composer spacing missing"
+    assert "flex-basis:calc(100% - var(--iriver-send-control-size) - 5px)" not in composer[1], "Unexpected composer width override"
     assert all("--composer-object-"+role+":" in j["custom_css"] for role in ("menu","extensions","send"))
     save("themes/"+name+".json",data)
