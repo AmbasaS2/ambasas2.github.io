@@ -463,6 +463,16 @@ fs.mkdirSync(out,{recursive:true});
     const order=await native.locator('#leftSendForm > div').evaluateAll(xs=>xs.slice().sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left).map(x=>x.id||x.className));
     assert.deepEqual(order,['options_button','extensionsMenuButton'],'Only the menu and dice remain on the left of the composer');
     assert.equal(await native.locator('#rightSendForm #send_but').count(),1);
+    assert.ok(await native.locator('#chat .mes_timer').first().isVisible(),'message timer default');
+    assert.ok(await native.locator('#chat .timestamp').first().isVisible(),'timestamp default');
+    assert.equal(await native.locator('#send_form').evaluate(x=>getComputedStyle(x).paddingTop),'3px');
+    assert.equal(await native.locator('#qr--bar>.qr--buttons').evaluate(x=>getComputedStyle(x).gap),'3px');
+    await native.locator('#qr--bar .qr--button-expander').click();
+    assert.ok(await native.locator('.ctx-blocker .ctx-menu').isVisible(),'Quick Reply group menu');
+    assert.equal(await native.locator('.ctx-blocker .ctx-header').count(),2);
+    await native.locator('.ctx-blocker .ctx-item').first().click();
+    assert.equal(await native.locator('#send_textarea').inputValue(),'I want to rest a little today.');
+    await native.locator('#send_textarea').fill('');
     const inlineHeader=await native.locator('#chat .ch_name').first().evaluate(x=>{const a=x.querySelector('.name_text').getBoundingClientRect(),b=x.querySelector('.preview-msg-actions').getBoundingClientRect();return Math.abs((a.top+a.bottom)/2-(b.top+b.bottom)/2)<15;});
     assert.ok(inlineHeader,'message actions should stay in the name row');
     const chatShot=await page.locator('#iriver-native-frame').screenshot({type:'jpeg',quality:55,path:out+'/iriver-native-chat.jpg'});
@@ -473,8 +483,15 @@ fs.mkdirSync(out,{recursive:true});
       await panel.waitFor({state:'visible'});
       assert.ok(await panel.evaluate(x=>x.clientWidth>150&&x.scrollWidth<=x.clientWidth+3),tab+' native drawer overflow');
       if(tab==='openai'){const geometry=await panel.locator('.preview-preset-customize').evaluate(x=>{const r=x.getBoundingClientRect(),label=x.querySelector('span').getBoundingClientRect(),style=getComputedStyle(x);return {width:r.width,height:r.height,labelWidth:label.width,labelHeight:label.height,nowrap:style.whiteSpace,writing:style.writingMode}});assert.ok(geometry.width>geometry.height*2&&geometry.labelWidth>geometry.labelHeight*2&&geometry.nowrap==='nowrap'&&geometry.writing==='horizontal-tb',JSON.stringify(geometry));}
+      if(tab==='openai')assert.equal(await panel.locator('#completion_prompt_manager_list').evaluate(x=>getComputedStyle(x).borderTopLeftRadius),'6px');
+      if(tab==='world')assert.equal(await panel.locator('.wi-card-entry').first().evaluate(x=>getComputedStyle(x).borderTopLeftRadius),'6px');
+      if(tab==='extensions')assert.equal(await panel.locator('h3[data-i18n="Extensions"]').evaluate(x=>getComputedStyle(x).whiteSpace),'nowrap');
+      if(tab==='characters')assert.equal(await panel.locator('#world_button').evaluate(x=>getComputedStyle(x).userSelect),'none');
+      if(tab==='persona')assert.equal(await panel.locator('#persona_lore_button').evaluate(x=>getComputedStyle(x).userSelect),'none');
       if(tab==='user'){
         assert.equal(await panel.locator('#themes').inputValue(),'Plum_Milk|highlighter');
+        assert.equal(await panel.locator('[data-field=timer]').isChecked(),true);
+        assert.equal(await panel.locator('[data-field=timestamps]').isChecked(),true);
         const shot=await page.locator('#iriver-native-frame').screenshot({type:'jpeg',quality:55,path:out+'/iriver-native-user.jpg'});
         console.log('IRIVER_NATIVE_USER_JPEG '+shot.toString('base64'));
       }

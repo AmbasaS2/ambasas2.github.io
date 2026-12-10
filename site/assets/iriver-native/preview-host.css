@@ -43,7 +43,7 @@ body[data-preview-dark=true]{color-scheme:dark}
 #preview-root .preview-neo{min-width:0;text-align:center}
 #preview-root .preview-neo small{display:block;margin:4px 0}
 #preview-root .preview-neo input{width:100%;margin:0}
-#preview-root .preview-prompt-list{border:1px solid var(--SmartThemeBorderColor);border-radius:2px;overflow:hidden;margin:6px 0}
+#preview-root .preview-prompt-list{border:1px solid var(--SmartThemeBorderColor);overflow:hidden;margin:6px 0;padding:0;min-height:0}
 #preview-root .preview-prompt-row{display:flex;align-items:center;gap:7px;padding:9px 7px;min-height:34px}
 #preview-root .preview-prompt-row .prompt-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #preview-root .preview-prompt-row.inactive{color:var(--SmartThemeItalicsColor,var(--SmartThemeEmColor));opacity:.84}
@@ -95,7 +95,7 @@ body[data-preview-dark=true]{color-scheme:dark}
 @media(max-width:400px){#preview-root .preview-head{flex-wrap:wrap}#preview-root .preview-heading-tools{gap:3px}#preview-root .preview-heading-tools .menu_button{min-width:21px;padding:4px}#preview-root .preview-native-row{gap:3px}#preview-root .preview-native-row .menu_button{min-width:21px;padding:4px}#preview-root .preview-chat-top{gap:8px;padding-inline:8px}#preview-root .preview-chat-top .fa-solid{font-size:.95em}#preview-root .preview-prompt-row{gap:5px;padding-inline:5px}}
 
 /* Match the published iRiver chat screenshot's native toolbar order and header alignment. */
-#preview-root #chat .mes_block .ch_name{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:baseline!important;gap:6px}
+#preview-root #chat .mes_block .ch_name{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:6px}
 #preview-root #chat .mes_block .ch_name>.flex-container{flex:1 1 auto!important;min-width:0;display:flex!important;flex-wrap:wrap;align-items:baseline;gap:4px}
 #preview-root #chat .mes_block .ch_name .preview-msg-actions{flex:0 0 auto!important;margin-left:auto;align-self:center;white-space:nowrap}
 #preview-root #chat .mesAvatarWrapper .avatar{border:1px solid var(--SmartThemeBorderColor);border-radius:8px!important;overflow:hidden}
@@ -107,3 +107,10 @@ body[data-preview-dark=true]{color-scheme:dark}
 #preview-root .preview-preset-customize-row{display:flex;align-items:center;min-width:0;margin:5px 0}
 #preview-root .preview-preset-customize.menu_button{display:inline-flex!important;flex:0 0 auto!important;align-items:center;justify-content:center;width:max-content!important;min-width:max-content!important;max-width:100%!important;height:auto!important;min-height:25px!important;aspect-ratio:auto!important;padding:3px 8px!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;writing-mode:horizontal-tb!important}
 #preview-root .preview-preset-customize>span{display:inline-block!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;writing-mode:horizontal-tb!important}
+
+/* Native Quick Reply preview: position the simulated menu within the iframe. */
+#preview-root .ctx-blocker{position:absolute;inset:0;z-index:4100}
+#preview-root .ctx-blocker .ctx-menu{left:7px;right:auto;top:auto;bottom:calc(var(--bottomFormBlockSize)*2 + 26px);max-width:calc(100% - 14px);width:max-content;margin:0}
+#preview-root #rm_extensions_block .extensions_block>.flex-container:has(>#extensions_details){margin:3px 0 6px}
+#preview-root #rm_extensions_block :is(#extensions_details,#third_party_extension_button){min-height:24px}
+#preview-root #rm_extensions_block :is(#extensions_details,#third_party_extension_button)>span{min-width:0}

@@ -1,12 +1,13 @@
 """Build an isolated preview with the original iRiver CSS and the native ST stylesheet.
-Source versions are pinned to the actual screenshot-era ST commit and iRiver v2.1.1.
+Source versions are pinned to the screenshot-era ST commit and current iRiver v2.1.1 maintenance revision.
 No SillyTavern server, runtime, credentials, or private content are used.
 """
 import concurrent.futures, json, pathlib, urllib.request, time, re
 out=pathlib.Path("public/assets/iriver-native")
 out.mkdir(parents=True, exist_ok=True)
 ST="https://raw.githubusercontent.com/SillyTavern/SillyTavern/4ed13724115cd156200cf0ea9249828c5c0ed21f/"
-IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/7361cdac80609ef9fab33998454ac8bbc7bdcfd7/"
+IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/0d1fee7ab5b446cff56d86c35eaa232ba584e1f5/"
+TABS="https://raw.githubusercontent.com/AmbasaS2/SillyTavern-ChatCompletionTabs/840158d3c9955718c1e9c0428fba07a7f6df397a/"
 def download(url):
     for n in range(3):
         try:
@@ -30,12 +31,14 @@ def native(rel):
     return rel
 style=download(ST+"public/style.css")
 imports=re.findall(r'@import\s+url\((css/[^)]+)\)',style.decode())
-files=set(imports+["css/fontawesome.min.css","css/solid.min.css","css/mobile-styles.css","css/st-tailwind.css","css/world-info.css","css/extensions-panel.css","css/toggle-dependent.css","css/select2-overrides.css","css/select2.min.css","css/rm-groups.css","css/group-avatars.css","webfonts/fa-solid-900.woff2","img/down-arrow.svg","img/times-circle.svg","favicon.ico"])
+files=set(imports+["css/fontawesome.min.css","css/solid.min.css","css/mobile-styles.css","css/st-tailwind.css","css/world-info.css","css/extensions-panel.css","css/toggle-dependent.css","css/select2-overrides.css","css/select2.min.css","css/rm-groups.css","css/group-avatars.css","scripts/extensions/quick-reply/style.css","webfonts/fa-solid-900.woff2","img/down-arrow.svg","img/times-circle.svg","favicon.ico"])
 with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
     list(pool.map(native,sorted(files)))
 save("style.css",style.replace(b"url('/img/",b"url('img/").replace(b"url('/favicon.ico')",b"url('favicon.ico')"))
 save("ST-LICENSE.txt",download(ST+"LICENSE"))
 save("iRiver-LICENSE.txt",download(IR+"LICENSE"))
+save("chat-completion-tabs.css",download(TABS+"style.css"))
+save("ChatCompletionTabs-LICENSE.txt",download(TABS+"LICENSE"))
 palettes=[("Plum_Milk","light"),("Blueberry_Cheesecake","light"),("Fig_Campagne","light"),("Finder_Blue","light"),("Fog_Gray","light"),("Pistachio_Cherry","light"),("Redbean_Cream","light"),("Riddle_Diary","dark"),("Gryffindor_Dark","dark"),("Slytherin_Dark","dark"),("Ravenclaw_Dark","dark"),("Hufflepuff_Dark","dark")]
 def theme(item):
     key,mode,variant=item
@@ -43,6 +46,8 @@ def theme(item):
     j=json.loads(download(IR+"themes/"+mode+"/"+filename))
     css=j["custom_css"]
     assert "iRiver Theme v2.1.1" in css and ".mes_text q" in css
+    assert j["timer_enabled"] and j["timestamps_enabled"]
+    assert "/* Quick Reply: compact native controls" in css and "/* Native lorebook long-press controls:" in css
     assert not re.search(r"@import|url\s*\(",css,re.I), "Unexpected external CSS reference"
     save("themes/"+key+"_"+variant+".css",css.encode())
     return filename
