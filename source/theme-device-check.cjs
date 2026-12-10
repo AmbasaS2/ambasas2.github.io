@@ -1,4 +1,29 @@
 const assert=require('node:assert/strict');
+async function checkObjects(frame,slug){
+ if(slug==='iriver-theme')return;
+ const values=await frame.locator('#send_form').evaluate(el=>{
+  const roles=['options_button','extensionsMenuButton','send_but'];
+  const field=getComputedStyle(el.querySelector('#send_textarea'));
+  return {field:{color:field.color,background:field.backgroundColor,texture:field.backgroundImage,placeholder:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').opacity},buttons:roles.map(id=>{
+   const x=el.querySelector('#'+id),style=getComputedStyle(x),before=getComputedStyle(x,'::before'),after=getComputedStyle(x,'::after'),rect=x.getBoundingClientRect();
+   return {id,width:parseFloat(before.width),height:parseFloat(before.height),w:rect.width,h:rect.height,image:before.backgroundImage,content:before.content,after:after.content,background:style.backgroundColor,border:style.borderTopWidth,borderImage:style.borderImageSource};
+  })};
+ });
+ assert.ok(values.buttons.every(x=>x.width>=12&&x.height>=12&&x.width<=26.1&&x.height<=26.1&&x.width<=x.w+1&&x.height<=x.h+1),slug+' object dimensions '+JSON.stringify(values.buttons.map(({image,...x})=>x)));
+ assert.ok(values.buttons.every(x=>x.image.startsWith('url("data:image/svg+xml,')&&x.content==='""'&&x.after==='none'&&x.background==='rgba(0, 0, 0, 0)'&&x.border==='0px'&&x.borderImage==='none'),slug+' object-only buttons');
+ assert.equal(new Set(values.buttons.map(x=>x.image)).size,3,slug+' distinct ornaments');
+ assert.equal(values.field.placeholder,'0',slug+' placeholder hidden');
+ assert.equal(values.field.background,slug==='nacre-theme'?'rgb(25, 21, 30)':'rgb(248, 241, 230)',slug+' input surface');
+ assert.ok(values.field.texture.includes('data:image/svg+xml'),slug+' field end ornament');
+ await frame.locator('#send_form').evaluate(async el=>{
+   const buttons=['options_button','extensionsMenuButton','send_but'];
+   for(const id of buttons){
+    const css=getComputedStyle(el.querySelector('#'+id),'::before').backgroundImage;
+    const src=css.slice(5,-2),img=new Image();img.src=src;await img.decode();
+    if(!img.naturalWidth||!img.naturalHeight)throw Error('Invalid composer SVG: '+id);
+   }
+ });
+}
 module.exports=async({page,visit,out})=>{
  const initial=page.viewportSize();
  try{
@@ -10,11 +35,13 @@ module.exports=async({page,visit,out})=>{
    await frame.locator('#preview-root[data-ready=true][data-device=mobile]').waitFor();
    const geom=()=>root.evaluate(el=>{const rect=id=>{const r=el.querySelector(id).getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}};return {vw:innerWidth,vh:innerHeight,desktop:matchMedia('(min-width:1001px)').matches,chat:rect('#sheld'),nav:rect('#top-settings-holder')}});
    assert.equal(await frame.locator('#qr--bar').count(),0,slug+' mobile Quick Reply bar absent');
+   await checkObjects(frame,slug);
    const mobile=await geom();assert.ok(mobile.vw<=375&&!mobile.desktop,slug+' mobile viewport '+JSON.stringify(mobile));
    assert.ok(Math.abs(mobile.chat.w-mobile.vw)<3,slug+' mobile chat width');
    await page.locator('[data-ir-device=desktop],[data-decor-device=desktop]').click();
    await frame.locator('#preview-root[data-ready=true][data-device=desktop]').waitFor();
    assert.equal(await frame.locator('#qr--bar').count(),0,slug+' desktop Quick Reply bar absent');
+   await checkObjects(frame,slug);
    const desktop=await geom();
    assert.equal(desktop.vw,1440,slug+' desktop viewport');assert.equal(desktop.vh,900,slug+' desktop height');assert.ok(desktop.desktop,slug+' desktop media query');
    const widthValue=await root.evaluate(()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--preview-chat-width')));
@@ -41,6 +68,7 @@ module.exports=async({page,visit,out})=>{
    await page.locator('[data-ir-device=mobile],[data-decor-device=mobile]').click();
    await frame.locator('#preview-root[data-ready=true][data-device=mobile]').waitFor();
    assert.equal(await frame.locator('#qr--bar').count(),0,slug+' Quick Reply bar remains absent after switching back');
+   await checkObjects(frame,slug);
    const back=await geom();assert.ok(back.vw<=375&&!back.desktop&&Math.abs(back.chat.w-back.vw)<3,slug+' mobile restoration');
   }
  }
