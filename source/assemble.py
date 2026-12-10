@@ -21,14 +21,57 @@ def download(pair):
             return
         except Exception:
             if attempt == 3:
-                raise
+                raise RuntimeError(f"Unable to retrieve required asset {rel}: {url}") from None
             time.sleep(2 ** attempt)
 font_base = "https://raw.githubusercontent.com/Jihwan-Suh/PyeojinGothic/0f9af0f3365037c1127a2e96828df3b2b9bd0c85/"
 fonts = [[font_base + "fonts/web/woff2/PyeojinGothic-" + name + ".woff2", "assets/fonts/PyeojinGothic-" + name + ".woff2"] for name in ("Regular","Medium","SemiBold","Bold","ExtraBold")]
 fonts.append([font_base + "LICENSE.txt", "assets/fonts/LICENSE.txt"])
+# The original image map is retained for stable guide URLs, but most of its
+# screenshots have been replaced by interactive previews. Only fetch assets
+# referenced by the assembled website, never the entire historical manifest.
+import re
+tracked = {rel for _, rel in manifest["downloads"]}
+tracked.update(dest for dest, _ in manifest["copies"])
+by_name = {}
+for rel in tracked:
+    by_name.setdefault(pathlib.PurePosixPath(rel).name, set()).add(rel)
+pattern = re.compile("|".join(re.escape(name) for name in sorted(by_name, key=len, reverse=True)))
+required = set()
+for page in root.rglob("*"):
+    if page.is_file() and page.suffix.lower() in {".html", ".css", ".js", ".mjs", ".json", ".svg"}:
+        for match in pattern.finditer(page.read_text(encoding="utf-8", errors="replace")):
+            required.update(by_name[match.group()])
+# Include source files needed to satisfy a retained copy, even when not linked.
+while True:
+    before = len(required)
+    required.update(source for dest, source in manifest["copies"] if dest in required)
+    if len(required) == before:
+        break
+# Historical guide images were removed from extension distribution branches.
+# For any still referenced, read the exact verified pre-cleanup commit instead
+# of restoring obsolete screenshots to those repositories.
+archives = {
+    "AmbasaS2/konggomul-talk/main/": "bf5c19c6239d42bb8993d1d11a82c8e4e2e1a232",
+    "AmbasaS2/map/main/": "4b4974b6548d6a93a20b49705c1371ebe09f2c21",
+    "AmbasaS2/phrase-desk/main/": "e8191377357d59cb65711356f38d060387fb186f",
+    "AmbasaS2/folio/main/": "4019177bdfc251adc59de561818d0c3a735e1310",
+    "AmbasaS2/SillyTavern-MemoryBooks/main/": "5ac6993c7f54cfcf85222658ef24788dfbb97915",
+    "AmbasaS2/SillyTavern-LorebookOrdering/main/": "6be20c5f779661bd230e884554812d37847ae4e3",
+    "AmbasaS2/SillyTavern-WorldInfoInfo/master/": "5a20d064d64940deb8e2e96a18c429bc81446fe9",
+    "AmbasaS2/lore-manager/main/": "7ac34750ea8d7483f7f879ee0c41600014b6977e",
+}
+def archived_url(url):
+    for prefix, revision in archives.items():
+        base = "https://raw.githubusercontent.com/" + prefix
+        if url.startswith(base):
+            return base.rsplit("/", 2)[0] + "/" + revision + "/" + url[len(base):]
+    return url
+downloads = [(archived_url(url), rel) for url, rel in manifest["downloads"] if rel in required]
+copies = [(dest, source) for dest, source in manifest["copies"] if dest in required]
+print(f"Source images: {len(downloads)}/{len(manifest['downloads'])} referenced; {len(copies)}/{len(manifest['copies'])} shared copies.", flush=True)
 with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
-    list(pool.map(download, manifest["downloads"] + fonts))
-for dest, source in manifest["copies"]:
+    list(pool.map(download, downloads + fonts))
+for dest, source in copies:
     target = root / dest
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(root / source, target)
@@ -64,4 +107,4 @@ for page in root.rglob("*.html"):
     errors.extend(parser.errors)
 if errors:
     raise SystemExit("Missing assets:\n" + "\n".join(errors))
-print(f"Verified {len(list(root.rglob('*.html')))} HTML pages, {len(manifest['downloads'])} source assets and {len(manifest['copies'])} shared assets.")
+print(f"Verified {len(list(root.rglob('*.html')))} HTML pages, {len(downloads)} referenced source assets and {len(copies)} shared assets.")
