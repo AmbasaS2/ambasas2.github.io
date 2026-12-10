@@ -20,7 +20,7 @@ async function checkObjects(frame,slug){
  assert.equal(values.field.radius,slug==='nacre-theme'?5:6,slug+' non-capsule field');
  assert.ok(values.field.surround.includes('data:image/svg+xml')&&values.field.texture.includes('data:image/svg+xml'),slug+' ornamental surround and side inlays');
  assert.match(values.field.surroundPosition.split(',')[0].trim(), /^(?:50%|center) (?:calc\(100% - 1px\)|bottom 1px)$/,slug+' ornament confined to bottom padding');
- assert.match(values.field.surroundSize.split(',')[0].trim(), / 5px$/,slug+' thin ornament');
+ assert.match(values.field.surroundSize.trim(), /^(?:min\([^)]*\)|[\d.]+(?:px|%))\s+5px(?:,|$)/,slug+' thin ornament');
  assert.ok(values.field.surroundPadding>=6,slug+' ornament fits existing bottom padding');
  assert.ok(values.field.padding>0&&values.field.backgroundSize.includes('100%'),slug+' native text clearance');
  if(slug==='nacre-theme')assert.ok(!decodeURIComponent(values.buttons.find(x=>x.id==='send_but').image).includes('rotate(-9 32 32)'),slug+' upright butterfly');
