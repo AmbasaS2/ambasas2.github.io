@@ -109,7 +109,7 @@ function draw(){
  let chat=root.querySelector('#chat');if(chat&&bottom!==null)chat.scrollTop=bottom;
 }
 async function loadTheme(){
- const res=await fetch('themes/'+themeKey+'.json?v=20261210-composer-objects');
+ const res=await fetch('themes/'+themeKey+'.json?v=20261210-composer-inlay');
  if(!res.ok)throw Error('Theme download failed');
  themeData=await res.json();
  if(typeof themeData.custom_css!=='string')throw Error('Invalid theme file');
