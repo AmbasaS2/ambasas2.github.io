@@ -7,13 +7,35 @@ export const decorativeThemes=[
 ].map(d=>({...d,id:d.slug,group:'theme',decorative:true,base:'https://raw.githubusercontent.com/AmbasaS2/'+d.repo+'/main/',branch:'main',file:'README.md'}));
 export function decorativeRender(d,l){
  const isNacre=d.mode==='dark';
- const design=t(l,isNacre?'검은 옻칠 위에 작은 매화 가지, 오색 자개 나비와 물결을 섬세하게 배치한 동양풍 테마입니다. 모바일 전용 배경에서도 나비가 여러 위치에 나타납니다. 하나로 이어지는 나전칠기 배경과 자개 액자, 나전칠기 상감 테두리와 얇은 옻칠 입력창, 목단꽃·보석·나비 모양의 입력 버튼이 어우러집니다. 설정과 캐릭터 목록은 뒤쪽만 흐리게 처리한 반투명 옻칠 패널입니다. 선택된 설정 탭은 문구 위의 자개 꽃 장식으로, 활성 프롬프트는 은은한 배경색으로 구분합니다. 파라미터는 테두리 없는 옻칠 콜아웃으로 나누고, 조작 버튼에는 옅은 자개 무늬와 금빛 테두리를 적용했습니다. 호랑이 삽화는 원래 비율을 유지하며 가장자리가 옻칠 패널에 자연스럽게 어우러집니다. 채팅 카드와 기본 팝업에도 같은 공예 장식을 이어갑니다.':'고전 궁정의 색유리 창문을 모티프로 보라색 아이리스, 앰버 골드, 올리브 잎과 유백색 유리를 사용했습니다. 아이리스와 색유리, 금빛 세공을 담은 오리지널 삽화로 상단 탭과 입력 버튼을 꾸몄습니다. 접기 화살표, 잠금 버튼과 슬라이더에도 같은 삽화 장식이 이어지며, 은은한 유백색 패널과 얇은 금속 장식, 꽃을 새긴 입력영역 테두리가 유리 공예의 분위기를 살립니다. 세로 배경은 원본 그림의 비율을 유지해 다시 구성했습니다. 채팅 카드 상단은 작은 아이리스와 덩굴로 꾸미고 프로필 이미지와 이름의 기본 정렬을 유지합니다. 설정창은 반투명 유리 너머로 배경이 흐릿하게 비치며, 테두리 없는 탭의 문구 위에 꽃 장식을 배치하고, 활성 프롬프트는 은은한 유리색 배경으로 구분합니다. 파라미터는 부드러운 색유리 콜아웃으로 나누고 조작 버튼에는 반투명 유리색과 가는 금빛 테두리를 적용했습니다.',isNacre?'Delicate plum sprigs, iridescent butterflies and waves unfold across a continuous black-lacquer wallpaper inspired by mother-of-pearl craftsmanship, with butterflies repositioned for portrait screens. Pearl-inlaid frames, a slim lacquer input set into a mother-of-pearl inlaid panel and peony, jewel and butterfly composer ornaments complement the dark interface. Translucent lacquer drawers softly blur the backdrop behind settings and character lists. A floral mother-of-pearl crest above the active tab and subtle row colors distinguish the selected preset and prompts. Borderless lacquer callouts organize parameters, while action buttons have subtle pearl textures and fine gold edges. The tiger illustration preserves its original proportions and softly blends into the lacquer panel. Matching inlays continue across message cards and native popups.':'Violet irises, amber gold, olive leaves and milky glass evoke an ornate palace window. Original illustrations of irises, leaded glass and gilded botanical details unify the navigation, composer, disclosure arrows, lock controls and sliders. Quiet milky glass surfaces, fine metal edging and botanical composer details preserve the stained-glass atmosphere. The portrait wallpaper is recomposed without distorting the original art. Miniature iris and vine ornaments along the upper edges keep avatars and names in their native positions. Frosted translucent settings drawers, borderless tabs with botanical crests above their labels, and softly colored active rows distinguish the prompt interface. Soft glass callouts organize parameters, while action buttons use translucent glass colors and fine golden edges.');
+ const design=t(l,isNacre?[
+  '검은 옻칠과 오색 자개를 모티브로 한 동양풍 테마입니다.',
+  '매화 가지와 나비, 잔잔한 물결을 담은 나전칠기 배경에 은은한 자개빛과 금빛 장식을 더했습니다. 채팅창부터 설정 패널, 프로필 액자와 작은 버튼까지 전통 공예의 색감과 디테일을 담았습니다.'
+ ]:[
+  '스테인드글라스와 고풍스러운 유리 온실을 모티브로 한 테마입니다.',
+  '아이리스와 보랏빛 꽃, 올리브 그린과 앤티크 골드가 어우러진 색감에 반투명 유리의 질감을 더했습니다. 채팅창부터 설정 패널, 프로필 액자와 작은 버튼까지 섬세한 식물 장식과 유리 공예의 디테일을 담았습니다.'
+ ],isNacre?[
+  'An East Asian-inspired theme drawing on black lacquer and iridescent mother-of-pearl.',
+  'A mother-of-pearl inlay wallpaper with plum blossoms, butterflies and gentle waves is accented with subtle pearlescent hues and gold details. From the chat window and settings panels to avatar frames and small buttons, the colors and details reflect traditional craftsmanship.'
+ ]:[
+  'A theme inspired by stained glass and vintage glass conservatories.',
+  'Irises, violet flowers, olive green and antique gold meet the texture of translucent glass. From the chat window and settings panels to avatar frames and small buttons, delicate botanical ornaments and glasswork details bring the design together.'
+ ]);
+ const features=t(l,[
+  '모바일·PC 화면에 맞춘 배경과 레이아웃',
+  '실리태번 글꼴 크기 조절 및 빠른 UI 모드 지원',
+  '모바일 길게 누르기 방지와 정상적인 드래그·텍스트 선택 지원'
+ ],[
+  'Wallpaper and layout adapted to mobile and desktop screens',
+  'Support for SillyTavern font scaling and Fast UI mode',
+  'Mobile long-press protection while preserving intentional dragging and text selection'
+ ]);
  const sections=[
- ['design',t(l,'테마 디자인','Design'),'<p>'+esc(design)+'</p><p>'+t(l,'채팅 버블, 프로필 액자, 메뉴 아이콘, 리즈닝 박스, 스크롤바, 슬라이더, 프롬프트 관리자와 토스트 알림까지 같은 소재와 색감으로 꾸몄습니다.','Matching details extend from message bubbles and avatar frames to menu icons, reasoning, scrollbars, sliders, the prompt manager and toast notifications.')+'</p>'],
+ ['design',t(l,'테마 디자인','Design'),design.map(p=>'<p>'+esc(p)+'</p>').join('')],
+ ['features',t(l,'공통 지원 기능','Shared features'),'<ul>'+features.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>'],
  ['install',t(l,'테마 적용 방법','How to install'),'<ol class="step-list"><li>'+t(l,'JSON 파일을 다운로드합니다.','Download the JSON file.')+'</li><li>'+t(l,'실리태번 사용자 설정 → UI 테마 → 테마 파일 가져오기에서 다운로드한 파일을 선택합니다.','In SillyTavern, go to User Settings → UI Theme → Import a theme file and select the downloaded file.')+'</li><li>'+t(l,'테마 내장 배경을 사용하려면 배경 탭에서 기본 투명 배경을 선택합니다.','Select the default transparent background to display the built-in wallpaper.')+'</li></ol><p><a class="primary" download="'+d.themeFile+'" href="../assets/iriver-native/themes/'+d.themeFile+'?v=20261211-theme-css-cleanup">'+d.themeFile+' '+t(l,'다운로드','download')+' ↓</a></p>'],
  ['license',t(l,'라이선스','License'),'<p>Copyright © 2026 AmbasaS2<br>GNU Affero General Public License v3.0 · <a href="https://github.com/AmbasaS2/'+d.repo+'/blob/main/LICENSE">LICENSE</a></p>']
  ];
- return {body:sections.map(([id,title,html])=>'<section><h2 id="'+id+'">'+esc(title)+'</h2>'+html+'</section>').join(''),toc:sections.map(([id,name])=>({id,name,level:'h2'})),searchText:d.koDesc+' '+d.enDesc+' '+design};
+ return {body:sections.map(([id,title,html])=>'<section><h2 id="'+id+'">'+esc(title)+'</h2>'+html+'</section>').join(''),toc:sections.map(([id,name])=>({id,name,level:'h2'})),searchText:[d.koDesc,d.enDesc,...design,...features].join(' ')};
 }
 export function decorativeGallery(d,l){
  const key=d.themeFile.replace('.json','');
