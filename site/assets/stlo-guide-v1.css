@@ -134,3 +134,11 @@
  .sg-book-label .sg-info[open]{flex-basis:100%}
  .sg-book-label .sg-info>div{font-size:12px}
 }
+
+/* Shared label, input and conversion tracks keep mobile book controls aligned,
+   including wrapped labels and expanded inline help. */
+@container(max-width:510px){
+ .sg-window .sg-book-row > :is(.sg-priority,.sg-budget-unit){display:grid;grid-row:2 / span 3;grid-template-rows:subgrid;align-self:stretch;align-items:start}
+ .sg-window .sg-book-row .sg-book-label{margin:0;align-self:stretch;align-content:center}
+ .sg-window .sg-book-row .sg-priority>input{width:100%}
+}

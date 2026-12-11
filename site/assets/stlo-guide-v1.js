@@ -352,7 +352,7 @@ function mount(root,index){
   else return;
   render();
  });
- if(flow)window.addEventListener('sloth-demo-update',ev=>{if(ev.detail.source===root)return;if(ev.detail.kind==='run'&&linkedReport){s.entry='';render()}else if(ev.detail.kind==='global-budget'){s.globalPercent=flow.get().globalPercent;s.globalCap=flow.get().globalCap;savedPercent=s.globalPercent;savedCap=s.globalCap;render()}else if(ev.detail.kind==='budget'&&s.tab==='budget'){books=structuredClone(flow.get().books);savedBooks=JSON.stringify(books);render()}else if(ev.detail.kind==='jev'&&s.tab==='jev'){jev={...baseJev(),...structuredClone(flow.get().jev)};savedJev=JSON.stringify(jev);render()}});
+ if(flow)window.addEventListener('sloth-demo-update',ev=>{if(ev.detail.source===root)return;if(ev.detail.kind==='run'&&linkedReport){s.entry='';render()}else if(ev.detail.kind==='global-budget'){s.globalPercent=flow.get().globalPercent;s.globalCap=flow.get().globalCap;savedPercent=s.globalPercent;savedCap=s.globalCap;render()}else if(ev.detail.kind==='budget'&&s.tab==='budget'){books=structuredClone(flow.get().books);savedBooks=JSON.stringify(books);render()}else if(ev.detail.kind==='jev'&&JSON.stringify(jev)===savedJev){jev={...baseJev(),...structuredClone(flow.get().jev)};savedJev=JSON.stringify(jev);if(s.tab==='jev'||s.recommend)render()}});
  render();
 }
 document.querySelectorAll('[data-stlo-preview]').forEach(mount);
