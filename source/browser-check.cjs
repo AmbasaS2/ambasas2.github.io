@@ -491,7 +491,13 @@ fs.mkdirSync(out,{recursive:true});
         const state=await nativeRoot.evaluate(el=>({palette:el.dataset.palette,variant:el.dataset.variant,actual:getComputedStyle(document.documentElement).getPropertyValue('--SmartThemeBodyColor').trim(),expected:window.iRiverPalettes[el.dataset.palette][el.dataset.variant].main_text_color,quote:getComputedStyle(el.querySelector('.mes_text q')).backgroundColor,themeCSS:document.querySelector('#native-theme').getAttribute('href')}));
         assert.equal(state.palette,palette);assert.equal(state.variant,variant);assert.equal(state.actual,state.expected);
         assert.equal(state.quote==='rgba(0, 0, 0, 0)',variant==='default');
-        assert.ok(state.themeCSS.endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.css?v=20261211-composer-readable'));
+        if(palette==='Milk'||palette==='Ink'){
+          const bot=await native.locator('#chat > .mes[is_user="false"][is_system="false"]').first().evaluate(el=>getComputedStyle(el).backgroundColor);
+          const user=await native.locator('#chat > .mes[is_user="true"][is_system="false"]').first().evaluate(el=>getComputedStyle(el).backgroundColor);
+          assert.equal(bot,palette==='Milk'?'rgb(255, 255, 255)':'rgb(32, 32, 32)',palette+' character bubble');
+          assert.equal(user,palette==='Milk'?'rgb(233, 233, 233)':'rgb(51, 51, 51)',palette+' user bubble');
+        }
+        assert.ok(state.themeCSS.endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.css?v=20261211-milk-ink-bubbles'));
         assert.ok((await page.locator('#ir-json-download').getAttribute('href')).endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.json'));
       }
     }

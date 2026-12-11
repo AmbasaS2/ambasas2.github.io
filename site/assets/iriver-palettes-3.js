@@ -166,7 +166,7 @@ Object.assign(window.iRiverPalettes ||= {}, {
   }
 });
 
-// Monochrome palettes extracted from 87efabab83315da649201f3ca79d4ec83b20a0ed
+// Monochrome palettes extracted from 60dc4e5606f8124810d32e6f2bb4f5a9a5fc9ae1
 Object.assign(window.iRiverPalettes ||= {}, {
   "Milk": {
     "mode": "light",
@@ -178,8 +178,8 @@ Object.assign(window.iRiverPalettes ||= {}, {
       "quote_text_color": "rgba(65, 65, 65, 1)",
       "blur_tint_color": "rgba(240, 240, 240, 1)",
       "chat_tint_color": "rgba(255, 255, 255, 0)",
-      "user_mes_blur_tint_color": "rgba(238, 238, 238, 0.7)",
-      "bot_mes_blur_tint_color": "rgba(255, 255, 255, 0.7)",
+      "user_mes_blur_tint_color": "rgba(233, 233, 233, 1)",
+      "bot_mes_blur_tint_color": "rgba(255, 255, 255, 1)",
       "shadow_color": "rgba(20, 20, 20, 1)",
       "border_color": "rgba(205, 205, 205, 1)",
       "font_scale": 0.9,
@@ -197,8 +197,8 @@ Object.assign(window.iRiverPalettes ||= {}, {
       "quote_text_color": "rgba(65, 65, 65, 1)",
       "blur_tint_color": "rgba(240, 240, 240, 1)",
       "chat_tint_color": "rgba(255, 255, 255, 0)",
-      "user_mes_blur_tint_color": "rgba(238, 238, 238, 0.7)",
-      "bot_mes_blur_tint_color": "rgba(255, 255, 255, 0.7)",
+      "user_mes_blur_tint_color": "rgba(233, 233, 233, 1)",
+      "bot_mes_blur_tint_color": "rgba(255, 255, 255, 1)",
       "shadow_color": "rgba(20, 20, 20, 1)",
       "border_color": "rgba(205, 205, 205, 1)",
       "font_scale": 0.9,
@@ -219,8 +219,8 @@ Object.assign(window.iRiverPalettes ||= {}, {
       "quote_text_color": "rgba(220, 220, 220, 1)",
       "blur_tint_color": "rgba(23, 23, 23, 1)",
       "chat_tint_color": "rgba(16, 16, 16, 0.5)",
-      "user_mes_blur_tint_color": "rgba(35, 35, 35, 0.7)",
-      "bot_mes_blur_tint_color": "rgba(27, 27, 27, 0.7)",
+      "user_mes_blur_tint_color": "rgba(51, 51, 51, 1)",
+      "bot_mes_blur_tint_color": "rgba(32, 32, 32, 1)",
       "shadow_color": "rgba(0, 0, 0, 1)",
       "border_color": "rgba(76, 76, 76, 1)",
       "font_scale": 0.9,
@@ -238,8 +238,8 @@ Object.assign(window.iRiverPalettes ||= {}, {
       "quote_text_color": "rgba(220, 220, 220, 1)",
       "blur_tint_color": "rgba(23, 23, 23, 1)",
       "chat_tint_color": "rgba(16, 16, 16, 0.5)",
-      "user_mes_blur_tint_color": "rgba(35, 35, 35, 0.7)",
-      "bot_mes_blur_tint_color": "rgba(27, 27, 27, 0.7)",
+      "user_mes_blur_tint_color": "rgba(51, 51, 51, 1)",
+      "bot_mes_blur_tint_color": "rgba(32, 32, 32, 1)",
       "shadow_color": "rgba(0, 0, 0, 1)",
       "border_color": "rgba(76, 76, 76, 1)",
       "font_scale": 0.9,

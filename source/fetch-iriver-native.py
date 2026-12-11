@@ -6,7 +6,7 @@ import concurrent.futures, json, pathlib, urllib.request, time, re
 out=pathlib.Path("public/assets/iriver-native")
 out.mkdir(parents=True, exist_ok=True)
 ST="https://raw.githubusercontent.com/SillyTavern/SillyTavern/4ed13724115cd156200cf0ea9249828c5c0ed21f/"
-IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/87efabab83315da649201f3ca79d4ec83b20a0ed/"
+IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/60dc4e5606f8124810d32e6f2bb4f5a9a5fc9ae1/"
 TABS="https://raw.githubusercontent.com/AmbasaS2/SillyTavern-ChatCompletionTabs/840158d3c9955718c1e9c0428fba07a7f6df397a/"
 def download(url):
     for n in range(3):
