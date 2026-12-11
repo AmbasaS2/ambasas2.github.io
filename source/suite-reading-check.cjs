@@ -9,12 +9,14 @@ async function checkReading(page,visit,mobile=false){
   const missing=await doc.locator('.suite-jump a').evaluateAll(xs=>xs.filter(x=>!document.getElementById(decodeURIComponent(x.hash.slice(1)))).map(x=>x.hash));
   assert.deepEqual(missing,[],slug+' navigation targets');
   if(['konggomul-talk','folio','map','phrase-desk'].includes(slug)){
-   const count={'konggomul-talk':8,folio:9,map:8,'phrase-desk':9}[slug];
+   const count={'konggomul-talk':8,folio:8,map:8,'phrase-desk':9}[slug];
    const features={'konggomul-talk':'data-kong-preview',folio:'data-folio-preview',map:'data-map-preview','phrase-desk':'data-phrase-preview'}[slug];
    assert.equal(await doc.locator('.suite-jump a').count(),count,slug+' jump links');
    await doc.locator('.suite-reading-feature ['+features+']').first().waitFor({state:'attached'});
    assert.ok(await doc.locator('.suite-reading-feature').count()>10,slug+' contextual panels');
    if(slug==='folio'){
+    assert.deepEqual(await doc.locator('.suite-jump a').evaluateAll(xs=>xs.map(x=>x.hash)),['#folio-home','#folio-filter','#folio-drawer','#folio-memo','#folio-character-manage','#folio-shared-management','#folio-appearance','#folio-settings'],lang+' exact Folio navigation targets');
+    assert.equal(await doc.locator('[data-folio-preview="recent"]').count(),0,lang+' obsolete Recent Chats preview removed');
     const manage=doc.locator('.suite-jump a[href="#folio-character-manage"]');
     assert.equal(await manage.count(),1,lang+' character/persona management shortcut');
     assert.match(await manage.innerText(),lang==='ko'?/캐릭터.*페르소나 관리/:/Manage characters and personas/);
