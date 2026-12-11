@@ -1,7 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Collect and manage memories in Nexus and Memory."><title>Memory Books (Sloth) | Anon’s Share Channel</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><script src="../assets/theme-init.js"></script><script defer src="../assets/app.js"></script></head><body data-lang="en" data-page="memory-books"><a href="#main" class="skip">Skip to content</a><header class="top"><div class="top-inner"><button class="soft-key menu-btn" id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="brand-icon">a.</span><span><strong>Anon’s</strong><small>Share Channel</small></span></a><div class="top-tools"><button id="search-open" class="soft-key search-key" aria-label="Search guides">⌕ <span>Search</span><kbd>/</kbd></button><a class="soft-key lang" href="../ko/memory-books.html" hreflang="ko" lang="ko">한국어</a><button class="soft-key theme-key" id="theme" aria-label="Switch theme" title="Fig Campagne / Ravenclaw">◐</button></div></div></header><div class="layout "><nav class="sidebar" id="sidebar" aria-label="All guides"><a href="index.html" class="nav-home ">⌂ Home</a><div class="nav-group"><div class="nav-label">Extensions</div><a class="nav-link " href="konggomul-talk.html" ><span class="nav-icon">🐕</span><span>Konggomul Talk</span></a><a class="nav-link " href="map.html" ><span class="nav-icon">🗺️</span><span>Map</span></a><a class="nav-link " href="phrase-desk.html" ><span class="nav-icon">🔤</span><span>Phrase Desk</span></a><a class="nav-link " href="folio.html" ><span class="nav-icon">🗂️</span><span>Folio</span></a></div><div class="nav-group"><div class="nav-label">Sloth memory suite</div><a class="nav-link " href="sloth-guide.html" ><span class="nav-icon">🦥</span><span>Four Sloth extensions</span></a><a class="nav-link active" href="memory-books.html" aria-current="page"><span class="nav-icon">📕</span><span>Memory Books (Sloth)</span></a><a class="nav-link " href="lorebook-ordering.html" ><span class="nav-icon">⚖️</span><span>Lorebook Ordering (Sloth)</span></a><a class="nav-link " href="worldinfo-info.html" ><span class="nav-icon">📚</span><span>WorldInfo Info (Sloth)</span></a><a class="nav-link " href="lore-manager.html" ><span class="nav-icon">🦦</span><span>Lorebook Manager (Sloth)</span></a></div><div class="nav-group"><div class="nav-label">Themes</div><a class="nav-link " href="iriver-theme.html" ><span class="nav-icon">🎧</span><span>iRiver Theme</span></a></div><a class="nav-github" href="https://github.com/AmbasaS2">GitHub ↗</a></nav><main id="main"><div class="article-head"><a class="breadcrumb" href="index.html">Home</a><span> / </span><span>Sloth memory suite</span><div class="article-title"><span class="project-icon">📕</span><div><h1>Memory Books (Sloth)</h1><p>Collect and manage memories in Nexus and Memory.</p></div></div><div class="action-row"><a class="primary" href="https://github.com/AmbasaS2/SillyTavern-MemoryBooks">GitHub ↗</a><button class="soft-key copy-install" data-copy="https://github.com/AmbasaS2/SillyTavern-MemoryBooks">Copy install URL</button><a class="soft-key" href="sloth-guide.html">Four-extension guide</a></div></div><article class="doc">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Collect and manage memories in Nexus and Memory."><title>Memory Books (Sloth) | Anon’s Share Channel</title><link rel="icon" href="../assets/ambasa-icon-v2.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/guide-font.css?v=1"><link rel="stylesheet" href="../assets/showcase.css?v=map-focus1"><link rel="stylesheet" href="../assets/complete-showcase.css"><script src="../assets/theme-init.js"></script><script defer src="../assets/app.js"></script><script defer src="../assets/guide-font.js?v=1"></script><script defer src="../assets/settings-preview.js"></script><script defer src="../assets/guide-showcase.js?v=map-focus1"></script><script defer src="../assets/memory-showcase.js?v=suite7"></script><script defer src="../assets/complete-showcase.js"></script><script defer src="../assets/lore-showcase.js"></script></head><body data-lang="en" data-page="memory-books"><a href="#main" class="skip">Skip to content</a><header class="top"><div class="top-inner"><button class="soft-key menu-btn" id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="brand-icon"><img src="../assets/ambasa-icon-v2.svg" alt=""></span><span><strong>Anon’s</strong><small>Share Channel</small></span></a><div class="top-tools"><button id="search-open" class="soft-key search-key" aria-label="Search guides">⌕ <span>Search</span><kbd>/</kbd></button><a class="soft-key lang" href="../ko/memory-books.html" hreflang="ko" lang="ko">한국어</a><div class="guide-font-control" id="guide-font-control"><button type="button" class="soft-key guide-font-key" id="guide-font-toggle" aria-controls="guide-font-panel" aria-expanded="false" aria-label="Guide text size" title="Adjust text size">Aa</button><div class="guide-font-panel" id="guide-font-panel" hidden><div class="guide-font-heading"><label for="guide-font-range">Text size</label><output id="guide-font-value" for="guide-font-range" aria-live="polite">100%</output></div><div class="guide-font-slider"><button type="button" class="soft-key" id="guide-font-minus" aria-label="Decrease text size">A−</button><input type="range" id="guide-font-range" min="80" max="150" step="10" value="100" aria-label="Guide text size" aria-valuetext="100%"><button type="button" class="soft-key" id="guide-font-plus" aria-label="Increase text size">A+</button></div><div class="guide-font-bottom"><span>80–150%</span><button type="button" id="guide-font-reset" class="soft-key">Reset size</button></div></div></div><button class="soft-key theme-key" id="theme" aria-label="Switch theme" title="Blueberry Cheesecake / Ravenclaw">◐</button></div></div></header><div class="layout "><nav class="sidebar" id="sidebar" aria-label="All guides"><a href="index.html" class="nav-home ">⌂ Home</a><div class="nav-group"><div class="nav-label">Extensions</div><a class="nav-link " href="konggomul-talk.html" ><span class="nav-icon">🐕</span><span>Konggomul Talk</span></a><a class="nav-link " href="map.html" ><span class="nav-icon">🗺️</span><span>Map</span></a><a class="nav-link " href="phrase-desk.html" ><span class="nav-icon">🔤</span><span>Phrase Desk</span></a><a class="nav-link " href="folio.html" ><span class="nav-icon">🗂️</span><span>Folio</span></a></div><div class="nav-group"><div class="nav-label">Sloth memory suite</div><a class="nav-link " href="sloth-guide.html" ><span class="nav-icon">🦥</span><span>Four Sloth extensions</span></a><a class="nav-link active" href="memory-books.html" aria-current="page"><span class="nav-icon">📕</span><span>Memory Books (Sloth)</span></a><a class="nav-link " href="lorebook-ordering.html" ><span class="nav-icon">⚖️</span><span>Lorebook Ordering (Sloth)</span></a><a class="nav-link " href="worldinfo-info.html" ><span class="nav-icon">📚</span><span>WorldInfo Info (Sloth)</span></a><a class="nav-link " href="lore-manager.html" ><span class="nav-icon">🦦</span><span>Lorebook Manager (Sloth)</span></a></div><div class="nav-group"><div class="nav-label">Themes</div><a class="nav-link " href="iriver-theme.html" ><span class="nav-icon">🎧</span><span>iRiver Theme</span></a><a class="nav-link " href="nacre-theme.html" ><span class="nav-icon">🦋</span><span>Nacre_나비 자개</span></a><a class="nav-link " href="vitrail-theme.html" ><span class="nav-icon">💠</span><span>Vitrail_유리 정원</span></a></div><div class="nav-group"><div class="nav-label">Persona Packs</div><a class="nav-link" href="../persona/korean-hippie-perm/index.html"><span class="nav-icon">▧</span><span>Korean Hippie Perm · Persona Pack</span></a></div><a class="nav-github" href="https://github.com/AmbasaS2">GitHub ↗</a></nav><main id="main"><div class="article-head"><a class="breadcrumb" href="index.html">Home</a><span> / </span><span>Sloth memory suite</span><div class="article-title"><span class="project-icon">📕</span><div><h1>Memory Books (Sloth)</h1><p>Collect and manage memories in Nexus and Memory.</p></div></div><div class="action-row"><a class="primary" href="https://github.com/AmbasaS2/SillyTavern-MemoryBooks">GitHub ↗</a><button class="soft-key copy-install" data-copy="https://github.com/AmbasaS2/SillyTavern-MemoryBooks">Copy install URL</button><a class="soft-key" href="sloth-guide.html">Four-extension guide</a></div></div><article class="doc suite-reading">
 
-<p><a id="-memory-books-sloth"></a>
-<a id="english"></a></p>
+
 <p>Based on <a href="https://github.com/aikohanasaki/SillyTavern-MemoryBooks">Memory Books by Aiko Hanasaki</a>.</p>
 <p><a href="../ko/memory-books.html">한국어 안내 ↓</a> / <a href="../en/sloth-guide.html">Four-extension guide</a> / <a href="https://github.com/AmbasaS2/SillyTavern-MemoryBooks/blob/main/Start_Here.md">Original guide</a></p>
 <h2 id="-install-memory-books-sloth">📥 Install Memory Books (Sloth)</h2>
@@ -22,513 +21,219 @@ In SillyTavern, open Install extension, paste the URL, install and reload.</p>
 <li>📔 Anyone praying for the AI to collect character diaries or memorable quotes in a lorebook</li>
 <li>🧹 Anyone waiting forever for someone to clean up duplicate or inconsistent memories</li>
 </ul>
-<h2 id="-quick-start">⚡ Quick start</h2>
-<p><strong>Once:</strong><br>
-Prepare Nexus and Memory → choose the collection AI → choose how older memories are recalled!<br>If you don't have the books yet, create them when saving your first collection.</p>
-<p><strong>Everyday:</strong><br>
-RP → Memory Books icon next to the chat input → Collect memories → review and save → back to RP!</p>
-<a class="image-link" href="../assets/github/109-01-workflow.svg"><img src="../assets/github/109-01-workflow.svg" alt="RP, collect memories, return to RP" loading="lazy" decoding="async" data-original-width="480"></a>
+<h2 id="-quick-start">⚡ Quick start</h2><aside class="callout brown_bg mb-guide-notes suite-reading-notes"><div><strong>⚙️ First setup</strong><p>Choose the collection AI and preferred summary length.</p><p>No need to prepare lorebooks: the first save can create and link them.</p></div><div><strong>📕 Day to day</strong><p>RP, book icon beside the input, collect, review and save, then resume RP.</p></div></aside><nav class="suite-jump" aria-label="Jump to a task"><strong>Jump to a task</strong><div><a href="#preview-memory-settings"><span aria-hidden="true">📚</span><span>Set up memory books</span><span aria-hidden="true" class="suite-jump-arrow">›</span></a><a href="#preview-memory-mini"><span aria-hidden="true">📥</span><span>Collect memories</span><span aria-hidden="true" class="suite-jump-arrow">›</span></a><a href="#preview-memory-side"><span aria-hidden="true">⏰</span><span>Automatic collection</span><span aria-hidden="true" class="suite-jump-arrow">›</span></a><a href="#preview-memory-side-config"><span aria-hidden="true">📔</span><span>Side Prompts</span><span aria-hidden="true" class="suite-jump-arrow">›</span></a><a href="#preview-memory-workshop"><span aria-hidden="true">🛠️</span><span>Memory Workshop</span><span aria-hidden="true" class="suite-jump-arrow">›</span></a><a href="#preview-memory-retcon"><span aria-hidden="true">🪄</span><span>Memory revision</span><span aria-hidden="true" class="suite-jump-arrow">›</span></a><a href="#preview-memory-stats"><span aria-hidden="true">📊</span><span>Collection statistics</span><span aria-hidden="true" class="suite-jump-arrow">›</span></a></div></nav><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-tutorial"><h4 class="mb-feature-heading" id="quick-guide"><span class="mb-feature-icon" aria-hidden="true">❔</span><span>Quick guide</span></h4><p class="mb-guide-hint">New users see the guide on first open. Reopen it with the ? button in the upper right.</p><div data-memory-preview="tutorial"></div></section><section class="guide-showcase mb-guide-example suite-reading-feature suite-key-workflow" id="preview-memory-collect"><h4 class="mb-feature-heading" id="open-memory-books"><span class="mb-feature-icon" aria-hidden="true">📕</span><span>Open Memory Books</span></h4><p class="suite-purpose">When preserving events that have happened</p><p class="mb-guide-hint suite-step-hint">Collect and save an event with Remus.</p><div data-memory-preview="quick" data-showcase="memory-collect"></div><div class="suite-outcome"><strong>Result</strong><span>Save after review to update memories. Cancel leaves memories and Hide unchanged.</span></div></section><h2 id="-user-guide">📖 User guide</h2><section class="guide-section mb-manual-section suite-chapter"><h3 id="1-choose-mode-and-lorebooks">1. 📚 Choose mode and lorebooks</h3><p class="suite-chapter-intro">Set up once. Choose the books and mode, then the collection AI.</p><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-mode"><h4 class="mb-feature-heading" id="usage-mode"><span class="mb-feature-icon" aria-hidden="true">🔀</span><span>Usage mode</span></h4><p class="mb-guide-hint">Switch the mode and workspace tabs separately.</p><div data-memory-preview="mode"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">🔀</span><strong>Where to open it</strong></div><div class="mb-note-paragraph"><p>In a one-to-one character chat, open Extensions → Memory Books.</p></div><div class="mb-note-paragraph"><p>Choose For Sloth at the top to use the functions in this guide.</p></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Original Memory Books</strong></div><div class="mb-note-paragraph"><p>Choose Original to keep using the original range, memory, clip, topic clip, consolidation and compression workflows.</p></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Default mode and tabs</strong></div><div class="mb-note-paragraph"><p>For Sloth is the one-to-one default; group chats use Original.</p></div><div class="mb-note-paragraph"><p>Switching tabs changes the workspace, not the selected memory mode.</p></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature suite-key-workflow" id="preview-memory-settings"><h4 class="mb-feature-heading" id="choose-nexus-and-memory"><span class="mb-feature-icon" aria-hidden="true">📚</span><span>Choose Nexus and Memory</span></h4><p class="suite-purpose">When choosing where to store memories</p><p class="mb-guide-hint suite-step-hint">Choose two books or leave them unassigned.</p><div data-memory-preview="books" data-showcase="memory-settings"></div><div class="suite-outcome"><strong>Result</strong><span>Link two books; missing books can be created on the first saved collection.</span></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">📚</span><strong>Link two books</strong></div><div class="mb-option"><strong class="mb-option-label">Choose two books</strong><div class="mb-option-text"><p>Choose two distinct books in Lorebook setup.</p></div></div><div class="mb-option"><strong class="mb-option-label">Show linked books only</strong><div class="mb-option-text"><p>Turn off Show only linked books to choose a book that is not already linked.</p></div></div><div class="mb-option"><strong class="mb-option-label">Auto-link</strong><div class="mb-option-text"><p>Auto-link adds the selected books to the character’s additional lorebooks.</p><p>Unlinking does not delete a file.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>If a book does not exist</strong></div><div class="mb-note-paragraph"><p>The first saved collection creates only missing books, named Nexus - Character and Memory - Character.</p></div><div class="mb-note-paragraph"><p>Name collisions use matching numbered suffixes.</p></div><div class="mb-note-paragraph"><p>Side Prompts can run without either memory book.</p></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-overview-books"><h4 class="mb-feature-heading" id="read-the-two-books"><span class="mb-feature-icon" aria-hidden="true">🧭</span><span>Read the two books</span></h4><p class="mb-guide-hint">Expand Core, Current, Anchor, NPC and Scenes.</p><div data-memory-preview="overview-books"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Suppose they argued yesterday and reconciled today</strong></div><div class="mb-option"><strong class="mb-option-label">🔵 Core</strong><div class="mb-option-text"><p>Retains enduring facts and relationships.</p></div></div><div class="mb-option"><strong class="mb-option-label">🔵 Current</strong><div class="mb-option-text"><p>Reflects the reconciliation and ongoing situation.</p></div></div><div class="mb-option"><strong class="mb-option-label">🔗 Anchor</strong><div class="mb-option-text"><p>Keeps individual long-term memories for later recall.</p></div></div><div class="mb-option"><strong class="mb-option-label">👥 NPC</strong><div class="mb-option-text"><p>Keeps facts about individual people.</p></div></div><div class="mb-option"><strong class="mb-option-label">📕 Memory</strong><div class="mb-option-text"><p>Preserves the argument and reconciliation as completed Scenes.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>What changes over time?</strong></div><div class="mb-note-paragraph"><p>Nexus continuity is updated as events happen.</p></div><div class="mb-note-paragraph"><p>Memory does not automatically merge or shorten completed Scenes just because they age.</p></div><div class="mb-note-paragraph"><p>Nexus maintains relationships, key facts, current continuity, anchors and NPCs.</p><p>Memory stores completed events.</p></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-branch"><h4 class="mb-feature-heading" id="chat-specific-books-branching"><span class="mb-feature-icon" aria-hidden="true">🌿</span><span>Chat-specific books / branching</span></h4><p class="mb-guide-hint">Try shared, separate, copied or empty books.</p><div data-memory-preview="branch"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">🌿</span><strong>Separate alternate universes</strong></div><div class="mb-option"><strong class="mb-option-label">Chat-specific memories</strong><div class="mb-option-text"><p>In Advanced settings → Chat-specific books / branching, choose separate books for this chat.</p></div></div><div class="mb-option"><strong class="mb-option-label">Copy / empty books</strong><div class="mb-option-text"><p>Copy the original books for a continuation; start with empty books for a new story.</p></div></div><div class="mb-option"><strong class="mb-option-label">Shared memories</strong><div class="mb-option-text"><p>Shared memories can affect more than one chat.</p><p>Check the linked books before changing them.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Existing summary lorebooks</strong></div><div class="mb-note-paragraph"><p>Back up the original books first.</p></div><div class="mb-note-paragraph"><p>Register source message ranges already preserved in Workshop’s Register ranges to skip.</p></div><div class="mb-note-paragraph"><p>Old STMB_start/end metadata alone does not establish collection completion or recent-Scene rotation.</p></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Before branching</strong></div><div class="mb-note-paragraph"><p>Branches share memories by default.</p></div><div class="mb-note-paragraph"><p>Copying requires a matching last-save checkpoint.</p></div><div class="mb-note-paragraph"><p>Changing books in an already collected chat may require migration review.</p></div></div></aside></section></section><section class="guide-section mb-manual-section suite-chapter"><h3 id="2-collection-ai-and-memory-settings">2. ⚙️ Collection AI and memory settings</h3><p class="suite-chapter-intro">Choose how memories are written and recalled.</p><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-ai"><h4 class="mb-feature-heading" id="collection-ai"><span class="mb-feature-icon" aria-hidden="true">🤖</span><span>Collection AI</span></h4><p class="mb-guide-hint">Select a connection profile separate from RP.</p><div data-memory-preview="ai"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">🤖</span><strong>Separate roleplay and collection AI</strong></div><div class="mb-option"><strong class="mb-option-label">Collection profile</strong><div class="mb-option-text"><p>Choose a SillyTavern connection profile or a Memory Books AI profile.</p></div></div><div class="mb-option"><strong class="mb-option-label">Separate from RP</strong><div class="mb-option-text"><p>Using a separate collection profile does not change the roleplay connection.</p></div></div><div class="mb-option"><strong class="mb-option-label">Verification AI</strong><div class="mb-option-text"><p>When verification is enabled, set its AI separately in Advanced settings.</p><p>It does not replace the initial collection AI.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Summary verification and retry</strong></div><div class="mb-note-paragraph"><p>Off by default.</p></div><div class="mb-note-paragraph"><p>Checks substantial omissions or distortions and may add up to one AI request.</p></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-prompts"><h4 class="mb-feature-heading" id="summary-prompt"><span class="mb-feature-icon" aria-hidden="true">✍️</span><span>Summary prompt</span></h4><p class="mb-guide-hint">Switch presets to inspect each Scene’s target length.</p><div data-memory-preview="prompts"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">✍️</span><strong>Start with Default</strong></div><div class="mb-option"><strong class="mb-option-label">Default</strong><div class="mb-option-text"><p>no Scene word limit.</p></div></div><div class="mb-option"><strong class="mb-option-label">Dense</strong><div class="mb-option-text"><p>target 520 words.</p><p>Keep rich dialogue, emotional and causal details.</p></div></div><div class="mb-option"><strong class="mb-option-label">Compact</strong><div class="mb-option-text"><p>target 320 words.</p><p>Condense prose while preserving turning points and key lines.</p></div></div><div class="mb-option"><strong class="mb-option-label">Essential</strong><div class="mb-option-text"><p>target 170 words.</p><p>Focus on causes, choices, outcomes and continuity.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Custom prompts</strong></div><div class="mb-note-paragraph"><p>Duplicate a built-in prompt, edit it, then save.</p></div><div class="mb-note-paragraph"><p>The prompt library supports full view, duplicate, edit, save, rename, and compatible JSON import/export.</p></div></div><div class="mb-note-group"><details class="suite-tech-detail"><summary><span aria-hidden="true">💡</span><strong>How is length measured?</strong></summary><div class="suite-tech-body"><div class="mb-note-paragraph"><p>The target counts English words in each Scene, excluding Timeline, Result, keywords and Nexus.</p></div><div class="mb-note-paragraph"><p>Exceeding the target does not trigger forced truncation or another AI request.</p></div></div></details></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-injection"><h4 class="mb-feature-heading" id="injection-settings"><span class="mb-feature-icon" aria-hidden="true">🧲</span><span>Injection settings</span></h4><p class="mb-guide-hint">Press the icon beside each role to choose recall.</p><div data-memory-preview="injection"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">🧲</span><strong>Four recall modes</strong></div><div class="mb-option"><strong class="mb-option-label">🔵 Always-on</strong><div class="mb-option-text"><p>makes the record available on every turn.</p></div></div><div class="mb-option"><strong class="mb-option-label">🔗 Vector</strong><div class="mb-option-text"><p>retrieves relevant memories; configure SillyTavern’s vector storage.</p></div></div><div class="mb-option"><strong class="mb-option-label">🟢 Keywords</strong><div class="mb-option-text"><p>activates on matching keywords.</p></div></div><div class="mb-option"><strong class="mb-option-label">⊘ No injection</strong><div class="mb-option-text"><p>keeps the record without injecting it into RP.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>New versus existing memories</strong></div><div class="mb-note-paragraph"><p>Lorebook setup defines recall defaults for new entries.</p></div><div class="mb-note-paragraph"><p>Use Workshop’s Change memory injection to change saved entries.</p></div><div class="mb-note-paragraph"><p>Manual changes in World Info or Workshop override automatic defaults and persist through subsequent collections.</p></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Default recall by role</strong></div><div class="mb-option"><strong class="mb-option-label">Core</strong><div class="mb-option-text"><p>Always-on by default; target 400–600 words total.</p></div></div><div class="mb-option"><strong class="mb-option-label">Current</strong><div class="mb-option-text"><p>Always-on by default; target 200–350 words total.</p></div></div><div class="mb-option"><strong class="mb-option-label">Anchor / NPC</strong><div class="mb-option-text"><p>Vector by default.</p></div></div><div class="mb-option"><strong class="mb-option-label">Memory</strong><div class="mb-option-text"><p>The latest three completed Scenes are always-on by default; older Scenes use vector or keywords.</p></div></div></div></aside></section></section><section class="guide-section mb-manual-section suite-chapter"><h3 id="3-collect-memories">3. 📥 Collect memories</h3><p class="suite-chapter-intro">During RP, collect the needed range, review the result and save.</p><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-mini"><h4 class="mb-feature-heading" id="mini-menu-beside-chat-input"><span class="mb-feature-icon" aria-hidden="true">📖</span><span>Mini menu beside chat input</span></h4><p class="mb-guide-hint">Click the book to reveal the five actions.</p><div data-memory-preview="mini"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">📖</span><strong>Five shortcuts</strong></div><div class="mb-option"><strong class="mb-option-label">📕 Collect memories</strong><div class="mb-option-text"><p>collect completed, uncollected events.</p></div></div><div class="mb-option"><strong class="mb-option-label">🗓️ Collect a range</strong><div class="mb-option-text"><p>collect a selected message range or marked scene.</p></div></div><div class="mb-option"><strong class="mb-option-label">📔 Side Prompts</strong><div class="mb-option-text"><p>run diaries or quotes separately.</p></div></div><div class="mb-option"><strong class="mb-option-label">📍 Set collection start</strong><div class="mb-option-text"><p>choose where ordinary collection begins.</p></div></div><div class="mb-option"><strong class="mb-option-label">↩️ Clear collection start</strong><div class="mb-option-text"><p>remove only the manually set starting point.</p></div></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-collect"><h4 class="mb-feature-heading" id="collect-memories"><span class="mb-feature-icon" aria-hidden="true">📥</span><span>Collect memories</span></h4><p class="mb-guide-hint">Check the range and settings, then start. Long chats are automatically split to fit the safe input budget.</p><div data-memory-preview="collect"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">📋</span><strong>Ordinary collection</strong></div><div class="mb-option"><strong class="mb-option-label">1. Check settings</strong><div class="mb-option-text"><p>Check range, AI, summary prompt, destination and Hide.</p></div></div><div class="mb-option"><strong class="mb-option-label">2. Add instruction</strong><div class="mb-option-text"><p>Add a one-time instruction if needed.</p></div></div><div class="mb-option"><strong class="mb-option-label">3. Collect and save</strong><div class="mb-option-text"><p>Start collection, review the result, then save or cancel.</p></div></div><div class="mb-option"><strong class="mb-option-label">Command</strong><div class="mb-option-text"><p>Use <code>/nextmemory</code> to open the same function.</p></div></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-range"><h4 class="mb-feature-heading" id="collect-a-range"><span class="mb-feature-icon" aria-hidden="true">🗓️</span><span>Collect a range</span></h4><p class="mb-guide-hint">Enter a range such as 120-145 or use a marked scene.</p><div data-memory-preview="range"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">🗓️</span><strong>Collect only a specific event</strong></div><div class="mb-option"><strong class="mb-option-label">💡 Example</strong><div class="mb-option-text"><p>Example: if messages 120 through 145 contain a reconciliation, enter 120-145.</p></div></div><div class="mb-option"><strong class="mb-option-label">Eligible range</strong><div class="mb-option-text"><p>Already collected messages are excluded.</p><p>You can also use marked scenes.</p></div></div><div class="mb-option"><strong class="mb-option-label">Command</strong><div class="mb-option-text"><p>Command: <code>/scenememory 120-145</code></p></div></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-progress"><h4 class="mb-feature-heading" id="collection-in-progress"><span class="mb-feature-icon" aria-hidden="true">⏳</span><span>Collection in progress</span></h4><p class="mb-guide-hint">Inspect progress, cancel or open the result.</p><div data-memory-preview="progress"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">⏳</span><strong>While collecting</strong></div><div class="mb-option"><strong class="mb-option-label">Source preparation</strong><div class="mb-option-text"><p>The source-preparation window closes just before the AI request.</p></div></div><div class="mb-option"><strong class="mb-option-label">Progress</strong><div class="mb-option-text"><p>Check progress in the chat top bar or mini menu.</p></div></div><div class="mb-option"><strong class="mb-option-label">Cancel / complete</strong><div class="mb-option-text"><p>Cancel before saving begins.</p><p>Open the review after generation finishes.</p></div></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature suite-key-workflow" id="preview-memory-review"><h4 class="mb-feature-heading" id="review-collected-memories"><span class="mb-feature-icon" aria-hidden="true">✅</span><span>Review collected memories</span></h4><p class="suite-purpose">When checking a collection before saving</p><p class="mb-guide-hint suite-step-hint">Expand individual memories, toggle translation, save or cancel.</p><div data-memory-preview="review"></div><div class="suite-outcome"><strong>Result</strong><span>Review Nexus and Scene content, then save or cancel.</span></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">✅</span><strong>Review and save</strong></div><div class="mb-option"><strong class="mb-option-label">1. Review</strong><div class="mb-option-text"><p>Expand new Scenes and Nexus updates by title.</p></div></div><div class="mb-option"><strong class="mb-option-label">2. Translate</strong><div class="mb-option-text"><p>Use translation to inspect the text.</p><p>Ordinary collection has save/cancel review, not a separate body-edit stage.</p></div></div><div class="mb-option"><strong class="mb-option-label">3. Save</strong><div class="mb-option-text"><p>Completed events go to Memory; facts and continuity go to Nexus.</p></div></div><div class="mb-option"><strong class="mb-option-label">Cancel</strong><div class="mb-option-text"><p>Cancelling saves no new memories and hides no source messages.</p><p>Check failure guidance before trying again.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Hide and uncollected are different</strong></div><div class="mb-option"><strong class="mb-option-label">Hide</strong><div class="mb-option-text"><p>Hides saved source from the RP AI without deleting messages.</p></div></div><div class="mb-option"><strong class="mb-option-label">Uncollected</strong><div class="mb-option-text"><p>The count of messages not yet collected; independent of Hide.</p></div></div><div class="mb-option"><strong class="mb-option-label">Unfinished events</strong><div class="mb-option-text"><p>Unfinished events remain in chat; previously collected ranges are excluded.</p></div></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-start"><h4 class="mb-feature-heading" id="set-clear-collection-start"><span class="mb-feature-icon" aria-hidden="true">📍</span><span>Set / clear collection start</span></h4><p class="mb-guide-hint">Set message 120 as the start, then clear it.</p><div data-memory-preview="start"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Start from message 120</strong></div><div class="mb-option"><strong class="mb-option-label">Start at 120</strong><div class="mb-option-text"><p>Set the collection start to 120.</p><p>The equivalent command is <code>/stmb-set-highest 119</code>.</p></div></div><div class="mb-option"><strong class="mb-option-label">Earlier messages</strong><div class="mb-option-text"><p>Messages 0–119 are not marked collected or hidden.</p></div></div><div class="mb-option"><strong class="mb-option-label">Start at 0</strong><div class="mb-option-text"><p>Use <code>/stmb-set-highest -1</code> to explicitly start at 0.</p></div></div><div class="mb-option"><strong class="mb-option-label">Clear override</strong><div class="mb-option-text"><p>Clear the start or use <code>/stmb-set-highest none</code> to remove only that manual override; saved memories and collection history stay intact.</p></div></div></div></aside></section><details class="guide-toggle"><summary>⌨️ Commands and collection context</summary><div class="toggle-content"><div class="mb-command-list"><div><code>/nextmemory</code><p>Collect memories</p></div><div><code>/scenememory 120-145</code><p>Collect messages 120–145</p></div><div><code>/sideprompt 120-145</code><p>Run Side Prompts for 120–145</p></div><div><code>/stmb-set-highest 119</code><p>Start at message 120</p></div><div><code>/stmb-set-highest -1</code><p>Start at message 0</p></div><div><code>/stmb-set-highest none</code><p>Clear collection start</p></div></div><strong>🤖 What the collection AI reads</strong><p>Normally one AI request per range.</p><p>Uses uncollected source, eligible Nexus, character information and titles/results of the latest three completed Scenes.</p><p>Excludes protected and archived records; does not send old Scene bodies.</p><p>If the safe input budget is exceeded, ordinary and range collection automatically split into smaller AI requests. Unfinished incidents carry forward to the next window; nothing is saved or hidden before final review. If even one message plus required context cannot fit, collection stops safely.</p><p>Ordinary collection has save/cancel review, not a separate body-edit stage.</p></div></details></section><section class="guide-section mb-manual-section suite-chapter"><h3 id="4-automatic-collection">4. ⏰ Automatic collection</h3><p class="suite-chapter-intro">Enable this to collect memories automatically during RP. Leave it off if manual collection is enough.</p><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-side"><h4 class="mb-feature-heading" id="automatic-collection"><span class="mb-feature-icon" aria-hidden="true">⏰</span><span>Automatic collection</span></h4><p class="mb-guide-hint">Enable auto collection and set its interval.</p><div data-memory-preview="auto" data-showcase="memory-side"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">⏰</span><strong>Before enabling auto collection</strong></div><div class="mb-note-paragraph"><p>Try manual collection first to check that results match your preferences.</p></div><div class="mb-note-paragraph"><p>Auto collection uses the same Hide and retained-recent-message settings.</p></div><div class="mb-note-paragraph"><p>Failed or unverified messages are not hidden.</p></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">⚙️</span><strong>Auto collection defaults</strong></div><div class="mb-option"><strong class="mb-option-label">Automatic collection</strong><div class="mb-option-text"><p>off</p></div></div><div class="mb-option"><strong class="mb-option-label">Token threshold</strong><div class="mb-option-text"><p>50,000</p></div></div><div class="mb-option"><strong class="mb-option-label">Message threshold</strong><div class="mb-option-text"><p>50</p></div></div><div class="mb-option"><strong class="mb-option-label">When it runs</strong><div class="mb-option-text"><p>Runs after a reply in a chat with both books connected.</p><p>Only verified saved messages are hidden.</p></div></div></div></aside></section></section><section class="guide-section mb-manual-section suite-chapter"><h3 id="5-side-prompts">5. 📔 Side Prompts</h3><p class="suite-chapter-intro">Keep diaries, memorable quotes and other records separately from ordinary memory collection. Side Prompts can run with automatic memory collection off.</p><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-side-config"><h4 class="mb-feature-heading" id="side-prompt-settings"><span class="mb-feature-icon" aria-hidden="true">📔</span><span>Side Prompt settings</span></h4><p class="mb-guide-hint">Choose destination, recall and interval for Diary and Memorable Quotes.</p><div data-memory-preview="side-config"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">📔</span><strong>Built-in Side Prompts</strong></div><div class="mb-option"><strong class="mb-option-label">📔 Diary</strong><div class="mb-option-text"><p>collect the character’s journal.</p></div></div><div class="mb-option"><strong class="mb-option-label">💬 Memorable Quotes</strong><div class="mb-option-text"><p>collect memorable lines actually spoken.</p></div></div><div class="mb-option"><strong class="mb-option-label">Destination</strong><div class="mb-option-text"><p>Choose a prompt, destination and recall mode.</p><p>Add custom prompts or slots as needed.</p></div></div><div class="mb-option"><strong class="mb-option-label">Recall mode</strong><div class="mb-option-text"><p>No injection is the default.</p><p>Always-on, vector and keywords are also available.</p><p>A newly created destination is reused next time.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>When do Side Prompts run?</strong></div><div class="mb-option"><strong class="mb-option-label">Checked, interval 0</strong><div class="mb-option-text"><p>Checked with interval 0 runs alongside manual collection.</p></div></div><div class="mb-option"><strong class="mb-option-label">Automatic interval</strong><div class="mb-option-text"><p>With an interval set, the prompt can run automatically even when ordinary auto collection is off.</p></div></div><div class="mb-option"><strong class="mb-option-label">Ordinary auto collection</strong><div class="mb-option-text"><p>Ordinary automatic memory collection does not run Side Prompts afterward.</p></div></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-side-run"><h4 class="mb-feature-heading" id="run-side-prompts-separately"><span class="mb-feature-icon" aria-hidden="true">▶️</span><span>Run Side Prompts separately</span></h4><p class="mb-guide-hint">Choose a chat range or saved Scene and select prompts.</p><div data-memory-preview="side-run"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">▶️</span><strong>Run once</strong></div><div class="mb-option"><strong class="mb-option-label">1. Open</strong><div class="mb-option-text"><p>Open Side Prompts from the main screen or mini menu.</p></div></div><div class="mb-option"><strong class="mb-option-label">2. Select source</strong><div class="mb-option-text"><p>Select a chat range or saved Scene.</p></div></div><div class="mb-option"><strong class="mb-option-label">3. Select prompts</strong><div class="mb-option-text"><p>Check only prompts you want this time.</p><p>Configured destinations are available regardless of their usual checkbox.</p></div></div><div class="mb-option"><strong class="mb-option-label">Range / Hide</strong><div class="mb-option-text"><p>Hidden messages can be read.</p><p>A standalone run does not change collection ranges or Hide.</p></div></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-side-review"><h4 class="mb-feature-heading" id="edit-and-save-drafts"><span class="mb-feature-icon" aria-hidden="true">📝</span><span>Edit and save drafts</span></h4><p class="mb-guide-hint">Read, translate, edit and save the selected diary draft.</p><div data-memory-preview="side-review"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">📝</span><strong>If a diary draft needs editing</strong></div><div class="mb-option"><strong class="mb-option-label">Edit draft</strong><div class="mb-option-text"><p>Inspect and edit either the original or translated draft.</p></div></div><div class="mb-option"><strong class="mb-option-label">Keywords</strong><div class="mb-option-text"><p>If using keyword recall, edit keywords in the review.</p></div></div><div class="mb-option"><strong class="mb-option-label">Save selected</strong><div class="mb-option-text"><p>Select only drafts to save.</p><p>Changed translated paragraphs are translated back; failure keeps edits without saving.</p></div></div></div></aside></section></section><section class="guide-section mb-manual-section suite-chapter"><h3 id="6-npc-management-optional">6. 👥 NPC management (optional)</h3><p class="suite-chapter-intro">Connect or organize a separate NPC book when you have many character records.</p><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-npc"><h4 class="mb-feature-heading" id="connect-an-npc-lorebook"><span class="mb-feature-icon" aria-hidden="true">👥</span><span>Connect an NPC lorebook</span></h4><p class="mb-guide-hint">Choose an existing book and toggle auto-link.</p><div data-memory-preview="npc" data-showcase="memory-npc"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">👥</span><strong>Link an existing NPC book</strong></div><div class="mb-note-paragraph"><p>Choose an existing book in NPC management below Side Prompts.</p></div><div class="mb-note-paragraph"><p>When auto-link is enabled, linking or unlinking updates the additional lorebook list.</p></div><div class="mb-note-paragraph"><p>Books used by another chat or Side Prompt remain linked.</p></div><div class="mb-note-paragraph"><p>Unlinking does not delete files or entries.</p></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-npc-review"><h4 class="mb-feature-heading" id="organize-npc-records"><span class="mb-feature-icon" aria-hidden="true">🗂️</span><span>Organize NPC records</span></h4><p class="mb-guide-hint">Choose Sirius’s record in Workshop and save.</p><div data-memory-preview="npc-review"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Organize people separately</strong></div><div class="mb-option"><strong class="mb-option-label">Organize NPCs</strong><div class="mb-option-text"><p>Open Workshop → Organize NPCs and choose an existing or new book plus recall mode.</p></div></div><div class="mb-option"><strong class="mb-option-label">Analysis</strong><div class="mb-option-text"><p>Individual NPC records can be copied without AI; mixed-person entries require consent and review of separation proposals.</p></div></div><div class="mb-option"><strong class="mb-option-label">Preserve original</strong><div class="mb-option-text"><p>Originals are preserved; only verified active copies replace duplicate injection.</p></div></div><div class="mb-option"><strong class="mb-option-label">Later updates</strong><div class="mb-option-text"><p>For later updates, use NPC automatic execution or the NPC records option in the standalone Side Prompt window.</p></div></div><div class="mb-option"><strong class="mb-option-label">Ordinary collection</strong><div class="mb-option-text"><p>Ordinary memory collection does not automatically create NPC books.</p></div></div></div></aside></section></section><section class="guide-section mb-manual-section suite-chapter"><h3 id="7-memory-workshop">7. 🛠️ Memory Workshop</h3><p class="suite-chapter-intro">Open only when you need to inspect or change memories.</p><section class="guide-showcase mb-guide-example suite-reading-feature suite-key-workflow" id="preview-memory-workshop"><h4 class="mb-feature-heading" id="open-memory-workshop"><span class="mb-feature-icon" aria-hidden="true">🛠️</span><span>Open Memory Workshop</span></h4><p class="suite-purpose">When inspecting or maintaining stored memories</p><p class="mb-guide-hint suite-step-hint">Choose a function to open its workspace.</p><div data-memory-preview="workshop" data-showcase="memory-workshop"></div><div class="suite-outcome"><strong>Result</strong><span>Choose only the required operation and review its proposals.</span></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">🛠️</span><strong>Which function should I choose?</strong></div><div class="mb-option"><strong class="mb-option-label">🔎 Memory overview</strong><div class="mb-option-text"><p>Inspect accumulated memories.</p></div></div><div class="mb-option"><strong class="mb-option-label">🧹 Nexus cleanup</strong><div class="mb-option-text"><p>Clean duplicates or contradictions.</p></div></div><div class="mb-option"><strong class="mb-option-label">🪄 Memory revision</strong><div class="mb-option-text"><p>Revise canon, insert events or time skip.</p></div></div><div class="mb-option"><strong class="mb-option-label">✂️ Scene maintenance</strong><div class="mb-option-text"><p>Merge, split or shorten completed events.</p></div></div><div class="mb-option"><strong class="mb-option-label">🗂️ Change recall</strong><div class="mb-option-text"><p>Change recall behavior.</p></div></div><div class="mb-option"><strong class="mb-option-label">↩️ Undo</strong><div class="mb-option-text"><p>Restore collection or maintenance changes.</p></div></div><div class="mb-option"><strong class="mb-option-label">📝 Skip ranges</strong><div class="mb-option-text"><p>Avoid collecting preserved source ranges again.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>While working</strong></div><div class="mb-note-paragraph"><p>Open Workshop beside Current memories on the Sloth home screen.</p></div><div class="mb-note-paragraph"><p>You can close Workshop during an AI job and review results afterward.</p><p>Back returns to the Workshop menu.</p></div></div></aside></section><div class="suite-subsection" role="heading" aria-level="4"><span aria-hidden="true">01</span><strong>Inspect and clean facts</strong></div><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-overview"><h4 class="mb-feature-heading" id="memory-overview"><span class="mb-feature-icon" aria-hidden="true">🔎</span><span>Memory overview</span></h4><p class="mb-guide-hint">Expand records and inspect lengths.</p><div data-memory-preview="overview"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">🔎</span><strong>Read-only</strong></div><div class="mb-note-paragraph"><p>Inspect total and always-on Scenes, role lengths and duplicate paragraphs.</p></div><div class="mb-note-paragraph"><p>Expand a record to read its text and available stored translations from compatible extensions.</p></div><div class="mb-note-paragraph"><p>This is read-only.</p><p>Use Nexus cleanup or Memory revision to edit.</p></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-nexus"><h4 class="mb-feature-heading" id="nexus-analysis-and-cleanup"><span class="mb-feature-icon" aria-hidden="true">🧹</span><span>Nexus analysis and cleanup</span></h4><p class="mb-guide-hint">Analyze, then select duplicate/conflict proposals.</p><div data-memory-preview="nexus"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">🧹</span><strong>If facts are duplicated or contradict each other</strong></div><div class="mb-option"><strong class="mb-option-label">💡 Example</strong><div class="mb-option-text"><p>Example: Core says they are longtime friends twice, and Current still says they are arguing after reconciliation.</p></div></div><div class="mb-option"><strong class="mb-option-label">Workflow</strong><div class="mb-option-text"><p>Analyze → select proposals → inspect before/after → apply selected changes.</p></div></div><div class="mb-option"><strong class="mb-option-label">Review and edit</strong><div class="mb-option-text"><p>Translate reasons and evidence, and edit the proposed text.</p></div></div><div class="mb-option"><strong class="mb-option-label">Caution</strong><div class="mb-option-text"><p>Moving Core to Anchor can change recall.</p><p>Inspect items flagged for review yourself.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Analysis scope</strong></div><div class="mb-note-paragraph"><p>Analyzes eligible active Nexus records.</p><p>Protected, inactive, archived records and source chat are excluded.</p></div><div class="mb-note-paragraph"><p>Only reviewed, selected changes are saved.</p></div></div></aside></section><div class="suite-subsection" role="heading" aria-level="4"><span aria-hidden="true">02</span><strong>Revise the story</strong></div><section class="guide-showcase mb-guide-example suite-reading-feature suite-key-workflow" id="preview-memory-retcon"><h4 class="mb-feature-heading" id="memory-revision"><span class="mb-feature-icon" aria-hidden="true">🪄</span><span>Memory revision</span></h4><p class="suite-purpose">When changing story facts, events or time</p><p class="mb-guide-hint suite-step-hint">Choose a fact revision, event insertion or time skip, then press Analyze memories.</p><div data-memory-preview="retcon"></div><div class="suite-outcome"><strong>Result</strong><span>Only selected memories change. The source chat stays intact.</span></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">🪄</span><strong>When to use Memory revision</strong></div><div class="mb-note-paragraph"><p>Use revision to change or remove past canon, or add events not played out in chat.</p></div><div class="mb-note-paragraph"><p>Memory revision → describe the change → Analyze memories.</p></div><div class="mb-note-paragraph"><p>Try the three request examples and inspect their distinct proposals.</p></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">✏️</span><strong>Revise facts</strong></div><blockquote class="mb-request-example"><p>“Change the story so the two have never traveled together.”</p></blockquote><div class="mb-option"><strong class="mb-option-label">Proposed result</strong><div class="mb-option-text"><p>Inspect revisions or removals of travel-related memories.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">📜</span><strong>Add an event</strong></div><blockquote class="mb-request-example"><p>“Add a memory of celebrating a birthday together before their first date.”</p></blockquote><div class="mb-option"><strong class="mb-option-label">Proposed result</strong><div class="mb-option-text"><p>Inspect a new birthday Scene in the correct chronology and related relationship or Anchor updates.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">⏩</span><strong>Time skip</strong></div><blockquote class="mb-request-example"><p>“Create memories of the next five years: they continue dating, start their careers and move in together. Naturally fill in the important events in between.”</p></blockquote><div class="mb-option"><strong class="mb-option-label">Proposed result</strong><div class="mb-option-text"><p>Review completed events during the time skip and the final continuity.</p></div></div><div class="mb-option"><strong class="mb-option-label">Continue RP</strong><div class="mb-option-text"><p>After applying, continue in a new chat connected to the same books.</p></div></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-retcon-review"><h4 class="mb-feature-heading" id="review-and-edit-changes"><span class="mb-feature-icon" aria-hidden="true">🔍</span><span>Review and edit changes</span></h4><p class="mb-guide-hint">Expand before and after, translate, edit and apply selected changes.</p><div data-memory-preview="retcon-review"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">📋</span><strong>How to review</strong></div><div class="mb-option"><strong class="mb-option-label">1. Expand</strong><div class="mb-option-text"><p>Expand each memory to read reason, before and after.</p></div></div><div class="mb-option"><strong class="mb-option-label">2. Translate / edit</strong><div class="mb-option-text"><p>Translate and edit the proposed content if needed.</p></div></div><div class="mb-option"><strong class="mb-option-label">3. Select</strong><div class="mb-option-text"><p>Select only the changes you want.</p><p>Select all is also available.</p></div></div><div class="mb-option"><strong class="mb-option-label">4. Apply</strong><div class="mb-option-text"><p>Apply the selected N changes.</p><p>Unselected memories and chat source stay intact.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>What can change?</strong></div><div class="mb-option"><strong class="mb-option-label">Analysis scope</strong><div class="mb-option-text"><p>Analysis covers supported active Nexus, Memory and linked NPC entries.</p><p>Protected, inactive, special, archived and chat-source records are excluded.</p></div></div><div class="mb-option"><strong class="mb-option-label">Unchanged data</strong><div class="mb-option-text"><p>Unrelated memories, keywords and activation settings stay intact.</p><p>Review proposals because finding all relevant memories is not guaranteed.</p></div></div><div class="mb-option"><strong class="mb-option-label">Translation editing</strong><div class="mb-option-text"><p>Edit original or translated text.</p><p>The extension translates back only changed paragraphs, preserving the rest of the original.</p></div></div><div class="mb-option"><strong class="mb-option-label">Later updates</strong><div class="mb-option-text"><p>Revised memories can be updated by later collection.</p><p>Jev is not required.</p></div></div><div class="mb-option"><strong class="mb-option-label">Story order</strong><div class="mb-option-text"><p>New Scenes are inserted in story order.</p></div></div></div></aside></section><div class="suite-subsection" role="heading" aria-level="4"><span aria-hidden="true">03</span><strong>Scene maintenance</strong></div><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-scene-merge"><h4 class="mb-feature-heading" id="merge-scenes"><span class="mb-feature-icon" aria-hidden="true">🔗</span><span>Merge scenes</span></h4><p class="mb-guide-hint">Choose related scenes and inspect the merge proposal.</p><div data-memory-preview="scene-merge"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Example: argument and reconciliation</strong></div><div class="mb-note-paragraph"><p>Select related completed Scenes to consolidate and inspect the proposal.</p></div><div class="mb-note-paragraph"><p>If no candidates are available, inspect analyzed, excluded and failed counts.</p><p>Unrelated events are not merged automatically.</p></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-scene-split"><h4 class="mb-feature-heading" id="split-a-scene"><span class="mb-feature-icon" aria-hidden="true">✂️</span><span>Split a scene</span></h4><p class="mb-guide-hint">Separate a Scene containing multiple events.</p><div data-memory-preview="scene-split"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Example: two events in one Scene</strong></div><div class="mb-option"><strong class="mb-option-label">Split proposal</strong><div class="mb-option-text"><p>Request a split and review the distinct events.</p></div></div><div class="mb-option"><strong class="mb-option-label">Eligible records</strong><div class="mb-option-text"><p>Use supported completed Scenes with verifiable source ranges and order.</p></div></div><div class="mb-option"><strong class="mb-option-label">Source ranges</strong><div class="mb-option-text"><p>Events may share a source message, but splitting cannot add messages outside the original range.</p></div></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-scene-shorten"><h4 class="mb-feature-heading" id="shorten-a-scene"><span class="mb-feature-icon" aria-hidden="true">📏</span><span>Shorten a scene</span></h4><p class="mb-guide-hint">Choose a long Scene and inspect a shortening proposal.</p><div data-memory-preview="scene-shorten"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Example: an unusually long event</strong></div><div class="mb-option"><strong class="mb-option-label">Choose Scene</strong><div class="mb-option-text"><p>Choose a Scene and compare shortened text with the original.</p></div></div><div class="mb-option"><strong class="mb-option-label">AI / manual edit</strong><div class="mb-option-text"><p>AI shortens only Scene prose.</p><p>Manual editing may change Timeline, Scene and Result.</p></div></div><div class="mb-option"><strong class="mb-option-label">When to use</strong><div class="mb-option-text"><p>Use maintenance as needed.</p><p>Memories are not automatically compressed with age.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>What happens to the original?</strong></div><div class="mb-note-paragraph"><p>Use Scene maintenance only when needed.</p><p>Original memories from merge, split and shortening are preserved in the archive.</p></div></div></aside></section><div class="suite-subsection" role="heading" aria-level="4"><span aria-hidden="true">04</span><strong>Change recall modes</strong></div><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-inject"><h4 class="mb-feature-heading" id="bulk-injection-changes"><span class="mb-feature-icon" aria-hidden="true">🗂️</span><span>Bulk injection changes</span></h4><p class="mb-guide-hint">Press the recall icon beside a role.</p><div data-memory-preview="inject"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Change a whole role</strong></div><div class="mb-option"><strong class="mb-option-label">By role</strong><div class="mb-option-text"><p>Press recall icons in the Nexus, Memory and linked NPC groups.</p></div></div><div class="mb-option"><strong class="mb-option-label">Display</strong><div class="mb-option-text"><p>Mixed modes are shown together; no applicable entries show a dash.</p></div></div><div class="mb-option"><strong class="mb-option-label">Review and save</strong><div class="mb-option-text"><p>Review and save.</p><p>Individual choices override the corresponding bulk settings.</p></div></div><div class="mb-option"><strong class="mb-option-label">Unchanged data</strong><div class="mb-option-text"><p>Stored text and defaults for new entries remain unchanged.</p></div></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-individual"><h4 class="mb-feature-heading" id="individual-injection-changes"><span class="mb-feature-icon" aria-hidden="true">🎯</span><span>Individual injection changes</span></h4><p class="mb-guide-hint">Expand individual records, show more, select all and enter keywords.</p><div data-memory-preview="individual"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Change only a few memories</strong></div><div class="mb-option"><strong class="mb-option-label">Show more</strong><div class="mb-option-text"><p>Initially five entries per book appear; use Show more (+5) or Show all.</p></div></div><div class="mb-option"><strong class="mb-option-label">Select all</strong><div class="mb-option-text"><p>Select all includes eligible entries not yet displayed.</p></div></div><div class="mb-option"><strong class="mb-option-label">Keywords</strong><div class="mb-option-text"><p>Individual keyword changes allow missing keywords to be entered.</p><p>Bulk role changes skip such entries.</p></div></div></div></aside></section><div class="suite-subsection" role="heading" aria-level="4"><span aria-hidden="true">05</span><strong>Undo and collection ranges</strong></div><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-undo-collect"><h4 class="mb-feature-heading" id="undo-latest-collection"><span class="mb-feature-icon" aria-hidden="true">↩️</span><span>Undo latest collection</span></h4><p class="mb-guide-hint">Inspect the collection and hidden range, then restore or cancel.</p><div data-memory-preview="undo-collect"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Undo the latest saved collection</strong></div><div class="mb-option"><strong class="mb-option-label">Restore target</strong><div class="mb-option-text"><p>Restore the latest verified saved collection, then confirm or cancel.</p></div></div><div class="mb-option"><strong class="mb-option-label">Restore source</strong><div class="mb-option-text"><p>Messages hidden by that collection are restored without AI.</p></div></div><div class="mb-option"><strong class="mb-option-label">Restrictions</strong><div class="mb-option-text"><p>Initial setup, external book changes or failed verification can restrict restoration.</p></div></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-undo-work"><h4 class="mb-feature-heading" id="undo-workshop-changes"><span class="mb-feature-icon" aria-hidden="true">↩️</span><span>Undo Workshop changes</span></h4><p class="mb-guide-hint">Choose a history entry and inspect restoration.</p><div data-memory-preview="undo-work"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Undo Workshop changes only</strong></div><div class="mb-option"><strong class="mb-option-label">History</strong><div class="mb-option-text"><p>Inspect action type, date and changed books in history.</p></div></div><div class="mb-option"><strong class="mb-option-label">Review</strong><div class="mb-option-text"><p>Select an operation, review its restoration, then restore or cancel.</p></div></div><div class="mb-option"><strong class="mb-option-label">Undo-log failure</strong><div class="mb-option-text"><p>If an undo record cannot be stored, choose cancellation or saving without guaranteed undo.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Undo history</strong></div><div class="mb-note-paragraph"><p>Collection rollback and Workshop rollback are separate, with no AI requests.</p></div><div class="mb-note-paragraph"><p>Keeps up to 12 recent changes within the size limit.</p><p>Later book changes may restrict restoration.</p></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-skip"><h4 class="mb-feature-heading" id="register-ranges-to-skip"><span class="mb-feature-icon" aria-hidden="true">📝</span><span>Register ranges to skip</span></h4><p class="mb-guide-hint">Enter saved ranges or clear the field to unregister.</p><div data-memory-preview="skip"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>Example: ranges already summarized</strong></div><div class="mb-option"><strong class="mb-option-label">💡 Example range</strong><div class="mb-option-text"><p>If existing Memory preserves messages 0–18 and 22–25, enter 0-18, 22-25.</p></div></div><div class="mb-option"><strong class="mb-option-label">Registration criteria</strong><div class="mb-option-text"><p>Matching text is only a clue; register only ranges actually preserved.</p></div></div><div class="mb-option"><strong class="mb-option-label">Clear</strong><div class="mb-option-text"><p>Clear the field to unregister.</p><p>This is different from setting a collection start.</p></div></div><div class="mb-option"><strong class="mb-option-label">Effect</strong><div class="mb-option-text"><p>Prevents duplicate collection only; it does not create memories, change Hide, or rotate older Scenes.</p></div></div></div></aside></section><details class="guide-toggle"><summary>Using original Memory Books</summary><div class="toggle-content"><p>Choose Original to access the original features.</p><p><a href="https://github.com/AmbasaS2/SillyTavern-MemoryBooks/blob/main/Start_Here.md">Original feature guide</a></p></div></details></section><section class="guide-section mb-manual-section suite-chapter"><h3 id="8-advanced-settings">8. ⚙️ Advanced settings</h3><p class="suite-chapter-intro">Keep the defaults if they work for you.</p><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-advanced-ai"><h4 class="mb-feature-heading" id="ai-settings"><span class="mb-feature-icon" aria-hidden="true">🤖</span><span>AI settings</span></h4><p class="mb-guide-hint">Change verification, translation and Workshop AI and request limits.</p><div data-memory-preview="advanced-ai"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">🤖</span><strong>Which AI is used for what?</strong></div><div class="mb-option"><strong class="mb-option-label">Remember collection AI</strong><div class="mb-option-text"><p>keep the current chat’s own collection profile.</p></div></div><div class="mb-option"><strong class="mb-option-label">Verification AI</strong><div class="mb-option-text"><p>used when summary review/retry is enabled.</p></div></div><div class="mb-option"><strong class="mb-option-label">Draft translation AI</strong><div class="mb-option-text"><p>shared by Side Prompts and Workshop translation, including translation back of edited paragraphs.</p></div></div><div class="mb-option"><strong class="mb-option-label">Workshop AI</strong><div class="mb-option-text"><p>used for Nexus cleanup, revision, Scene maintenance and NPC analysis.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">⚙️</span><strong>Default AI settings</strong></div><div class="mb-option"><strong class="mb-option-label">Default AI and translation</strong><div class="mb-option-text"><p>Uses the collection AI unless overridden.</p><p>Translation follows the SillyTavern UI language.</p></div></div><div class="mb-option"><strong class="mb-option-label">Max response tokens</strong><div class="mb-option-text"><p>Default maximum response tokens: 20,000.</p></div></div><div class="mb-option"><strong class="mb-option-label">Timeout</strong><div class="mb-option-text"><p>Timeout 0 sets no additional limit.</p><p>Timed-out requests are not automatically retried.</p></div></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-chat-settings"><h4 class="mb-feature-heading" id="chat-and-memory-management"><span class="mb-feature-icon" aria-hidden="true">💬</span><span>Chat and memory management</span></h4><p class="mb-guide-hint">Adjust Hide, retained messages and automatic rollback.</p><div data-memory-preview="chat-settings"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💬</span><strong>Three separate settings</strong></div><div class="mb-option"><strong class="mb-option-label">Hide</strong><div class="mb-option-text"><p>excludes collected source from future RP requests, without deleting chat.</p></div></div><div class="mb-option"><strong class="mb-option-label">Retain recent collected messages</strong><div class="mb-option-text"><p>keeps some recent collected source messages in context.</p></div></div><div class="mb-option"><strong class="mb-option-label">Auto rollback on deletion</strong><div class="mb-option-text"><p>restores the latest collection when deletion from its collected chat end is verified and restoration is safe.</p></div></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">⚙️</span><strong>Defaults</strong></div><div class="mb-option"><strong class="mb-option-label">Hide</strong><div class="mb-option-text"><p>on</p></div></div><div class="mb-option"><strong class="mb-option-label">Retained recent messages</strong><div class="mb-option-text"><p>0</p></div></div><div class="mb-option"><strong class="mb-option-label">Auto rollback</strong><div class="mb-option-text"><p>off</p></div></div></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-mini-settings"><h4 class="mb-feature-heading" id="reminders-mini-menu"><span class="mb-feature-icon" aria-hidden="true">🔔</span><span>Reminders / mini menu</span></h4><p class="mb-guide-hint">Change icon visibility, appearance, position and size.</p><div data-memory-preview="mini-settings"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">🔔</span><strong>Customize the mini menu</strong></div><div class="mb-option"><strong class="mb-option-label">Reminders</strong><div class="mb-option-text"><p>Reminders work even with automatic collection off.</p></div></div><div class="mb-option"><strong class="mb-option-label">Mini menu</strong><div class="mb-option-text"><p>Choose visibility, one of twenty icons, left/right placement and size.</p><p>Default: book icon, 14px.</p></div></div><div class="mb-option"><strong class="mb-option-label">While working</strong><div class="mb-option-text"><p>During work the icon shows a spinning hourglass and returns to the chosen icon afterward.</p></div></div></div></aside></section></section><section class="guide-section mb-manual-section suite-chapter"><h3 id="9-collection-statistics-and-recovery">9. 📊 Collection statistics and recovery</h3><p class="suite-chapter-intro">Inspect saved results, AI usage and recovery.</p><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-stats"><h4 class="mb-feature-heading" id="recent-collection-statistics"><span class="mb-feature-icon" aria-hidden="true">📊</span><span>Recent collection statistics</span></h4><p class="mb-guide-hint">Inspect collection history, usage and recovery.</p><div data-memory-preview="stats" data-showcase="memory-stats"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">📊</span><strong>What is measured?</strong></div><div class="mb-option"><strong class="mb-option-label">AI usage</strong><div class="mb-option-text"><p>input, output, cached tokens and cost.</p></div></div><div class="mb-option"><strong class="mb-option-label">Duration</strong><div class="mb-option-text"><p>Duration and AI request count.</p></div></div><div class="mb-option"><strong class="mb-option-label">Saved results</strong><div class="mb-option-text"><p>new Scenes and created/updated Nexus entries.</p></div></div><div class="mb-option"><strong class="mb-option-label">Status</strong><div class="mb-option-text"><p>saved or failed.</p></div></div><div class="mb-note-paragraph"><p>These are collection-related AI measurements, not roleplay model usage.</p></div></div><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">💡</span><strong>If a failure or warning appears</strong></div><div class="mb-note-paragraph"><p>Check the saved memories and Hide status before retrying.</p><p>Do not blindly re-collect a successfully saved range.</p></div><div class="mb-note-paragraph"><p>Statistics do not store chat text or credentials.</p></div><div class="mb-note-paragraph"><p>Retry an interrupted collection rollback using Workshop’s Undo latest collection.</p></div><div class="mb-note-paragraph"><p>A failed save attempts rollback.</p></div><div class="mb-note-paragraph"><p>If logging or Hide verification fails after a successful lorebook save, success is retained with a warning.</p><p>Inspect the books and hidden source before collecting again.</p></div></div><div class="mb-note-group"><details class="suite-tech-detail"><summary><span aria-hidden="true">💡</span><strong>Reading statistics</strong></summary><div class="suite-tech-body"><div class="mb-option"><strong class="mb-option-label">History</strong><div class="mb-option-text"><p>Stores the latest 30 collections in the current browser.</p></div></div><div class="mb-option"><strong class="mb-option-label">Measurements</strong><div class="mb-option-text"><p>Distinguishes provider-reported and estimated values.</p><p>Unmeasured is not zero; cache is not counted twice.</p></div></div><div class="mb-option"><strong class="mb-option-label">Clear local stats</strong><div class="mb-option-text"><p>Clearing local stats preserves memories, settings and recovery history.</p></div></div></div></details></div></aside></section><section class="guide-showcase mb-guide-example suite-reading-feature" id="preview-memory-debug"><h4 class="mb-feature-heading" id="debug-logs"><span class="mb-feature-icon" aria-hidden="true">🐞</span><span>Debug logs</span></h4><p class="mb-guide-hint">Open the log button at the bottom of Advanced settings and copy logs.</p><div data-memory-preview="debug"></div><aside class="callout mb-guide-notes mb-structured-notes suite-reading-notes"><div class="mb-note-group"><div class="mb-note-title"><span aria-hidden="true">🐞</span><strong>Reporting an issue</strong></div><div class="mb-note-paragraph"><p>Open Debug logs at the bottom of Advanced settings and copy the log.</p></div><div class="mb-note-paragraph"><p>Include the function and preceding action to help reproduce the issue.</p></div></div></aside></section></section>
 
-<p>Older memories keep their full text; only their recall mode changes.<br>
-Use SillyTavern's native recall or Jev in Lorebook Ordering (the STLO fork) to retrieve the memories you need.</p>
-<h2 id="-user-guide">📖 User guide</h2>
-<h2 id="①-choose-the-usage-mode-and-set-up-lorebooks">① Choose the usage mode and set up lorebooks</h2>
-<h3 id="1-choose-the-usage-mode">1. Choose the usage mode</h3>
-<p>Individual character chat → Extensions → Memory Books → <strong>Mode dropdown → For Sloth</strong>.</p>
-<a class="image-link" href="../assets/github/110-02-mode.svg"><img src="../assets/github/110-02-mode.svg" alt="Usage mode and Sloth home" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<ul>
-<li><strong>For Sloth (default for 1:1):</strong> the dedicated Sloth mode</li>
-<li><strong>Original Memory Books:</strong> choose this to use the original features</li>
-</ul>
-<p>The actual mode label in the extension is "For 게으름뱅이".<br>
-Switching tabs does not switch usage mode.<br>
-Group chats use Original Memory Books.</p>
-<h3 id="2-choose-two-lorebooks">2. Choose two lorebooks</h3>
-<p>Under Lorebook setup, assign two different books to Nexus and Memory.<br>If you don't have the books yet, they can be created on your first approved save.<br>If you only want diaries or memorable quotes, you can skip the two memory books.</p>
-<a class="image-link" href="../assets/github/111-03-lorebooks.svg"><img src="../assets/github/111-03-lorebooks.svg" alt="Nexus and Memory lorebook setup" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<h4 id="-nexus-who-are-we-now">🧭 Nexus: Who are we now?</h4>
-<p>Key facts, relationships, current state, lasting memories and NPCs.</p>
-<h4 id="-memory-how-did-we-get-here">📕 Memory: How did we get here?</h4>
-<p>The day you first met, the day you argued, the day you made up.<br>
-Each completed event has its own record.</p>
-<p>For example, if you reconcile today, that becomes part of your current relationship.<br>
-Yesterday's argument remains an event in Memory.</p>
-<ul>
-<li>Name the books however you like!<br>If you have no books yet, they are created on the first successful collection as Nexus - Character and Memory - Character.<br>A shared numeric suffix is added only if a name is taken.</li>
-<li>If you have only one book, create the missing one.</li>
-<li>For different AUs, go to Advanced settings → Chat-specific books / branches → assign separate lorebooks for this chat.<br>SillyTavern branches share the character's existing books by default.<br>For separate memories, choose Copy parent lorebooks or Start with empty lorebooks in the branch lorebook settings.<br>Copying the parent books is available only at the identical saved parent tip.<br>Check ⓘ for detailed conditions.</li>
-</ul>
-<details>
-<summary><b>💡 Already have lorebooks you worked hard to organize?</b></summary>
 
-<p>Back up the originals and check which books are linked to the current chat and character.<br>
-Register previously summarized source ranges under Memory Workshop → Register ranges to skip.<br>
-Old STMB_start/end metadata alone does not prove successful collection or eligibility for recent-Scene rotation.<br>
-Changing books after collecting memories may require a separate migration review.</p>
-</details>
 
-<h3 id="3-choose-the-collection-ai">3. Choose the collection AI</h3>
-<p>Collection settings → <strong>Collection AI</strong> → select a connection profile.</p>
-<a class="image-link" href="../assets/github/112-04-collection-ai.svg"><img src="../assets/github/112-04-collection-ai.svg" alt="Collection AI settings" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p>Use a SillyTavern connection profile or a Memory Books AI profile.<br>
-You can choose different AIs for RP and memory collection.<br>
-A separate collection profile is recommended.</p>
-<p><strong>Start with the Default prompt!</strong><br>Collection settings → Summary prompts → choose and save a preset.<br>Choose Dense for more dialogue and emotional detail, or Compact or Essential for shorter memories.</p>
-<a class="image-link" href="../assets/github/113-26-summary-presets.svg"><img src="../assets/github/113-26-summary-presets.svg" alt="Summary prompt presets" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr>
-<th>Preset</th>
-<th>Scene target</th>
-<th>Prompted maximum</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Default (no length limit)</td>
-<td>Flexible</td>
-<td>None</td>
-</tr>
-<tr>
-<td>Dense (target 500 words)</td>
-<td>500 words</td>
-<td>550 words</td>
-</tr>
-<tr>
-<td>Compact (target 300 words)</td>
-<td>300 words</td>
-<td>330 words</td>
-</tr>
-<tr>
-<td>Essential (target 150 words)</td>
-<td>150 words</td>
-<td>165 words</td>
-</tr>
-</tbody></table></div>
-<p>The targets refer to English word counts per Scene.<br>
-Timeline, Result, keywords and Nexus updates are outside this budget.<br>
-Simple events can be shorter.<br>
-Exceeding the target does not truncate text, fail collection or trigger another AI request.</p>
-<details>
-<summary>✍️ Prompts and summary review (optional)</summary>
 
-<ul>
-<li>Review and retry summaries: off by default.<br>It checks for major omissions or distortions and may add one AI request.</li>
-<li>Summary review AI: choose it under Advanced settings → AI settings.<br>Use collection AI is the default; you can select a separate profile.<br>Changing the review AI does not change the initial collection AI.</li>
-<li>Custom prompts can be used as usual.</li>
-<li>Prompt library: view, copy, edit, save, rename, import and export compatible JSON.</li>
-</ul>
-</details>
 
-<h3 id="4-injection-settings">4. Injection settings</h3>
-<p>Lorebook setup → <strong>Injection settings</strong>.<br>
-The defaults are a good starting point!</p>
-<a class="image-link" href="../assets/github/114-05-injection.svg"><img src="../assets/github/114-05-injection.svg" alt="Injection settings" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<h4 id="nexus-four-kinds-of-essential-memories">Nexus: Four kinds of essential memories</h4>
-<ul>
-<li><strong>🔵 Core Memory:</strong> facts and relationships that should always be known</li>
-<li><strong>🔵 Current Continuity:</strong> the current situation and ongoing matters</li>
-<li><strong>Anchor (legacy LT):</strong> individual lasting memories to recall when needed</li>
-<li><strong>NPC:</strong> memories organized by person</li>
-</ul>
-<p>Core and Current Continuity are always on by default.<br>
-Core keeps facts that should stay known; Current keeps the latest situation and unresolved matters.<br>
-Detailed memories can move to Anchors when useful. Anchors and NPCs use on-demand recall (normally Vector). You can choose the injection mode of each role.</p>
-<details>
-<summary>Memory length targets</summary>
 
-<p>Core targets about 400–600 English words in total; Current targets about 200–350. Anchors follow the topic.<br>
-These flexible targets are independent of the Scene preset. Existing collection requests consolidate repetition and preserve independently recallable details in Anchors where appropriate, without additional AI calls or forced trimming. Details that cannot be preserved safely elsewhere stay in their original memory.</p>
-</details>
 
-<h4 id="memory-even-old-event-records-keep-their-full-text">Memory: Even old event records keep their full text!</h4>
-<p>🔵 Latest 3 completed Scenes: always on by default</p>
-<p>Older Scenes: Vector or Keywords</p>
-<p>If there are fewer than three completed Scenes, all are always on by default.<br>Manual injection choices in World Info or Memory Workshop take priority.</p>
-<details>
-<summary>💡 Changing recall modes</summary>
 
-<p>Set up SillyTavern Vector Storage for vector recall.<br>
-Nexus settings apply to new entries; use ④ Memory Workshop to change existing entries.<br>Changes made in the Workshop or World Info persist through later collections.<br>
-Automatic rotation applies to memories without a manual choice.</p>
-</details>
 
-<hr>
-<h2 id="②-collect-memories">② Collect memories</h2>
-<p>Select <strong>Collect memories</strong> from the Memory Books icon next to the chat input, or use <strong>Collect memories</strong> on the Sloth home screen.</p>
-<p>Or enter this command in the chat input!</p>
-<div class="code-wrap"><pre><code class="language-txt">/nextmemory
-</code></pre></div>
-<ol>
-<li>Check the source range, destination, collection AI, summary prompt and Hide settings. Add a one-time request if needed, then start.<br>Ordinary and range collection split long sources into smaller windows before the context limit is reached. An explicit provider context rejection reduces only the rejected window.<br>Review the combined result before saving. Unclassified message IDs are shown separately and remain uncollected.</li>
-<li>When the AI finishes, review the new Scenes and Nexus changes. Scroll through longer lists or use Translate / Original to read them.</li>
-<li>Select <strong>Save</strong> if you're satisfied, or <strong>Cancel</strong> to close the review without saving or hiding messages.</li>
-</ol>
-<p><strong>Hide:</strong> Hide the messages saved as memories from the RP AI (on by default). This does not delete chat messages.<br>
-<strong>Remaining in range:</strong> messages in the selected range not yet saved as memories. This is separate from Hide.</p>
-<p>Completed events → saved to Memory</p>
-<p>New facts and current state → Nexus updates</p>
-<p>Unfinished events stay in the chat.<br>
-If collection fails, Memory Books shows the reason and offers a new collection request.</p>
-<h3 id="-memory-books-mini-menu-next-to-the-chat-input">🦥 Memory Books mini menu next to the chat input</h3>
-<p>Tap the collection icon next to the input to access five actions without opening the Extensions menu.</p>
-<a class="image-link" href="../assets/github/115-06-mini-menu.svg"><img src="../assets/github/115-06-mini-menu.svg" alt="Ready mini menu" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p><em>Ready mini menu</em></p>
-<a class="image-link" href="../assets/github/116-07-mini-menu-working.svg"><img src="../assets/github/116-07-mini-menu-working.svg" alt="Mini menu during collection" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p><em>Mini menu during collection</em></p>
-<ul>
-<li><strong>Collect memories:</strong> check the source range, message count and save settings, and enter a one-time request if needed.<br>The AI identifies completed events in uncollected messages and leaves ongoing events for the next collection.<br>Command: <code>/nextmemory</code></li>
-<li><strong>Collect a range:</strong> to collect a specific event, enter a message range (e.g. 120-145) or use the marked scene.<br>Already collected messages are skipped.<br>Command: <code>/scenememory 120-145</code></li>
-</ul>
-<a class="image-link" href="../assets/github/117-08-collection-dialog.svg"><img src="../assets/github/117-08-collection-dialog.svg" alt="Collection settings dialog" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p><em>Collection settings</em></p>
-<a class="image-link" href="../assets/github/118-09-range-dialog.svg"><img src="../assets/github/118-09-range-dialog.svg" alt="Collect a range dialog" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p><em>Range collection settings</em></p>
-<a class="image-link" href="../assets/github/119-10-collection-progress.svg"><img src="../assets/github/119-10-collection-progress.svg" alt="Collection progress" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p><em>Preparing source: closes before the AI request</em></p>
-<a class="image-link" href="../assets/github/120-11-collection-result.svg"><img src="../assets/github/120-11-collection-result.svg" alt="Review collected memories" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p><em>Review collected memories</em></p>
-<p><em>Read-only collection review. Automatic collection saves without this confirmation.</em></p>
-<ul>
-<li><strong>Side Prompts:</strong> run only the prompts you've configured, such as a diary or memorable quotes.<br>Select a chat message range (or a saved Scene, if available) → check the prompts to run → review and edit the drafts → save selected drafts.<br>Cancellation requires confirmation; successful saves show one notification.<br><strong>(View translation / View original lets you inspect a translated draft too!)</strong><br>The home screen, mini menu and Side Prompts settings all open the same selection dialog.<br>Choose any configured prompt for this run, even if its collection checkbox is off.<br>After confirmation the settings close and the shared mini-menu/chat-top-bar progress is shown; the draft review opens when ready.<br>Command: <code>/sideprompt 120-145</code></li>
-</ul>
-<a class="image-link" href="../assets/github/121-12-mini-side-prompts.svg"><img src="../assets/github/121-12-mini-side-prompts.svg" alt="Choose Side Prompts" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<a class="image-link" href="../assets/github/122-14-side-prompt-draft.svg"><img src="../assets/github/122-14-side-prompt-draft.svg" alt="Review Side Prompt drafts" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p><em>Review Side Prompt drafts</em></p>
-<p><strong>Want to start partway through a chat?</strong></p>
-<ul>
-<li><strong>Set collection start:</strong> enter 120 to start future normal collections at message 120.<br>Earlier messages are not marked as collected or hidden.<br>Command: <code>/stmb-set-highest 119</code></li>
-<li><strong>Clear collection start:</strong> clears only the manually set start.<br>Existing memories and actual collection records remain intact.<br>Command: <code>/stmb-set-highest none</code></li>
-</ul>
-<details>
-<summary>Original Memory Books commands?</summary>
 
-<p>The same commands are used in both modes and follow the selected usage mode.<br>
-<code>/stmb-set-highest N</code> means collection starts at N+1, so enter 119 to start from message 120.<br>
-To explicitly start at message 0, use <code>/stmb-set-highest -1</code>.<br>To clear the start, use <code>/stmb-set-highest none</code>.<br>
-In Sloth mode, <code>/sideprompt</code> opens the configured prompt picker; existing named templates and sets keep their original arguments.</p>
-</details>
 
-<a class="image-link" href="../assets/github/123-15-collection-start.svg"><img src="../assets/github/123-15-collection-start.svg" alt="Set and clear collection start" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p>The preparation view closes before the AI request; use the chat top bar or mini menu to check progress.<br>You can cancel from the mini menu before saving starts.<br>
-Review the saved Scenes and Nexus updates in the result view, then close it.<br>
-You can also read saved memories in Lorebook Manager.</p>
-<p>To register source ranges that you've already summarized, use ④ Memory Workshop → Register ranges to skip rather than setting a collection start.</p>
-<details>
-<summary>💡 How does collection work?</summary>
 
-<p>By default, there is one AI request per source chunk.<br>
-It uses uncollected source messages, eligible Nexus bodies, character information and the latest three completed Scene titles and Results.<br>
-Collection context is separate from RP injection.<br>
-Eligible Nexus memories with injection disabled can still be read and updated, with their injection settings preserved.<br>
-Protected and archived entries are excluded.<br>
-Older Scene bodies are not sent in full.<br>
-Long conversations are divided into chunks; input that cannot be handled safely may stop rather than be silently truncated.<br>
-Optional review can add a request.<br>
-Manual collection offers a review with Save or Cancel.<br>
-There is no separate plan-approval or ordinary collection body-edit step.<br>
-AI can misjudge event boundaries or details, so check important memories.</p>
-</details>
 
-<hr>
-<h2 id="③-automatic-collection-and-side-prompts-only-if-you-need-them">③ Automatic collection and Side Prompts (only if you need them!)</h2>
-<h3 id="-automatic-collection">⏰ Automatic collection</h3>
-<p>Turn on automatic collection → choose a token or message interval.</p>
-<ul>
-<li><strong>Automatic collection</strong> (default: off)</li>
-<li><strong>Tokens</strong> (default: 50,000)</li>
-<li><strong>Messages</strong> (default: 50)</li>
-</ul>
-<p>When both memory books are linked and the configured amount accumulates, collection runs after the reply finishes.<br>
-Hide after collection and the number of recent collected messages to keep visible work just like manual collection.<br>
-Only verified, saved messages are hidden; uncollected messages remain.<br>
-Try manual collection first.</p>
-<h3 id="-side-prompts-things-you-want-to-save-or-inspect-separately-from-memories">📔 Side Prompts (things you want to save or inspect separately from memories)</h3>
-<p>Expand <strong>Side Prompts</strong>!</p>
-<p>Built-in Side Prompts include:</p>
-<ul>
-<li><strong>Diary:</strong> a character's diary</li>
-<li><strong>Memorable Quotes:</strong> actual memorable lines of dialogue</li>
-</ul>
-<ol>
-<li>Choose a prompt in an empty slot.</li>
-<li>Choose its destination lorebook and injection mode. Select Create lorebook if needed.</li>
-<li>Run Side Prompts from the home screen or mini menu. Choose the source range and prompts, review and edit the drafts, then save.</li>
-</ol>
-<p>Check a prompt if you also want it to run with manual collection.<br>A created dedicated book becomes that prompt's saved destination. Nexus and Memory are optional for standalone Side Prompts.</p>
-<details>
-<summary>💡 More about Side Prompts</summary>
 
-<p>Add as many slots as needed or select a custom prompt.<br>
-Continue existing entries or create a dedicated book on the first approved save.<br>The created book is remembered as the destination for that prompt.<br>Standalone chat ranges include hidden messages and do not change Hide or collection coverage.<br>
-No injection is the default; Always on, Vector and Keywords are also available.<br>
-Edit keywords in the review screen before saving.</p>
-<p><strong>When should they run?</strong></p>
-<ul>
-<li>Checked with tracker interval 0: run with manual memory collection.</li>
-<li>Tracker interval set: run that prompt independently at the configured message interval, even without the two memory books or automatic memory collection.</li>
-<li>One-time run: choose any configured destination in the standalone dialog without changing the persistent checkbox.</li>
-</ul>
-<p>Regular automatic collection does not run these follow-ups.<br>
-Count again from current message restarts the counter for new messages without removing existing notes. Trackers do not collect Scenes or Hide messages.</p>
-</details>
 
-<details>
-<summary>🎛️ Advanced settings (AI, collection buttons and chat management)</summary>
 
-<p>Advanced settings lets you adjust AI, Hide, reminders, automatic collection, the mini menu and chat-specific roles.<br>
-In a branch, check whether the current chat uses shared or independent memories.</p>
-<ul>
-<li><strong>Remember collection AI for this chat:</strong> remembers a separate collection AI for the current chat.</li>
-<li><strong>Summary review AI:</strong> choose a separate AI for Review and retry summaries.<br>Use collection AI is the default.</li>
-<li><strong>Draft translation AI:</strong> used by View translation in both Side Prompts and Memory Workshop.<br>Use collection AI is the default.<br>The translation language follows the SillyTavern UI language.<br>In Workshop, one button translates related content for a proposal.<br>Editable drafts can also be edited in translation; only changed paragraphs are translated back to the original language before saving.</li>
-<li><strong>Separate Memory Workshop AI:</strong> choose an AI for memory analysis, revision, merging, splitting or shortening events, and NPC cleanup.</li>
-<li><strong>Max response tokens:</strong> set the output limit for Sloth AI requests in Advanced settings → AI settings.<br>Default: 20,000. Reasoning tokens may count toward this limit; the provider may enforce a lower limit.<br>This setting is independent of Original Memory Books and regular RP.</li>
-<li><strong>AI request timeout:</strong> set a per-request limit in Advanced settings → AI settings.<br>The default is 0, which adds no timeout.<br>A timed-out Sloth request is stopped and reported as failed, without an automatic retry.</li>
-</ul>
-<p>Reminders work even when automatic memory collection is off.<br>
-Set icon visibility, appearance, position and size (default 14px) in the mini menu settings.<br>
-Choose from 20 icons; the Memory Books book is the default.<br>
-During an operation, a rotating hourglass appears, returning to your chosen icon when it finishes.</p>
-<p><strong>Chat and memory management</strong></p>
-<ul>
-<li><strong>Hide after collection (default: on):</strong> hide messages saved as memories.</li>
-<li><strong>Recent collected messages to keep visible (default: 0):</strong> choose how many of the latest collected messages stay visible.</li>
-<li><strong>Automatic rollback on message deletion (default: off):</strong> if you delete the end of the last collected conversation, automatically undo the latest collection when it can be safely restored. This helps keep deleted events out of memory.</li>
-</ul>
-<p>Existing explicit user settings are preserved after updating.</p>
-</details>
 
-<hr>
-<h2 id="-npc-management-optional">👥 NPC management (optional)</h2>
-<p>Use an NPC lorebook if you want to organize memories of people around your character separately.</p>
-<h3 id="connect-or-create-an-npc-lorebook">Connect or create an NPC lorebook</h3>
-<p>With automatic character lorebook linking enabled, assigning or clearing the NPC destination also updates the additional lorebooks.<br>Books still used by another chat or Side Prompt remain linked.<br>Unlinking does not delete lorebook files or entries.</p>
-<ul>
-<li>If you already have an NPC book, open <strong>NPC management (optional)</strong> below Side Prompts and select it.</li>
-<li>To create a new book or organize existing records:<br><strong>Memory Workshop → Organize NPCs</strong> → select an existing book or enter a new lorebook name → choose injection mode → Next!</li>
-</ul>
-<a class="image-link" href="../assets/github/124-16-npc-link.svg"><img src="../assets/github/124-16-npc-link.svg" alt="Connect an existing NPC lorebook" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p><em>Connect an existing NPC lorebook</em></p>
-<a class="image-link" href="../assets/github/125-17-npc-workshop.svg"><img src="../assets/github/125-17-npc-workshop.svg" alt="Organize NPCs in Memory Workshop" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p><em>Organize NPCs in Memory Workshop</em></p>
-<p><strong>Select the records to organize and review them.</strong></p>
-<ul>
-<li>Existing individual NPC entries can be registered for management after checking their names.</li>
-<li>Individual NPC records already in Nexus can be copied without an AI request.</li>
-<li>If a directory mixes multiple people or contains duplicates, AI can propose individual splits and updates.<br>Separate analysis consent → review the proposals → approve!</li>
-</ul>
-<p>Original lorebooks and records are preserved.<br>
-Only verified active individual NPC copies replace duplicate Nexus injection in the current story.</p>
-<p><strong>Want to update NPC records later?</strong></p>
-<p>Configure the destination and automatic execution in <strong>NPC management (optional)</strong>, not in the general prompt selector.<br>For a one-time update, select <strong>NPC records</strong> in the Run Side Prompts dialog.<br>
-Normal memory collection does not automatically create an NPC book.</p>
-<hr>
-<h2 id="④-want-to-tidy-up-lorebooks-saved-by-memory-books-try-memory-workshop">④ Want to tidy up lorebooks saved by Memory Books? Try Memory Workshop!</h2>
-<p>On the Sloth home screen, select <strong>Memory Workshop</strong> next to Current memory. Use Back to return.<br>
-Review changes when the AI finishes. You can close the Workshop menu while it works.</p>
-<p><strong>Which button do I need?</strong></p>
-<ul>
-<li>See how much memory is stored → Memory overview</li>
-<li>Clean up duplicate or conflicting facts → Nexus analysis and cleanup</li>
-<li>Change past events or add new ones → Memory revision</li>
-<li>Merge, split or shorten events → Scene maintenance</li>
-<li>Change how often memories are recalled → Change memory injection</li>
-<li>Undo a recent collection or maintenance operation → the corresponding Undo button</li>
-</ul>
-<a class="image-link" href="../assets/github/126-18-workshop.svg"><img src="../assets/github/126-18-workshop.svg" alt="Memory Workshop" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<h3 id="-memory-overview">🔎 Memory overview</h3>
-<a class="image-link" href="../assets/github/127-19-memory-overview.svg"><img src="../assets/github/127-19-memory-overview.svg" alt="Memory overview" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p>Compare Nexus and Memory stored-body tokens and always-on tokens in one table.<br>
-Check total and always-on Scene counts.<br>
-Expand entries by size, recent always-on Scenes, role totals and repeated paragraphs when needed.<br>
-Select an entry to read its stored text and translations from compatible extensions. Valid stored translations can be displayed without a new AI request; the original is still available.<br>
-Translations in Memory overview are read-only.<br>
-Run <strong>Nexus analysis and cleanup</strong> under Memory editing.</p>
-<p><strong>Read-only!</strong></p>
-<h3 id="-nexus-analysis-and-cleanup">🧹 Nexus analysis and cleanup</h3>
-<p>Ask AI for cleanup proposals when memories are duplicated or inconsistent.</p>
-<a class="image-link" href="../assets/github/128-20-memory-review.svg"><img src="../assets/github/128-20-memory-review.svg" alt="AI memory review and cleanup" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p>Nexus analysis and cleanup → check the proposals you want → compare all changes → <strong>Apply selected changes</strong></p>
-<p>View translation next to a proposal translates its reason and evidence together.<br>
-Expand the complete before/after view and use Edit on the revised memory.</p>
-<ul>
-<li><strong>Changes available:</strong> AI proposals to resolve duplication, conflicts or outdated information, or move detail from Core to Anchor.<br>Review the complete changes before approving.</li>
-<li><strong>Review needed:</strong> potential conflicts or validity issues for you to examine</li>
-</ul>
-<p>Only approve changes you want!<br>
-Memories moved from Core to Anchor may not be injected every turn.</p>
-<details>
-<summary>💡 Analysis data and safeguards</summary>
 
-<p>After explicit consent, eligible active Nexus memories are sent to the Memory Workshop AI.<br>
-Collection AI is used if a separate AI is not selected.<br>
-Original chat messages are not sent; protected, disabled and archived entries are excluded.<br>
-Changes to the source, destination or settings prevent unsafe saves.<br>
-Check semantic accuracy yourself.</p>
-</details>
 
-<h3 id="-memory-revision">🪄 Memory revision</h3>
-<p>Want to change the story, add an event that never happened in chat, or skip ahead in time?<br>
-AI proposes related revisions, removals and new memories.</p>
-<a class="image-link" href="../assets/github/129-21-revision-menu.svg"><img src="../assets/github/129-21-revision-menu.svg" alt="Memory revision menu" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<a class="image-link" href="../assets/github/130-22-revision-input.svg"><img src="../assets/github/130-22-revision-input.svg" alt="Memory revision input" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p><em>Memory revision input</em></p>
-<ol>
-<li><p><strong>Memory revision</strong> → describe the desired change → Analyze memories</p>
-<p>The input field shows examples until you start typing.</p>
-<ul>
-<li>Make it so the two have never traveled together.</li>
-<li>Add a birthday celebration before their first date.</li>
-<li>Create five years of memories in which they stay together, start their careers and move in together. Invent the important events in between.</li>
-</ul>
-</li>
-<li><p>Expand the proposals and check only the memories you want to change.<br>You can also select all.</p>
-</li>
-<li><p><strong>Apply N selected changes</strong> → done!</p>
-</li>
-</ol>
-<p>One View translation button translates the expanded proposal's reason, before and after texts together.<br>
-Edit the revised memory directly in either the original or translated view; only modified translated paragraphs are translated back before saving.</p>
-<a class="image-link" href="../assets/github/131-23-revision-review.svg"><img src="../assets/github/131-23-revision-review.svg" alt="Two of three revision proposals selected" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p><em>Two of three revision proposals selected (example)</em></p>
-<p>Select a memory title to expand or collapse its details.<br>
-Use the checkboxes to choose which memories to save.<br>
-Unselected memories remain unchanged.</p>
-<p><strong>The original chat stays untouched!</strong><br>
-Apply the checked changes directly, without a separate backup download or final confirmation popup.<br>
-New Scenes follow the requested story order.<br>
-After a time skip, start a new chat linked to the same books to continue from the updated present.</p>
-<details>
-<summary>💡 Analysis scope and safeguards</summary>
 
-<ul>
-<li>Only supported active Nexus, Memory and linked NPC records are analyzed.<br>Protected, disabled, special and archived records and original chat messages are excluded.</li>
-<li>Uses the Memory Workshop AI (collection AI if not specified).<br>Input limits or save conflicts may restrict the operation.<br>There is no guarantee that every related memory will be found.</li>
-<li>Unrelated memories, keywords and activation settings stay intact.<br>Revised memories are ordinary memories and can evolve with new events.<br>Undo is available when its record was saved successfully.<br>If the undo record cannot be saved, you can cancel or explicitly approve saving without guaranteed undo.</li>
-<li>Works without Jev.<br>Original chat and memories outside the analysis scope are not changed.</li>
-</ul>
-</details>
 
-<h3 id="-scene-maintenance">✂️ Scene maintenance</h3>
-<ul>
-<li><strong>Merge Scenes:</strong> combine related completed events into one record</li>
-<li><strong>Split Scene:</strong> when several events are mixed into one record</li>
-<li><strong>Shorten event:</strong> organize a particularly long event</li>
-</ul>
-<p>Select only the events you need → review the proposals → save.<br>Successful lorebook changes show one completion notification.</p>
-<p>Merge, split and shorten operations can also translate individual proposals or comparison groups.<br>
-Text translated during the same operation is reused in subsequent review screens.<br>
-Expand the original when needed and edit the Markdown draft in place.<br>
-Shorten event shows Timeline / Scene / Result in one body.<br>
-AI shortens only the Scene; manual editing can cover the whole draft.<br>
-If merge or split finds no suitable candidates, the result shows analysis, exclusion and failure counts without saving changes.</p>
-<a class="image-link" href="../assets/github/132-27-shorten-event.svg"><img src="../assets/github/132-27-shorten-event.svg" alt="Shorten event review" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p>This does not continuously merge or compress memories.<br>
-Use it as a one-time operation whenever needed!</p>
-<details>
-<summary>💡 Before maintaining Scenes</summary>
 
-<p>Back up Memory before making changes.<br>
-AI can make silly mistakes and suggest unwanted changes.<br>
-Merge and split use the saved Scenes, even if the original chat is missing or different.<br>
-Select 2–16 Scenes to merge or one Scene to split. Protected entries are excluded.<br>
-Scene numbers are compacted in order after saving. Replaced memories are retained as disabled entries; original chats are not changed.</p>
-</details>
 
-<h3 id="-change-memory-injection">🗂️ Change memory injection</h3>
-<p>Want to change injection modes for saved memories?</p>
-<ul>
-<li>Change by role: check actual stored injection icons in Nexus / Memory / linked NPC book sections.<br>Mixed modes show multiple icons; no eligible entries show a dash.</li>
-<li>Individual entries: initially five per book, Show more (+5), or Show all.<br>Select all includes editable entries that are not displayed yet.</li>
-<li>Choose a mode → review changes → save.<br>Individual choices take priority over role-wide changes.</li>
-<li>The latest three completed Scenes are always on by default, and manual choices take priority.<br>Changes in World Info or Workshop persist across collections.<br>Text and defaults for new entries stay unchanged.</li>
-<li>Enter missing keywords when changing an individual entry to keyword recall.<br>Role-wide changes skip keywordless entries when needed and report them.</li>
-</ul>
-<a class="image-link" href="../assets/github/133-28-bulk-recall.svg"><img src="../assets/github/133-28-bulk-recall.svg" alt="Current role-wide injection modes" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<a class="image-link" href="../assets/github/134-29-individual-recall.svg"><img src="../assets/github/134-29-individual-recall.svg" alt="Individual memory list" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<h3 id="-undo-the-latest-collection">↩️ Undo the latest collection</h3>
-<p>Undo the latest verified and saved collection.<br>Memory Workshop → <strong>Undo the latest collection</strong> → confirm or cancel.<br>Messages hidden by that collection are restored too. No AI request.</p>
-<p>Newly created books stay linked and their collected entries are removed when undoing.<br>A missing undo record, an unverified save or externally modified lorebooks may prevent undo.</p>
-<h3 id="-undo-workshop-changes">↩️ Undo Workshop changes</h3>
-<p>Memory Workshop → <strong>Undo Workshop changes</strong> → choose a history entry → Review restoration → Restore or Cancel.</p>
-<a class="image-link" href="../assets/github/135-30-undo-workshop.svg"><img src="../assets/github/135-30-undo-workshop.svg" alt="Workshop restoration history" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p>Review the operation, date and affected lorebooks for saved Workshop changes.<br>
-History retains up to 12 entries within its size limit.<br>
-Restoration does not call AI.<br>
-Later edits to an affected lorebook may restrict restoration.<br>
-If undo history cannot be saved, cancel or explicitly approve saving without guaranteed undo.<br>
-Collection undo is separate.<br>Earlier backup files can still be restored when applicable.</p>
-<h3 id="-register-ranges-to-skip">📝 Register ranges to skip</h3>
-<p>Memory Workshop → <strong>Register ranges to skip</strong></p>
-<a class="image-link" href="../assets/github/136-24-register-ranges.svg"><img src="../assets/github/136-24-register-ranges.svg" alt="Register ranges to skip" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<p>Enter only source message numbers already saved in the current Memory book.<br>
-Example: 0-18, 22-25.</p>
-<p>Matching phrases in the original chat are just clues to help you check.<br>
-Register only the ranges actually preserved; leave the field blank to clear registration.<br>
-This neither creates new memories nor certifies older Scenes for automatic rotation.</p>
-<details>
-<summary>📕 Prefer Original Memory Books?</summary>
 
-<p>Switch Usage mode to Original Memory Books.<br>
-Range selection, ordinary Memories, Clips, Topical Clips, Side Prompts, consolidation and compression remain available.<br>
-Switching tabs is not the same as switching modes; group chats use Original mode.</p>
-<p><a href="https://github.com/AmbasaS2/SillyTavern-MemoryBooks/blob/main/Start_Here.md">Full original feature guide</a></p>
-</details>
 
-<hr>
-<h2 id="⑤-collection-statistics-and-recovery-for-control-freaks">⑤ Collection statistics and recovery (for control freaks!)</h2>
-<p>Collection history on the home screen, or Collection settings → <strong>Recent collection statistics</strong></p>
-<a class="image-link" href="../assets/github/137-25-statistics.svg"><img src="../assets/github/137-25-statistics.svg" alt="Recent collection statistics" loading="lazy" decoding="async" data-original-width="480"></a>
 
-<h3 id="what-you-can-see-in-recent-collection-statistics">What you can see in recent collection statistics</h3>
-<ul>
-<li><strong>AI usage:</strong> input/output tokens and cost; cache statistics are under Details</li>
-<li><strong>Collection time:</strong> elapsed time and AI request count</li>
-<li><strong>Save results:</strong> new event count and Nexus entries created or updated</li>
-<li><strong>Collection status:</strong> save success/failure</li>
-</ul>
-<p>The latest 30 collection records are kept in the current browser. (These are memory collection AI statistics, not RP model usage!)</p>
-<details>
-<summary>💡 Statistics and save recovery</summary>
 
-<ul>
-<li>If an undo was interrupted, run <strong>Undo the latest collection</strong> again in Memory Workshop to finish restoring.</li>
-<li>Provider-reported values and estimates are separate.<br>Unmeasured values are not zero; cache tokens are not counted twice.</li>
-<li>Clear local statistics deletes only this browser's statistics.<br>Memories, settings and recovery records stay intact.<br>No original chat text or credentials are stored in statistics.</li>
-<li>You can distinguish collection, summary review and Side Prompt requests.</li>
-<li>Recognizable response formatting is normalized without another AI request.<br>All selected memory and Side Prompt drafts are prepared before saving.<br>Failed AI responses are discarded; collection failure shows its reason and offers a new collection request.</li>
-<li>If lorebook saves were verified but collection history or Hide could not be verified, the result remains saved and shows a warning.<br>Check the saved memories and hidden messages before retrying; no fresh AI retry is offered for that warning.</li>
-<li>Collection checks source ranges, existing memory targets and data integrity.<br>The model judges story facts; literal proof quotations are not required for Scene or Nexus changes.</li>
-<li>UID, book ownership, source range, concurrent modification and verified storage checks remain in place.<br>If a server write fails, the extension attempts safe restoration and reports any unverified restoration.<br>Keep separate backups.</li>
-</ul>
-</details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <h2 id="-works-well-with">🧩 Works well with</h2>
 <h3 id="lorebook-ordering-sloth-"><a href="https://github.com/AmbasaS2/SillyTavern-LorebookOrdering">Lorebook Ordering (Sloth)</a> 🔮</h3>
@@ -562,7 +267,7 @@ Themes and window sizes may differ.</p>
 <li>Compatible Original Side Prompts appear in Sloth without adopting the original targets or triggers.<br>Share existing custom prompts to publish their definitions; the Original manager remains their editor.<br>Summary contracts and prompts requiring custom command macros remain mode-specific.<br>Restore shared built-in Side Prompts in the Original manager.</li>
 <li>When Remember collection AI for this chat is unchecked, its selector remains visible but disabled.<br>An unavailable or failed review profile does not silently switch providers.</li>
 <li>Exact draft translations can be reused within the operation; oversized groups may be split before sending.<br>The preview is not saved.<br>Reminder and mini-menu detail controls appear when enabled.</li>
-<li>Scene discovery uses bounded batches. Workshop merge and split operate on eligible saved Scenes, independent of the original chat.<br>Replaced originals and verified inverse records support recovery.<br>If an Original Clip's source or entry changes during review, reopen the review before saving.</li>
+<li>Scene discovery uses bounded batches; merge groups contain 2–16 Scenes from the same original chat.<br>Unverifiable sources are excluded.<br>Archived originals and verified inverse records support recovery.<br>If an Original Clip's source or entry changes during review, reopen the review before saving.</li>
 <li>Existing always-on flags still obey SillyTavern and optional lorebook budgets.<br>Stored memory overview measurements are not proof of actual injection.</li>
 <li>Collection, review, Side Prompts and AI maintenance may send chat or lore to the selected provider.<br>Costs and results vary.<br>Overview, statistics and reading stored translations do not make extra AI requests.</li>
 <li>The bundled Duolingo and outline heart artwork comes from <a href="https://fontawesome.com/">Font Awesome Free</a> (© Fonticons, Inc., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</li>
@@ -570,8 +275,8 @@ Themes and window sizes may differ.</p>
 </details>
 
 <hr>
-<p><a id="-메모리북"></a></p>
+
 <blockquote>
 <p>🐞 If you encounter an error, open <strong>Debug logs</strong> at the bottom of Advanced settings, copy the log and send it to me.</p>
 </blockquote>
-</article><div class="doc-end"><a href="index.html">← All guides</a><a href="#main">↑ Back to top</a></div></main><aside class="toc"><details open id="toc-details"><summary>On this page</summary><nav aria-label="Table of contents"><a class="h2" href="#-install-memory-books-sloth">📥 Install Memory Books (Sloth)</a><a class="h2" href="#who-is-this-extension-for-">Who is this extension for? ✍️(◔◡◔)</a><a class="h2" href="#-quick-start">⚡ Quick start</a><a class="h2" href="#-user-guide">📖 User guide</a><a class="h2" href="#①-choose-the-usage-mode-and-set-up-lorebooks">① Choose the usage mode and set up lorebooks</a><a class="h3" href="#1-choose-the-usage-mode">1. Choose the usage mode</a><a class="h3" href="#2-choose-two-lorebooks">2. Choose two lorebooks</a><a class="h3" href="#3-choose-the-collection-ai">3. Choose the collection AI</a><a class="h3" href="#4-injection-settings">4. Injection settings</a><a class="h2" href="#②-collect-memories">② Collect memories</a><a class="h3" href="#-memory-books-mini-menu-next-to-the-chat-input">🦥 Memory Books mini menu next to the chat input</a><a class="h2" href="#③-automatic-collection-and-side-prompts-only-if-you-need-them">③ Automatic collection and Side Prompts (only if you need them!)</a><a class="h3" href="#-automatic-collection">⏰ Automatic collection</a><a class="h3" href="#-side-prompts-things-you-want-to-save-or-inspect-separately-from-memories">📔 Side Prompts (things you want to save or inspect separately from memories)</a><a class="h2" href="#-npc-management-optional">👥 NPC management (optional)</a><a class="h3" href="#connect-or-create-an-npc-lorebook">Connect or create an NPC lorebook</a><a class="h2" href="#④-want-to-tidy-up-lorebooks-saved-by-memory-books-try-memory-workshop">④ Want to tidy up lorebooks saved by Memory Books? Try Memory Workshop!</a><a class="h3" href="#-memory-overview">🔎 Memory overview</a><a class="h3" href="#-nexus-analysis-and-cleanup">🧹 Nexus analysis and cleanup</a><a class="h3" href="#-memory-revision">🪄 Memory revision</a><a class="h3" href="#-scene-maintenance">✂️ Scene maintenance</a><a class="h3" href="#-change-memory-injection">🗂️ Change memory injection</a><a class="h3" href="#-undo-the-latest-collection">↩️ Undo the latest collection</a><a class="h3" href="#-undo-workshop-changes">↩️ Undo Workshop changes</a><a class="h3" href="#-register-ranges-to-skip">📝 Register ranges to skip</a><a class="h2" href="#⑤-collection-statistics-and-recovery-for-control-freaks">⑤ Collection statistics and recovery (for control freaks!)</a><a class="h3" href="#what-you-can-see-in-recent-collection-statistics">What you can see in recent collection statistics</a><a class="h2" href="#-works-well-with">🧩 Works well with</a><a class="h3" href="#lorebook-ordering-sloth-">Lorebook Ordering (Sloth) 🔮</a><a class="h3" href="#worldinfo-info-sloth">WorldInfo Info (Sloth)</a><a class="h3" href="#lorebook-manager-sloth">Lorebook Manager (Sloth)</a></nav></details><a class="back-top" href="#main">↑ Back to top</a></aside></div><footer>Copyright © 2026 AmbasaS2 <span>·</span> <a href="https://github.com/AmbasaS2">GitHub</a></footer><dialog id="search-dialog" class="search-dialog"><form method="dialog" class="dialog-head"><strong>Search guides</strong><button aria-label="Close">×</button></form><input id="search-input" type="search" placeholder="Search by extension or feature" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog><dialog id="zoom-dialog" class="zoom-dialog"><div class="zoom-toolbar"><button id="zoom-minus" aria-label="Zoom out">−</button><button id="zoom-fit" aria-label="Fit image">100%</button><button id="zoom-plus" aria-label="Zoom in">+</button><form method="dialog"><button aria-label="Close">×</button></form></div><div id="zoom-scroll"><img id="zoom-image" alt=""></div><p id="zoom-caption"></p></dialog></body></html>
+<link rel="stylesheet" href="../assets/suite-reading.css?v=reading1"><script defer="" src="../assets/suite-reading.js?v=reading1"></script></article><div class="doc-end"><a href="index.html">← All guides</a><a href="#main">↑ Back to top</a></div></main><aside class="toc"><details open id="toc-details"><summary>On this page</summary><nav aria-label="Table of contents"><a class="h2" href="#-install-memory-books-sloth">📥 Install Memory Books (Sloth)</a><a class="h2" href="#who-is-this-extension-for-">Who is this extension for? ✍️(◔◡◔)</a><a class="h2" href="#-quick-start">⚡ Quick start</a><a class="h2" href="#-user-guide">📖 User guide</a><a class="h3" href="#1-choose-mode-and-lorebooks">1. 📚 Choose mode and lorebooks</a><a class="h3" href="#2-collection-ai-and-memory-settings">2. ⚙️ Collection AI and memory settings</a><a class="h3" href="#3-collect-memories">3. 📥 Collect memories</a><a class="h3" href="#4-automatic-collection">4. ⏰ Automatic collection</a><a class="h3" href="#5-side-prompts">5. 📔 Side Prompts</a><a class="h3" href="#6-npc-management-optional">6. 👥 NPC management (optional)</a><a class="h3" href="#7-memory-workshop">7. 🛠️ Memory Workshop</a><a class="h3" href="#8-advanced-settings">8. ⚙️ Advanced settings</a><a class="h3" href="#9-collection-statistics-and-recovery">9. 📊 Collection statistics and recovery</a><a class="h2" href="#-works-well-with">🧩 Works well with</a><a class="h3" href="#lorebook-ordering-sloth-">Lorebook Ordering (Sloth) 🔮</a><a class="h3" href="#worldinfo-info-sloth">WorldInfo Info (Sloth)</a><a class="h3" href="#lorebook-manager-sloth">Lorebook Manager (Sloth)</a></nav></details><a class="back-top" href="#main">↑ Back to top</a></aside></div><footer>Copyright © 2026 AmbasaS2 <span>/</span> <a href="https://github.com/AmbasaS2">GitHub</a></footer><dialog id="search-dialog" class="search-dialog"><form method="dialog" class="dialog-head"><strong>Search guides</strong><button aria-label="Close">×</button></form><input id="search-input" type="search" placeholder="Search by extension or feature" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog><dialog id="zoom-dialog" class="zoom-dialog"><div class="zoom-toolbar"><button id="zoom-minus" aria-label="Zoom out">−</button><button id="zoom-fit" aria-label="Fit image">100%</button><button id="zoom-plus" aria-label="Zoom in">+</button><form method="dialog"><button aria-label="Close">×</button></form></div><div id="zoom-scroll"><img id="zoom-image" alt=""></div><p id="zoom-caption"></p></dialog></body></html>

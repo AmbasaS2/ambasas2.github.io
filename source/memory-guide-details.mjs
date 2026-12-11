@@ -431,8 +431,8 @@ export const memoryGuideDetails={
             "Dense"
           ],
           "body": [
-            "목표 500단어, 최대 지침 550단어. 상세한 대사, 감정과 사건의 맥락을 남기고 싶을 때.",
-            "target 500, guidance max 550 words. Keep rich dialogue, emotional and causal details."
+            "목표 520단어. 상세한 대사, 감정과 사건의 맥락을 남기고 싶을 때.",
+            "target 520 words. Keep rich dialogue, emotional and causal details."
           ]
         },
         {
@@ -442,8 +442,8 @@ export const memoryGuideDetails={
             "Compact"
           ],
           "body": [
-            "목표 300단어, 최대 지침 330단어. 사건의 핵심 전환과 중요한 대사를 간결하게 남길 때.",
-            "target 300, guidance max 330 words. Condense prose while preserving turning points and key lines."
+            "목표 320단어. 사건의 핵심 전환과 중요한 대사를 간결하게 남길 때.",
+            "target 320 words. Condense prose while preserving turning points and key lines."
           ]
         },
         {
@@ -453,8 +453,8 @@ export const memoryGuideDetails={
             "Essential"
           ],
           "body": [
-            "목표 150단어, 최대 지침 165단어. 원인, 선택, 결과와 다음 장면에 필요한 핵심을 남길 때.",
-            "target 150, guidance max 165 words. Focus on causes, choices, outcomes and continuity."
+            "목표 170단어. 원인, 선택, 결과와 다음 장면에 필요한 핵심을 남길 때.",
+            "target 170 words. Focus on causes, choices, outcomes and continuity."
           ]
         }
       ]

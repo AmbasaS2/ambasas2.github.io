@@ -60,6 +60,27 @@ async function checkSTLO(page,visit,out){
  await b(p('quick'),'open').click();assert.equal(await p('quick').locator('[role=tab]').count(),3);
  await b(p('quick'),'tab:jev').click();assert.match(await p('quick').innerText(),/리무스 루핀/);
  await b(p('quick'),'tab:report').click();assert.match(await p('quick').innerText(),/예산 보고서/);
+ // Recommendation previews are opt-in, cancelable, and never activate Jev.
+ const quick=p('quick');await b(quick,'tab:budget').click();
+ await b(quick,'recommend').click();await f(quick,'withoutSloth').check();
+ const preview=quick.locator('.sg-callout').filter({hasText:'권장 설정 미리보기'});
+ assert.equal(await preview.getByText('Nexus',{exact:true}).count(),0);
+ assert.equal(await preview.getByText('Memory',{exact:true}).count(),0);
+ await b(quick,'recommend-cancel').click();assert.equal(await f(quick,'globalPercent').inputValue(),'25');
+ await b(quick,'recommend').click();await f(quick,'withoutSloth').uncheck();
+ assert.match(await preview.innerText(),/6,400/);assert.equal(await preview.getByText('Nexus',{exact:true}).count(),1);
+ await b(quick,'recommend-apply').click();assert.equal(await f(quick,'globalPercent').inputValue(),'20');
+ assert.equal(await f(quick,'globalCap').inputValue(),'22000');assert.equal(await f(quick,'b:Nexus:cap').inputValue(),'6000');
+ assert.equal(await f(quick,'b:Memory:cap').inputValue(),'6000');assert.equal(await f(quick,'b:World:mode').inputValue(),'none');
+ await b(quick,'tab:jev').click();await d(quick,'injection').click();
+ assert.equal(await f(quick,'j:budget').inputValue(),'6400');assert.equal(await f(quick,'j:on').isChecked(),false);
+ await b(quick,'close').click();await b(quick,'close-confirm').click();await b(quick,'open').click();await b(quick,'tab:budget').click();
+ assert.equal(await f(quick,'globalPercent').inputValue(),'25');assert.equal(await f(quick,'globalCap').inputValue(),'0');
+ await b(quick,'recommend').click();await f(quick,'withoutSloth').check();await b(quick,'recommend-apply').click();await b(quick,'save').click();
+ assert.equal(await f(quick,'b:Nexus:mode').inputValue(),'none');assert.equal(await f(quick,'b:Memory:cap').inputValue(),'2000');
+ await b(quick,'close').click();assert.equal(await b(quick,'close-confirm').count(),0);await b(quick,'open').click();
+ assert.equal(await f(quick,'globalPercent').inputValue(),'20');
+
  const cap=p('cap');await f(cap,'b:Memory:mode').selectOption('percent');assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/2,000/);
  await f(cap,'b:Memory:cap').fill('50');assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/4,000/);
  await f(cap,'b:Memory:mode').selectOption('context');assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/8,000/);await f(cap,'b:Memory:mode').selectOption('percent');assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/4,000/);

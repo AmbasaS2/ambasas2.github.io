@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const ids={mb:['books','overview-books','ai','prompts','injection','branch','skip','mini','range','chat-settings','start','auto','side-run','npc-review','retcon','retcon-review','workshop','undo-work','stats'],st:['budget','protection','connection','injection','adaptive','tendency','partial','report-jev'],wi:['settings','chat','reasons','insight','order','report','reader']};
+const ids={mb:['tutorial','books','overview-books','ai','prompts','injection','branch','skip','mini','range','chat-settings','start','auto','side-run','npc-review','retcon','retcon-review','workshop','undo-work','stats'],st:['budget','protection','connection','injection','adaptive','tendency','partial','report-jev'],wi:['settings','chat','reasons','insight','order','report','reader']};
 async function structure(page,visit,lang){
  await visit(lang+'/sloth-guide.html');
  assert.equal(await page.locator('article.doc img').count(),0,lang+' redundant images');
@@ -71,6 +71,16 @@ async function check(page,visit,out){
  await book.locator('[data-sf="b:Memory:cap"]').fill('2000');await book.locator('[data-st="save"]').click();
  await jev.locator('[data-sf="j:on"]').uncheck();await jev.locator('[data-st="save"]').click();
  await send();assert.equal(await verified.locator('[data-wi="entry:scene"]').count(),1,'recent always-on Scene absent');
+ const before=await page.evaluate(()=>window.slothFlow.get());
+ await book.locator('[data-st="recommend"]').click();await book.locator('[data-st="recommend-cancel"]').click();
+ assert.deepEqual(await page.evaluate(()=>window.slothFlow.get()),before,'cancel changed shared example');
+ await book.locator('[data-st="recommend"]').click();await book.locator('[data-st="recommend-apply"]').click();
+ assert.equal(await page.evaluate(()=>window.slothFlow.get().globalPercent),before.globalPercent,'draft leaked before save');
+ await book.locator('[data-st="save"]').click();
+ const recommended=await page.evaluate(()=>window.slothFlow.get());
+ assert.equal(recommended.globalPercent,20);assert.equal(recommended.globalCap,22000);assert.equal(recommended.jev.budget,6400);
+ assert.equal(recommended.jev.on,before.jev.on);assert.equal(recommended.jev.profile,before.jev.profile);
+ assert.equal(recommended.books.find(b=>b.id==='Memory').cap,6000);assert.equal(recommended.books.find(b=>b.id==='Nexus').cap,6000);
  if(out){await page.locator('#sloth-stlo-report').screenshot({path:out+'/sloth-report.png'});await page.locator('#sloth-insight').screenshot({path:out+'/sloth-insight.png'});await page.locator('#sloth-library').screenshot({path:out+'/sloth-library.png'});}
  console.log('SLOTH PASS: prepared first-click recall, synchronized token examples, shared collection, native/Jev recall, budget rejection, evidence, linked reader and independent library');
 }
