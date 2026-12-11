@@ -80,7 +80,7 @@ function pixelDiff(a,b){
   return {mae:sum/(w*h*3),large:large/(w*h),smoothMAE:smoothSum/(n*3),smoothLarge:smoothLarge/n};
 }
 async function shot(browser,theme,body,device,tab){
-  const ctx=await browser.newContext({viewport:device==='mobile'?{width:390,height:844}:{width:1440,height:900},deviceScaleFactor:1,locale:'ko-KR',reducedMotion:'reduce'});
+  const ctx=await browser.newContext({viewport:device==='mobile'?{width:390,height:844}:{width:1440,height:900},deviceScaleFactor:1,isMobile:device==='mobile',hasTouch:device==='mobile',locale:'ko-KR',reducedMotion:'reduce'});
   try{
     const page=await ctx.newPage();
     await page.route('**/assets/iriver-native/themes/'+theme+'.json*',r=>r.fulfill({contentType:'application/json',body}));
@@ -88,12 +88,15 @@ async function shot(browser,theme,body,device,tab){
     assert.ok(resp.ok());
     const frame=page.frameLocator('#iriver-native-frame'),root=frame.locator('#preview-root[data-ready=true]');
     await root.waitFor({timeout:30000});
+    // Compare steady-state rendering, not differences in transition phase.
+    await frame.locator('html').evaluate(el=>{const style=el.ownerDocument.createElement('style');style.textContent='*,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-delay:0s!important}';el.ownerDocument.head.append(style)});
     if(device==='desktop')await page.locator('[data-decor-device="desktop"]').click();
     if(tab==='options')await frame.locator('#options_button').click();
     else if(tab==='extensionsMenu')await frame.locator('#extensionsMenuButton').click();
     else if(tab!=='chat')await frame.locator('[data-ir-tab="'+tab+'"]').click();
     await frame.locator('html').evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
-    await page.waitForTimeout(150);
+    await page.mouse.move(0,0);
+    await page.waitForTimeout(400);
     const skin=tab==='options'||tab==='extensionsMenu'?await frame.locator('#'+tab).evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.backgroundImage,s.opacity]}):null;
     const geom=await frame.locator('#send_form').evaluate(el=>{const s=getComputedStyle(el);return [s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft]});
     const layout=await root.evaluate(el=>Array.from(el.querySelectorAll('*')).filter(x=>{
