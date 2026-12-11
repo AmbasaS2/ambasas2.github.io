@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const ids=["quick","mode","books","overview-books","branch","ai","prompts","injection","mini","collect","range","progress","review","start","auto","side-config","side-run","side-review","npc","npc-review","workshop","overview","nexus","retcon","retcon-review","scene-merge","scene-split","scene-shorten","inject","individual","undo-collect","undo-work","skip","advanced-ai","chat-settings","mini-settings","stats","debug"];
+const ids=["tutorial","quick","mode","books","overview-books","branch","ai","prompts","injection","mini","collect","range","progress","review","start","auto","side-config","side-run","side-review","npc","npc-review","workshop","overview","nexus","retcon","retcon-review","scene-merge","scene-split","scene-shorten","inject","individual","undo-collect","undo-work","skip","advanced-ai","chat-settings","mini-settings","stats","debug"];
 module.exports=async function checkMemory({page,visit,out}){
  for(const lang of ['ko','en']){
   await visit(lang+'/memory-books.html');
@@ -14,7 +14,7 @@ module.exports=async function checkMemory({page,visit,out}){
   assert.deepEqual(await sideSection.locator('[data-memory-preview]').evaluateAll(xs=>xs.map(x=>x.dataset.memoryPreview)),['side-config','side-run','side-review'],lang+' Side Prompts chapter');
   assert.match(await autoSection.locator('h3').innerText(),lang==='ko'?/자동 수집/:/Automatic collection/);
   assert.match(await sideSection.locator('h3').innerText(),lang==='ko'?/사이드 프롬프트/:/Side Prompts/);
-  assert.equal(await page.locator('.mb-feature-icon').count(),38,lang+' feature headings');
+  assert.equal(await page.locator('.mb-feature-icon').count(),39,lang+' feature headings');
   assert.equal(await page.locator('.mb-structured-notes').count(),37,lang+' detail groups');
   assert.equal(await page.locator('#preview-memory-retcon .mb-request-example').count(),3,lang+' all three request examples');
   assert.equal(await page.locator('#preview-memory-overview-books .mb-option').count(),5,lang+' memory role comparison');
@@ -37,6 +37,14 @@ module.exports=async function checkMemory({page,visit,out}){
  const p=id=>page.locator('[data-memory-preview="'+id+'"]');
  const b=(id,a)=>p(id).locator('[data-mb="'+a+'"]');
  const f=(id,a)=>p(id).locator('[data-mbf="'+a+'"]');
+ assert.match(await p('tutorial').innerText(),/기억을 작성할 AI를 선택하세요\. 요약 프롬프트는 원하는 분량에 따라 선택해 주세요\./);
+ assert.equal(await b('tutorial','prev').isDisabled(),true);
+ await b('tutorial','next').click();assert.match(await p('tutorial').innerText(),/로어북 준비/);
+ await b('tutorial','prev').click();assert.match(await p('tutorial').innerText(),/수집 AI와 요약 분량/);
+ await b('tutorial','dismiss').click();assert.equal(await b('tutorial','next').count(),0);
+ await b('tutorial','reopen').click();assert.match(await p('tutorial').innerText(),/1 \/ 6/);
+ for(let step=0;step<6;step++)await b('tutorial','next').click();
+ assert.equal(await b('tutorial','next').count(),0);
  await b('quick','memory').click();
  await b('quick','review').click();
  await b('quick','finish').click();
@@ -55,7 +63,7 @@ module.exports=async function checkMemory({page,visit,out}){
  await b('review','save').click();assert.match(await p('review').locator('.mb-info').last().innerText(),/Scene 2개/);
  await b('progress','cancel').click();await b('progress','confirm').click();assert.match(await p('progress').locator('.mb-info').last().innerText(),/취소/);
  await f('books','nexus').selectOption('none');assert.match(await p('books').locator('.mb-info').last().innerText(),/첫 수집/);
- await f('prompts','prompt').selectOption('compact');assert.match(await p('prompts').locator('.mb-info').last().innerText(),/300/);
+ await f('prompts','prompt').selectOption('compact');assert.match(await p('prompts').locator('.mb-info').last().innerText(),/320/);
  await p('injection').locator('.mb-recall-picker summary').first().click();await b('injection','recall:core:vector').click();
  assert.match(await p('injection').locator('.mb-recall-picker summary').first().innerText(),/벡터/);
  await f('auto','auto').check();await f('auto','unit').selectOption('messages');assert.equal(await f('auto','messages').inputValue(),'50');
@@ -91,7 +99,7 @@ module.exports=async function checkMemory({page,visit,out}){
  await b('stats','tab:usage').click();assert.match(await p('stats').locator('.mb-summary-strip').innerText(),/24,100/);
  await b('debug','debug').click();assert.ok(await p('debug').locator('.mb-native-log').isVisible());
  if(out){fs.mkdirSync(out,{recursive:true});await p('workshop').screenshot({path:out+'/memory-workshop.png'});await p('collect').screenshot({path:out+'/memory-collection.png'});}
- console.log('MEMORY PASS: 38 contextual panels x 2 languages; range, review, translation, cancel, setup, auto, NPC, workshop, recall, statistics and debug.');
+ console.log('MEMORY PASS: 39 contextual panels x 2 languages; tutorial, range, review, translation, cancel, setup, auto, NPC, workshop, recall, statistics and debug.');
 };
 if(require.main===module)(async()=>{
  const {chromium}=require('playwright'),errors=[];
