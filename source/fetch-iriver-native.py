@@ -56,7 +56,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision in [("Nacre","nacre-theme","929786de03361f103f6d1153ee49f29cc7abddec"),("Vitrail","vitrail-theme","982dfca814d7a2185d0d02023a7f5117b2fdeb20")]:
+for name,slug,revision in [("Nacre","nacre-theme","a9b6a68ce8e6f7031c0dcca6399058dcd22346da"),("Vitrail","vitrail-theme","daea82381646fa01fd4fe17f370997c98f062c17")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
     j=json.loads(data)
     assert j["name"] == {"Nacre":"🦋 Nacre_나비 자개","Vitrail":"💠 Vitrail_유리 정원"}[name] and name+" v1.0" in j["custom_css"]
