@@ -93,6 +93,10 @@ function dialog(){if(!s.dialog)return '';let body=s.editIndex>=0?'<textarea clas
 function syncDevice(){
  document.body.dataset.previewDevice=s.device==='desktop'?'desktop':'mobile';
  root.dataset.device=document.body.dataset.previewDevice;
+ // The preview's device toggle is authoritative; don't depend on an iframe media-query refresh.
+ const wallpaper=s.device==='desktop'?'var(--decor-wallpaper)':'var(--decor-wallpaper-mobile)';
+ const html=document.documentElement;
+ if(html.style.getPropertyValue('--decor-art')!==wallpaper)html.style.setProperty('--decor-art',wallpaper);
  const width=Number(s.settings.chatWidth);
  document.documentElement.style.setProperty('--preview-chat-width',Math.max(25,Math.min(100,Number.isFinite(width)?width:58))+'vw');
 }
