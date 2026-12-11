@@ -425,9 +425,9 @@ fs.mkdirSync(out,{recursive:true});
       assert.ok(await page.locator('article.doc a[href$="/LICENSE"]').isVisible());
     }
     for(const lang of ['ko','en']){
-      for(const [slug,name] of [['nacre-theme','Nacre'],['vitrail-theme','Vitrail']]){
+      for(const [slug,name,display,icon] of [['nacre-theme','Nacre','Nacre_나비 자개','🦋'],['vitrail-theme','Vitrail','Vitrail_유리 정원','💠']]){
         await visit(lang+'/'+slug+'.html');
-        assert.equal(await page.locator('h1').textContent(),name);
+        assert.equal(await page.locator('h1').textContent(),display);
         const frame=page.frameLocator('#iriver-native-frame');
         await frame.locator('#preview-root[data-ready=true][data-theme="'+name+'"]').waitFor();
         assert.equal(await frame.locator('#top-settings-holder .drawer-icon').count(),9);
@@ -442,7 +442,7 @@ fs.mkdirSync(out,{recursive:true});
         assert.equal(await frame.locator('.drawer-content.openDrawer').count(),0);
         assert.ok(await frame.locator('#chat').isVisible());
         const json=await page.request.get(base+'assets/iriver-native/themes/'+name+'.json');
-        assert.equal(json.status(),200);const published=await json.json();assert.ok(published.name.endsWith(name));assert.ok(published.custom_css.includes('final sculpted composer objects'),'Updated v1.0 theme JSON');assert.ok(await frame.locator('#decorative-theme').evaluate(el=>el.textContent.includes('final sculpted composer objects')),'Preview uses the selected A design');
+        assert.equal(json.status(),200);const published=await json.json();assert.equal(published.name,icon+' '+display);assert.ok(published.custom_css.includes('final sculpted composer objects'),'Updated v1.0 theme JSON');assert.ok(await frame.locator('#decorative-theme').evaluate(el=>el.textContent.includes('final sculpted composer objects')),'Preview uses the selected A design');
       }
     }
     await require('./theme-device-check.cjs')({page,visit,out});
