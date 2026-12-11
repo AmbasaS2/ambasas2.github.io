@@ -56,14 +56,15 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision in [("Nacre","nacre-theme","612b42ae6a3d025d1c313b86b4f49243af42462c"),("Vitrail","vitrail-theme","29e2f07efd8104147ed585516442d926d991bd36")]:
+for name,slug,revision in [("Nacre","nacre-theme","029805c4b2233a12d4a7da30ffd63fb0668b75e5"),("Vitrail","vitrail-theme","e2e2cf48bf5d566a3119e25c31426621515b0430")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
     j=json.loads(data)
     assert j["name"] == {"Nacre":"🦋 Nacre_나비 자개","Vitrail":"💠 Vitrail_유리 정원"}[name] and name+" v1.0" in j["custom_css"]
+    assert "iriver" not in j["custom_css"].lower(), "Decorative theme namespace must be independent"
     composer = j["custom_css"].rsplit("/* v1.0 — selected A finish: final sculpted composer objects.", 1)
     assert len(composer) == 2, "Missing final composer section"
-    assert "padding:3px 8px 8px !important;" in composer[1], "iRiver composer spacing missing"
-    assert "flex-basis:calc(100% - var(--iriver-send-control-size) - 5px)" not in composer[1], "Unexpected composer width override"
+    assert "padding:3px 8px 8px !important;" in composer[1], "Native composer spacing missing"
+    assert f"flex-basis:calc(100% - var(--{name.lower()}-send-control-size) - 5px)" not in composer[1], "Unexpected composer width override"
     assert all("--composer-object-"+role+":" in composer[1] for role in ("menu","extensions","send"))
     assert "--composer-surround:" in composer[1], "Missing surrounding ornamental art"
     assert "center bottom 1px / 168px 6px repeat-x" in composer[1], "Bottom inlay must fit existing padding"
