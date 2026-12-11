@@ -89,7 +89,7 @@ function menus(){
  return '<div id="options" class="font-family-reset"><div class="options-content">'+[['note-sticky',t('작가의 노트','Author’s Note'),'hint:note'],['scale-balanced','CFG Scale','hint:cfg'],['pie-chart',t('토큰 확률','Token Probabilities'),'hint:tokens'],['flag',t('체크포인트 저장','Save checkpoint'),'hint:checkpoint'],['people-arrows',t('그룹으로 전환','Convert to group'),'hint:group'],['hr','',''],['comments',t('새 채팅 시작','Start new chat'),'reset-chat'],['address-book',t('채팅 파일 관리','Manage chat files'),'hint:chat-files'],['hr','',''],['trash-can',t('메시지 삭제','Delete messages'),'delete-last'],['repeat',t('다시 생성','Regenerate'),'sample-reply'],['user-secret',t('대리 답변','Impersonate'),'sample-user'],['arrow-right',t('계속','Continue'),'sample-reply']].map(([ic,n,a])=>ic==='hr'?'<hr>':'<a role="button" tabindex="0" data-action="'+e(a)+'">'+fa(ic,'fa-lg')+'<span>'+e(n)+'</span></a>').join('')+'</div></div>';
 }
 function dialog(){if(!s.dialog)return '';let body=s.editIndex>=0?'<textarea class="text_pole" data-edit-draft rows="4">'+e(s.editDraft)+'</textarea><div class="preview-native-row">'+key('save-edit','save',t('저장','Save'))+key('close-dialog','xmark',t('취소','Cancel'))+'</div>':'<p>'+t('테마 미리보기에서 제공하는 예시 메뉴입니다. 실제 실리태번 데이터 및 API는 변경되지 않습니다.','This is an example menu for previewing the theme. No real SillyTavern data or API is changed.')+'</p>'+key('close-dialog','xmark',t('닫기','Close'));
- return '<div class="preview-dialog"><div class="preview-dialog-inner"><h4>'+e(s.dialog)+'</h4>'+body+'</div></div>'}
+ return '<div class="preview-dialog"><div class="preview-dialog-inner popper-modal"><h4>'+e(s.dialog)+'</h4>'+body+'</div></div>'}
 function syncDevice(){
  document.body.dataset.previewDevice=s.device==='desktop'?'desktop':'mobile';
  root.dataset.device=document.body.dataset.previewDevice;
@@ -109,7 +109,7 @@ function draw(){
  let chat=root.querySelector('#chat');if(chat&&bottom!==null)chat.scrollTop=bottom;
 }
 async function loadTheme(){
- const res=await fetch('themes/'+themeKey+'.json?v=20261211-illustrated-glass');
+ const res=await fetch('themes/'+themeKey+'.json?v=20261211-inlay-conservatory');
  if(!res.ok)throw Error('Theme download failed');
  themeData=await res.json();
  if(typeof themeData.custom_css!=='string')throw Error('Invalid theme file');

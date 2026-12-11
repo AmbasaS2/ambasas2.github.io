@@ -1,6 +1,9 @@
 const assert=require('node:assert/strict');
 async function checkObjects(frame,slug){
  if(slug==='iriver-theme')return;
+ const wallpaper=await frame.locator('#bg1').evaluate(async el=>{const st=getComputedStyle(el),m=st.backgroundImage.match(/url\(["']?(data:image\/[^"']+)["']?\)/);if(!m)throw Error('Embedded wallpaper missing');const im=new Image();im.src=m[1];await im.decode();return {size:st.backgroundSize,w:im.naturalWidth,h:im.naturalHeight,portrait:matchMedia('(max-width:600px), (max-aspect-ratio:3/4)').matches};});
+ assert.equal(wallpaper.size,'cover',slug+' wallpaper preserves aspect ratio');
+ assert.ok(wallpaper.w>0&&wallpaper.h>0&&(wallpaper.portrait?wallpaper.h>wallpaper.w:wallpaper.w>wallpaper.h),slug+' native portrait/landscape asset');
  const values=await frame.locator('#send_form').evaluate(el=>{
   const roles=['options_button','extensionsMenuButton','send_but'];
   const input=el.querySelector('#send_textarea'),field=getComputedStyle(input),inputRect=input.getBoundingClientRect(),sendRect=el.querySelector('#send_but').getBoundingClientRect();
