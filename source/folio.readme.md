@@ -26,7 +26,7 @@ https://github.com/AmbasaS2/folio
 
 > **Welcome screen → Find a character in Folio → Click their portrait or name → Open an existing chat or start a new one**
 >
-> Reducing both Recent Chats display counts to 1 is optional. Only do this if you want to reduce the loading burden on the welcome screen.
+> Enabling Folio automatically sets both Recent Chats limits to 1 and hides the native welcome panel. Disabling Folio restores the previous limits unless changed elsewhere. No separate settings or custom CSS are needed.
 
 <p align="center">
   <a href="assets/readme/notion-mobile/en/01-character-shelf.png"><img src="assets/readme/notion-mobile/en/01-character-shelf.png" alt="Mobile two-column example You can set how many characters appear per row separately for desktop and mobile! I've set mine to three per row on mobile." width="400" /></a><br />
@@ -44,28 +44,22 @@ https://github.com/AmbasaS2/folio
 
 > **Important: Folio itself does not have a feature that speeds up SillyTavern loading.**
 >
-> First, configure Recent Chats so it doesn't read a large number of chats. Folio then restores convenient access to the chats that no longer appear on the welcome screen.
+> Folio automatically reduces native Recent Chats requests while enabled and provides access to the chosen character's chats.
 >
 > If loading is slow for other reasons... you'll need to fix those some other way.
 
 ---
 
-## Optional: If the welcome screen loads slowly, lighten Recent Chats
+## What Folio changes when enabled
 
-If heavy chats are slowing down the welcome screen, the following steps can help.
-
-1. On the welcome screen, click the **gear on the right side of Recent Chats**.
-2. Set **both numbers in Recent Chats Settings to 1**.
-3. Save!
+Enabling Folio automatically sets both Recent Chats limits to 1 and hides the native welcome panel. Disabling Folio restores the previous limits unless changed elsewhere. No separate settings or custom CSS are needed.
 
 <p align="center">
-  <a href="assets/readme/notion-mobile/en/02-recent-chats.png"><img src="assets/readme/notion-mobile/en/02-recent-chats.png" alt="You can use Folio without changing these settings. This guide is for reducing slow loading caused by heavy chats." width="400" /></a><br />
-  You can use Folio without changing these settings.<br />This guide is for reducing slow loading caused by heavy chats.
+  <a href="assets/readme/notion-mobile/en/02-recent-chats.png"><img src="assets/readme/notion-mobile/en/02-recent-chats.png" alt="Folio sets the native Recent Chats limits automatically." width="400" /></a><br />
+  Folio sets the native Recent Chats limits automatically.
 </p>
 
-This reduces chat loading on the welcome screen because only the most recent chat is loaded.<br />
-(If that chat is heavy, it may still be slow...) However, Recent Chats will now show only that one chat, and the rest will no longer be visible.<br />
-You can no longer open those other recent chats directly from the welcome screen.
+Folio automatically reduces native Recent Chats requests while enabled and provides access to the chosen character's chats.
 
 That's where Folio comes in.<br />
 Click the character you want in Folio to see the names of that character's saved chats again.
@@ -363,19 +357,7 @@ If you come up with something good, share it with me too.
 
 </details>
 
-<details>
-<summary>4. I want to show only Folio without Recent Chats, like in the example images.</summary>
-
-```css
-/* Hide the entire native Recent Chats panel on the welcome screen */
-#chat > .welcomePanel {
-    display: none !important;
-}
-```
-
-Make sure to configure the gear settings before hiding it!
-
-</details>
+If you previously added a custom CSS rule to hide the native welcome panel, remove only that rule so the panel can reappear when Folio is disabled.
 
 ---
 
@@ -407,7 +389,7 @@ https://github.com/AmbasaS2/folio
 
 > <b>메인 화면 → Folio에서 캐릭터 찾기 → 초상화나 이름 클릭 → 기존 채팅 열기 또는 새 대화 시작</b>
 >
-> Recent Chats 표시 개수를 각각 1로 줄이는 것은 메인 로딩 부담을 낮추고 싶을 때만 하는 선택 설정입니다.
+> Folio를 활성화하면 Recent Chats의 두 표시 개수가 자동으로 1이 되고 기본 웰컴 패널이 숨겨집니다. 비활성화하면 다른 곳에서 변경하지 않은 기존 설정을 복원합니다. 별도의 설정이나 사용자 정의 CSS는 필요하지 않습니다.
 
 <p align="center">
   <a href="assets/readme/notion-mobile/01-character-shelf.png"><img src="assets/readme/notion-mobile/01-character-shelf.png" alt="모바일 2열 사용 예시 PC와 모바일에서 한 줄에 몇 명을 보여 줄지는 따로 조절 가능! 저는 모바일도 한 줄에 3명으로 해뒀습니다." width="400" /></a><br />
@@ -425,26 +407,22 @@ https://github.com/AmbasaS2/folio
 
 > <b>중요: Folio 자체에 실리태번 로딩을 빠르게 만드는 기능이 있는 것은 아닙니다.</b>
 >
-> Recent Chats가 많은 채팅을 읽지 않도록 먼저 설정하고, 그 결과 메인에서 사라지는 채팅 접근성을 Folio가 대신 채우는 구조입니다.
+> Folio 활성화 시 기본 Recent Chats의 요청 개수를 자동으로 줄이고, 원하는 캐릭터의 채팅에 접근할 수 있게 합니다.
 >
 > 다른 이유로 로딩이 느린 것은... 다른 방법으로 해결해야 합니다.
 
 ---
 
-## 선택: 메인 로딩이 느리다면 Recent Chats를 가볍게 설정합니다
+## Folio 활성화 시 자동 적용되는 설정
 
-채팅이 무거워서 메인 화면 로딩이 지연되는 문제는 아래 과정으로 줄일 수 있습니다.
-
-1. 메인 화면에서 <b>Recent Chats 칸 오른쪽의 톱니바퀴</b>를 누릅니다.
-2. <b>Recent Chats Settings의 두 가지 숫자를 모두 1</b>로 바꿉니다.
-3. 저장!
+Folio를 활성화하면 Recent Chats의 두 표시 개수가 자동으로 1이 되고 기본 웰컴 패널이 숨겨집니다. 비활성화하면 다른 곳에서 변경하지 않은 기존 설정을 복원합니다. 별도의 설정이나 사용자 정의 CSS는 필요하지 않습니다.
 
 <p align="center">
-  <a href="assets/readme/notion-mobile/02-recent-chats.png"><img src="assets/readme/notion-mobile/02-recent-chats.png" alt="이렇게 세팅 안 하셔도 폴리오는 사용 가능합니다. 채팅이 무거워져서 로딩이 오래 걸리는 현상을 줄이기 위한 안내입니다." width="400" /></a><br />
-  이렇게 세팅 안 하셔도 폴리오는 사용 가능합니다.<br />채팅이 무거워져서 로딩이 오래 걸리는 현상을 줄이기 위한 안내입니다.
+  <a href="assets/readme/notion-mobile/02-recent-chats.png"><img src="assets/readme/notion-mobile/02-recent-chats.png" alt="기본 Recent Chats의 표시 개수는 Folio에서 자동으로 설정합니다." width="400" /></a><br />
+  기본 Recent Chats의 표시 개수는 Folio에서 자동으로 설정합니다.
 </p>
 
-이렇게 하면 가장 최근의 채팅만 불러오기 때문에 메인 화면의 채팅 로딩 부담이 줄어듭니다.<br />(최근 채팅이 무거우면 어쩔 수 없이 느리겠지만...) 다만 Recent Chats에는 가장 최근 채팅 하나만 남고 나머지 채팅은 보이지 않게 됩니다.<br />나머지 최근 채팅을 메인에서 바로 열 수 없게 되는 것입니다.
+Folio 활성화 시 기본 Recent Chats의 요청 개수를 자동으로 줄이고, 원하는 캐릭터의 채팅에 접근할 수 있게 합니다.
 
 이 문제는 이제 Folio가 해결합니다.<br />Folio에서 원하는 캐릭터를 누르면 그 캐릭터의 저장된 채팅방 이름을 다시 볼 수 있습니다.
 
@@ -696,19 +674,7 @@ Folio를 삭제하거나 다시 설치해도 실리태번 확장 설정에 저�
 
 </details>
 
-<details>
-<summary>4. 본문 예시 사진처럼 최근 채팅 없이 폴리오만 보이게 하고 싶어요</summary>
-
-```css
-/* 메인 화면의 기본 Recent Chats 패널 전체 숨기기 */
-#chat > .welcomePanel {
-    display: none !important;
-}
-```
-
-톱니바퀴 세팅 이후에 가리셔야 합니다!
-
-</details>
+예전에 기본 웰컴 패널을 숨기려고 사용자 정의 CSS에 추가한 규칙이 있다면 그 규칙만 제거하세요. 그래야 Folio를 비활성화했을 때 기본 패널이 다시 표시됩니다.
 
 ---
 

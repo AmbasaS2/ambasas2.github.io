@@ -108,7 +108,7 @@ fs.mkdirSync(out,{recursive:true});
     await page.keyboard.press('Escape');
     for(const lang of ['ko','en']){
       await visit(lang+'/folio.html');
-      const ids=['quick','recent','home','filter','sort','drawer','chat-actions','memo','pin','character-manage','persona-manage','settings','appearance','font','debug'];
+      const ids=['quick','home','filter','sort','drawer','chat-actions','memo','pin','character-manage','persona-manage','settings','appearance','font','debug'];
       assert.equal(await page.locator('[data-folio-preview]').count(),ids.length);
       for(const id of ids){const p=page.locator('[data-folio-preview="'+id+'"]');assert.ok(await p.locator('.fo-frame').isVisible(),lang+'/'+id+' hidden');if(id==='debug')assert.ok(await p.locator('[data-cp="debug"]').isVisible(),lang+'/debug missing button');else assert.ok((await p.innerText()).trim().length>15,lang+'/'+id+' empty');}
       assert.equal(await page.locator('[data-folio-common]').count(),1,lang+' repeated common settings');
@@ -166,7 +166,7 @@ fs.mkdirSync(out,{recursive:true});
     const settingsF=fg('settings');await settingsF.locator('[data-cpf="enabled"]').uncheck();assert.match(await settingsF.innerText(),/비활성화/);await settingsF.locator('[data-cpf="enabled"]').check();
     const cleanupF=settingsF;await cleanupF.locator('[data-cp="info"]').click();assert.match(await cleanupF.innerText(),/캐릭터, 채팅, 태그/);await cleanupF.locator('[data-cp="cleanup"]').click();await cleanupF.locator('[data-cp="cleanup-confirm"]').click();assert.equal(await cleanupF.locator('.fg-pin-indicator').count(),0);
     const debugF=fg('debug');await debugF.locator('[data-cp="debug"]').click();assert.ok(await debugF.locator('.fg-log').isVisible());
-    const recentF=fg('recent');await recentF.locator('[data-cp="recent-settings"]').click();await recentF.locator('[data-cpf="recentA"]').fill('1');await recentF.locator('[data-cpf="recentB"]').fill('1');await recentF.locator('[data-cp="recent-save"]').click();assert.equal(await recentF.locator('.fg-recent-list .cp-line').count(),1);
+    await settingsF.locator('[data-cp="enabled-info"]').click();assert.match(await settingsF.innerText(),/Recent Chats의 두 표시 개수가 자동으로 1/);await settingsF.locator('[data-cp="enabled-info"]').click();assert.equal(await page.locator('[data-folio-preview="recent"]').count(),0);
     const manage=fg('character-manage');
     await manage.locator('[data-cp="manage:0"]').click();
     assert.ok(await manage.locator('.fg-people-panel').isVisible());
@@ -200,7 +200,7 @@ fs.mkdirSync(out,{recursive:true});
     const help=tr.locator('[data-cp="translation-help"]');await help.click();assert.equal(await help.getAttribute('aria-expanded'),'true');
     assert.match(await page.locator('.fg-faq').first().textContent(),/뻥치지 마!/);
     assert.ok(!(await page.locator('article.doc').textContent()).includes('캐릭터 정보·그리팅 먼저 열기 / 전체 채팅 일괄 검색'));
-    console.log('FOLIO PASS: all contextual panels, search, paging, chat rename, independent device settings, notes, pins, cleanup and Recent Chats');
+    console.log('FOLIO PASS: all contextual panels, search, paging, chat rename, independent device settings, notes, pins, cleanup and activation help');
     await require('./stlo-browser-check.cjs').checkSTLO(page,visit,out);
     await require('./worldinfo-browser-check.cjs').check(page,visit,out);
     await require('./lore-manager-browser-check.cjs').checkLoreManager(page,visit,out);
