@@ -30,7 +30,7 @@ const config={
  'folio':{
   example:'.fg-example',panel:'data-folio-preview',chapter:'.fg-guide-section',notes:'.fg-notes',hint:'.fg-hint',prefix:'folio-',
   nav:[
-   ['home','🗂️','메인 화면','Welcome screen'],['filter','🔍','캐릭터 찾기','Find characters'],['drawer','💬','채팅 열기','Open chats'],['memo','📝','메모와 고정','Notes and pins'],['character-manage','👤','캐릭터·페르소나 관리','Manage characters and personas'],['shared-management','🌐','시트 공통 기능','Shared sheet features'],['appearance','🎨','카드 꾸미기','Customize cards'],['settings','⚙️','공통·기기별 설정','Common and device settings'],['recent','⚡','Recent Chats 설정','Recent Chats settings']
+   ['home','🗂️','메인 화면','Welcome screen'],['filter','🔍','캐릭터 찾기','Find characters'],['drawer','💬','채팅 열기','Open chats'],['memo','📝','메모와 고정','Notes and pins'],['character-manage','👤','캐릭터·페르소나 관리','Manage characters and personas'],['shared-management','🌐','시트 공통 기능','Shared sheet features'],['appearance','🎨','카드 꾸미기','Customize cards'],['settings','⚙️','공통·기기별 설정','Common and device settings']
   ],
   chapters:[
    ['🗂️','채팅을 선택하지 않은 메인 화면에서 캐릭터를 고릅니다.','Choose a character from the welcome screen.'],
