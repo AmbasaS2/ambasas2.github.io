@@ -51,7 +51,18 @@ async function checkLoreManager(page,visit,out){
  const quick=await get('quick');await quick.locator('#lm-extension-toggle').click();await quick.locator('#lm-open').click();await quick.locator('[data-action="select-book"][data-book="Nexus"]').waitFor();await quick.locator('[data-action="select-book"][data-book="Nexus"]').click();await quick.locator('.slb-library-reader-frame').waitFor();
  const shelf=await get('shelf');await shelf.locator('[data-action="settings"]').click();await shelf.locator('#slb-library-theme-mode').selectOption('blackberry');await shelf.locator('#slb-library-overlay[data-library-theme="blackberry"]').waitFor();await shelf.locator('[data-action="settings"]').click();
  await shelf.locator('[data-action="select-book"][data-book="Memory"]').click();await shelf.locator('.slb-library-memory-record').first().waitFor();await shelf.locator('#slb-library-reader-memory-view').selectOption('page');await shelf.locator('[data-action="diary-next"]').first().click();await shelf.locator('[data-action="minimize"]').click();await shelf.locator('[data-action="restore"]').click();await shelf.locator('.slb-library-shell').waitFor();
- const search=await get('search');await search.locator('#slb-library-shelf-search').fill('초콜릿');assert.equal(await search.locator('[data-action="global-result"]').count(),0);await search.locator('#slb-library-shelf-search').press('Enter');await search.locator('[data-action="global-result"]').first().click();await search.locator('.slb-library-reader-frame').waitFor();
+ const search=await get('search');const searchField=search.locator('#slb-library-shelf-search');
+ await searchField.fill('초콜릿');assert.equal(await search.locator('[data-action="global-result"]').count(),0);
+ // A newly initialized guide preview must not steal keyboard focus from an active search.
+ await searchField.focus();
+ await page.evaluate(()=>{const source=document.querySelector('iframe[data-lm-preview="book-search"]');const frame=document.createElement('iframe');frame.id='lm-focus-regression';frame.src=source.src;frame.style.cssText='position:fixed;left:-10000px;top:0;width:460px;height:650px';document.body.append(frame)});
+ try {
+  await page.frameLocator('#lm-focus-regression').locator('html[data-ready="true"]').waitFor({state:'attached'});
+  assert.ok(await page.evaluate(()=>document.activeElement===document.querySelector('iframe[data-lm-preview="search"]')),'background preview stole search focus');
+  await page.keyboard.press('Enter');
+  await search.locator('[data-action="global-result"]').first().click();
+  await search.locator('.slb-library-reader-frame').waitFor();
+ } finally {await page.evaluate(()=>document.querySelector('#lm-focus-regression')?.remove());}
  const reader=await get('reader');await reader.locator('[data-action="more-tools"]').first().click();await reader.locator('[data-action="edit"]').first().click();await reader.locator('.slb-library-editor-text').fill('수정한 기록');await reader.locator('[data-action="save-edit"]').click();await reader.locator('.slb-library-prose').filter({hasText:'수정한 기록'}).first().waitFor();
  const timeline=await get('timeline');await timeline.locator('[data-action="memory-toggle-full"]').first().click();await timeline.locator('.slb-library-memory-expanded:not([hidden])').first().waitFor();
  for(const theme of ['mac','blackberry','ebook','antique']){const frame=await get(theme);await frame.locator('#slb-library-overlay[data-library-theme="'+theme+'"]').waitFor();await page.locator('iframe[data-lm-preview="'+theme+'"]').screenshot({path:out+'/lore-manager-'+theme+'.png'})}

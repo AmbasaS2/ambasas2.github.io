@@ -255,6 +255,7 @@ function appendTimelineInline(target, source) {
 
 export function createStandaloneLibrary({
     document: doc,
+    allowAutomaticFocus = () => true,
     listBooks,
     linkedBooks,
     loadBook,
@@ -3867,7 +3868,7 @@ export function createStandaloneLibrary({
         if (getType(currentBook) !== 'memory') selectedUid = String(uid);
         if (previousEditUid && previousEditUid !== String(uid)) replaceEntryDetail(previousEditUid);
         replaceEntryDetail(uid);
-        edit.textarea?.focus();
+        if (allowAutomaticFocus()) edit.textarea?.focus();
     }
     async function runDraftRevision(uid, fromPointer = false) {
         if (!reviseDraft || !edit || edit.uid !== String(uid) || saving || !isOpen() || minimized) return;
@@ -4187,7 +4188,7 @@ export function createStandaloneLibrary({
             const nav = overlay.querySelector('.slb-library-navigation');
             nav.classList.add('is-search-open');
             target.setAttribute('aria-expanded', 'true');
-            nav.querySelector('#slb-library-search')?.focus();
+            if (allowAutomaticFocus()) nav.querySelector('#slb-library-search')?.focus();
         }
         else if (action === 'more-tools') toggleReaderTools(uid);
         else if (action === 'book-tag-suggest') toggleBookTagSuggestion(target.dataset.tag);
@@ -4584,7 +4585,7 @@ export function createStandaloneLibrary({
     function open({ resumePosition = null } = {}) {
         if (isOpen()) {
             if (minimized) setMinimized(false);
-            else overlay.querySelector('.slb-library-shell')?.focus();
+            else if (allowAutomaticFocus()) overlay.querySelector('.slb-library-shell')?.focus();
             return;
         }
         minimized = false;
@@ -4647,7 +4648,7 @@ export function createStandaloneLibrary({
             resumeLibraryInteraction();
             bookList();
             rememberLibrarySession();
-            shell.focus({ preventScroll: true });
+            if (allowAutomaticFocus()) shell.focus({ preventScroll: true });
         }
     }
     function onTranslationsCleared() {

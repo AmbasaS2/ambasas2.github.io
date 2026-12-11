@@ -1,4 +1,4 @@
-import {createStandaloneLibrary} from './library-shelf.js';
+import {createStandaloneLibrary} from './library-shelf.js?v=focus1';
 import {configureUiLocale} from './ui-language.js';
 import {fixtures} from './fixtures.js';
 import {mountSettings} from './settings-ui.js?v=suite7';
@@ -81,6 +81,7 @@ async function reviseDraft({text,start,end,kind,stillCurrent,onStart}){
  const preview=await dialog(t('AI 수정 미리보기','AI edit preview'),'<div class="lm-panel"><strong>'+t('수정 전','Before')+'</strong><pre>'+e(selected)+'</pre></div><div class="lm-panel"><strong>'+t('수정 후','After')+'</strong><pre>'+e(revised)+'</pre></div>',[cancel,[t('적용','Apply'),true]]);
  if(!preview.value||!stillCurrent())return null;return {text:end>start?text.slice(0,start)+revised+text.slice(end):revised,start:end>start?start:0,end:(end>start?start:0)+revised.length}
 }
+let initializing=true;
 let library,opening=!settingsPanels.has(panel)&&panel!=='quick',resizing=0;
 function sizeFrame(height){
  const frame=window.frameElement;if(!frame)return;const h=Math.round(height);
@@ -103,7 +104,7 @@ function openEditor(book,entry){
  mountSettings(workspace,{data,prefs,panel:'integrated',notify,dialog,library,book,entry,t,e});fitFrame();
 }
 library=createStandaloneLibrary({
- document,listBooks:()=>Object.keys(books),linkedBooks:()=>new Set(['Nexus','Memory','World','NPC',linkedBook].filter(Boolean)),getCharacterName:()=>t('리무스 루핀','Remus Lupin'),
+ document,allowAutomaticFocus:()=>!initializing,listBooks:()=>Object.keys(books),linkedBooks:()=>new Set(['Nexus','Memory','World','NPC',linkedBook].filter(Boolean)),getCharacterName:()=>t('리무스 루핀','Remus Lupin'),
  loadBook:async book=>books[book]?safeCopy(books[book]):null,loadTranslations:async()=>true,probeTranslationFiles:async()=>null,
  translationFor:libraryTranslation,searchTranslationFor:(book,entry)=>translations[book]?.[entry.uid],renderReadMarkdown:localMarkdown,
  saveContent:async(book,uid,old,next)=>{const entry=books[book].entries[uid];entry.content=next;translateOriginal(book,entry);return safeCopy(books[book])},
@@ -171,4 +172,4 @@ async function init(){
  if(['theme','window'].includes(panel))document.querySelector('[data-action="settings"]')?.click();
  opening=false;document.body.classList.add('lm-library-open');
 }
-init().then(()=>document.documentElement.dataset.ready='true').catch(error=>{document.documentElement.dataset.ready='error';notify(String(error),'error');console.error(error)});
+init().then(()=>{initializing=false;document.documentElement.dataset.ready='true'}).catch(error=>{initializing=false;document.documentElement.dataset.ready='error';notify(String(error),'error');console.error(error)});
