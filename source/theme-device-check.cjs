@@ -1,9 +1,9 @@
 const assert=require('node:assert/strict');
 async function checkObjects(frame,slug){
  if(slug==='iriver-theme')return;
- const wallpaper=await frame.locator('#bg1').evaluate(async el=>{const st=getComputedStyle(el),m=st.backgroundImage.match(/url\(["']?(data:image\/[^"']+)["']?\)/);if(!m)throw Error('Embedded wallpaper missing');const im=new Image();im.src=m[1];await im.decode();return {size:st.backgroundSize,w:im.naturalWidth,h:im.naturalHeight,portrait:matchMedia('(max-width:600px), (max-aspect-ratio:3/4)').matches};});
+ const wallpaper=await frame.locator('#bg1').evaluate(async el=>{const st=getComputedStyle(el),size=st.backgroundSize,portrait=matchMedia('(max-width:600px), (max-aspect-ratio:3/4)').matches,m=st.backgroundImage.match(/url\(["']?(data:image\/[^"']+)["']?\)/);if(!m)throw Error('Embedded wallpaper missing');const im=new Image();im.src=m[1];await im.decode();return {size,w:im.naturalWidth,h:im.naturalHeight,portrait,vw:innerWidth,vh:innerHeight};});
  assert.equal(wallpaper.size,'cover',slug+' wallpaper preserves aspect ratio');
- assert.ok(wallpaper.w>0&&wallpaper.h>0&&(wallpaper.portrait?wallpaper.h>wallpaper.w:wallpaper.w>wallpaper.h),slug+' native portrait/landscape asset');
+ assert.ok(wallpaper.w>0&&wallpaper.h>0&&(wallpaper.portrait?wallpaper.h>wallpaper.w:wallpaper.w>wallpaper.h),slug+' native portrait/landscape asset '+JSON.stringify(wallpaper));
  const values=await frame.locator('#send_form').evaluate(el=>{
   const roles=['options_button','extensionsMenuButton','send_but'];
   const input=el.querySelector('#send_textarea'),field=getComputedStyle(input),inputRect=input.getBoundingClientRect(),sendRect=el.querySelector('#send_but').getBoundingClientRect();
@@ -72,14 +72,19 @@ module.exports=async({page,visit,out})=>{
    await visit('ko/'+slug+'.html');
    const frame=page.frameLocator('#iriver-native-frame'),root=frame.locator('#preview-root');
    await frame.locator('#preview-root[data-ready=true][data-device=mobile]').waitFor();
+   // The parent class and child data-device change before the iframe viewport is laid out.
+   // Wait for the actual viewport before reading responsive wallpaper/media queries.
+   const waitViewport=async device=>page.waitForFunction(d=>{const w=document.querySelector('#iriver-native-frame')?.contentWindow;if(!w)return false;return d==='desktop'?w.innerWidth===1440&&w.innerHeight===900&&w.matchMedia('(min-width:1001px)').matches:w.innerWidth>0&&w.innerWidth<=375&&w.matchMedia('(max-width:600px), (max-aspect-ratio:3/4)').matches;},device,{timeout:10000});
    const geom=()=>root.evaluate(el=>{const rect=id=>{const r=el.querySelector(id).getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}};return {vw:innerWidth,vh:innerHeight,desktop:matchMedia('(min-width:1001px)').matches,chat:rect('#sheld'),nav:rect('#top-settings-holder')}});
    assert.equal(await frame.locator('#qr--bar').count(),0,slug+' mobile Quick Reply bar absent');
+   await waitViewport('mobile');
    await checkObjects(frame,slug);
    const mobile=await geom();assert.ok(mobile.vw<=375&&!mobile.desktop,slug+' mobile viewport '+JSON.stringify(mobile));
    assert.ok(Math.abs(mobile.chat.w-mobile.vw)<3,slug+' mobile chat width');
    await page.locator('[data-ir-device=desktop],[data-decor-device=desktop]').click();
    await frame.locator('#preview-root[data-ready=true][data-device=desktop]').waitFor();
    assert.equal(await frame.locator('#qr--bar').count(),0,slug+' desktop Quick Reply bar absent');
+   await waitViewport('desktop');
    await checkObjects(frame,slug);
    const desktop=await geom();
    assert.equal(desktop.vw,1440,slug+' desktop viewport');assert.equal(desktop.vh,900,slug+' desktop height');assert.ok(desktop.desktop,slug+' desktop media query');
@@ -107,6 +112,7 @@ module.exports=async({page,visit,out})=>{
    await page.locator('[data-ir-device=mobile],[data-decor-device=mobile]').click();
    await frame.locator('#preview-root[data-ready=true][data-device=mobile]').waitFor();
    assert.equal(await frame.locator('#qr--bar').count(),0,slug+' Quick Reply bar remains absent after switching back');
+   await waitViewport('mobile');
    await checkObjects(frame,slug);
    const back=await geom();assert.ok(back.vw<=375&&!back.desktop&&Math.abs(back.chat.w-back.vw)<3,slug+' mobile restoration');
   }
