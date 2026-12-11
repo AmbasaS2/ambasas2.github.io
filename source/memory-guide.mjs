@@ -8,7 +8,7 @@ export function memoryGuide($,l){
  if(!quick.length||!manual.length||!related.length||quick[0]===related[0]||!quick.nextAll().filter((_,n)=>n===related[0]).length)throw Error('Memory guide boundaries missing: '+l);
  const lines=s=>Array.isArray(s)?s:String(s).split(/(?<=[.!?])\s+(?=[\p{L}\p{N}])/u);
  const blocks=s=>lines(s).map(p=>'<p>'+esc(p)+'</p>').join('');
- const panelIcons={"quick":"📕","mode":"🔀","books":"📚","overview-books":"🧭","branch":"🌿","ai":"🤖","prompts":"✍️","injection":"🧲","mini":"📖","collect":"📥","range":"🗓️","progress":"⏳","review":"✅","start":"📍","auto":"⏰","side-config":"📔","side-run":"▶️","side-review":"📝","npc":"👥","npc-review":"🗂️","workshop":"🛠️","overview":"🔎","nexus":"🧹","retcon":"🪄","retcon-review":"🔍","scene-merge":"🔗","scene-split":"✂️","scene-shorten":"📏","inject":"🗂️","individual":"🎯","undo-collect":"↩️","undo-work":"↩️","skip":"📝","advanced-ai":"🤖","chat-settings":"💬","mini-settings":"🔔","stats":"📊","debug":"🐞"};
+ const panelIcons={"tutorial":"❔","quick":"📕","mode":"🔀","books":"📚","overview-books":"🧭","branch":"🌿","ai":"🤖","prompts":"✍️","injection":"🧲","mini":"📖","collect":"📥","range":"🗓️","progress":"⏳","review":"✅","start":"📍","auto":"⏰","side-config":"📔","side-run":"▶️","side-review":"📝","npc":"👥","npc-review":"🗂️","workshop":"🛠️","overview":"🔎","nexus":"🧹","retcon":"🪄","retcon-review":"🔍","scene-merge":"🔗","scene-split":"✂️","scene-shorten":"📏","inject":"🗂️","individual":"🎯","undo-collect":"↩️","undo-work":"↩️","skip":"📝","advanced-ai":"🤖","chat-settings":"💬","mini-settings":"🔔","stats":"📊","debug":"🐞"};
  const local=pair=>t(pair[0],pair[1]);
  const cleanTitle=s=>String(s).replace(/^(?:🔎|🧹|🪄|✂️|🗂️|↩️|📝|🐞)\s*/u,'');
  const inline=s=>esc(s).replace(/\/(?:nextmemory|scenememory|sideprompt|stmb-set-highest)(?:\s+(?:-?\d+(?:-\d+)?|none))?/g,x=>'<code>'+x+'</code>');
@@ -19,7 +19,8 @@ export function memoryGuide($,l){
  const more=(a,b,body)=>'<details class="guide-toggle"><summary>'+esc(t(a,b))+'</summary><div class="toggle-content">'+body+'</div></details>';
  const sec=(a,b,body)=>'<section class="guide-section mb-manual-section"><h3>'+esc(t(a,b))+'</h3>'+body+'</section>';
  quick.nextUntil(related).remove();
- quick.after(note(['⚙️ 처음 한 번','⚙️ First setup','Nexus와 Memory를 준비하고 수집 AI와 주입 방식을 선택하세요. 책이 없으면 첫 수집을 저장할 때 만들 수 있습니다.','Choose Nexus and Memory, collection AI and recall. Missing books can be created on the first save.'],['📕 평소에는','📕 Day to day','RP → 입력창 옆 책 아이콘 → 기억 수집 → 결과 확인 후 저장 → 다시 RP!','RP, book icon beside the input, collect, review and save, then resume RP.'])+
+ quick.after(note(['⚙️ 처음 한 번','⚙️ First setup','기억을 작성할 AI를 선택하고 원하는 분량의 요약 프롬프트를 선택하세요. 로어북을 미리 만들 필요는 없습니다. 첫 저장에서 준비됩니다.','Choose the collection AI and preferred summary length. No need to prepare lorebooks: the first save can create and link them.'],['📕 평소에는','📕 Day to day','RP → 입력창 옆 책 아이콘 → 기억 수집 → 결과 확인 후 저장 → 다시 RP!','RP, book icon beside the input, collect, review and save, then resume RP.'])+
+ ex('tutorial','빠른 사용 안내','Quick guide','신규 사용자는 처음 메모리북을 열면 안내를 볼 수 있습니다. 이후 우측 상단 ? 버튼으로 다시 열 수 있어요.','New users see the guide on first open. Reopen it with the ? button in the upper right.')+
  ex('quick','메모리북 열어보기','Open Memory Books','기억 수집을 눌러 리무스와 있었던 사건을 저장해 보세요.','Collect and save an event with Remus.','memory-collect')+
  '<h2>'+t('📖 사용 설명서','📖 User guide')+'</h2>'+
  sec('1. 📚 모드와 로어북 준비','1. 📚 Choose mode and lorebooks',

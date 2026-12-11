@@ -32,6 +32,7 @@ export function slothGuide($,l){
  note(['⚠️ 원본과 포크는 동시에 켜지 마세요','⚠️ Do not enable upstream and fork together',['채팅, 설정, 로어북과 번역 기록은 먼저 백업하세요.','기존 로어북 매니저는 삭제 또는 초기화하지 말고 백업 후 코드만 교체하세요. 기존 확장을 삭제하면 번역문과 설정이 사라질 수 있습니다.'],['Back up chats, settings, lorebooks and translation records first.','For an existing Lorebook Manager installation, back up and replace only the code. Uninstalling or resetting may delete translations and settings.']]))+
  sec('sloth-memory-setup','② 🦥 기억을 저장할 책과 AI','② 🦥 Memory books and collection AI',
  p('1:1 캐릭터 채팅의 메모리북에서 For 게으름뱅이 모드를 선택합니다. 그룹 채팅은 기존 메모리북 모드를 사용해요.','Choose For Sloth in a one-to-one character chat. Group chats use Original Memory Books.')+
+ preview('sloth-tutorial','mb','tutorial','빠른 사용 안내','Quick guide','신규 사용자는 첫 메모리북 열기에서 안내를 볼 수 있습니다. 우측 상단 ? 버튼으로 언제든 다시 열어 보세요.','New users see a quick guide on first open. Reopen it with the ? button in the upper right.')+
  preview('sloth-books','mb','books','로어북 준비','Lorebook setup','서로 다른 두 책을 선택하세요. 책이 없으면 미지정으로 두어도 됩니다.','Choose two different books. Leave either unassigned if it does not exist.','memory-config')+
  opts('📚 두 책을 왜 나눌까요?','📚 Why two books?',[
  ['🧭 Nexus','🧭 Nexus','지금 우리는 어떤 사이인가? 핵심 사실, 관계, 현재 상태, 장기 기억, NPC를 갱신합니다.','Who are we now? Updates facts, relationships, continuity, anchors and NPCs.'],
@@ -41,9 +42,9 @@ export function slothGuide($,l){
  preview('sloth-prompts','mb','prompts','요약 프롬프트','Summary prompt','원하는 Scene 분량을 선택하세요.','Choose the desired Scene length.','memory-config')+
  opts('✍️ 프리셋 선택','✍️ Summary presets',[
  ['디폴트','Default','분량 제한 없음. 처음에는 이대로 사용해 보세요.','No length limit. A good starting point.'],
- ['밀도형','Dense','목표 500단어, 최대 지침 550단어.','500-word target, guidance max 550.'],
- ['압축형','Compact','목표 300단어, 최대 지침 330단어.','300-word target, guidance max 330.'],
- ['핵심형','Essential','목표 150단어, 최대 지침 165단어.','150-word target, guidance max 165.']])+
+ ['밀도형','Dense','목표 520단어.','520-word target.'],
+ ['압축형','Compact','목표 320단어.','320-word target.'],
+ ['핵심형','Essential','목표 170단어.','170-word target.']])+
  preview('sloth-injection','mb','injection','기억의 기본 주입 방식','Default memory recall','Core와 Current, Anchor, NPC 및 이전 Scene의 주입 방식을 확인하세요.','Inspect recall modes for Core, Current, Anchor, NPC and older Scenes.','memory-config')+
  opts('🧲 기본 주입 방식','🧲 Default recall',[
  ['Core / Current','Core / Current','기본 상시 주입. 현재 관계와 중요한 사실을 유지합니다.','Always-on by default, preserving facts and continuity.'],
@@ -56,7 +57,8 @@ export function slothGuide($,l){
  preview('sloth-skip','mb','skip','기존 요약 범위 등록','Register ranges already summarized','0-18, 22-25처럼 실제 저장한 구간만 등록합니다.','Register only ranges already saved, such as 0-18, 22-25.'))+
  manual('mb','#preview-memory-settings'))+
  sec('sloth-budget-setup','③ ⚖️ 로어북 예산','③ ⚖️ Lorebook budgets',
- preview('sloth-budget','st','budget','예산 관리','Budget management','전체 로어북 예산 비율과 상한은 실리태번 공통 설정과 바로 연동됩니다. 책별 최대 주입량과 우선 점수는 설정 저장을 누르세요.','The global World Info budget percentage and cap sync immediately with SillyTavern. Use Save Settings for per-book limits and priorities.','budget')+
+ preview('sloth-budget','st','budget','예산 관리','Budget management','권장 설정을 열어 변경값을 확인하거나 직접 조절하세요. 전체 예산과 책별 설정은 설정 저장을 눌러 반영합니다.','Open Recommended settings and review the changes, or edit manually. Save Settings applies the global budget and book settings.','budget')+
+ p("권장 설정을 누르고 변경값을 확인한 뒤 적용과 설정 저장을 누르세요. 전체 로어북 예산은 RP 컨텍스트의 20%, 최대 22,000토큰이며 Jev 총예산은 그 유효 예산과 동일합니다. 실제 게으름뱅이 모드에서 준비된 Nexus와 Memory만 각각 6,000토큰을 제안합니다. 기타 세계관 책은 책당 10,000토큰을 출발점으로 삼을 수 있지만 자동으로 변경하지 않습니다. 책별 상한은 예약 배분량이 아닙니다. Jev 연결 및 활성화와 기존 예외 정책은 유지합니다. Jev는 균형·보너스 ON·전체 항목·전문·부분 주입 OFF를 제안하며 읽기 길이 제한을 해제합니다. 권장값은 적용 시점 컨텍스트 기준으로 계산되며 자동으로 재조정되지 않습니다.","Open Recommended settings, review the changes, apply and press Save Settings. The total World Info budget is 20% of the RP context, capped at 22,000 tokens; the total Jev budget equals that effective budget. Only ready Nexus and Memory books assigned in Sloth mode are proposed at 6,000 tokens each. Other world-lore books may start at 10,000 tokens each, but are not changed automatically. Per-book caps are not reserved shares. Jev connection, activation and existing exception policies remain unchanged. The recommendation uses Balanced, Bonus ON, all entries, full text and partial injection OFF, with no reading length limits. The values are calculated for the current context when applying and are not automatically readjusted.")+
  opts('💡 전체 예산이 8,000토큰이라면','💡 Example: an 8,000-token budget',[
  ['Nexus','Nexus','우선 점수 5 / 전체 예산 공유','Priority 5 / shared total'],
  ['World','World','우선 점수 4 / 전체 예산 공유','Priority 4 / shared total'],
