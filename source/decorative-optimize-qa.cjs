@@ -67,7 +67,17 @@ async function raster(page,uri,name){
 function pixelDiff(a,b){
   a=PNG.sync.read(a);b=PNG.sync.read(b);assert.equal(a.width,b.width);assert.equal(a.height,b.height);
   let sum=0,large=0;for(let i=0;i<a.data.length;i+=4){let m=0;for(let k=0;k<3;k++){const d=Math.abs(a.data[i+k]-b.data[i+k]);sum+=d;m=Math.max(m,d)}if(m>15)large++}
-  return {mae:sum/(a.width*a.height*3),large:large/(a.width*a.height)};
+  const w=a.width,h=a.height;let smoothSum=0,smoothLarge=0;
+  // Ignore subpixel antialiasing noise only after comparing exact computed
+  // geometry/paint properties. A 3x3 low-pass retains layout and material shifts.
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){let max=0;for(let k=0;k<3;k++){
+    let av=0,bv=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+      const i=((y+dy)*w+x+dx)*4+k;av+=a.data[i];bv+=b.data[i];
+    }
+    const d=Math.abs(av-bv)/9;smoothSum+=d;max=Math.max(max,d);
+  }if(max>15)smoothLarge++}
+  const n=(w-2)*(h-2);
+  return {mae:sum/(w*h*3),large:large/(w*h),smoothMAE:smoothSum/(n*3),smoothLarge:smoothLarge/n};
 }
 async function shot(browser,theme,body,device,tab){
   const ctx=await browser.newContext({viewport:device==='mobile'?{width:390,height:844}:{width:1440,height:900},deviceScaleFactor:1,locale:'ko-KR',reducedMotion:'reduce'});
@@ -86,8 +96,15 @@ async function shot(browser,theme,body,device,tab){
     await page.waitForTimeout(150);
     const skin=tab==='options'||tab==='extensionsMenu'?await frame.locator('#'+tab).evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.backgroundImage,s.opacity]}):null;
     const geom=await frame.locator('#send_form').evaluate(el=>{const s=getComputedStyle(el);return [s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft]});
+    const layout=await root.evaluate(el=>Array.from(el.querySelectorAll('*')).filter(x=>{
+      const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(x).visibility!=='hidden'
+    }).map(x=>{
+      const r=x.getBoundingClientRect(),s=getComputedStyle(x);
+      const properties=['display','position','opacity','color','backgroundColor','fontSize','fontFamily','fontWeight','lineHeight','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderTopColor','borderRadius','padding','margin','boxShadow','textShadow','backdropFilter'];
+      return [x.tagName,x.id,Array.from(x.classList).join(' '),...[r.x,r.y,r.width,r.height].map(n=>Math.round(n*10)/10),...properties.map(k=>s[k])];
+    }));
     const png=await page.locator('#iriver-native-frame').screenshot({animations:'disabled',timeout:30000});
-    return {png,skin,geom};
+    return {png,skin,geom,layout};
   }finally{await ctx.close()}
 }
 (async()=>{
@@ -113,12 +130,15 @@ async function shot(browser,theme,body,device,tab){
       assert.ok(j.custom_css.includes('body :is(#options,#extensionsMenu)[id]'));
       assert.ok(j.custom_css.length<oldCSS.length);
       const updated=JSON.stringify(j,null,2)+'\n',checks=[];
+      console.log('CANDIDATE',name,JSON.stringify({old:Buffer.byteLength(original),new:Buffer.byteLength(updated),redundant,variables,empty,assets}));
+      fs.writeFileSync(out+'/'+name+'.json',updated);
       for(const device of ['mobile','desktop'])for(const tab of ['chat','options','extensionsMenu','user','openai']){
         const a=await shot(browser,name,original,device,tab),b=await shot(browser,name,updated,device,tab);
         const diff=pixelDiff(a.png,b.png);assert.deepEqual(a.skin,b.skin);assert.deepEqual(a.geom,b.geom);
+        assert.deepEqual(a.layout,b.layout,'Computed geometry/paint parity: '+name+' '+device+' '+tab);
         checks.push({device,tab,...diff});console.log('VISUAL',name,device,tab,JSON.stringify(diff));
         fs.writeFileSync(out+'/'+name+'-'+device+'-'+tab+'-before.png',a.png);fs.writeFileSync(out+'/'+name+'-'+device+'-'+tab+'-after.png',b.png);
-        assert.ok(diff.mae<=2.0&&diff.large<=.035,'Visual change exceeds threshold: '+name+' '+device+' '+tab+' '+JSON.stringify(diff));
+        assert.ok(diff.mae<=2.0&&diff.smoothMAE<=1.15&&diff.smoothLarge<=.012,'Material/layout visual change exceeds threshold: '+name+' '+device+' '+tab+' '+JSON.stringify(diff));
       }
       fs.writeFileSync(out+'/'+name+'.json',updated);report.push({name,sha,oldBytes:Buffer.byteLength(original),newBytes:Buffer.byteLength(updated),redundant,variables,empty,assets,checks});
       console.log('RESULT',name,report[report.length-1].oldBytes,report[report.length-1].newBytes,'duplicate declarations',redundant);
