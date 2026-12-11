@@ -142,3 +142,21 @@
  .sg-window .sg-book-row .sg-book-label{margin:0;align-self:stretch;align-content:center}
  .sg-window .sg-book-row .sg-priority>input{width:100%}
 }
+
+/* The complete interactive manager mirrors the native 80vh window.
+   Focused manual panels stay expanded so explanations remain readable. */
+.sg-window.sg-interactive{display:flex;flex-direction:column;max-height:80vh;max-height:80dvh}
+.sg-window.sg-interactive>.sg-view{min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-block:8px}
+.sg-window.sg-interactive>:is(.sg-title,.sg-tabs,.sg-footer,.sg-confirm,.sg-debug){flex-shrink:0}
+.sg-window.sg-interactive>.sg-title{padding-block:8px 5px}
+.sg-window.sg-interactive>.sg-footer{padding-block:6px}
+.sg-recommend-panel{display:grid;gap:4px}
+.sg-recommend-panel .sg-recommend-heading{position:relative;min-height:24px;padding-inline-end:26px}
+.sg-recommend-panel .sg-recommend-heading>.sg-info{display:block;position:static}
+.sg-recommend-panel .sg-recommend-heading>.sg-info>summary{position:absolute;inset-block-start:2px;inset-inline-end:0}
+.sg-recommend-panel .sg-recommend-heading>.sg-info>div{margin-inline-end:-26px;padding:6px 8px;border:1px solid var(--sg-line);border-radius:5px}
+.sg-recommend-panel .sg-recommend-section{border-top:1px solid var(--sg-line);padding-top:5px;margin-top:2px;font-weight:600}
+.sg-recommend-panel .sg-between{gap:4px 8px;align-items:baseline}
+.sg-recommend-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 9px;padding:6px 8px;border-radius:5px;background:var(--sg-soft)}
+.sg-recommend-options>div{display:grid;gap:1px;align-content:start;overflow-wrap:anywhere}
+.sg-recommend-options strong{font-weight:600}
