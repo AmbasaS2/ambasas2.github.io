@@ -7,12 +7,16 @@ async function checkObjects(frame,slug){
   const form=getComputedStyle(el),row=getComputedStyle(el.querySelector('#nonQRFormItems')),send=getComputedStyle(el.querySelector('#send_but'));
   return {layout:{formPadding:form.padding,rowDisplay:row.display,rowWrap:row.flexWrap,inputOrder:field.order,menuOrder:getComputedStyle(el.querySelector('#leftSendForm')).order,sendPosition:send.position,sendRight:send.right,sendBottom:send.bottom},field:{color:field.color,radius:parseFloat(field.borderTopLeftRadius),surround:form.backgroundImage,surroundPosition:form.backgroundPosition,surroundSize:form.backgroundSize,surroundPadding:parseFloat(form.paddingBottom),background:field.backgroundColor,texture:field.backgroundImage,backgroundSize:field.backgroundSize,padding:parseFloat(field.paddingInlineStart),height:inputRect.height,gap:sendRect.left-inputRect.right,placeholder:el.querySelector('#send_textarea').getAttribute('placeholder'),placeholderOpacity:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').opacity,placeholderColor:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').color},buttons:roles.map(id=>{
    const x=el.querySelector('#'+id),style=getComputedStyle(x),before=getComputedStyle(x,'::before'),after=getComputedStyle(x,'::after'),rect=x.getBoundingClientRect();
-   return {id,width:parseFloat(before.width),height:parseFloat(before.height),w:rect.width,h:rect.height,image:before.backgroundImage,content:before.content,after:after.content,background:style.backgroundColor,border:style.borderTopWidth,borderImage:style.borderImageSource};
+   return {id,width:parseFloat(before.width),height:parseFloat(before.height),w:rect.width,h:rect.height,image:before.backgroundImage,position:before.backgroundPosition,size:before.backgroundSize,content:before.content,after:after.content,background:style.backgroundColor,border:style.borderTopWidth,borderImage:style.borderImageSource};
   })};
  });
  assert.ok(values.buttons.every(x=>x.width>=12&&x.height>=12&&x.width<=26.1&&x.height<=26.1&&x.width<=x.w+1&&x.height<=x.h+1),slug+' object dimensions '+JSON.stringify(values.buttons.map(({image,...x})=>x)));
- assert.ok(values.buttons.every(x=>x.image.startsWith('url("data:image/svg+xml,')&&x.content==='""'&&x.after==='none'&&x.background==='rgba(0, 0, 0, 0)'&&x.border==='0px'&&x.borderImage==='none'),slug+' object-only buttons');
- assert.equal(new Set(values.buttons.map(x=>x.image)).size,3,slug+' distinct ornaments');
+ assert.ok(values.buttons.every(x=>x.image.startsWith(slug==='vitrail-theme'?'url("data:image/webp;base64,':'url("data:image/svg+xml,')&&x.content==='""'&&x.after==='none'&&x.background==='rgba(0, 0, 0, 0)'&&x.border==='0px'&&x.borderImage==='none'),slug+' object-only buttons');
+ if(slug==='vitrail-theme'){
+  assert.equal(new Set(values.buttons.map(x=>x.image)).size,1,slug+' shared original illustration sheet');
+  assert.equal(new Set(values.buttons.map(x=>x.position)).size,3,slug+' distinct illustrated controls');
+  assert.ok(values.buttons.every(x=>x.size==='400% 400%'),slug+' isolated illustration cells');
+ }else assert.equal(new Set(values.buttons.map(x=>x.image)).size,3,slug+' distinct ornaments');
  assert.ok(values.field.placeholder,slug+' fixture has native placeholder');
  assert.ok(values.field.placeholderOpacity==='0'||values.field.placeholderColor==='rgba(0, 0, 0, 0)',slug+' placeholder hidden');
  assert.equal(values.field.background,slug==='nacre-theme'?'rgb(25, 21, 30)':'rgb(248, 241, 230)',slug+' input surface');
@@ -26,7 +30,7 @@ async function checkObjects(frame,slug){
  assert.ok(values.field.padding>0&&values.field.backgroundSize.includes('100%'),slug+' native text clearance');
  if(slug==='nacre-theme')assert.ok(!decodeURIComponent(values.buttons.find(x=>x.id==='send_but').image).includes('rotate(-9 32 32)'),slug+' upright butterfly');
  assert.ok(Math.abs(values.field.gap)<=2,slug+' iRiver send alignment '+JSON.stringify({height:values.field.height,gap:values.field.gap}));
- await frame.locator('#send_form').evaluate(async el=>{
+ await frame.locator('#send_form').evaluate(async (el,theme)=>{
    // Stress the existing toolbar using test-only buttons, not runtime UI changes.
    const row=el.querySelector('#leftSendForm');
    const probes=Array.from({length:5},(_,i)=>{const b=document.createElement('div');b.className='fa-solid fa-star interactable';b.style.setProperty('color','rgb(123, 145, 167)','important');b.textContent='';b.title='Test extension '+i;row.append(b);return b;});
@@ -36,18 +40,21 @@ async function checkObjects(frame,slug){
    } finally {probes.forEach(b=>b.remove());}
    const buttons=['options_button','extensionsMenuButton','send_but'];
    const backgrounds=[...buttons.map(id=>getComputedStyle(el.querySelector('#'+id),'::before').backgroundImage),getComputedStyle(el).backgroundImage,getComputedStyle(el.querySelector('#send_textarea')).backgroundImage];
-   const images=backgrounds.flatMap(css=>Array.from(css.matchAll(/url\("(data:image\/svg\+xml,[^"]+)"\)/g),m=>m[1]));
+   const images=backgrounds.flatMap(css=>Array.from(css.matchAll(/url\("(data:image\/(?:svg\+xml,|webp;base64,)[^"]+)"\)/g),m=>m[1]));
    if(images.length!==10)throw Error('Expected 3 buttons, 2 field ornaments and 5 outer material layers; got '+images.length);
-   if(el.ownerDocument.documentElement.querySelector('#decorative-theme')?.textContent.includes('--decor-nav0: url("data:image/svg+xml,') || el.ownerDocument.documentElement.querySelector('#decorative-theme')?.textContent.includes('--decor-nav0:url("data:image/svg+xml,')){
-    const nav=[...el.ownerDocument.querySelectorAll('#top-settings-holder .drawer-icon')].map(b=>getComputedStyle(b,'::before').backgroundImage);
-    if(nav.length!==9||new Set(nav).size!==9||!nav.every(v=>v.startsWith('url("data:image/svg+xml,')))throw Error('Vitrail court jewelry navigation icons');
-    images.push(...nav.map(v=>v.slice(5,-2)));
+   if(theme==='vitrail-theme'){
+    const nav=[...el.ownerDocument.querySelectorAll('#top-settings-holder .drawer-icon')].map(b=>{const st=getComputedStyle(b,'::before');return {image:st.backgroundImage,position:st.backgroundPosition,size:st.backgroundSize}});
+    if(nav.length!==9||new Set(nav.map(v=>v.position)).size!==9||new Set(nav.map(v=>v.image)).size!==1||!nav.every(v=>v.size==='400% 400%'&&v.image.startsWith('url("data:image/webp;base64,')))throw Error('Vitrail original illustrated navigation');
+    const sprite=nav[0].image.slice(5,-2);
+    if(images.filter(v=>v===sprite).length!==3)throw Error('Composer must share navigation illustration sheet');
+    const art=new Image();art.src=sprite;await art.decode();
+    if(art.naturalWidth!==192||art.naturalHeight!==192)throw Error('Vitrail 4x4 art sheet dimensions');
    }
-   for(const src of images){
+   for(const src of new Set(images)){
     const img=new Image();img.src=src;await img.decode();
     if(!img.naturalWidth||!img.naturalHeight)throw Error('Invalid composer artwork');
    }
- });
+ },slug);
 }
 module.exports=async({page,visit,out})=>{
  const initial=page.viewportSize();
