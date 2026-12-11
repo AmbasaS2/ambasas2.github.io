@@ -1,0 +1,35 @@
+name: Decorative theme optimization QA
+on:
+  push:
+    branches: ['qa/decorative-asset-optimization-20261211']
+    paths: ['source/decorative-optimize-qa.cjs', '.github/workflows/decorative-optimize-qa.yml']
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install QA-only tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund playwright postcss pngjs
+          echo "NODE_PATH=$RUNNER_TEMP/qa/node_modules" >> "$GITHUB_ENV"
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          if [ -n "$CHROME" ]; then echo "CHROME_BIN=$CHROME" >> "$GITHUB_ENV"; else "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install chromium; fi
+      - name: Render and compare optimized candidates
+        run: node source/decorative-optimize-qa.cjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: decorative-comparison
+          path: qa-decorative-results/
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: Store only verified candidates on QA branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qa-decorative-results/Nacre.json qa-decorative-results/Vitrail.json qa-decorative-results/report.json
+          git commit -m "Store visually verified optimization candidates"
+          git push origin HEAD:qa/decorative-asset-optimization-20261211
