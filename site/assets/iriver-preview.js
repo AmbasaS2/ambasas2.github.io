@@ -14,7 +14,10 @@ function apply(){
  gallery.querySelectorAll('[data-ir-device]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.irDevice===s.device)));
  gallery.querySelector('#ir-selected-name').textContent=buttons.find(b=>b.dataset.irPalette===s.palette)?.dataset.irLabel||s.palette;
  gallery.querySelector('#ir-selected-mode').textContent=p.mode==='light'?t('라이트','Light'):t('다크','Dark');
- gallery.querySelector('#ir-json-download').href=base+'themes/'+p.mode+'/iRiver_'+s.palette+'_'+(s.variant==='default'?'Default_Dialogue':'Highlighter')+'.json';
+ const filename='iRiver_'+s.palette+'_'+(s.variant==='default'?'Default_Dialogue':'Highlighter')+'.json';
+ const jsonLink=gallery.querySelector('#ir-json-download');
+ jsonLink.href='../assets/iriver-native/themes/'+filename;
+ jsonLink.download=filename;
  gallery.querySelector('#ir-zip-download').href=base+'downloads/iRiver_Theme_'+s.palette+'.zip';
  if(loaded)frame.contentWindow.iriverSelect(s.palette,s.variant,s.device);
 }

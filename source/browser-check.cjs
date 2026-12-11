@@ -423,6 +423,19 @@ fs.mkdirSync(out,{recursive:true});
       assert.doesNotMatch(await page.locator('article.doc').innerText(),/감사 크레딧|커스텀 CSS와 업데이트|Acknowledgements|Custom CSS and updates|Persistent-Custom-CSS/i);
       assert.equal(await page.locator('article.doc h2').count(),1);
       assert.ok(await page.locator('article.doc a[href$="/LICENSE"]').isVisible());
+      const palette=lang==='ko'?'Milk':'Ink',variant=lang==='ko'?'default':'highlighter';
+      await page.locator('[data-ir-palette="'+palette+'"]').click();
+      await page.locator('[data-ir-variant="'+variant+'"]').click();
+      const downloadLink=page.locator('#ir-json-download');
+      const filename='iRiver_'+palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.json';
+      const pageUrl=page.url();
+      const [download]=await Promise.all([page.waitForEvent('download',{timeout:15000}),downloadLink.click()]);
+      assert.equal(download.suggestedFilename(),filename);
+      assert.equal(await download.failure(),null);
+      const downloaded=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
+      assert.equal(downloaded.name,'iRiver '+palette+' '+(variant==='default'?'Default':'Highlighter'));
+      assert.ok(downloaded.custom_css.includes('iRiver Theme v2.1.1'));
+      assert.equal(page.url(),pageUrl,'JSON download must not navigate away');
     }
     for(const lang of ['ko','en']){
       for(const [slug,name,display,icon] of [['nacre-theme','Nacre','Nacre_나비 자개','🦋'],['vitrail-theme','Vitrail','Vitrail_유리 정원','💠']]){
@@ -498,7 +511,11 @@ fs.mkdirSync(out,{recursive:true});
           assert.equal(user,palette==='Milk'?'rgb(233, 233, 233)':'rgb(51, 51, 51)',palette+' user bubble');
         }
         assert.ok(state.themeCSS.endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.css?v=20261211-milk-ink-bubbles'));
-        assert.ok((await page.locator('#ir-json-download').getAttribute('href')).endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.json'));
+        const filename='iRiver_'+palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.json';
+        const jsonLink=page.locator('#ir-json-download');
+        assert.equal(await jsonLink.getAttribute('download'),filename);
+        assert.equal(await jsonLink.evaluate(a=>new URL(a.href).origin),new URL(base).origin);
+        assert.ok((await jsonLink.getAttribute('href')).endsWith('/'+filename));
       }
     }
     assert.equal(await page.locator('html').getAttribute('data-theme'),initialTheme,'preview theme changed the website');

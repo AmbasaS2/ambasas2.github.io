@@ -43,13 +43,16 @@ palettes=[("Plum_Milk","light"),("Blueberry_Cheesecake","light"),("Fig_Campagne"
 def theme(item):
     key,mode,variant=item
     filename="iRiver_"+key+"_"+variant+".json"
-    j=json.loads(download(IR+"themes/"+mode+"/"+filename))
+    data=download(IR+"themes/"+mode+"/"+filename)
+    j=json.loads(data)
     css=j["custom_css"]
     assert "iRiver Theme v2.1.1" in css and ".mes_text q" in css
     assert j["timer_enabled"] and j["timestamps_enabled"]
     assert "/* Quick Reply: compact native controls" in css and "/* Native lorebook long-press controls:" in css
     assert not re.search(r"@import|url\s*\(",css,re.I), "Unexpected external CSS reference"
     save("themes/"+key+"_"+variant+".css",css.encode())
+    # Serve the exact upstream JSON on the guide origin so HTML download works.
+    save("themes/"+filename,data)
     return filename
 with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
     result=list(pool.map(theme,[(key,mode,v) for key,mode in palettes for v in ("Default_Dialogue","Highlighter")]))
