@@ -165,3 +165,89 @@ Object.assign(window.iRiverPalettes ||= {}, {
     }
   }
 });
+
+// Monochrome palettes extracted from 87efabab83315da649201f3ca79d4ec83b20a0ed
+Object.assign(window.iRiverPalettes ||= {}, {
+  "Milk": {
+    "mode": "light",
+    "default": {
+      "blur_strength": 4,
+      "main_text_color": "rgba(41, 41, 41, 1)",
+      "italics_text_color": "rgba(100, 100, 100, 1)",
+      "underline_text_color": "rgba(90, 90, 90, 1)",
+      "quote_text_color": "rgba(65, 65, 65, 1)",
+      "blur_tint_color": "rgba(240, 240, 240, 1)",
+      "chat_tint_color": "rgba(255, 255, 255, 0)",
+      "user_mes_blur_tint_color": "rgba(238, 238, 238, 0.7)",
+      "bot_mes_blur_tint_color": "rgba(255, 255, 255, 0.7)",
+      "shadow_color": "rgba(20, 20, 20, 1)",
+      "border_color": "rgba(205, 205, 205, 1)",
+      "font_scale": 0.9,
+      "avatar_style": 3,
+      "chat_display": 1,
+      "chat_width": 58,
+      "surface": "#ffffff",
+      "quote": "quotes: none;\n    color: var(--SmartThemeQuoteColor);\n    background: transparent;\n    border: 0;\n    margin: 0;\n    padding: 0;\n    font: inherit;"
+    },
+    "highlighter": {
+      "blur_strength": 4,
+      "main_text_color": "rgba(41, 41, 41, 1)",
+      "italics_text_color": "rgba(100, 100, 100, 1)",
+      "underline_text_color": "rgba(90, 90, 90, 1)",
+      "quote_text_color": "rgba(65, 65, 65, 1)",
+      "blur_tint_color": "rgba(240, 240, 240, 1)",
+      "chat_tint_color": "rgba(255, 255, 255, 0)",
+      "user_mes_blur_tint_color": "rgba(238, 238, 238, 0.7)",
+      "bot_mes_blur_tint_color": "rgba(255, 255, 255, 0.7)",
+      "shadow_color": "rgba(20, 20, 20, 1)",
+      "border_color": "rgba(205, 205, 205, 1)",
+      "font_scale": 0.9,
+      "avatar_style": 3,
+      "chat_display": 1,
+      "chat_width": 58,
+      "surface": "#ffffff",
+      "quote": "quotes: none;\n    color: var(--SmartThemeBodyColor);\n    background-color: color-mix(in srgb, var(--SmartThemeBorderColor) 28%, transparent 72%);\n    border: 0;\n    margin: 0 0.06em;\n    padding: 0.08em 0.30em;\n    border-radius: 2px;\n    font: inherit;\n    box-decoration-break: clone;\n    -webkit-box-decoration-break: clone;"
+    }
+  },
+  "Ink": {
+    "mode": "dark",
+    "default": {
+      "blur_strength": 4,
+      "main_text_color": "rgba(238, 238, 238, 1)",
+      "italics_text_color": "rgba(175, 175, 175, 1)",
+      "underline_text_color": "rgba(190, 190, 190, 1)",
+      "quote_text_color": "rgba(220, 220, 220, 1)",
+      "blur_tint_color": "rgba(23, 23, 23, 1)",
+      "chat_tint_color": "rgba(16, 16, 16, 0.5)",
+      "user_mes_blur_tint_color": "rgba(35, 35, 35, 0.7)",
+      "bot_mes_blur_tint_color": "rgba(27, 27, 27, 0.7)",
+      "shadow_color": "rgba(0, 0, 0, 1)",
+      "border_color": "rgba(76, 76, 76, 1)",
+      "font_scale": 0.9,
+      "avatar_style": 3,
+      "chat_display": 1,
+      "chat_width": 58,
+      "surface": "rgba(24, 24, 24, 1)",
+      "quote": "quotes: none;\n    color: var(--SmartThemeQuoteColor);\n    background: transparent;\n    border: 0;\n    margin: 0;\n    padding: 0;\n    font: inherit;"
+    },
+    "highlighter": {
+      "blur_strength": 4,
+      "main_text_color": "rgba(238, 238, 238, 1)",
+      "italics_text_color": "rgba(175, 175, 175, 1)",
+      "underline_text_color": "rgba(190, 190, 190, 1)",
+      "quote_text_color": "rgba(220, 220, 220, 1)",
+      "blur_tint_color": "rgba(23, 23, 23, 1)",
+      "chat_tint_color": "rgba(16, 16, 16, 0.5)",
+      "user_mes_blur_tint_color": "rgba(35, 35, 35, 0.7)",
+      "bot_mes_blur_tint_color": "rgba(27, 27, 27, 0.7)",
+      "shadow_color": "rgba(0, 0, 0, 1)",
+      "border_color": "rgba(76, 76, 76, 1)",
+      "font_scale": 0.9,
+      "avatar_style": 3,
+      "chat_display": 1,
+      "chat_width": 58,
+      "surface": "rgba(24, 24, 24, 1)",
+      "quote": "quotes: none;\n    color: var(--SmartThemeBodyColor);\n    background-color: color-mix(in srgb, var(--SmartThemeBorderColor) 28%, transparent 72%);\n    border: 0;\n    margin: 0 0.06em;\n    padding: 0.08em 0.30em;\n    border-radius: 2px;\n    font: inherit;\n    box-decoration-break: clone;\n    -webkit-box-decoration-break: clone;"
+    }
+  }
+});

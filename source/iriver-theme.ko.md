@@ -7,11 +7,11 @@
 <quote>
 <b>컬러 전체 합본</b>
 
-- 12가지 색상
+- 14가지 색상
 - 색상마다 <code>Default Dialogue</code> / <code>Highlighter</code> 2종
-- 총 24개 JSON
+- 총 28개 JSON
 
-[⬇️ 전체 12색 · 24개 JSON 다운로드 (GitHub)](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Complete.zip)
+[⬇️ 전체 14색 · 28개 JSON 다운로드 (GitHub)](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Complete.zip)
 </quote>
 
 ---

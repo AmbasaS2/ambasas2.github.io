@@ -2,9 +2,9 @@
 
 **A cozy, rounded SillyTavern UI theme inspired by 2000s MP3 players.**
 
-- **12 color palettes** — 7 light / 5 dark
+- **14 color palettes** — 8 light / 6 dark
 - **2 dialogue styles per color** — Default Dialogue / Highlighter
-- **24 ready-to-import SillyTavern UI theme JSON files**
+- **28 ready-to-import SillyTavern UI theme JSON files**
 - Original Notion release: **v2.1** · Latest maintenance fix: **v2.1.1** (borderless soft keys including Quick Reply, icon-only tab and composer feedback, and mobile UI fixes)
 
 > This repository distributes **UI theme JSON files**, not a SillyTavern extension. Import a JSON under **User Settings → UI Theme → Import a theme file**.
@@ -17,7 +17,7 @@
 
 ## 📥 Downloads
 
-**[Download all 12 colors / 24 JSONs (ZIP)](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Complete.zip)**
+**[Download all 14 colors / 28 JSONs (ZIP)](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Complete.zip)**
 
 Choose a color below to download its two variants together, or download one JSON directly. These links use stable filenames, so future updates can replace the files without changing the download addresses.
 
@@ -165,16 +165,16 @@ The original release warmly thanks the creators/contributors behind **Persistent
 
 **2000년대 MP3 플레이어처럼 작고 동글동글한 화면을 꾸미는 실리태번 UI 테마야.**
 
-- **12가지 색상** — 라이트 7종, 다크 5종
+- **14가지 색상** — 라이트 8종, 다크 6종
 - **색상마다 2가지 대사 스타일** — 기본 대사 / 형광펜
-- **총 24개의 SillyTavern UI 테마 JSON**
+- **총 28개의 SillyTavern UI 테마 JSON**
 - 노션 공개본 **v2.1** 기반의 **v2.1.1** 유지보수판 (빠른 답장을 포함한 무테 소프트 키·상단 탭/입력창 아이콘 반응·모바일 UI 개선)
 
 이 저장소는 **실리태번 확장 프로그램이 아니라 UI 테마 파일 모음**이야. 확장 설치창에 GitHub 주소를 입력하는 방식이 아니라 **사용자 설정 → UI 테마 → 테마 파일 가져오기**를 사용해 줘.
 
 ## 📥 전체 다운로드
 
-**[12색 · 24개 JSON 전체 다운로드 (ZIP)](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Complete.zip)**
+**[14색 · 28개 JSON 전체 다운로드 (ZIP)](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Complete.zip)**
 
 원하는 색상 ZIP만 다운로드해도 그 안에 **기본 대사와 형광펜 두 가지 JSON**이 들어 있어. 개별 JSON도 바로 받을 수 있도록 준비했어.
 
@@ -184,12 +184,14 @@ The original release warmly thanks the creators/contributors behind **Persistent
 - **블루베리 치즈케이크** (Blueberry Cheesecake 🫐) — [색상 ZIP](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Blueberry_Cheesecake.zip) · [기본 대사 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/light/iRiver_Blueberry_Cheesecake_Default_Dialogue.json) · [형광펜 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/light/iRiver_Blueberry_Cheesecake_Highlighter.json)
 - **무화과 깜빠뉴** (Fig Campagne 🫓) — [색상 ZIP](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Fig_Campagne.zip) · [기본 대사 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/light/iRiver_Fig_Campagne_Default_Dialogue.json) · [형광펜 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/light/iRiver_Fig_Campagne_Highlighter.json)
 - **파인더 블루** (Finder Blue 🩵) — [색상 ZIP](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Finder_Blue.zip) · [기본 대사 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/light/iRiver_Finder_Blue_Default_Dialogue.json) · [형광펜 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/light/iRiver_Finder_Blue_Highlighter.json)
+- **밀크** (Milk) — [색상 ZIP](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Milk.zip) · [기본 대사 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/light/iRiver_Milk_Default_Dialogue.json) · [형광펜 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/light/iRiver_Milk_Highlighter.json)
 - **포그 그레이** (Fog Gray 🩶) — [색상 ZIP](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Fog_Gray.zip) · [기본 대사 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/light/iRiver_Fog_Gray_Default_Dialogue.json) · [형광펜 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/light/iRiver_Fog_Gray_Highlighter.json)
 - **피스타치오 체리** (Pistachio Cherry 🍒) — [색상 ZIP](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Pistachio_Cherry.zip) · [기본 대사 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/light/iRiver_Pistachio_Cherry_Default_Dialogue.json) · [형광펜 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/light/iRiver_Pistachio_Cherry_Highlighter.json)
 - **단팥 크림** (Redbean Cream 🫘🍨) — [색상 ZIP](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Redbean_Cream.zip) · [기본 대사 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/light/iRiver_Redbean_Cream_Default_Dialogue.json) · [형광펜 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/light/iRiver_Redbean_Cream_Highlighter.json)
 
 ### 🌙 다크 테마
 
+- **잉크** (Ink) — [색상 ZIP](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Ink.zip) · [기본 대사 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/dark/iRiver_Ink_Default_Dialogue.json) · [형광펜 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/dark/iRiver_Ink_Highlighter.json)
 - **리들 다이어리** (Riddle Diary ✒️) — [색상 ZIP](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Riddle_Diary.zip) · [기본 대사 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/dark/iRiver_Riddle_Diary_Default_Dialogue.json) · [형광펜 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/dark/iRiver_Riddle_Diary_Highlighter.json)
 - **그리핀도르** (Gryffindor 🦁) — [색상 ZIP](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Gryffindor_Dark.zip) · [기본 대사 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/dark/iRiver_Gryffindor_Dark_Default_Dialogue.json) · [형광펜 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/dark/iRiver_Gryffindor_Dark_Highlighter.json)
 - **슬리데린** (Slytherin 🐍) — [색상 ZIP](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/downloads/iRiver_Theme_Slytherin_Dark.zip) · [기본 대사 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/dark/iRiver_Slytherin_Dark_Default_Dialogue.json) · [형광펜 JSON](https://raw.githubusercontent.com/AmbasaS2/iriver-theme/main/themes/dark/iRiver_Slytherin_Dark_Highlighter.json)

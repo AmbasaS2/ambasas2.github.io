@@ -6,7 +6,7 @@ import concurrent.futures, json, pathlib, urllib.request, time, re
 out=pathlib.Path("public/assets/iriver-native")
 out.mkdir(parents=True, exist_ok=True)
 ST="https://raw.githubusercontent.com/SillyTavern/SillyTavern/4ed13724115cd156200cf0ea9249828c5c0ed21f/"
-IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/32b6e18f8d7e9113843cb8d6b613494781702d9a/"
+IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/87efabab83315da649201f3ca79d4ec83b20a0ed/"
 TABS="https://raw.githubusercontent.com/AmbasaS2/SillyTavern-ChatCompletionTabs/840158d3c9955718c1e9c0428fba07a7f6df397a/"
 def download(url):
     for n in range(3):
@@ -39,7 +39,7 @@ save("ST-LICENSE.txt",download(ST+"LICENSE"))
 save("iRiver-LICENSE.txt",download(IR+"LICENSE"))
 save("chat-completion-tabs.css",download(TABS+"style.css"))
 save("ChatCompletionTabs-LICENSE.txt",download(TABS+"LICENSE"))
-palettes=[("Plum_Milk","light"),("Blueberry_Cheesecake","light"),("Fig_Campagne","light"),("Finder_Blue","light"),("Fog_Gray","light"),("Pistachio_Cherry","light"),("Redbean_Cream","light"),("Riddle_Diary","dark"),("Gryffindor_Dark","dark"),("Slytherin_Dark","dark"),("Ravenclaw_Dark","dark"),("Hufflepuff_Dark","dark")]
+palettes=[("Plum_Milk","light"),("Blueberry_Cheesecake","light"),("Fig_Campagne","light"),("Finder_Blue","light"),("Fog_Gray","light"),("Pistachio_Cherry","light"),("Redbean_Cream","light"),("Milk","light"),("Ink","dark"),("Riddle_Diary","dark"),("Gryffindor_Dark","dark"),("Slytherin_Dark","dark"),("Ravenclaw_Dark","dark"),("Hufflepuff_Dark","dark")]
 def theme(item):
     key,mode,variant=item
     filename="iRiver_"+key+"_"+variant+".json"
@@ -56,7 +56,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision in [("Nacre","nacre-theme","2eaeb263a8af6f80e9e227c000417d6e0e873bd8"),("Vitrail","vitrail-theme","cff21e80592e614601dcfea0c04fb3850da084ac")]:
+for name,slug,revision in [("Nacre","nacre-theme","5c98a4fad9550b287fed5866430b112c2c403149"),("Vitrail","vitrail-theme","84c59d7dc63cba2247b3aa25e79021d1012a07be")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
     j=json.loads(data)
     assert j["name"] == {"Nacre":"🦋 Nacre_나비 자개","Vitrail":"💠 Vitrail_유리 정원"}[name] and name+" v1.0" in j["custom_css"]
