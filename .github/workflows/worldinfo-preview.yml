@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build bilingual guide
         run: |
           cp source/build-package.json source/package.json
@@ -57,7 +57,7 @@ jobs:
               html=re.sub(r'<a([^>]*?)href="(?:\.\./)?(?:ko/|en/)?([\w-]+\.html)"',lambda m:'<a'+m.group(1)+'href="https://ambasas2.github.io/'+lang+'/'+m.group(2)+'"',html)
               (Path('worldinfo-preview')/('worldinfo-'+lang+'.html')).write_text(html,encoding='utf-8')
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: worldinfo-preview

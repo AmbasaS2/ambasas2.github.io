@@ -19,8 +19,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - uses: actions/checkout@v5
+      - uses: actions/configure-pages@v6
       - name: Generate bilingual guides
         run: |
           cp source/build-package.json source/package.json
@@ -68,9 +68,10 @@ jobs:
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           curl --fail --retry 5 --retry-connrefused --retry-delay 1 http://localhost:8765/ko/index.html -o /tmp/docs-preview.html
           node source/browser-check.cjs
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: public
+          include-hidden-files: true
       - name: Verify Pages artifact visibility
         env:
           GH_TOKEN: ${{ github.token }}
@@ -83,5 +84,5 @@ jobs:
           done
           echo "Pages artifact not visible to GitHub API"
           exit 1
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment

@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build bilingual guides
         run: |
           cp source/build-package.json source/package.json
@@ -23,7 +23,7 @@ jobs:
           node --check site/assets/stlo-guide-v1.js
           node source/build.mjs
           node source/stlo-preview-export.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: stlo-interactive-html
           path: stlo-preview/
@@ -40,7 +40,7 @@ jobs:
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           curl --fail --retry 5 --retry-connrefused --retry-delay 1 http://localhost:8765/ko/lorebook-ordering.html -o /tmp/stlo.html
           node source/stlo-browser-check.cjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: stlo-browser-preview

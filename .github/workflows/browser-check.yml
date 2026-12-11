@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install browser test dependency
         run: |
           npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund playwright
@@ -30,7 +30,7 @@ jobs:
         run: curl --fail --retry 5 --retry-all-errors --retry-delay 3 --max-time 15 https://ambasas2.github.io/ko/index.html -o /tmp/ambasa.html
       - name: Test desktop and mobile browser
         run: node source/browser-check.cjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: browser-screenshots

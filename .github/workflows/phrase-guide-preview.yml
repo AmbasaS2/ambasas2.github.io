@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build bilingual guide
         run: |
           cp source/build-package.json source/package.json
@@ -35,7 +35,7 @@ jobs:
           const {checkPhrase,checkPhraseMobile}=require('./source/phrase-guide-check.cjs');
           (async()=>{const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{}),args:['--no-sandbox']});try{const errors=[];fs.mkdirSync('qa-screenshots',{recursive:true});const p=await browser.newPage({viewport:{width:1440,height:900}});p.on('pageerror',e=>errors.push(e.message));await checkPhrase(p,'http://localhost:8765/','qa-screenshots');const m=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});m.on('pageerror',e=>errors.push(e.message));await checkPhraseMobile(m,'http://localhost:8765/','qa-screenshots');assert.deepEqual(errors,[])}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
           NODE
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: phrase-desk-preview

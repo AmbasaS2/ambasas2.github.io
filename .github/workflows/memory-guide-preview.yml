@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build bilingual guides
         run: |
           cp source/build-package.json source/package.json
@@ -49,7 +49,7 @@ jobs:
           cp site/en/memory-books.html memory-preview/en/
           cp -a site/assets/. memory-preview/assets/
           printf 'Open ko/memory-books.html or en/memory-books.html in a browser.\n' > memory-preview/README.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: memory-guide-preview
