@@ -1,0 +1,356 @@
+[
+  {
+    "name": "Nacre",
+    "sha": "ad8e70fdc693063cd5508374b91e0950bd73a932",
+    "oldBytes": 891764,
+    "newBytes": 712591,
+    "redundant": 17,
+    "variables": 0,
+    "empty": 0,
+    "assets": [
+      {
+        "name": "--decor-wallpaper",
+        "from": 347514,
+        "to": 228003,
+        "raster": {
+          "w": 1536,
+          "h": 1024,
+          "mae": 0.9849366082085503,
+          "large": 0.0020008087158203125,
+          "alpha": 0
+        }
+      },
+      {
+        "name": "--decor-wallpaper-mobile",
+        "from": 184341,
+        "to": 133191,
+        "raster": {
+          "w": 600,
+          "h": 1000,
+          "mae": 1.0948833333333334,
+          "large": 0.0034866666666666666,
+          "alpha": 0
+        }
+      },
+      {
+        "name": "--composer-object-menu",
+        "from": 16126,
+        "to": 13850,
+        "raster": null
+      },
+      {
+        "name": "--composer-object-extensions",
+        "from": 7191,
+        "to": 6122,
+        "raster": null
+      },
+      {
+        "name": "--composer-object-send",
+        "from": 6944,
+        "to": 5878,
+        "raster": null
+      },
+      {
+        "name": "--composer-cap-left",
+        "from": 1605,
+        "to": 1334,
+        "raster": null
+      },
+      {
+        "name": "--composer-cap-right",
+        "from": 1656,
+        "to": 1386,
+        "raster": null
+      },
+      {
+        "name": "--composer-surround",
+        "from": 4579,
+        "to": 3870,
+        "raster": null
+      },
+      {
+        "name": "--composer-surround-side",
+        "from": 4647,
+        "to": 3930,
+        "raster": null
+      },
+      {
+        "name": "--composer-surround-rim",
+        "from": 1409,
+        "to": 1162,
+        "raster": null
+      },
+      {
+        "name": "--composer-material",
+        "from": 3080,
+        "to": 2558,
+        "raster": null
+      }
+    ],
+    "checks": [
+      {
+        "device": "mobile",
+        "tab": "chat",
+        "mae": 0.354354179032347,
+        "large": 0.005492794659972171,
+        "smoothMAE": 0.21043387490348303,
+        "smoothLarge": 0.0028724344495728174
+      },
+      {
+        "device": "mobile",
+        "tab": "options",
+        "mae": 0.3102350533386526,
+        "large": 0.005663076159617013,
+        "smoothMAE": 0.17134239709586063,
+        "smoothLarge": 0.0030590199351860944
+      },
+      {
+        "device": "mobile",
+        "tab": "extensionsMenu",
+        "mae": 0.3359621553421361,
+        "large": 0.005663076159617013,
+        "smoothMAE": 0.18880068814730844,
+        "smoothLarge": 0.0030590199351860944
+      },
+      {
+        "device": "mobile",
+        "tab": "user",
+        "mae": 0.018808807932198773,
+        "large": 0.00002919111422482996,
+        "smoothMAE": 0.014393633543201275,
+        "smoothLarge": 0
+      },
+      {
+        "device": "mobile",
+        "tab": "openai",
+        "mae": 0.022180381625166633,
+        "large": 0.00002919111422482996,
+        "smoothMAE": 0.017765811574129264,
+        "smoothLarge": 0
+      },
+      {
+        "device": "desktop",
+        "tab": "chat",
+        "mae": 0.8246476612180547,
+        "large": 0.004787302865193577,
+        "smoothMAE": 0.4305957883553634,
+        "smoothLarge": 0
+      },
+      {
+        "device": "desktop",
+        "tab": "options",
+        "mae": 0.905663617296907,
+        "large": 0.006651427804693378,
+        "smoothMAE": 0.43838737656527854,
+        "smoothLarge": 0.001827756826358279
+      },
+      {
+        "device": "desktop",
+        "tab": "extensionsMenu",
+        "mae": 0.922680346500413,
+        "large": 0.006651427804693378,
+        "smoothMAE": 0.4530433678318608,
+        "smoothLarge": 0.001827756826358279
+      },
+      {
+        "device": "desktop",
+        "tab": "user",
+        "mae": 0.6383853195768261,
+        "large": 0.004346430128859434,
+        "smoothMAE": 0.31759833503257806,
+        "smoothLarge": 0
+      },
+      {
+        "device": "desktop",
+        "tab": "openai",
+        "mae": 0.4502947937082988,
+        "large": 0.0017826593251771877,
+        "smoothMAE": 0.24867191577487643,
+        "smoothLarge": 0
+      }
+    ]
+  },
+  {
+    "name": "Vitrail",
+    "sha": "e22224160e2bc777b39fcea4e0ec166d63821afb",
+    "oldBytes": 775272,
+    "newBytes": 715857,
+    "redundant": 21,
+    "variables": 0,
+    "empty": 0,
+    "assets": [
+      {
+        "name": "--decor-wallpaper-mobile",
+        "from": 188362,
+        "to": 176478,
+        "raster": null
+      },
+      {
+        "name": "--decor-nav4",
+        "from": 6426,
+        "to": 5390,
+        "raster": null
+      },
+      {
+        "name": "--vitrail-upper-left",
+        "from": 9946,
+        "to": 9204,
+        "raster": null
+      },
+      {
+        "name": "--vitrail-upper-right",
+        "from": 10001,
+        "to": 9257,
+        "raster": null
+      },
+      {
+        "name": "--vitrail-pane-rim",
+        "from": 1341,
+        "to": 1134,
+        "raster": null
+      },
+      {
+        "name": "--composer-cap-left",
+        "from": 9587,
+        "to": 4246,
+        "raster": {
+          "w": 40,
+          "h": 68,
+          "mae": 0,
+          "large": 0,
+          "alpha": 0
+        }
+      },
+      {
+        "name": "--composer-cap-right",
+        "from": 8737,
+        "to": 4314,
+        "raster": {
+          "w": 40,
+          "h": 68,
+          "mae": 0,
+          "large": 0,
+          "alpha": 0
+        }
+      },
+      {
+        "name": "--composer-surround",
+        "from": 3913,
+        "to": 3534,
+        "raster": null
+      },
+      {
+        "name": "--composer-surround-side",
+        "from": 3980,
+        "to": 3594,
+        "raster": null
+      },
+      {
+        "name": "--composer-surround-rim",
+        "from": 425,
+        "to": 358,
+        "raster": null
+      },
+      {
+        "name": "--composer-material",
+        "from": 35608,
+        "to": 3315,
+        "raster": {
+          "w": 480,
+          "h": 240,
+          "mae": 0.8324768518518518,
+          "large": 0.000078125,
+          "alpha": 0
+        }
+      },
+      {
+        "name": "--vitrail-tab-crest",
+        "from": 771,
+        "to": 634,
+        "raster": null
+      }
+    ],
+    "checks": [
+      {
+        "device": "mobile",
+        "tab": "chat",
+        "mae": 0.10784981496077038,
+        "large": 0.00033083262788140624,
+        "smoothMAE": 0.09127412790379509,
+        "smoothLarge": 0.00002455072179122066
+      },
+      {
+        "device": "mobile",
+        "tab": "options",
+        "mae": 0.10695299906264089,
+        "large": 0.00033083262788140624,
+        "smoothMAE": 0.0904170349274852,
+        "smoothLarge": 0.00002455072179122066
+      },
+      {
+        "device": "mobile",
+        "tab": "extensionsMenu",
+        "mae": 0.10693840350552847,
+        "large": 0.00033083262788140624,
+        "smoothMAE": 0.09040776021036397,
+        "smoothLarge": 0.00002455072179122066
+      },
+      {
+        "device": "mobile",
+        "tab": "user",
+        "mae": 0.044706191435327086,
+        "large": 0,
+        "smoothMAE": 0.04035938619558038,
+        "smoothLarge": 0
+      },
+      {
+        "device": "mobile",
+        "tab": "openai",
+        "mae": 0.043689367623162174,
+        "large": 0,
+        "smoothMAE": 0.03935116988735551,
+        "smoothLarge": 0
+      },
+      {
+        "device": "desktop",
+        "tab": "chat",
+        "mae": 0.060273373043826906,
+        "large": 0.000028752569760922384,
+        "smoothMAE": 0.04980820431151784,
+        "smoothLarge": 0
+      },
+      {
+        "device": "desktop",
+        "tab": "options",
+        "mae": 0.05995469872897668,
+        "large": 0.000028752569760922384,
+        "smoothMAE": 0.049543677011622246,
+        "smoothLarge": 0
+      },
+      {
+        "device": "desktop",
+        "tab": "extensionsMenu",
+        "mae": 0.05995469872897668,
+        "large": 0.000028752569760922384,
+        "smoothMAE": 0.049543677011622246,
+        "smoothLarge": 0
+      },
+      {
+        "device": "desktop",
+        "tab": "user",
+        "mae": 0.05929818171943562,
+        "large": 0.000028752569760922384,
+        "smoothMAE": 0.04927030831986579,
+        "smoothLarge": 0
+      },
+      {
+        "device": "desktop",
+        "tab": "openai",
+        "mae": 0.04916369956120384,
+        "large": 0.000014376284880461192,
+        "smoothMAE": 0.04080739947694082,
+        "smoothLarge": 0
+      }
+    ]
+  }
+]
