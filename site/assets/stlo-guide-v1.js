@@ -111,7 +111,25 @@ function mount(root,index){
   const limited=!['none','ignore'].includes(b.mode),k=b.id;
   return '<article class="sg-book" data-book="'+e(k)+'"><div class="sg-book-row"><div class="sg-book-heading"><button type="button" class="sg-handle" draggable="true" data-drag="'+e(k)+'" data-st="reorder:'+e(k)+'" title="'+e(t('목록 순서 이동','Move display order'))+'" aria-label="'+e(t('목록 순서 이동','Move display order'))+'">≡</button><strong>'+e(k)+'</strong></div><div class="sg-priority"><div class="sg-book-label">'+t('우선 점수','Priority score')+info(priorityHelp)+'</div>'+input(bfield(b,'priority'),b.priority,t('우선 점수','Priority score'),1,5)+'</div><div class="sg-budget-unit"><div class="sg-book-label">'+t('최대 주입량','Maximum injection')+info(limitHelp)+'</div><div class="sg-unit-row">'+(limited?input(bfield(b,'cap'),b.cap,t('최대 주입량','Maximum injection'),1,b.mode==='tokens'?100000000:100):'')+sel(bfield(b,'mode'),modes,b.mode,t('예산 단위','Budget unit'))+'</div><small class="sg-conversion" data-conversion="'+e(k)+'">'+e(limited?n(cap(b))+' '+t('토큰','tokens'):b.mode==='ignore'?t('전체 예산에서 제외','Exempt from global budget'):t('전체 예산 공유','Shares total budget'))+'</small></div>'+btn('remove:'+k,b.linked?'🔒':'×','icon',b.linked,'aria-label="'+e(b.linked?t('연결된 책','Linked book'):t('추가 책 제거','Remove added book'))+'"')+'</div><div class="sg-book-footer">'+fold('book:'+k,t('세부 설정','Advanced settings'),advancedBook(b))+'<small>'+e(b.linked?t('연결된 로어북','Linked lorebook'):t('추가한 로어북','Added lorebook'))+'</small></div></article>';
  }
- function recommended(){if(!s.recommend)return actions(btn("recommend",t("권장 설정","Recommended settings")),info(t("개발자가 장기 RP에 권장하는 설정입니다. 적용 후 자유롭게 변경할 수 있습니다.","Developer-recommended settings for long-term RP. You can change them freely after applying.")));const target=Math.min(Math.round(32000*.2),22000),roles=s.withoutSloth?[]:books.filter(b=>b.linked&&["Nexus","Memory"].includes(b.id));const line=(l,v)=>"<div class=\"sg-between\"><span>"+e(l)+"</span><strong>"+e(v)+"</strong></div>";return box(t("권장 설정 미리보기","Recommended settings preview"),check("withoutSloth",t("연습: 게으름뱅이 메모리북 미사용","Practice: without Sloth Memory Books"),!!s.withoutSloth)+line(t("컨텍스트 %","Context %"),s.globalPercent+" → 20")+line(t("예산 상한","Budget cap"),n(s.globalCap)+" → 22,000")+line(t("전체 로어북 예산","Total lorebook budget"),n(total())+" → "+n(target))+roles.map(b=>line(b.id,n(cap(b)??total())+" → 6,000")).join("")+line(t("Jev 전체 예산","Total Jev budget"),n(jev.budget)+" → "+n(target))+line("Jev",t("균형 · 보너스 ON · 전체 항목 · 전문 · 부분 주입 OFF","Balanced · Bonus ON · All entries · Full text · Partial OFF"))+status(t("읽기 길이 제한 해제. 다른 책과 Jev 연결·활성화는 변경하지 않습니다. 적용은 편집값만 준비하며 설정 저장을 눌러야 반영됩니다.","No reading-length limits. Other books, Jev connection and activation stay unchanged. Apply prepares drafts only; Save Settings commits them."))+actions(btn("recommend-cancel",t("취소","Cancel")),btn("recommend-apply",t("권장 설정 적용","Apply recommendations"),"primary")));}
+ function recommended(){
+  if(!s.recommend)return actions(btn("recommend",t("권장 설정","Recommended settings")),info(t("개발자가 장기 RP에 권장하는 설정입니다. 적용 후 자유롭게 변경할 수 있습니다.","Developer-recommended settings for long-term RP. You can change them freely after applying.")));
+  const target=Math.min(Math.round(32000*.2),22000),roles=s.withoutSloth?[]:books.filter(b=>b.linked&&["Nexus","Memory"].includes(b.id));
+  const change=(a,b)=>String(a)===String(b)?String(b):String(a)+" → "+String(b);
+  const line=(l,v)=>'<div class="sg-between"><span>'+e(l)+'</span><strong>'+e(v)+'</strong></div>';
+  const option=(l,v)=>'<div><small>'+e(l)+'</small><strong>'+e(v)+'</strong></div>';
+  const none=t("제한 없음","No limit");
+  const limits=jev.messageLimit||jev.loreLimit?[jev.messageLimit,jev.loreLimit].map(v=>v?n(v):none).join(" / "):none;
+  const reading=readModes.find(([id])=>id===jev.reading)?.[1]||jev.reading,scope=scopes.find(([id])=>id===jev.scope)?.[1]||jev.scope;
+  const selection=jev.prompt==='builtin'?(tendencies.find(([id])=>id===jev.tendency)?.[1]||jev.tendency):t("사용자 프롬프트","Custom prompt");
+  const help=t("Jev가 메시지와 로어를 글자 수 제한 없이 읽습니다. 기본 균형 프롬프트로 변경하며, 저장한 사용자 프롬프트와 연결·사용 여부는 유지합니다.\n\n책별 예산은 최대 허용량입니다. 남은 전체 예산은 다른 로어북에서도 쓸 수 있습니다. 기존 예산 무시·상시 주입 보호 설정은 유지합니다.\n\n다른 세계관 로어북은 필요에 따라 책당 10,000토큰 정도부터 설정해 보세요.","Jev reads messages and lore without character limits. The built-in Balanced prompt is selected; saved custom prompts, connection and on/off settings are kept.\n\nA book can use up to its cap; unused total budget is available to other books. Existing protection and budget exemptions stay.\n\nTry 10,000 tokens per other world-lore book if needed.");
+  return '<section class="sg-callout sg-recommend-panel"><div class="sg-recommend-heading"><strong>'+t("권장 설정 미리보기","Recommended settings preview")+'</strong>'+info(help)+'</div><small>'+t("적용 후 설정 저장을 눌러 주세요.","After applying, press Save Settings.")+'</small>'+check("withoutSloth",t("연습: 게으름뱅이 메모리북 미사용","Practice: without Sloth Memory Books"),!!s.withoutSloth)+
+   '<div class="sg-recommend-section">'+t("예산 관리","Budget")+'</div>'+line(t("컨텍스트 %","Context %"),change(s.globalPercent+"%","20%"))+line(t("예산 상한","Budget cap"),change(n(s.globalCap),"22,000"))+line(t("전체 로어북 예산","Total lorebook budget"),change(n(total()),n(target)))+
+   roles.map(b=>line(b.id,change(b.mode==='none'?t("개별 제한 없음","No individual limit"):b.mode==='ignore'?t("예산 무시","Ignore budget"):n(cap(b)), "6,000"))).join("")+
+   '<div class="sg-recommend-section">'+t("Jev 호출","Jev recall")+'</div>'+line(t("Jev 전체 예산","Total Jev budget"),change(n(jev.budget),n(target)))+
+   '<div class="sg-recommend-options">'+option(t("기본 판정 성향","Selection style"),change(selection,t("⚖ 균형","⚖ Balanced")))+option(t("보너스","Bonus"),change(jev.bonus?"ON":"OFF","ON"))+
+   option(t("검토 범위","Review scope"),change(scope,t("전체 로어북 항목","All entries")))+option(t("읽기 방식","Reading method"),change(reading,t("전문 읽기","Full text")))+option(t("읽기 글자 수 제한","Reading character limits"),change(limits,none))+option(t("부분 주입 (실험)","Partial injection"),change(jev.partial?"ON":"OFF","OFF"))+'</div><small>'+t("다른 로어북 설정은 그대로 유지됩니다.","Other lorebook settings stay unchanged.")+'</small>'+
+   actions(btn("recommend-cancel",t("취소","Cancel")),btn("recommend-apply",t("권장 설정 적용","Apply recommendations"),"primary"))+'</section>';
+ }
  function budget(){
   const available=['NPC','Quidditch','Hogsmeade','Weave'].filter((id,i)=>!books.some(b=>b.id===id)&&(s.all||i<2));
   if(!available.includes(s.add))s.add=available[0]||'';
@@ -272,6 +290,12 @@ function mount(root,index){
    if(c){const save=view.querySelector('[data-st="save"]')?.closest('.sg-actions');if(save)save.insertAdjacentHTML('beforebegin',c);else view.insertAdjacentHTML('beforeend',c)}
    const save=view.querySelector('[data-st="save"]')?.closest('.sg-actions'),msg=view.querySelector(':scope > .sg-status');
    if(save){save.classList.add('sg-save-row');if(msg)save.insertAdjacentElement('beforebegin',msg)}
+   if(full&&win){
+    win.classList.add('sg-interactive');
+    const footer=win.querySelector('.sg-footer');
+    const saveButton=save?.querySelector('[data-st="save"]');
+    if(footer&&saveButton){footer.prepend(saveButton);save.remove();}
+   }
   }
   if(view)view.scrollTop=previousScroll;
   if(focus){const next=[...root.querySelectorAll('[data-st],[data-sf]')].find(x=>!x.disabled&&(focus.a&&x.dataset.st===focus.a||focus.n&&x.dataset.sf===focus.n&&(focus.value===null||x.value===focus.value)));if(next){next.focus({preventScroll:true});const after=next.getBoundingClientRect();if(before&&before.bottom>=0&&before.top<=innerHeight&&Math.abs(after.top-before.top)>2)window.scrollBy({top:after.top-before.top,behavior:'instant'})}}
