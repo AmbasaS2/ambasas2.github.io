@@ -6,7 +6,7 @@ import concurrent.futures, json, pathlib, urllib.request, time, re
 out=pathlib.Path("public/assets/iriver-native")
 out.mkdir(parents=True, exist_ok=True)
 ST="https://raw.githubusercontent.com/SillyTavern/SillyTavern/4ed13724115cd156200cf0ea9249828c5c0ed21f/"
-IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/64cf39a1e5f2a99f872325946d8c6ba49911beac/"
+IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/32b6e18f8d7e9113843cb8d6b613494781702d9a/"
 TABS="https://raw.githubusercontent.com/AmbasaS2/SillyTavern-ChatCompletionTabs/840158d3c9955718c1e9c0428fba07a7f6df397a/"
 def download(url):
     for n in range(3):
@@ -56,7 +56,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision in [("Nacre","nacre-theme","683aa077bbb6f37ed75f78b97acb8c033d5a1caa"),("Vitrail","vitrail-theme","7f2768e1d723f7f6abffecd5b16d3347ad2469f6")]:
+for name,slug,revision in [("Nacre","nacre-theme","99ed81e63c8aa6429718bb648df901fa895c025b"),("Vitrail","vitrail-theme","928fa2ba111cd63d2ec55c3b9ffc395baea8ed52")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
     j=json.loads(data)
     assert j["name"] == {"Nacre":"🦋 Nacre_나비 자개","Vitrail":"💠 Vitrail_유리 정원"}[name] and name+" v1.0" in j["custom_css"]

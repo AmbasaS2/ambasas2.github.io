@@ -474,7 +474,7 @@ fs.mkdirSync(out,{recursive:true});
         const state=await nativeRoot.evaluate(el=>({palette:el.dataset.palette,variant:el.dataset.variant,actual:getComputedStyle(document.documentElement).getPropertyValue('--SmartThemeBodyColor').trim(),expected:window.iRiverPalettes[el.dataset.palette][el.dataset.variant].main_text_color,quote:getComputedStyle(el.querySelector('.mes_text q')).backgroundColor,themeCSS:document.querySelector('#native-theme').getAttribute('href')}));
         assert.equal(state.palette,palette);assert.equal(state.variant,variant);assert.equal(state.actual,state.expected);
         assert.equal(state.quote==='rgba(0, 0, 0, 0)',variant==='default');
-        assert.ok(state.themeCSS.endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.css'));
+        assert.ok(state.themeCSS.endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.css?v=20261211-composer-readable'));
         assert.ok((await page.locator('#ir-json-download').getAttribute('href')).endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.json'));
       }
     }
