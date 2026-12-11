@@ -2,7 +2,7 @@
 Source versions are pinned to the screenshot-era ST commit and current iRiver v2.1.1 maintenance revision.
 No SillyTavern server, runtime, credentials, or private content are used.
 """
-import concurrent.futures, json, pathlib, urllib.request, time, re
+import concurrent.futures, json, pathlib, urllib.request, urllib.parse, time, re, base64
 out=pathlib.Path("public/assets/iriver-native")
 out.mkdir(parents=True, exist_ok=True)
 ST="https://raw.githubusercontent.com/SillyTavern/SillyTavern/4ed13724115cd156200cf0ea9249828c5c0ed21f/"
@@ -78,5 +78,9 @@ for name,slug,revision in [("Nacre","nacre-theme","11f34eff26033d3de7b7d033ad8a5
     assert "border-radius:"+("5px" if name=="Nacre" else "6px")+" !important;" in composer[1], "Composer corner radius"
     assert j["border_color"].endswith(",0.39)"), "Repeated UI outlines must remain subdued"
     if name == "Nacre":
-        assert "rotate(-9%2032%2032)" not in composer[1], "Butterfly must be upright"
+        send = re.search(r'--composer-object-send:\s*url\("(data:image/svg\+xml(?:;base64)?,[^"]+)"\)', composer[1])
+        assert send, "Missing SVG butterfly"
+        mime, payload = send.group(1).split(",", 1)
+        svg = base64.b64decode(payload, validate=True).decode("utf-8") if mime.endswith(";base64") else urllib.parse.unquote(payload)
+        assert "rotate(-9 32 32)" not in svg, "Butterfly must be upright"
     save("themes/"+name+".json",data)

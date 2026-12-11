@@ -1,4 +1,12 @@
 const assert=require('node:assert/strict');
+// Check decoded artwork, independent of its supported serialization.
+const embeddedImages=css=>Array.from(css.matchAll(/url\("(data:image\/(?:svg\+xml(?:;base64)?|webp;base64|png;base64),[^"]+)"\)/g),m=>m[1]);
+const isSVG=uri=>/^data:image\/svg\+xml(?:;base64)?,/.test(uri);
+const svgText=uri=>{
+ assert.ok(isSVG(uri),'Expected SVG artwork');
+ const i=uri.indexOf(','),data=uri.slice(i+1);
+ return uri.slice(0,i).endsWith(';base64')?Buffer.from(data,'base64').toString('utf8'):decodeURIComponent(data);
+};
 async function checkObjects(frame,slug){
  if(slug==='iriver-theme')return;
  const wallpaper=await frame.locator('#bg1').evaluate(async el=>{const st=getComputedStyle(el),size=st.backgroundSize,portrait=matchMedia('(max-width:600px), (max-aspect-ratio:3/4)').matches,m=st.backgroundImage.match(/url\(["']?(data:image\/[^"']+)["']?\)/);if(!m)throw Error('Embedded wallpaper missing');const im=new Image();im.src=m[1];await im.decode();return {size,w:im.naturalWidth,h:im.naturalHeight,portrait,vw:innerWidth,vh:innerHeight};});
@@ -17,13 +25,13 @@ async function checkObjects(frame,slug){
   const roles=['options_button','extensionsMenuButton','send_but'];
   const input=el.querySelector('#send_textarea'),field=getComputedStyle(input),inputRect=input.getBoundingClientRect(),sendRect=el.querySelector('#send_but').getBoundingClientRect();
   const form=getComputedStyle(el),row=getComputedStyle(el.querySelector('#nonQRFormItems')),send=getComputedStyle(el.querySelector('#send_but'));
-  return {layout:{formPadding:form.padding,rowDisplay:row.display,rowWrap:row.flexWrap,inputOrder:field.order,menuOrder:getComputedStyle(el.querySelector('#leftSendForm')).order,sendPosition:send.position,sendRight:send.right,sendBottom:send.bottom},field:{color:field.color,radius:parseFloat(field.borderTopLeftRadius),surround:form.backgroundImage,surroundPosition:form.backgroundPosition,surroundSize:form.backgroundSize,surroundPadding:parseFloat(form.paddingBottom),background:field.backgroundColor,texture:field.backgroundImage,backgroundSize:field.backgroundSize,padding:parseFloat(field.paddingInlineStart),height:inputRect.height,gap:sendRect.left-inputRect.right,placeholder:el.querySelector('#send_textarea').getAttribute('placeholder'),placeholderOpacity:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').opacity,placeholderColor:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').color},buttons:roles.map(id=>{
+  return {layout:{formPadding:form.padding,rowDisplay:row.display,rowWrap:row.flexWrap,inputOrder:field.order,menuOrder:getComputedStyle(el.querySelector('#leftSendForm')).order,sendPosition:send.position,sendRight:send.right,sendBottom:send.bottom},field:{color:field.color,radius:parseFloat(field.borderTopLeftRadius),surround:form.backgroundImage,surroundPosition:form.backgroundPosition,surroundSize:form.backgroundSize,surroundPadding:parseFloat(form.paddingBottom),background:field.backgroundColor,texture:field.backgroundImage,backgroundSize:field.backgroundSize,backgroundPosition:field.backgroundPosition,backgroundRepeat:field.backgroundRepeat,fontSize:parseFloat(field.fontSize),padding:parseFloat(field.paddingInlineStart),height:inputRect.height,gap:sendRect.left-inputRect.right,placeholder:el.querySelector('#send_textarea').getAttribute('placeholder'),placeholderOpacity:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').opacity,placeholderColor:getComputedStyle(el.querySelector('#send_textarea'),'::placeholder').color},buttons:roles.map(id=>{
    const x=el.querySelector('#'+id),style=getComputedStyle(x),before=getComputedStyle(x,'::before'),after=getComputedStyle(x,'::after'),rect=x.getBoundingClientRect();
    return {id,width:parseFloat(before.width),height:parseFloat(before.height),w:rect.width,h:rect.height,image:before.backgroundImage,position:before.backgroundPosition,size:before.backgroundSize,content:before.content,after:after.content,background:style.backgroundColor,border:style.borderTopWidth,borderImage:style.borderImageSource};
   })};
  });
  assert.ok(values.buttons.every(x=>x.width>=12&&x.height>=12&&x.width<=26.1&&x.height<=26.1&&x.width<=x.w+1&&x.height<=x.h+1),slug+' object dimensions '+JSON.stringify(values.buttons.map(({image,...x})=>x)));
- assert.ok(values.buttons.every(x=>x.image.startsWith(slug==='vitrail-theme'?'url("data:image/webp;base64,':'url("data:image/svg+xml,')&&x.content==='""'&&x.after==='none'&&x.background==='rgba(0, 0, 0, 0)'&&x.border==='0px'&&x.borderImage==='none'),slug+' object-only buttons');
+ assert.ok(values.buttons.every(x=>(embeddedImages(x.image).length===1&&(slug==='vitrail-theme'?embeddedImages(x.image)[0].startsWith('data:image/webp;base64,'):isSVG(embeddedImages(x.image)[0])))&&x.content==='""'&&x.after==='none'&&x.background==='rgba(0, 0, 0, 0)'&&x.border==='0px'&&x.borderImage==='none'),slug+' object-only buttons');
  if(slug==='vitrail-theme'){
   assert.equal(new Set(values.buttons.map(x=>x.image)).size,1,slug+' shared original illustration sheet');
   assert.equal(new Set(values.buttons.map(x=>x.position)).size,3,slug+' distinct illustrated controls');
@@ -34,13 +42,28 @@ async function checkObjects(frame,slug){
  assert.equal(values.field.background,slug==='nacre-theme'?'rgb(25, 21, 30)':'rgb(248, 241, 230)',slug+' input surface');
  assert.deepEqual(values.layout,{formPadding:'3px 8px 8px',rowDisplay:'flex',rowWrap:'wrap',inputOrder:'1',menuOrder:'0',sendPosition:'absolute',sendRight:'0px',sendBottom:'0px'},slug+' iRiver composer layout');
  assert.equal(values.field.radius,slug==='nacre-theme'?5:6,slug+' non-capsule field');
- assert.ok(values.field.surround.includes('data:image/svg+xml')&&values.field.texture.includes('data:image/svg+xml'),slug+' ornamental surround and side inlays');
+ const surroundArt=embeddedImages(values.field.surround),fieldArt=embeddedImages(values.field.texture);
+ assert.equal(surroundArt.length,5,slug+' five embedded outer material layers');
+ assert.ok(surroundArt.slice(0,4).every(isSVG),slug+' vector perimeter inlays');
+ assert.equal(fieldArt.length,2,slug+' two embedded field ornaments');
+ assert.ok(slug==='nacre-theme'?fieldArt.every(isSVG):fieldArt.every(uri=>isSVG(uri)||uri.startsWith('data:image/png;base64,')||uri.startsWith('data:image/webp;base64,')),slug+' supported field artwork');
+ assert.equal(new Set(fieldArt).size,2,slug+' distinct left/right field ornaments');
  assert.match(values.field.surroundPosition.split(',')[0].trim(), /^(?:50%|center) (?:calc\(100% - 1px\)|bottom 1px)$/,slug+' ornament confined to bottom padding');
  const layers=values.field.surroundSize.split(',').map(x=>x.trim());
  assert.deepEqual(layers.slice(0,5),['168px 6px','168px 2px','6px 168px','6px 168px','240px 120px'],slug+' outer material and edge layers');
  assert.ok(values.field.surroundPadding>=7,slug+' bottom inlay fits existing padding');
- assert.ok(values.field.padding>0&&values.field.backgroundSize.includes('100%'),slug+' native text clearance');
- if(slug==='nacre-theme')assert.ok(!decodeURIComponent(values.buttons.find(x=>x.id==='send_but').image).includes('rotate(-9 32 32)'),slug+' upright butterfly');
+ const fieldSizes=values.field.backgroundSize.split(',').map(x=>x.trim());
+ const fieldPositions=values.field.backgroundPosition.split(',').map(x=>x.trim());
+ const fieldRepeats=values.field.backgroundRepeat.split(',').map(x=>x.trim());
+ assert.ok(fieldSizes.length>=2&&fieldSizes.slice(0,2).every(size=>{
+  const [w,h]=size.split(/\s+/).map(parseFloat);
+  return Math.abs(w-values.field.fontSize*.95)<.2&&Math.abs(h-values.field.fontSize*1.7)<.2;
+ }),slug+' original ornament dimensions '+JSON.stringify(fieldSizes));
+ assert.ok(fieldPositions.length>=2&&/^(?:2px|left 2px) (?:50%|center)$/.test(fieldPositions[0])&&/^(?:calc\(100% - 2px\)|right 2px) (?:50%|center)$/.test(fieldPositions[1]),slug+' original field ornament positions '+JSON.stringify(fieldPositions));
+ assert.ok(fieldRepeats.slice(0,2).every(x=>x==='no-repeat'),slug+' no tiled field ornaments');
+ assert.ok(values.field.padding>=values.field.fontSize*.95+3.5,slug+' native text clearance');
+ if(slug==='nacre-theme')assert.ok(fieldSizes.includes('100% 100%'),slug+' original lacquer field gradient size');
+ if(slug==='nacre-theme')assert.ok(!svgText(embeddedImages(values.buttons.find(x=>x.id==='send_but').image)[0]).includes('rotate(-9 32 32)'),slug+' upright butterfly');
  assert.ok(Math.abs(values.field.gap)<=2,slug+' iRiver send alignment '+JSON.stringify({height:values.field.height,gap:values.field.gap}));
  await frame.locator('#send_form').evaluate(async (el,theme)=>{
    // Stress the existing toolbar using test-only buttons, not runtime UI changes.
@@ -52,7 +75,7 @@ async function checkObjects(frame,slug){
    } finally {probes.forEach(b=>b.remove());}
    const buttons=['options_button','extensionsMenuButton','send_but'];
    const backgrounds=[...buttons.map(id=>getComputedStyle(el.querySelector('#'+id),'::before').backgroundImage),getComputedStyle(el).backgroundImage,getComputedStyle(el.querySelector('#send_textarea')).backgroundImage];
-   const images=backgrounds.flatMap(css=>Array.from(css.matchAll(/url\("(data:image\/(?:svg\+xml,|webp;base64,)[^"]+)"\)/g),m=>m[1]));
+   const images=backgrounds.flatMap(css=>Array.from(css.matchAll(/url\("(data:image\/(?:svg\+xml(?:;base64)?,|webp;base64,|png;base64,)[^"]+)"\)/g),m=>m[1]));
    if(images.length!==10)throw Error('Expected 3 buttons, 2 field ornaments and 5 outer material layers; got '+images.length);
    if(theme==='vitrail-theme'){
     const nav=[...el.ownerDocument.querySelectorAll('#top-settings-holder .drawer-icon')].map(b=>{const st=getComputedStyle(b,'::before');return {image:st.backgroundImage,position:st.backgroundPosition,size:st.backgroundSize}});
