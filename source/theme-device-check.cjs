@@ -4,6 +4,15 @@ async function checkObjects(frame,slug){
  const wallpaper=await frame.locator('#bg1').evaluate(async el=>{const st=getComputedStyle(el),size=st.backgroundSize,portrait=matchMedia('(max-width:600px), (max-aspect-ratio:3/4)').matches,m=st.backgroundImage.match(/url\(["']?(data:image\/[^"']+)["']?\)/);if(!m)throw Error('Embedded wallpaper missing');const im=new Image();im.src=m[1];await im.decode();return {size,w:im.naturalWidth,h:im.naturalHeight,portrait,vw:innerWidth,vh:innerHeight};});
  assert.equal(wallpaper.size,'cover',slug+' wallpaper preserves aspect ratio');
  assert.ok(wallpaper.w>0&&wallpaper.h>0&&(wallpaper.portrait?wallpaper.h>wallpaper.w:wallpaper.w>wallpaper.h),slug+' native portrait/landscape asset '+JSON.stringify(wallpaper));
+ if(slug==='vitrail-theme'){
+  const cards=await frame.locator('#chat > .mes[is_system="false"]').evaluateAll(nodes=>nodes.slice(0,2).map(n=>{
+   const user=n.getAttribute('is_user')==='true',a=n.querySelector('.mesAvatarWrapper > .avatar'),w=n.querySelector('.mesAvatarWrapper'),h=n.querySelector('.mes_block > .ch_name'),name=h.querySelector('.name_text'),r=n.getBoundingClientRect(),ar=a.getBoundingClientRect(),nr=name.getBoundingClientRect(),s=getComputedStyle(n);
+   const colors=user?'rgba(249, 251, 246, 0.68), rgba(235, 243, 232, 0.52)':'rgba(255, 251, 246, 0.72), rgba(248, 241, 230, 0.54)';
+   return {avatar:user?r.right-ar.right:ar.left-r.left,name:nr.left-r.left,header:parseFloat(getComputedStyle(h).paddingInlineStart),fits:w.scrollWidth<=w.clientWidth+1&&h.scrollWidth<=h.clientWidth+1,gradient:s.backgroundImage.includes('linear-gradient('+colors+')')||s.backgroundImage.includes('linear-gradient(180deg, '+colors+')')};
+  }));
+  assert.equal(cards.length,2,'Vitrail message fixture');
+  assert.ok(cards.every(c=>c.avatar>=0&&c.avatar<=18&&c.name>=0&&c.name<=12&&c.header===10&&c.fits&&c.gradient),'Vitrail compact native header alignment and preserved glass gradient '+JSON.stringify(cards));
+ }
  const values=await frame.locator('#send_form').evaluate(el=>{
   const roles=['options_button','extensionsMenuButton','send_but'];
   const input=el.querySelector('#send_textarea'),field=getComputedStyle(input),inputRect=input.getBoundingClientRect(),sendRect=el.querySelector('#send_but').getBoundingClientRect();
