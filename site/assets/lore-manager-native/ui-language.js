@@ -1,6 +1,6 @@
 // Automatic UI language selection, following SillyTavern (no new saved setting).
 // Only call these helpers on extension-authored display strings, never lorebook content.
-import { SETTINGS_UI } from './ui-language-settings.js';
+import { SETTINGS_UI } from './ui-language-settings.js?v=backup1';
 import { LIBRARY_UI } from './ui-language-library.js';
 import { EDITOR_UI } from './ui-language-editor.js';
 const EXTRA_UI = Object.freeze({

@@ -222,7 +222,7 @@ fs.mkdirSync(out,{recursive:true});
     const settingsF=fg('settings');await settingsF.locator('[data-cpf="enabled"]').uncheck();assert.match(await settingsF.innerText(),/비활성화/);await settingsF.locator('[data-cpf="enabled"]').check();
     const cleanupF=settingsF;await cleanupF.locator('[data-cp="info"]').click();assert.match(await cleanupF.innerText(),/캐릭터, 채팅, 태그/);await cleanupF.locator('[data-cp="cleanup"]').click();await cleanupF.locator('[data-cp="cleanup-confirm"]').click();assert.equal(await cleanupF.locator('.fg-pin-indicator').count(),0);
     const debugF=fg('debug');await debugF.locator('[data-cp="debug"]').click();assert.ok(await debugF.locator('.fg-log').isVisible());
-    await settingsF.locator('[data-cp="enabled-info"]').click();assert.match(await settingsF.innerText(),/Recent Chats의 두 표시 개수가 자동으로 1/);await settingsF.locator('[data-cp="enabled-info"]').click();assert.equal(await page.locator('[data-folio-preview="recent"]').count(),0);
+    await settingsF.locator('[data-cp="enabled-info"]').click();assert.match(await settingsF.innerText(),/Recent Chats의 두 표시 개수가 1/);await settingsF.locator('[data-cp="enabled-info"]').click();assert.equal(await page.locator('[data-folio-preview="recent"]').count(),0);
     const manage=fg('character-manage');
     await manage.locator('[data-cp="manage:0"]').click();
     assert.ok(await manage.locator('.fg-people-panel').isVisible());

@@ -1,7 +1,7 @@
 import {createStandaloneLibrary} from './library-shelf.js?v=focus1';
 import {configureUiLocale} from './ui-language.js';
 import {fixtures} from './fixtures.js';
-import {mountSettings} from './settings-ui.js?v=suite7';
+import {mountSettings} from './settings-ui.js?v=backup1';
 const params=new URLSearchParams(location.search),panel=params.get('panel')||'shelf',ko=params.get('lang')!=='en',t=(k,en)=>ko?k:en;
 document.documentElement.lang=ko?'ko':'en';configureUiLocale(()=>ko?'ko':'en');
 const data=fixtures(),{books,translations,prepared,types,tags}=data;

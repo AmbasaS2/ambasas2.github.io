@@ -1,4 +1,4 @@
-import {settingsMarkup,quickMarkup} from './settings-markup.js';
+import {settingsMarkup,quickMarkup} from './settings-markup.js?v=backup1';
 import {LORE_LANGUAGES, loreLanguageName} from './lore-language.js';
 const safeClone=x=>structuredClone(x);
 const crc32=b=>{let c=~0;for(const x of b){c^=x;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (~c)>>>0};
