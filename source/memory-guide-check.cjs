@@ -89,6 +89,23 @@ module.exports=async function checkMemory({page,visit,out}){
   await b('retcon','home').first().click();
   await b('retcon','open:retcon').click();
  }
+ await b('workshop','scene:merge').click();await p('workshop').locator('[data-merge-mode="auto"]').check();await b('workshop','merge-next').click();
+ assert.equal(await p('workshop').locator('[data-merge-choice]').count(),2);
+ assert.equal(await b('workshop','merge-review').isDisabled(),true);
+ await p('workshop').locator('[data-merge-choice="0"]').check();
+ assert.equal(await p('workshop').locator('[data-merge-choice="1"]').isDisabled(),true);
+ assert.equal(await p('workshop').locator('[data-merge-body]').count(),0);
+ await p('workshop').locator('[data-merge-detail="0"] summary').click();
+ await p('workshop').locator('[data-merge-body="12"] summary').click();
+ await p('workshop').locator('[data-merge-body="12"] p').waitFor({state:'visible'});
+ assert.match(await p('workshop').locator('[data-merge-body="12"] p').innerText(),/다투었다/);
+ await b('workshop','merge-none').click();assert.equal(await b('workshop','merge-review').isDisabled(),true);
+ await b('workshop','merge-all').click();assert.match(await b('workshop','merge-review').innerText(),/\(1\)/);
+ await b('workshop','merge-review').click();assert.equal(await p('workshop').locator('.mb-proposal').count(),1);
+ await b('workshop','apply').click();
+ await f('chat-settings','applyStloBudget').uncheck();assert.equal(await f('chat-settings','translateCollected').isChecked(),false);
+ await b('chat-settings','companion-info:translateCollected').click();assert.match(await p('chat-settings').locator('[data-companion-help="translateCollected"]').innerText(),/추가 AI/);
+ await f('chat-settings','translateCollected').check();assert.equal(await f('chat-settings','translateCollected').isChecked(),true);
  await b('workshop','scene:split').click();await b('workshop','analyze').click();
  assert.equal(await p('workshop').locator('.mb-proposal').count(),2);
  await b('workshop','home').first().click();await b('workshop','open:inject').click();

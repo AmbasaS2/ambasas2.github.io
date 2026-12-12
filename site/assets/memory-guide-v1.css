@@ -137,3 +137,12 @@
  .doc .mb-command-list>div{display:block}
  .doc .mb-command-list p{margin-top:3px}
 }
+
+/* Companion help and merge candidates use the existing guide controls and theme variables. */
+[data-memory-preview] .mb-companion-line{display:flex;align-items:center;gap:6px;min-width:0}
+[data-memory-preview] .mb-companion-line .mb-check{flex:0 1 auto;min-width:0;width:auto;margin:0}
+[data-memory-preview] .mb-companion-info{flex:none;border:0;background:none;color:var(--muted);cursor:pointer;font:inherit;padding:2px}
+[data-memory-preview] .mb-companion p,[data-memory-preview] [data-merge-help]{font-size:13px;line-height:1.5;margin:4px 0 8px;color:var(--muted)}
+[data-memory-preview] [data-merge-overlap]{color:var(--muted);display:block}
+[data-memory-preview] [data-merge-overlap][hidden]{display:none}
+[data-memory-preview] .mb-merge-source+ .mb-merge-source{margin-top:8px}

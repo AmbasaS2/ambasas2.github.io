@@ -2,3 +2,4 @@ Native reader, styles, UI dictionaries and launcher artwork from AmbasaS2/lore-m
 https://github.com/AmbasaS2/lore-manager/tree/8251e3cf51eae71456f7d94df28fe6699199907d
 Preview adapter replaces server services with isolated in-memory fixtures. See LICENSE.
 Preview-only adaptation: suppress automatic focus during passive iframe initialization; explicit user interactions retain native focus behavior.
+Excerpt-only synchronization: libraryExcerpt, card excerpts and collapsed timeline excerpts from 02e21622c10d347fb256b5b5680fde7ff8f9eb1c (AGPL-3.0). Other native modules remain at the base revision above.

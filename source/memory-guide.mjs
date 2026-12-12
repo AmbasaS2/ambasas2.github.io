@@ -60,7 +60,7 @@ export function memoryGuide($,l){
  ex('nexus','🧹 Nexus 분석 및 정리','🧹 Nexus analysis and cleanup','분석을 누르고 중복과 충돌 제안을 선택하세요.','Analyze, then select duplicate/conflict proposals.')+
  ex('retcon','🪄 기억 조작','🪄 Memory revision','아래 설정 수정, 사건 추가, 타임스킵 버튼으로 요청을 입력하고 기억 분석하기를 누르세요.','Choose a fact revision, event insertion or time skip, then press Analyze memories.')+
  ex('retcon-review','변경안 검토와 편집','Review and edit changes','변경 전후를 펼치고 번역·편집한 다음 원하는 변경만 적용하세요.','Expand before and after, translate, edit and apply selected changes.')+
- ex('scene-merge','✂️ Scene 병합','✂️ Merge scenes','이어지는 사건을 선택하고 변경안을 확인하세요.','Choose related scenes and inspect the merge proposal.')+
+ ex('scene-merge','✂️ Scene 병합','✂️ Merge scenes','자동 탐색 또는 직접 선택 후 병합 후보를 고르고, 판단 근거와 변경안을 확인하세요.','Choose automatic discovery or manual selection, select candidates, then inspect their evidence and proposed changes.')+
  ex('scene-split','Scene 분할','Split a scene','여러 사건이 섞인 Scene을 분리해 보세요.','Separate a Scene containing multiple events.')+
  ex('scene-shorten','사건 줄이기','Shorten a scene','긴 Scene을 골라 줄이는 제안을 검토하세요.','Choose a long Scene and inspect a shortening proposal.')+
  ex('inject','🗂️ 역할별 기억 주입 변경','🗂️ Bulk injection changes','역할 옆 주입 아이콘을 눌러 보세요.','Press the recall icon beside a role.')+
@@ -71,7 +71,7 @@ export function memoryGuide($,l){
  more('기존 메모리북 기능을 사용하려면','Using original Memory Books','<p>'+t('기존 메모리북 모드에서 원본 기능을 사용할 수 있습니다.','Choose Original to access the original features.')+'</p><p><a href="https://github.com/AmbasaS2/SillyTavern-MemoryBooks/blob/main/Start_Here.md">'+t('원본 기능 전체 사용설명서','Original feature guide')+'</a></p>'))+
  sec('8. ⚙️ 고급 설정','8. ⚙️ Advanced settings',
  ex('advanced-ai','AI 설정','AI settings','요약 프롬프트 순서를 바꾸거나 검증, 번역, 정비소 AI와 요청 한도를 설정하세요. 순서 설정은 두 모드에 공통 적용됩니다.','Reorder prompt blocks or set verification, translation and Workshop AI and request limits. Prompt order is shared by both modes.')+
- ex('chat-settings','채팅 및 기억 관리','Chat and memory management','Hide, 남길 최근 메시지 수와 자동 롤백을 조절하세요.','Adjust Hide, retained messages and automatic rollback.')+
+ ex('chat-settings','채팅 및 기억 관리','Chat and memory management','Hide와 자동 롤백을 조절하거나 함께 설치한 확장의 자동 연동을 설정하세요.','Adjust Hide and rollback or enable optional integration with installed companions.')+
  ex('mini-settings','알림 / 미니 메뉴','Reminders / mini menu','아이콘 표시 여부, 모양, 위치, 크기를 조절하세요.','Change icon visibility, appearance, position and size.'))+
  sec('9. 📊 수집 통계와 복구','9. 📊 Collection statistics and recovery',
  ex('stats','최근 수집 통계','Recent collection statistics','수집 기록, AI 사용량, 복구를 확인하세요.','Inspect collection history, usage and recovery.','memory-stats')+
