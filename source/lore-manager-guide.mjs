@@ -50,7 +50,7 @@ export function loreManagerGuide($,l){
  ['백과사전','Encyclopedia','장소와 세계관을 목차에서 찾아 읽습니다.','Navigate places and world settings through contents.'],
  ['인물록','People','인물별 프로필과 관계를 읽습니다.','Read character profiles and relationships.']])+
  frame('contents','목차와 정렬','Contents and sorting','표시 개수 5/10/20, Order와 제목 정렬, 페이지 이동을 사용해 보세요.','Try page sizes 5/10/20, Order/title sorting and page navigation.')+
- notes(['읽기 방식','Reading formats','모든 책에서 네 가지 보기 방식을 선택할 수 있습니다. 정렬과 읽기 방식은 실제 순서값이나 주입 순서를 바꾸지 않습니다.','Any book can use all four formats. Display sorting and reading format do not change stored Order or injection order.'])+
+ notes(['읽기 방식','Reading formats','모든 책에서 네 가지 보기 방식을 선택할 수 있습니다. 정렬과 읽기 방식은 실제 순서값이나 주입 순서를 바꾸지 않습니다. 목차와 카드의 짧은 발췌는 구조 태그와 매크로를 제외한 읽기용 표시입니다.','Any book can use all four formats. Display sorting and reading format do not change stored Order or injection order. Short contents and card excerpts omit structural tags and macros for reading.'])+
  frame('continuous','연속 기록장','Continuous','사건의 본문 전문을 이어 읽습니다.','Read the full records continuously.')+
  frame('page','페이지 넘김','Page turn','이전·다음 버튼으로 기록을 넘겨 보세요.','Turn records with Previous and Next.')+
  notes(['메모리 보기','Memory views','타임라인은 인식 가능한 날짜를 표시하지만 날짜순으로 자동 정렬하지 않습니다. 타임라인과 연속 기록장은 목차 표시 개수와 정렬을 사용합니다.','Timeline displays recognized dates without automatically sorting by date. Timeline and Continuous follow contents size and sorting.'])+
@@ -66,6 +66,7 @@ export function loreManagerGuide($,l){
  sec('⑤ 🌐 번역, 일괄 편집, 토큰 통계','⑤ 🌐 Translation, bulk editing and token statistics',
  frame('translation','번역 설정','Translation settings','언어, AI/구글 번역, 번역 대상과 자동 갱신 옵션을 바꿔 보세요. ⓘ는 도움말입니다.','Change languages, AI/Google engine, fields and automatic sync options. Tap ⓘ for help.')+
  notes(['원문과 번역은 별개','Original and translation are separate','번역 제목과 키워드는 읽기용입니다. 원문 자동 반영을 끄면 실제 원문과 호출 키워드는 유지됩니다. 원문 변경 시 재번역과 원문 자동 반영은 독립 서재에도 적용됩니다.','Translated titles and keys are for reading. With sync disabled, original content and trigger keywords remain unchanged. Retranslate and sync apply to the standalone library too.'],['AI 요청','AI requests','AI 수정과 키워드 추천에는 구글 번역 선택 시에도 AI 전용 프로필이 필요합니다. 자동 번역에 실패해도 직접 저장한 수정은 유지합니다.','AI editing and keyword suggestions require an AI profile even with Google Translate. Manually saved changes remain if automatic translation fails.'])+
+ notes(['메모리북 자동 번역','Automatic translation from Memory Books','메모리북 고급 설정의 채팅 및 기억 관리에서 수집된 기억 자동 번역을 켜면 새로 저장하거나 변경한 기억이 현재 로어북 매니저의 번역 설정으로 번역됩니다. 기본값은 꺼짐이며 추가 AI 사용량이 발생할 수 있습니다.','Enable Automatically translate collected memories in Memory Books under Advanced settings, Chat and memory management. Newly saved or changed memories use the current Lorebook Manager translation settings. Off by default; additional AI usage may apply.'])+'<p><a href="memory-books.html#preview-memory-chat-settings">'+t('메모리북에서 설정해 보기','Try the Memory Books setting')+'</a></p>'+
  options('🌐 자동 번역과 원문 반영','🌐 Automatic translation and original sync',[
  ['항목 열 때 자동 번역','Translate missing on open','읽고 있는 항목에 번역이 없을 때 번역합니다.','Translate an entry that has no saved translation when opened.'],
  ['원문 변경 시 재번역','Retranslate on source change','원문을 수정하고 저장할 때 번역도 갱신합니다. 자동 번역 요청이 생길 수 있어요.','Updates translation when original content changes; may trigger a translation request.'],

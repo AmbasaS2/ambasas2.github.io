@@ -1866,15 +1866,15 @@ export const memoryGuideDetails={
         {
           "kind": "paragraph",
           "body": [
-            "이어지는 완료 Scene을 선택해 한 기록으로 정리하고 변경안을 검토합니다.",
-            "Select related completed Scenes to consolidate and inspect the proposal."
+            "자동 탐색 또는 직접 선택으로 분석한 뒤, 대표 제목과 Scene 번호, 판단 이유를 보고 후보를 선택합니다. 같은 Scene이 포함된 후보는 동시에 선택할 수 없습니다. 판단 근거를 펼쳐 확인한 뒤 선택 항목 검토에서 변경안을 확인하고 저장하세요.",
+            "Choose automatic discovery or manual selection, then select candidates using their title, Scene numbers and reason. Candidates sharing a Scene cannot be selected together. Expand the supporting evidence, review selected changes and save."
           ]
         },
         {
           "kind": "paragraph",
           "body": [
-            "후보가 없다면 분석·제외·실패 수치를 확인하세요. 자동으로 아무 사건이나 합치지 않습니다.",
-            "If no candidates are available, inspect analyzed, excluded and failed counts. Unrelated events are not merged automatically."
+            "판단 이유는 현재 UI 언어로 표시합니다. 저장된 기억은 원문 또는 기존 번역문으로 확인할 수 있습니다. 후보가 없다면 분석 범위와 제외·실패 안내를 확인하세요.",
+            "Reasons follow the current UI language. Inspect stored memories in their original or saved translation. If there are no candidates, check the scope and any exclusion or failure notices."
           ]
         }
       ]
@@ -2350,8 +2350,8 @@ export const memoryGuideDetails={
     {
       "icon": "💬",
       "title": [
-        "세 설정을 구분해서 사용하세요",
-        "Three separate settings"
+        "채팅 및 기억 관리",
+        "Chat and memory management"
       ],
       "rows": [
         {
@@ -2385,6 +2385,37 @@ export const memoryGuideDetails={
           "body": [
             "마지막으로 수집한 채팅 끝부분을 삭제했을 때, 안전하게 복원할 수 있으면 마지막 수집을 되돌립니다.",
             "restores the latest collection when deletion from its collected chat end is verified and restoration is safe."
+          ]
+        }
+      ]
+    },
+    {
+      "icon": "⚙️",
+      "title": [
+        "선택적 확장 연동",
+        "Optional companion integration"
+      ],
+      "rows": [
+        {
+          "kind": "option",
+          "label": [
+            "STLO 권장 설정 자동 적용",
+            "Apply recommended STLO settings automatically"
+          ],
+          "body": [
+            "호환 STLO를 함께 설치하면 표시됩니다. 켜면 수집 저장 후 예산이 지정되지 않은 Memory와 Nexus 책에 한 번만 권장값을 적용합니다. 사용자가 지정하거나 이후 수정한 값은 유지합니다.",
+            "Shown with compatible STLO. When enabled, applies recommended budgets once to each unconfigured Memory or Nexus book after a collection saves. Manual settings and later edits are preserved."
+          ]
+        },
+        {
+          "kind": "option",
+          "label": [
+            "수집된 기억 자동 번역",
+            "Automatically translate collected memories"
+          ],
+          "body": [
+            "호환 로어북 매니저를 함께 설치하면 표시됩니다. 켜면 신규·변경된 기억만 기존 번역 설정으로 번역합니다. 원문은 유지되며 추가 AI 사용량이 발생할 수 있습니다. 두 연동은 기본 꺼짐입니다.",
+            "Shown with compatible Lorebook Manager. When enabled, translates only new or changed memories using existing translation settings. Originals are preserved; additional AI usage may apply. Both integrations default to off."
           ]
         }
       ]

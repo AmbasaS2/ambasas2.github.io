@@ -2,7 +2,7 @@
 'use strict';
 const ko=document.documentElement.lang==='ko',t=(a,b)=>ko?a:b,e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clone=x=>structuredClone(x),num=x=>Number(x).toLocaleString(ko?'ko-KR':'en-US'),dash='—';
-const memoryDefaults={nexus:'nexus',memory:'memory',link:true,profile:'memory',prompt:'default',verify:false,core:'constant',current:'constant',anchor:'vector',npc:'vector',older:'vector',hide:true,keep:0};
+const memoryDefaults={nexus:'nexus',memory:'memory',link:true,profile:'memory',prompt:'default',verify:false,core:'constant',current:'constant',anchor:'vector',npc:'vector',older:'vector',hide:true,keep:0,applyStloBudget:false,translateCollected:false};
 const state={globalPercent:25,globalCap:0,memory:{...memoryDefaults},books:null,jev:{on:true,connection:'profile',profile:'nano',budget:10000,scope:'all',reading:'full',tendency:'balanced'},wi:{group:true,order:true,messages:true,tokens:false,original:false,library:false,top:false,drag:false},saved:null,run:null,age:'older',nativeHit:false};
 const get=()=>state;
 const notify=(kind,source)=>{refresh();window.dispatchEvent(new CustomEvent('sloth-demo-update',{detail:{kind,source}}))};
