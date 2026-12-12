@@ -1571,8 +1571,8 @@ export const memoryGuideDetails={
             "Review and edit"
           ],
           "body": [
-            "번역으로 이유와 근거를 확인하고 수정된 기억을 직접 편집할 수 있습니다.",
-            "Translate reasons and evidence, and edit the proposed text."
+            "수정 대상과 신규 항목을 확인하세요. 제안 번역으로 이유와 근거를 읽고 원문에서 수정할 수 있습니다.",
+            "Check the targets and additions. Use Translate proposals to read the reasons and evidence. Edit the original text."
           ]
         },
         {
@@ -1762,8 +1762,8 @@ export const memoryGuideDetails={
             "2. Translate / edit"
           ],
           "body": [
-            "번역으로 변경 이유와 전후 본문을 읽고, 필요한 경우 편집합니다.",
-            "Translate and edit the proposed content if needed."
+            "제안 번역을 누르면 변경 이유와 전후 본문을 함께 볼 수 있습니다. 수정하려면 원문으로 돌아가세요.",
+            "Use Translate proposals to read reasons and before-and-after text together. Switch to Original to edit."
           ]
         },
         {
@@ -1822,12 +1822,12 @@ export const memoryGuideDetails={
         {
           "kind": "option",
           "label": [
-            "번역 편집",
-            "Translation editing"
+            "제안 번역",
+            "Translate proposals"
           ],
           "body": [
-            "원문과 번역문에서 편집할 수 있습니다. 실제 확장은 바뀐 번역 문단만 역번역하고 나머지 원문을 보존합니다.",
-            "Edit original or translated text. The extension translates back only changed paragraphs, preserving the rest of the original."
+            "번역은 열람용입니다. 원문으로 돌아가 내용을 수정할 수 있습니다. 번역을 보면서 승인해도 원문이 저장됩니다.",
+            "Translations are read-only. Switch to Original to edit. Approval always saves the original proposal with your edits."
           ]
         },
         {
@@ -1873,8 +1873,8 @@ export const memoryGuideDetails={
         {
           "kind": "paragraph",
           "body": [
-            "판단 이유는 현재 UI 언어로 표시합니다. 저장된 기억은 원문 또는 기존 번역문으로 확인할 수 있습니다. 후보가 없다면 분석 범위와 제외·실패 안내를 확인하세요.",
-            "Reasons follow the current UI language. Inspect stored memories in their original or saved translation. If there are no candidates, check the scope and any exclusion or failure notices."
+            "판단 이유는 기억과 같은 언어로 작성됩니다. 제안 번역을 누르면 화면의 내용을 함께 번역합니다. 후보가 없으면 분석 범위와 제외·실패 안내를 확인하세요.",
+            "Reasons use the language of your memories. Use Translate proposals to translate the current view. If there are no candidates, check the scope and any exclusion or failure notices."
           ]
         }
       ]
@@ -2286,8 +2286,8 @@ export const memoryGuideDetails={
             "Draft translation AI"
           ],
           "body": [
-            "사이드 프롬프트와 기억 정비소 번역에 공통 사용합니다. 수정한 번역 문단의 역번역에도 관여합니다.",
-            "shared by Side Prompts and Workshop translation, including translation back of edited paragraphs."
+            "사이드 프롬프트와 기억 정비소에서 사용합니다. 정비소의 제안 번역은 열람용입니다.",
+            "Used for Side Prompts and Workshop. Proposal translations in Workshop are read-only."
           ]
         },
         {
