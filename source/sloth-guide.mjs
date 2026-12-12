@@ -45,7 +45,7 @@ export function slothGuide($,l){
  ['밀도형','Dense','목표 520단어.','520-word target.'],
  ['압축형','Compact','목표 320단어.','320-word target.'],
  ['핵심형','Essential','목표 170단어.','170-word target.']])+
- preview('sloth-injection','mb','injection','기억의 기본 주입 방식','Default memory recall','Core와 Current, Anchor, NPC 및 이전 Scene의 주입 방식을 확인하세요.','Inspect recall modes for Core, Current, Anchor, NPC and older Scenes.','memory-config')+
+ preview('sloth-injection','mb','injection','기억의 기본 주입 방식','Default memory recall','기억 유형별 주입 방식과 Nexus, Memory의 삽입 위치를 확인하세요.','Inspect recall modes and separate insertion positions for Nexus and Memory.','memory-config')+
  opts('🧲 기본 주입 방식','🧲 Default recall',[
  ['Core / Current','Core / Current','기본 상시 주입. 현재 관계와 중요한 사실을 유지합니다.','Always-on by default, preserving facts and continuity.'],
  ['Anchor / NPC','Anchor / NPC','기본 벡터. 관련된 기억을 필요할 때 불러옵니다.','Vector by default, recalling relevant memories when needed.'],
@@ -71,7 +71,7 @@ export function slothGuide($,l){
  ['우선 보호','Protect first','예산 안에서 가능한 파란불을 먼저 고려합니다.','Prioritizes always-on entries within budget.'],
  ['주입 보장','Guarantee','초과해도 파란불을 넣고 예산에서 차감합니다.','Includes always-on entries even over budget and charges them.'],
  ['예산 제외','Exempt','파란불을 넣되 예산에서 차감하지 않습니다.','Includes always-on entries without charging them.']])+
- note(['책별 예산과 검색','Per-book budgets and search',['개별 제한 없음, 전체 로어북 예산 비율, 최대 컨텍스트 비율, 직접 토큰, 예산 무시를 고를 수 있습니다.','책 전체 예산 무시는 일반 전체/책별 예산을 제외하지만 기존 발동 조건과 Jev 별도 예산은 유지합니다. 기존 예산 무시 항목도 유지됩니다. Jev 책의 파란불은 Jev 예산에 포함되고 Outlet은 제외됩니다.','벡터 임계값 0~1. 빈 칸은 공통 설정을 따릅니다. 검색 최대 개수를 공유하며 여러 임계값은 검색 비용을 늘릴 수 있어요.','세부 순서와 무작위 제외, 그룹의 발언 캐릭터별 설정도 지원합니다.'],['Choose no individual limit, lorebook percentage, context percentage, tokens or ignore budget.','Ignoring a book exempts global and book budgets, not native activation or the separate Jev budget. Existing ignored entries remain exceptions. Always-on entries count toward Jev; Outlet does not.','Vector threshold is 0–1; blank inherits global settings. Different thresholds share a result limit and can add search cost.','Fine order, random trimming and per-speaker group overrides are available.']]))+
+ note(['책별 예산과 검색','Per-book budgets and search',['개별 제한 없음, 전체 로어북 예산 비율, 최대 컨텍스트 비율, 직접 토큰, 예산 무시를 고를 수 있습니다.','책 전체 예산 무시는 일반 전체/책별 예산을 제외하지만 기존 발동 조건과 Jev 별도 예산은 유지합니다. 기존 예산 무시 항목도 유지됩니다. Jev 책의 파란불과 이름이 지정된 Outlet은 Jev 예산에 포함됩니다. Outlet은 전문을 유지합니다.','벡터 임계값 0~1. 빈 칸은 공통 설정을 따릅니다. 검색 최대 개수를 공유하며 여러 임계값은 검색 비용을 늘릴 수 있어요.','세부 순서와 무작위 제외, 그룹의 발언 캐릭터별 설정도 지원합니다.'],['Choose no individual limit, lorebook percentage, context percentage, tokens or ignore budget.','Ignoring a book exempts global and book budgets, not native activation or the separate Jev budget. Existing ignored entries remain exceptions. Always-on entries and named outlets count toward Jev. Outlets retain their full text.','Vector threshold is 0–1; blank inherits global settings. Different thresholds share a result limit and can add search cost.','Fine order, random trimming and per-speaker group overrides are available.']]))+
  manual('st','#preview-stlo-budget'))+
  sec('sloth-jev-setup','④ 🔮 Jev 호출 (선택 사항)','④ 🔮 Jev recall (optional)',
  preview('sloth-jev','st','connection','Jev 연결 설정','Jev connection','현재 캐릭터의 스위치를 켜고 연결 방식을 선택한 뒤 저장하세요. 안 쓴다면 꺼 두면 됩니다.','Enable the character switch, choose a connection method and save. Leave off if not needed.','jev')+
@@ -135,9 +135,10 @@ export function slothGuide($,l){
  preview('sloth-verified','wi','reasons','책 버튼과 주입 확인 목록','Book button and verified list','위 RP에서 실제 주입으로 확인된 기록만 표시됩니다. 제목을 눌러 이유를 확인할 수 있어요.','Only records verified in the RP above appear. Open a title to inspect its reason.','verify')+
  note(['🔮 목록의 배지와 아이콘','🔮 Badge and icons',['숫자 배지는 마지막 일반 RP의 실제 주입 확인 항목 수입니다. 활성화만 된 항목은 포함하지 않습니다.','🔵 상시, 🟢 키워드, 벡터 등은 저장된 발동 방식이고 열람창에서는 실제 기록된 발동 이유를 표시합니다. Jev 주입 확인 항목은 🔮로 표시합니다.','새로고침 또는 채팅 변경 후에는 일반 RP 답변을 한 번 생성합니다.'],['The badge counts verified inserted entries from the last normal RP, not merely activated lore.','List icons show stored activation mode; the viewer shows recorded actual reasons. Verified Jev recall uses 🔮.','Generate a normal reply after reloading or changing chats.']])+
  preview('sloth-insight','wi','insight','로어 인사이트','Lore Insight','주입 확인, 미주입 확인, 주입 미확인과 토큰 수치를 펼쳐 비교하세요.','Compare verified insertion, omitted and unverified entries, and token estimates.','insight')+
- opts('🔍 세 가지 상태','🔍 Three distinct states',[
+ opts('🔍 주입과 변수 참조','🔍 Insertion and variable reference',[
  ['주입 확인','Verified insertion','전송 직전 요청에서 실제 삽입을 확인한 항목입니다.','Verified in the outgoing request.'],
  ['미주입 확인','Verified omission','발동했으나 제외 근거가 확인된 항목입니다.','Activated but confirmed omitted.'],
+ ['변수 참조 확인','Variable reference confirmed','아웃렛 값이 변수 설정에 쓰인 경우입니다. 주입 토큰에는 포함하지 않습니다.','An outlet value was used to set a variable. It is not counted as inserted tokens.'],
  ['주입 여부 미확인','Unverified insertion','판단할 기록이 부족합니다. 빠졌다는 뜻이 아니에요. 처음부터 발동하지 않은 항목은 목록에 나타나지 않습니다.','Insufficient evidence, not proof of omission. Never-activated entries are not listed.']])+
  preview('sloth-stlo-report','st','report-jev','STLO 검색 결과','STLO search results','Jev 판정 단계와 책별 예산, 실제 발동 및 주입 여부를 확인하세요. Jev를 끄면 일반 예산 보고서가 표시됩니다.','Inspect Jev decisions, per-book budget, activation and inclusion. With Jev off, view the ordinary budget report.','report')+
  opts('⚖️ STLO와 월드인포인포의 차이','⚖️ STLO versus WorldInfo Info',[
@@ -213,5 +214,5 @@ export function slothGuide($,l){
   ['#sloth-collect',features.mb,t('수집','Collect')],['#sloth-next-rp',features.st,t('선별·예산','Select and budget')],['#sloth-verify-step',features.wi,t('실제 주입 확인','Verify insertion')],['#sloth-read-step',features.lm,t('열람','Read')]
  ].map(([href,i,label])=>'<a href="'+href+'"><span>'+i+'</span>'+esc(label)+'</a>').join('')+'</div><p>'+t('네 가지를 함께 쓰더라도 처음 한 번 설정하면 평소처럼 RP하면 됩니다. 모든 연동은 선택 사항이에요.','Even with all four, set up once and roleplay normally. Every integration is optional.')+'</p></div>';
  $.root().empty().append(intro+overview+setup+daily+maintenance+metrics+attribution);
- $.root().append('<link rel="stylesheet" href="../assets/library-guide-layout.css?v=layout4"><link rel="stylesheet" href="../assets/worldinfo-guide-v1.css?v=layout4"><link rel="stylesheet" href="../assets/sloth-guide.css?v=suite7"><script defer src="../assets/worldinfo-guide-v1.js?v=suite7"></script>');
+ $.root().append('<link rel="stylesheet" href="../assets/library-guide-layout.css?v=layout4"><link rel="stylesheet" href="../assets/worldinfo-guide-v1.css?v=layout4"><link rel="stylesheet" href="../assets/sloth-guide.css?v=suite7"><script defer src="../assets/worldinfo-guide-v1.js?v=suite8"></script>');
 }

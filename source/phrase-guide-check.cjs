@@ -31,7 +31,7 @@ async function checkPhrase(page,base,out){
  await field('settings','engine').selectOption('google');assert.ok(await field('settings','profile').isDisabled());
  await click('settings','advanced');assert.ok(await field('settings','reasoning').isVisible());
  await click('presets','preset:voice');assert.equal(await field('presets','mode').inputValue(),'dialogue');
- await field('display','mode').selectOption('full');await field('display','group').selectOption('separate');assert.ok(await p('display').locator('.pg-separate').isVisible());
+ await field('display','mode').selectOption('full');await field('display','group').selectOption('side_sentence');await field('display','bracket').selectOption('curly');assert.match(await p('display').locator('.pg-meaning').first().innerText(),/^\{.*\}$/s);await field('display','bracket').selectOption('round');assert.match(await p('display').locator('.pg-meaning').first().innerText(),/^\(.*\)$/s);await field('display','group').selectOption('separate');assert.ok(await p('display').locator('.pg-separate').isVisible());
  await click('message','globe:0');assert.ok(await p('message').locator('.pg-meaning').count()>0);
  await click('message','swipe-next');assert.equal(await p('message').locator('.pg-meaning').count(),0);
  await click('message','swipe-prev');assert.ok(await p('message').locator('.pg-meaning').count()>0);

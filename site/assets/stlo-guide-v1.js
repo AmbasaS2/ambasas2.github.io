@@ -24,7 +24,7 @@ const modes=[['none',t('개별 제한 없음','No individual limit')],['percent'
 const policies=[['normal',t('기본 (별도 보호 없음)','Default (no extra protection)')],['protect',t('🔵 상시 주입 항목 우선 보호','🔵 Protect first')],['guarantee',t('🔵 상시 주입 항목 주입 보장','🔵 Guarantee injection')],['exempt',t('🔵 상시 주입 항목 예산 제외','🔵 Exclude from budget')]];
 const readModes=[['full',t('전문 읽기','Full text')],['summary',t('요약 읽기','Summary')],['review',t('요약 선별 후 전문 검토','Summary then full review')]];
 const scopes=[['all',t('전체 로어북 항목','All entries'),t('모든 적격 로어를 판정합니다. (기본값)','Review every eligible entry. (Default)')],['filtered',t('벡터 및 키워드 검색 후보','Vector and keyword search candidates'),t('기존 검색에 걸린 로어를 판정합니다.','Review native search hits.')],['adaptive',t('입력량에 따라 자동 전환','Switch by input size'),t('입력량에 따라 전체 판정과 후보 보강을 전환합니다.','Switch between full review and supplemented hits.')]];
-const tendencies=[['strict',t('◎ 엄격','◎ Strict')],['balanced',t('⚖ 균형','⚖ Balanced')],['generous',t('✦ 관대','✦ Generous')]];
+const tendencies=[['strict',t('◎ 엄격','◎ Strict')],['cautious',t('◈ 신중','◈ Cautious')],['balanced',t('⚖ 균형','⚖ Balanced')],['generous',t('✦ 관대','✦ Generous')]];
 const characters=[['remus',t('리무스 루핀','Remus Lupin')],['sirius',t('시리우스 블랙','Sirius Black')],['james',t('제임스 포터','James Potter')],['peter',t('피터 파커','Peter Parker')]];
 const charName=id=>characters.find(x=>x[0]===id)?.[1]||id;
 const lore=[
@@ -159,7 +159,7 @@ function mount(root,index){
    '<strong class="sg-label">'+t('읽기 방식','Reading method')+'</strong>'+jradio('reading',readModes)+
    '<strong class="sg-label">'+t('요청 방식','Request mode')+'</strong>'+jradio('request',direct?[['split',t('자동 분할 (기본값)','Automatic splitting (default)'),t('56K 추정 토큰 기준','56K estimated tokens')],['single',t('단일 요청 우선','Prefer single request'),t('필요 시 최대 230K 추정 토큰','Up to 230K estimated tokens when needed')]]:[['split',t('자동 분할 (기본값)','Automatic splitting (default)')]])+(!direct?'<small>'+t('단일 요청 우선은 TypeSafe 직접 연결에서만 사용할 수 있습니다.','Single-request preference is available only through TypeSafe direct.')+'</small>':'');
   const advanced= '<div class="sg-pair">'+field(t('최근 메시지 수','Recent messages'),input('j:recent',jev.recent,t('최근 메시지 수','Recent messages'),1,100))+field(t('기본 판정 성향','Default selection style'),sel('j:tendency',tendencies,jev.tendency,t('기본 판정 성향','Default selection style')))+'</div>'+
-   '<small class="sg-tendency-brief">'+e({strict:t('다음 답변이나 설정 유지에 꼭 필요한 로어만 선택합니다.','Select only essential lore.'),balanced:t('현재 장면에 구체적으로 도움이 되는 로어를 선택합니다.','Select lore with concrete value now.'),generous:t('자연스럽게 이어질 장면도 고려합니다.','Also consider a natural continuation.')}[jev.tendency])+'</small>'+
+   '<small class="sg-tendency-brief">'+e({strict:t('다음 답변이나 설정 유지에 꼭 필요한 로어만 선택합니다.','Select only essential lore.'),cautious:t('꼭 필요한 로어와 바로 다음 답변에 직접 도움이 되는 로어를 선택합니다.','Select essential lore and lore that directly improves the next reply.'),balanced:t('현재 장면에 구체적으로 도움이 되는 로어를 선택합니다.','Select lore with concrete value now.'),generous:t('자연스럽게 이어질 장면도 고려합니다.','Also consider a natural continuation.')}[jev.tendency])+'</small>'+
    '<div class="sg-switch-row"><div><strong>🎁 '+t('보너스','Bonus')+'</strong><small>'+t('불쑥 떠올리면 재미있는 로어도 고려합니다.','Consider distinctive lore that would be fun to recall.')+'</small></div>'+checkJ('bonus',t('보너스','Bonus'),true)+'</div>'+
    '<div class="sg-switch-row"><div><strong>'+t('부분 주입 (실험)','Partial injection (experimental)')+'</strong><small>'+t('긴 기억의 필요한 원문 문단만 발췌합니다.','Select relevant original paragraphs of long memories.')+'</small></div>'+checkJ('partial',t('부분 주입','Partial injection'),true)+'</div>'+
    box(t('읽기 제한','Reading limits'),'<div class="sg-pair">'+field(t('메시지 글자 제한','Message character limit'),input('j:messageLimit',jev.messageLimit,t('메시지 글자 제한','Message character limit'),0,20000))+field(t('로어 글자 제한','Lore character limit'),input('j:loreLimit',jev.loreLimit,t('로어 글자 제한','Lore character limit'),0,20000))+'</div><small>'+t('0은 원문 전체를 읽습니다.','0 reads the full original.')+'</small>')+
@@ -223,9 +223,9 @@ function mount(root,index){
    return wrap(t('처리 순서 비교 (1:1 채팅)','Processing order comparison (1:1)'),order.map((b,i)=>'<div class="sg-entry"><strong>'+(i+1)+'. '+e(b.id)+'</strong><small>'+t('우선 점수','Priority')+' '+b.priority+(b.orderOn&&!b.groupOnly?' / '+b.order:'')+'</small></div>').join('')+'<small>'+t('다른 발동 조건과 Jev 선별 결과는 고려하지 않은 순서 비교입니다.','Compares ordering only, not other activation or Jev decisions.')+'</small>');
   }
   if(preset==='tendency'){
-   const rank={strict:0,balanced:1,generous:2};
-   const rows=[[t('세 빗자루 출입 규칙','Three Broomsticks entry rules'),0],[t('버터맥주 메뉴와 영업 관습','Butterbeer menu and customs'),1],[t('식사 후 들를 인근 상점','Nearby shops after dinner'),2],[t('피터의 거미줄 농담','Peter’s web-fluid joke'),3]];
-   return wrap(t('장면: 호그스미드에서 식당 찾기','Scene: finding a restaurant in Hogsmeade'),rows.map(([label,r])=>{let yes=r===3?jev.bonus:r<=rank[jev.tendency];return '<div class="sg-entry"><strong>'+e(label)+'</strong><span class="sg-proof '+(yes?'yes':'no')+'">'+t(yes?'고려':'제외',yes?'Consider':'Exclude')+'</span></div>'}).join('')+'<small>'+t('판정 성향 차이를 설명한 비교입니다. 실제 선택 수는 고정되지 않습니다.','Illustrates tendencies, not a fixed AI selection count.')+'</small>');
+   const rank={strict:0,cautious:1,balanced:2,generous:3};
+   const rows=[[t('세 빗자루 출입 규칙','Three Broomsticks entry rules'),0],[t('동행인이 피하는 음식','Food the companion avoids'),1],[t('버터맥주 메뉴와 영업 관습','Butterbeer menu and customs'),2],[t('식사 후 들를 인근 상점','Nearby shops after dinner'),3],[t('피터의 거미줄 농담','Peter’s web-fluid joke'),4]];
+   return wrap(t('장면: 호그스미드에서 식당 찾기','Scene: finding a restaurant in Hogsmeade'),rows.map(([label,r])=>{let yes=r===4?jev.bonus:r<=rank[jev.tendency];return '<div class="sg-entry"><strong>'+e(label)+'</strong><span class="sg-proof '+(yes?'yes':'no')+'">'+t(yes?'고려':'제외',yes?'Consider':'Exclude')+'</span></div>'}).join('')+'<small>'+t('판정 성향 차이를 설명한 비교입니다. 실제 선택 수는 고정되지 않습니다.','Illustrates tendencies, not a fixed AI selection count.')+'</small>');
   }
   if(preset==='adaptive'){
    const all=jev.scope==='all'||jev.scope==='adaptive'&&(jev.estimated<=jev.threshold||!jev.vectors||!jev.hits);

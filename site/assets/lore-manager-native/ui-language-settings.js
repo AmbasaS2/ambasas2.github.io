@@ -309,8 +309,8 @@ export const SETTINGS_UI = Object.freeze({
     "匯出所有備份",
     "Exportar todas las copias"
   ],
-  "백업은 이 브라우저에만 저장됩니다. 자동 백업을 켜면 로어북 열기·수정 시 백업하며, 모든 로어북을 합쳐 최근 20개를 보관합니다.": [
-    "Backups are stored only in this browser. Automatic backup runs when opening or editing lorebooks and keeps the latest 20 across all books.",
+  "백업은 이 브라우저에만 저장됩니다. 자동 백업을 켜면 로어북을 열거나 수정할 때 백업하며, 모든 로어북을 합쳐 최근 20개를 보관합니다. 마지막 원문 교체 백업 1개는 별도입니다.": [
+    "Backups are stored only in this browser. Automatic backup runs when opening or editing lorebooks and keeps the latest 20 across all books. One latest source replacement backup is stored separately.",
     "バックアップはこのブラウザーにのみ保存されます。自動バックアップは本を開く・編集する際に実行し、全ロアブック合計で最新20件を保持します。",
     "备份仅存储在此浏览器中。自动备份在打开或编辑世界书时执行，所有书合计保留最近20份。",
     "備份僅儲存在此瀏覽器中。自動備份於開啟或編輯世界書時執行，所有書合計保留最近20份。",

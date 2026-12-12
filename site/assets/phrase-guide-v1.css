@@ -42,3 +42,6 @@
 .pg-workspace .pd-menu{min-height:max-content}
 .pg-workspace .pd-menu button{display:flex;width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.4;min-height:32px;padding:7px 9px;text-align:left;justify-content:flex-start}
 .pg-workspace .pd-menu button:disabled{opacity:.42}
+
+.pg-workspace .pd-two.pg-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@container(max-width:440px){.pg-workspace .pd-two.pg-three{grid-template-columns:1fr}}
