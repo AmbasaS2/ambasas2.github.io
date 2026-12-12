@@ -46,7 +46,7 @@ async function checkSTLO(page,visit,out){
   assert.equal(await page.locator('.sg-example .sg-structured-notes').count(),17,lang+' missing structured explanations');
   assert.equal(await page.locator('#stlo-protection .sg-option').count(),4,lang+' protection options');
   assert.equal(await page.locator('#stlo-cap .sg-option').count(),5,lang+' budget units');
-  assert.equal(await page.locator('#stlo-tendency .sg-option').count(),4,lang+' tendencies and bonus');
+  assert.equal(await page.locator('#stlo-tendency .sg-option').count(),5,lang+' tendencies and bonus');
   assert.equal(await page.locator('.sg-feature-icon').count(),18,lang+' feature headings');
   assert.ok(await page.locator('.sg-structured-notes p,.sg-option-label').evaluateAll(xs=>xs.every(x=>parseFloat(getComputedStyle(x).fontSize)>=15)),lang+' small reading text');
   await checkBookAlignment(page,'[data-stlo-preview=budget]','desktop');
@@ -101,7 +101,7 @@ async function checkSTLO(page,visit,out){
  const inject=p('injection');await inject.locator('[data-sf="j:scope"][value=adaptive]').check();assert.equal(await f(inject,'j:threshold').inputValue(),'56000');
  const vector=p('vector');await f(vector,'b:Memory:threshold').fill('0.8');await f(vector,'b:Memory:threshold').press('Tab');assert.equal(await vector.locator('.sg-comparison .sg-proof.yes').count(),1);
  const group=p('group');await b(group,'group-add:Memory').click();await f(group,'b:Memory:groupId:0').selectOption('sirius');await f(group,'b:Memory:groupPriority:0').selectOption('5');await f(group,'speaker').selectOption('sirius');assert.match(await group.locator('.sg-comparison').innerText(),/적용 우선 점수: 5/);await f(group,'b:Memory:only').check();await f(group,'speaker').selectOption('peter');assert.match(await group.locator('.sg-comparison').innerText(),/Memory 제외/);
- const tendency=p('tendency');await f(tendency,'j:tendency').selectOption('strict');assert.equal(await tendency.locator('.sg-comparison .sg-proof.yes').count(),1);await f(tendency,'j:bonus').check();assert.equal(await tendency.locator('.sg-comparison .sg-proof.yes').count(),2);
+ const tendency=p('tendency');await f(tendency,'j:tendency').selectOption('strict');assert.equal(await tendency.locator('.sg-comparison .sg-proof.yes').count(),1);await f(tendency,'j:bonus').check();assert.equal(await tendency.locator('.sg-comparison .sg-proof.yes').count(),2);await f(tendency,'j:bonus').uncheck();await f(tendency,'j:tendency').selectOption('cautious');assert.equal(await tendency.locator('.sg-comparison .sg-proof.yes').count(),2);
  const adaptive=p('adaptive');assert.match(await adaptive.locator('.sg-comparison').innerText(),/검색 후보 \+ 기억 단서/);await f(adaptive,'j:vectors').uncheck();assert.match(await adaptive.locator('.sg-comparison').innerText(),/전체 적격 항목 판정/);
  const partial=p('partial');await f(partial,'j:partial').check();assert.match(await partial.locator('.sg-comparison').innerText(),/필요한 원문 문단/);await f(partial,'j:loreLimit').fill('500');await f(partial,'j:loreLimit').press('Tab');assert.match(await partial.locator('.sg-comparison').innerText(),/원문 전체/);
  const prompts=p('prompts');await b(prompts,'prompt-save-as').click();await f(prompts,'j:promptName').fill('Marauders');await f(prompts,'j:promptBody').fill('Select memories related to promises.');await b(prompts,'prompt-confirm').click();assert.match(await f(prompts,'j:prompt').locator('option:checked').innerText(),/Marauders/);await b(prompts,'prompt-delete').click();await b(prompts,'prompt-confirm').click();assert.equal(await f(prompts,'j:prompt').inputValue(),'builtin');
