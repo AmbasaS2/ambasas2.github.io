@@ -21,7 +21,7 @@ export function phraseGuide($,l){
  ex('reasoning',t('추론 블록 번역','Reasoning block translation'),t('추론 블록을 펼치거나 접고, 설정을 켠 뒤 지구본을 눌러 보세요.','Expand or collapse the reasoning block, enable translation and press the globe.'))+
  notes([t('본문과 추론은 따로','Separate translation'),t('기본값은 꺼짐입니다. 설정만 켜면 과거 메시지를 번역하지 않습니다. 본문을 먼저 표시하고 추론을 별도로 번역합니다. 추론 번역이 실패해도 본문은 남습니다. 스와이프, 원문, 번역 언어별로 저장합니다.','Off by default. Enabling alone does not translate old messages. The body appears first, reasoning is translated separately, and failure does not remove the body. Reasoning is cached by swipe, source and target language.')]))+
  sec(t('3. 번역 표시 방식 고르기','3. Choose how translations are displayed'),
- ex('display','',t('번역문만, 전체 병기, 대사만 병기를 바꾸고 전체 병기 단위도 선택해 보세요.','Switch translation-only, full bilingual and dialogue bilingual, then choose a grouping.'))+
+ ex('display','',t('번역문만, 전체 병기, 대사만 병기를 바꿔 보세요. 병기 단위와 대괄호 [ ], 중괄호 { }, 소괄호 ( )도 선택할 수 있습니다.','Switch between translation-only, full bilingual and dialogue bilingual. Choose a grouping and square [ ], curly { } or round ( ) brackets.'))+
  notes([t('대사만 병기','Dialogue bilingual'),t('따옴표 안 대사만 원문과 번역을 함께 표시합니다. 대응이 어려우면 정리된 번역문으로 표시할 수 있습니다.','Only quoted speech is bilingual. If accurate alignment fails, the cleaned translation may be displayed instead.')]))+
  sec(t('4. 메시지 번역하기','4. Translate messages'),
  ex('message','',t('🌐를 눌러 번역과 원문을 전환하세요. 길게 눌러 재번역하고, 스와이프를 바꾸거나 원문을 수정해 보세요.','Press the globe to translate or switch back. Hold to retranslate; change swipes or edit the original.'))+
@@ -68,5 +68,5 @@ export function phraseGuide($,l){
  $('.guide-showcase,.settings-fold,.demo-reference,.engine-comparison,[data-demo],[data-settings],[data-complete]').remove();
  $('p,blockquote').each((_,n)=>{const q=$(n),s=q.text().trim();if((!s&&!q.find('a,code,button,input').length)||/^(아래 체험창은 모두 예시 데이터|직접 체험$|Screenshots show the English interface|All (?:interactive )?previews use sample data|Try it yourself$)/i.test(s))q.remove()});
  // Page-only assets; avoid adding competing changes to the shared shell.
- $.root().prepend('<link rel="stylesheet" href="../assets/phrase-guide-v1.css?v=layout2"><script defer src="../assets/phrase-guide-v1.js?v=layout2"></script>');
+ $.root().prepend('<link rel="stylesheet" href="../assets/phrase-guide-v1.css?v=brackets1"><script defer src="../assets/phrase-guide-v1.js?v=brackets1"></script>');
 }

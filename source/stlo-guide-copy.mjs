@@ -559,6 +559,12 @@ export const stloGuideCopy={
           "Essential information, such as entry rules."
         ],
         [
+          "◈ 신중",
+          "◈ Cautious",
+          "꼭 필요한 정보와 바로 다음 답변에 직접 도움이 되는 정보.",
+          "Essential information and lore that directly improves the next reply."
+        ],
+        [
           "⚖️ 균형",
           "⚖️ Balanced",
           "메뉴와 영업 관습처럼 현재 장면에 구체적으로 도움이 되는 정보.",

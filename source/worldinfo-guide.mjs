@@ -61,10 +61,11 @@ export function worldinfoGuide($,l){
  [t('토큰 추정량','Token estimate'),t('확인된 본문을 토크나이저로 계산한 값입니다.','Estimated from the verified inserted text.')],
  [t('로어북별 / 발동 방식별','By book / reason'),t('어떤 책에서 얼마나 불러왔고 무엇 때문에 발동했는지 비교합니다.','Compare recalled lore by book and activation reason.')]
  ])+
- ex('excluded',t('왜 안 들어갔을까?','Why wasn’t it inserted?'),t('발동했지만 주입되지 않은 로어와 주입 여부 미확인 로어를 각각 펼쳐 근거를 확인하세요.','Expand verified omissions and unverified entries separately to inspect their evidence.'))+
- options(t('🔍 세 가지 상태를 구분하세요','🔍 Distinguish three states'),[
+ ex('excluded',t('왜 안 들어갔을까?','Why wasn’t it inserted?'),t('미주입, 변수 참조, 주입 여부 미확인 항목을 펼쳐 근거를 확인하세요.','Expand omissions, variable references and unverified entries to inspect their evidence.'))+
+ options(t('🔍 주입과 변수 참조','🔍 Insertion and variable reference'),[
  [t('주입 확인','Verified insertion'),t('실제 전송 요청에 들어간 것을 확인했습니다.','Confirmed in the outgoing request.')],
  [t('미주입 확인','Verified omission'),t('발동했지만 제외된 근거를 확인한 경우입니다.','Activated but confirmed excluded.')],
+ [t('변수 참조 확인','Variable reference confirmed'),t('아웃렛 값이 변수 설정에 쓰인 경우입니다. 본문 주입이나 주입 토큰으로 집계하지 않습니다.','An outlet value was used to set a variable. It is not counted as inserted text or inserted tokens.')],
  [t('주입 여부 미확인','Unverified insertion'),t('판단할 기록이 부족합니다. 빠졌다는 뜻이 아니에요. 처음부터 발동하지 않은 항목은 나오지 않습니다.','Insufficient evidence, not proof of omission. Never-activated entries are absent.')]
  ])+note([t('Jev와 STLO','Jev and STLO'),t('기록이 제공되면 후보 경로, 선택 점수, 예산 통과 여부를 표시합니다. AI가 이유를 새로 만드는 기능이 아닙니다. STLO는 선별과 예산, 월드인포인포는 실제 주입과 발동 이유를 확인합니다.','When recorded, candidate route, score and budget acceptance appear. No reason is invented by AI. STLO shows selection and budget; WorldInfo Info verifies insertion and reasons.')],[t('토큰 계산 기준','Token estimates'),t('전송 직전 확인한 본문을 계측한 추정치입니다. 숨김 로어를 볼 권한이 없으면 전체 입력 비중을 계산하지 않습니다. 미계산은 0이 아니며 새 RP, 채팅 또는 토크나이저가 바뀌면 이전 계측과 섞이지 않습니다.','Estimates captured text before transmission. Input share is not calculated without permission to see hidden lore. Unmeasured is not zero; measurements do not mix across RP, chats or tokenizer changes.')]))+
  sec(t('⑤ 🧾 키워드와 재귀 발동 기록','⑤ 🧾 Keyword matches and recursion records'),
@@ -75,5 +76,5 @@ export function worldinfoGuide($,l){
  start.replaceWith('<h2>'+t('📖 사용 설명서','📖 How to use')+'</h2>'+body);
  $('figure').has('img').remove();$('a.image-link').remove();
  $('p').each((_,n)=>{const q=$(n);if(!q.text().trim()&&!q.find('input,button,a,code').length)q.remove()});
- $.root().append('<link rel="stylesheet" href="../assets/worldinfo-guide-v1.css?v=layout4"><link rel="stylesheet" href="../assets/library-guide-layout.css?v=layout4"><script defer src="../assets/worldinfo-guide-v1.js?v=suite7"></script>');
+ $.root().append('<link rel="stylesheet" href="../assets/worldinfo-guide-v1.css?v=layout4"><link rel="stylesheet" href="../assets/library-guide-layout.css?v=layout4"><script defer src="../assets/worldinfo-guide-v1.js?v=suite8"></script>');
 }
