@@ -562,19 +562,24 @@ fs.mkdirSync(out,{recursive:true});
           assert.equal(keySkin.width,'1px',slug+' existing button geometry preserved');
           assert.equal(keySkin.radius,'3px',slug+' existing asymmetric corners preserved');
         }else{
-          assert.equal(keySkin.image,'none',slug+' no AI-panel-only gradient');
-          assert.equal(keySkin.background,'rgb(232, 223, 237)',slug+' rounded lilac glass command face');
-          assert.equal(keySkin.top,'rgba(188, 170, 132, 0.282)',slug+' common subtle rim');
+          assert.ok(keySkin.image.startsWith('linear-gradient(180deg')&&keySkin.image.includes('data:image/webp;base64,'),slug+' original pearl texture and luminous glass finish');
+          assert.equal(keySkin.background,'rgb(249, 246, 237)',slug+' ivory glass command face');
+          assert.equal(keySkin.top,'rgba(179, 155, 115, 0.52)',slug+' fine antique gold rim');
           assert.equal(keySkin.width,'1px');
           assert.equal(keySkin.radius,'8px',slug+' quick-reply-like round corners');
           assert.ok(keySkin.shadow.includes('inset'),slug+' subtle glass highlight');
           const iconKey=frame.locator('#openai_api-presets .menu_button').first();
-          const iconSkin=await iconKey.evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderTopLeftRadius]});
-          assert.deepEqual(iconSkin,['rgb(232, 223, 237)','8px'],slug+' real icon commands retain glass material');
+          const iconSkin=await iconKey.evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderTopLeftRadius,s.backgroundImage.slice(0,400)]});
+          assert.deepEqual(iconSkin,['rgb(249, 246, 237)','8px',keySkin.image],slug+' real icon commands share the pearl finish');
           const moveKey=frame.locator('#left-nav-panel [data-action="hint:move"]');
           assert.ok(await moveKey.isVisible(),slug+' move toggle command preview');
-          const tabSkins=await frame.locator('.openai-tab-button').evaluateAll(nodes=>nodes.map(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderTopLeftRadius]}));
-          assert.ok(tabSkins.every(s=>s[1]==='8px')&&tabSkins.some(s=>s[0]==='rgb(220, 208, 229)')&&tabSkins.some(s=>s[0]==='rgb(242, 236, 239)'),slug+' tabs have distinct rounded selected and unselected faces');
+          const tabSkins=await frame.locator('.openai-tab-button').evaluateAll(nodes=>nodes.map(el=>{const s=getComputedStyle(el);return {active:el.classList.contains('active'),bg:s.backgroundColor,image:s.backgroundImage,radius:s.borderTopLeftRadius,bottom:s.borderBottomColor}}));
+          assert.ok(tabSkins.every(s=>s.bg==='rgba(0, 0, 0, 0)'&&s.radius==='0px'),slug+' tabs are not solid keycaps');
+          assert.ok(tabSkins.some(s=>s.active&&s.image.includes('data:image/svg+xml')&&s.bottom!=='rgba(0, 0, 0, 0)')&&tabSkins.some(s=>!s.active&&s.image==='none'),slug+' selected tab keeps floral crest and gold seam');
+          if(lang==='ko'){
+            const glassShot=await frame.locator('#left-nav-panel').screenshot({type:'jpeg',quality:60,path:out+'/vitrail-ai-panel.jpg'});
+            console.log('VITRAIL_AI_PANEL_JPEG '+glassShot.toString('base64'));
+          }
           // Compare actual CustomPreset IDs against an ordinary command in a neutral drawer.
           const fixtureSkin=await frame.locator('body').evaluate(async body=>{
             const panel=body.querySelector('#left-nav-panel'),holder=body.querySelector('#top-settings-holder');
@@ -598,7 +603,8 @@ fs.mkdirSync(out,{recursive:true});
           });
           assert.deepEqual(fixtureSkin.normal,[fixtureSkin.common,fixtureSkin.common,fixtureSkin.common],slug+' extension commands match common glass keys');
           assert.deepEqual(fixtureSkin.active,fixtureSkin.commonActive,slug+' common active state');
-          assert.equal(fixtureSkin.active[0],'rgb(220, 208, 229)',slug+' selected glass face');
+          assert.equal(fixtureSkin.active[0],'rgb(228, 226, 211)',slug+' selected pale olive glass face');
+          assert.ok(fixtureSkin.active[1].includes('data:image/webp;base64,'),slug+' selected glass retains pearl texture');
           assert.deepEqual(fixtureSkin.disabled,fixtureSkin.commonDisabled,slug+' common disabled state');
         }
 
@@ -618,7 +624,9 @@ fs.mkdirSync(out,{recursive:true});
             try{return [...fixture.children].map(skin)}finally{fixture.remove();}
           });
           assert.deepEqual(userSkins[0],userSkins[1],slug+' text and native glyph commands have the same glass material');
-          assert.deepEqual(userSkins[0].slice(0,5),['rgb(232, 223, 237)','none','rgba(188, 170, 132, 0.282)','8px','8px'],slug+' visible user-panel glass material');
+          assert.equal(userSkins[0][0],'rgb(249, 246, 237)',slug+' user-panel ivory face');
+          assert.ok(userSkins[0][1].startsWith('linear-gradient(180deg')&&userSkins[0][1].includes('data:image/webp;base64,'),slug+' user-panel pearl finish');
+          assert.deepEqual(userSkins[0].slice(2,5),['rgba(179, 155, 115, 0.52)','8px','8px'],slug+' user-panel rounded gold rim');
         }
         const drawerMotion=await frame.locator('#user-settings-block.openDrawer').evaluate(el=>{const s=getComputedStyle(el);return [s.transitionProperty,s.animationName]});
         assert.deepEqual(drawerMotion,['none','none'],slug+' native drawer avoids repeated height animation');
