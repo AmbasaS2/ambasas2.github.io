@@ -533,6 +533,19 @@ fs.mkdirSync(out,{recursive:true});
         }
         await frame.locator('[data-ir-tab="openai"]').click();
         assert.ok(await frame.locator('#openai_api-presets').isVisible());
+        // Check a real text command rather than a selected tab or icon-only control.
+        const commandKey=frame.locator('#left-nav-panel .preview-preset-customize-row .menu_button').first();
+        assert.ok(await commandKey.isVisible(),slug+' preset customization command visible');
+        const keySkin=await commandKey.evaluate(el=>{
+          const s=getComputedStyle(el);
+          return {image:s.backgroundImage.slice(0,400),top:s.borderTopColor,bottom:s.borderBottomColor,width:s.borderTopWidth,radius:s.borderTopLeftRadius,shadow:s.boxShadow};
+        });
+        assert.ok(keySkin.image.startsWith('linear-gradient(145deg'),slug+' theme-specific command material');
+        assert.equal(keySkin.top,'rgba(0, 0, 0, 0)',slug+' no dark enclosing stroke');
+        assert.equal(keySkin.bottom,name==='Nacre'?'rgba(201, 176, 215, 0.282)':'rgba(179, 154, 112, 0.35)',slug+' subtle inlaid edge');
+        assert.equal(keySkin.width,'1px',slug+' existing button geometry preserved');
+        assert.equal(keySkin.radius,'3px',slug+' existing asymmetric corners preserved');
+
         const toggle=frame.locator('.prompt-manager-toggle-action').first();
         const before=await toggle.getAttribute('class');await toggle.click();
         assert.notEqual(await toggle.getAttribute('class'),before);
