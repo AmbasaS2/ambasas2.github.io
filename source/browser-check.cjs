@@ -516,6 +516,21 @@ fs.mkdirSync(out,{recursive:true});
         assert.deepEqual(innerSkin,['rgba(0, 0, 0, 0)','none','none'],slug+' no competing inner background');
         await frame.locator('#options_button').click();
         assert.equal(await basicMenu.count(),0,slug+' native chat menu closed');
+        if(name==='Vitrail'){
+          // Native popup structure: the dialog owns the surface; the content is not a second card.
+          const modalSkin=await frame.locator('body').evaluate(body=>{
+            const dialog=document.createElement('dialog');dialog.className='popup';
+            dialog.innerHTML='<div class="popup-body"><div class="popup-content"><div><div data-i18n="Are you sure you want to delete the theme?">Are you sure you want to delete the theme?</div><b>Sample theme</b></div></div><div class="popup-controls"><div class="popup-button-ok menu_button">Yes</div><div class="popup-button-cancel menu_button">No</div></div></div>';
+            body.append(dialog);
+            try{
+              dialog.showModal();
+              const outer=getComputedStyle(dialog),inner=getComputedStyle(dialog.querySelector('.popup-content'));
+              return {outer:outer.backgroundColor,inner:[inner.backgroundColor,inner.backgroundImage,inner.borderTopWidth,inner.borderTopLeftRadius,inner.boxShadow]};
+            }finally{dialog.close();dialog.remove();}
+          });
+          assert.equal(modalSkin.outer,'rgb(248, 245, 237)',slug+' opaque original dialog shell');
+          assert.deepEqual(modalSkin.inner,['rgba(0, 0, 0, 0)','none','0px','0px','none'],slug+' no nested confirmation card');
+        }
         if(name==='Nacre'){
           // Isolated native Quick Reply fixtures; the public preview deliberately omits QR.
           const qrSurfaces=await frame.locator('body').evaluate(body=>{
