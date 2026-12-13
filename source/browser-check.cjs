@@ -572,7 +572,7 @@ fs.mkdirSync(out,{recursive:true});
         await frame.locator('[data-action="reset-chat"]').click();
         assert.equal(await frame.locator('#chat > .mes').count(),2,slug+' reset restores sample messages');
         const json=await page.request.get(base+'assets/iriver-native/themes/'+name+'.json');
-        assert.equal(json.status(),200);const published=await json.json();assert.equal(published.name,icon+' '+display);assert.ok(published.custom_css.includes('final sculpted composer objects'),'Updated v1.0 theme JSON');assert.ok(await frame.locator('#decorative-theme').evaluate(el=>el.textContent.includes('final sculpted composer objects')),'Preview uses the selected A design');
+        assert.equal(json.status(),200);const published=await json.json();assert.equal(published.name,icon+' '+display);assert.ok(published.custom_css.includes('final sculpted composer objects'),'Updated v1.0 theme JSON');assert.ok(Math.max(...published.custom_css.split('\n').map(x=>x.length))<2048,'Bound embedded data line length');assert.ok(published.custom_css.includes('#user-settings-block #customCSS { white-space: pre !important;'),'Native CSS editor guard');assert.ok(await frame.locator('#decorative-theme').evaluate(el=>el.textContent.includes('final sculpted composer objects')),'Preview uses the selected A design');
       }
     }
     await require('./theme-device-check.cjs')({page,visit,out});

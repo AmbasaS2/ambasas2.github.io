@@ -59,7 +59,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision in [("Nacre","nacre-theme","571bc87d8eb024e1780f9981f32ec8832edc61ab"),("Vitrail","vitrail-theme","84021abce9283b1862c543f015dc11c9e477782e")]:
+for name,slug,revision in [("Nacre","nacre-theme","04fbdf5b9a71a10ba4df19330a2c8cdcfed14bd3"),("Vitrail","vitrail-theme","798698e46fcdc9ecf0aeb85c9ff4e793463185c3")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
     j=json.loads(data)
     assert j["name"] == {"Nacre":"🦋 Nacre_나비 자개","Vitrail":"💠 Vitrail_유리 정원"}[name] and name+" v1.0" in j["custom_css"]
@@ -67,7 +67,11 @@ for name,slug,revision in [("Nacre","nacre-theme","571bc87d8eb024e1780f9981f32ec
     assert "Native deletion and danger states must take precedence" in j["custom_css"], "Missing native deletion state fix"
     assert "#dialogue_del_mes #dialogue_del_mes_ok.menu_button" in j["custom_css"], "Missing high-specificity destructive control fix"
     assert "#top-settings-holder > .drawer > .drawer-content {\n    transition-property: none !important;\n    animation: none !important;\n}" in j["custom_css"], "Missing drawer performance fix"
-    composer = j["custom_css"].rsplit("/* v1.0 — selected A finish: final sculpted composer objects.", 1)
+    # CSS escaped newlines preserve the URL bytes and avoid giant text-editor lines.
+    css = j["custom_css"].replace("\\" + "\n", "")
+    assert max(map(len, j["custom_css"].splitlines())) < 2048, "Oversized CSS editor line"
+    assert "#user-settings-block #customCSS { white-space: pre !important;" in css, "Missing CSS editor layout guard"
+    composer = css.rsplit("/* v1.0 — selected A finish: final sculpted composer objects.", 1)
     assert len(composer) == 2, "Missing final composer section"
     assert "padding:3px 8px 8px !important;" in composer[1], "Native composer spacing missing"
     assert f"flex-basis:calc(100% - var(--{name.lower()}-send-control-size) - 5px)" not in composer[1], "Unexpected composer width override"
