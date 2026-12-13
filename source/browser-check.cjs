@@ -562,7 +562,7 @@ fs.mkdirSync(out,{recursive:true});
           assert.equal(keySkin.width,'1px',slug+' existing button geometry preserved');
           assert.equal(keySkin.radius,'3px',slug+' existing asymmetric corners preserved');
         }else{
-          assert.ok(keySkin.image.startsWith('linear-gradient(180deg')&&keySkin.image.includes('data:image/webp;base64,'),slug+' original pearl texture and luminous glass finish');
+          assert.ok(keySkin.image.startsWith('linear-gradient(')&&keySkin.image.includes('rgba(255, 253, 247, 0.88)')&&keySkin.image.includes('data:image/webp;base64,'),slug+' original pearl texture and luminous glass finish');
           assert.equal(keySkin.background,'rgb(249, 246, 237)',slug+' ivory glass command face');
           assert.equal(keySkin.top,'rgba(179, 155, 115, 0.52)',slug+' fine antique gold rim');
           assert.equal(keySkin.width,'1px');
@@ -625,7 +625,7 @@ fs.mkdirSync(out,{recursive:true});
           });
           assert.deepEqual(userSkins[0],userSkins[1],slug+' text and native glyph commands have the same glass material');
           assert.equal(userSkins[0][0],'rgb(249, 246, 237)',slug+' user-panel ivory face');
-          assert.ok(userSkins[0][1].startsWith('linear-gradient(180deg')&&userSkins[0][1].includes('data:image/webp;base64,'),slug+' user-panel pearl finish');
+          assert.ok(userSkins[0][1].startsWith('linear-gradient(')&&userSkins[0][1].includes('rgba(255, 253, 247, 0.88)')&&userSkins[0][1].includes('data:image/webp;base64,'),slug+' user-panel pearl finish');
           assert.deepEqual(userSkins[0].slice(2,5),['rgba(179, 155, 115, 0.52)','8px','8px'],slug+' user-panel rounded gold rim');
         }
         const drawerMotion=await frame.locator('#user-settings-block.openDrawer').evaluate(el=>{const s=getComputedStyle(el);return [s.transitionProperty,s.animationName]});
