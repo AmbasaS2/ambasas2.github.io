@@ -626,8 +626,8 @@ export const memoryGuideDetails={
             "Anchor / NPC"
           ],
           "body": [
-            "기본 벡터 호출.",
-            "Vector by default."
+            "신규 설치 시 키워드로 불러옵니다. NPC는 전용 로어북을 연결한 경우에 사용합니다.",
+            "New installs use keywords. NPC records require a linked NPC lorebook."
           ]
         },
         {
@@ -637,8 +637,8 @@ export const memoryGuideDetails={
             "Memory"
           ],
           "body": [
-            "최근 완료 Scene 3개는 기본 상시 주입, 이전 Scene은 벡터 또는 키워드입니다.",
-            "The latest three completed Scenes are always-on by default; older Scenes use vector or keywords."
+            "신규 설치 시 최근 완료 Scene 3개는 상시 주입하고, 이전 Scene은 키워드로 불러옵니다. 최근 Scene도 수집할 때 키워드를 함께 요청합니다. 업데이트해도 기존 설정과 로어북은 유지됩니다.",
+            "On new installs, the latest three completed Scenes are always on. Older Scenes use keywords. Collection requests keywords even for recent Scenes. Updates keep your existing settings and lorebooks."
           ]
         }
       ]
