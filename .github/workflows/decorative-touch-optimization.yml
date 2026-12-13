@@ -1,0 +1,34 @@
+name: Decorative theme indexed selector optimization
+on:
+  push:
+    branches: ['qa/decorative-touch-optimization-20261213']
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: SillyTavern/SillyTavern
+          ref: 4ed13724115cd156200cf0ea9249828c5c0ed21f
+          path: native-st
+      - name: Prepare exact theme revisions and browser
+        run: |
+          mkdir -p "$RUNNER_TEMP/qa" native-st/public/qa-themes
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/AmbasaS2/nacre-theme/04fbdf5b9a71a10ba4df19330a2c8cdcfed14bd3/Nacre.json -o native-st/public/qa-themes/Nacre.json
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/AmbasaS2/vitrail-theme/798698e46fcdc9ecf0aeb85c9ff4e793463185c3/Vitrail.json -o native-st/public/qa-themes/Vitrail.json
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/AmbasaS2/iriver-theme/60dc4e5606f8124810d32e6f2bb4f5a9a5fc9ae1/themes/dark/iRiver_Slytherin_Dark_Highlighter.json -o native-st/public/qa-themes/iRiver.json
+          npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund playwright pngjs
+          echo "NODE_PATH=$RUNNER_TEMP/qa/node_modules" >> "$GITHUB_ENV"
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          if [ -n "$CHROME" ]; then echo "CHROME_BIN=$CHROME" >> "$GITHUB_ENV"; else "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install chromium; fi
+      - name: Compare exact touch semantics and measured input latency
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory native-st/public >/tmp/native-qa-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          curl --fail --retry 5 --retry-connrefused --retry-delay 1 http://localhost:8765/index.html -o /tmp/native-qa-index.html
+          node source/decorative-touch-optimization.cjs
