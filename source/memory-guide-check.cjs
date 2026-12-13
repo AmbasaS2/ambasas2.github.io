@@ -100,10 +100,15 @@ module.exports=async function checkMemory({page,visit,out}){
  await p('workshop').locator('[data-merge-choice="0"]').check();
  assert.equal(await p('workshop').locator('[data-merge-choice="1"]').isDisabled(),true);
  assert.equal(await p('workshop').locator('[data-merge-body]').count(),0);
+ await b('workshop','merge-language').click();
+ assert.equal(await p('workshop').locator('[data-merge-body]').count(),0);
  await p('workshop').locator('[data-merge-detail="0"] summary').click();
  await p('workshop').locator('[data-merge-body="12"] summary').click();
  await p('workshop').locator('[data-merge-body="12"] p').waitFor({state:'visible'});
  assert.match(await p('workshop').locator('[data-merge-body="12"] p').innerText(),/다투었다/);
+ await b('workshop','merge-language').click();
+ assert.match(await p('workshop').locator('[data-merge-body="12"] p').innerText(),/argued/);
+ assert.ok(await p('workshop').locator('[data-merge-choice="0"]').isChecked());
  await b('workshop','merge-none').click();assert.equal(await b('workshop','merge-review').isDisabled(),true);
  await b('workshop','merge-all').click();assert.match(await b('workshop','merge-review').innerText(),/\(1\)/);
  await b('workshop','merge-review').click();assert.equal(await p('workshop').locator('.mb-proposal').count(),1);

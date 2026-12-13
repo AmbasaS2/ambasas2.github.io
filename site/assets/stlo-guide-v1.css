@@ -149,6 +149,15 @@
 .sg-window.sg-interactive>.sg-view{min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-block:8px}
 .sg-window.sg-interactive>:is(.sg-title,.sg-tabs,.sg-footer,.sg-confirm,.sg-debug){flex-shrink:0}
 .sg-window.sg-interactive>.sg-title{padding-block:8px 5px}
+@font-face{font-family:STLOGlyphs;src:url(./iriver-native/webfonts/fa-solid-900.woff2) format('woff2');font-weight:900}
+.sg-window .sg-manager-heading,.sg-tools{display:flex;align-items:center;gap:6px}
+.sg-manager-heading>span{flex:1;text-align:start;overflow-wrap:anywhere;word-break:keep-all}
+.sg-tools{max-width:58%;margin-left:auto}
+.sg-tools .sg-wand{display:inline-flex;align-items:center;gap:4px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;padding-inline:6px}
+.sg-tools .sg-bug{flex:none;border:0;background:transparent;padding:4px}
+.sg-wand:before,.sg-bug:before{font:900 1em STLOGlyphs}
+.sg-wand:before{content:"\e2ca"}
+.sg-bug:before{content:"\f188"}
 .sg-window.sg-interactive>.sg-footer{padding-block:6px}
 .sg-recommend-panel{display:grid;gap:4px}
 .sg-recommend-panel .sg-recommend-heading{position:relative;min-height:24px;padding-inline-end:26px}
