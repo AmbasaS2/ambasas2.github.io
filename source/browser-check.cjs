@@ -516,6 +516,21 @@ fs.mkdirSync(out,{recursive:true});
         assert.deepEqual(innerSkin,['rgba(0, 0, 0, 0)','none','none'],slug+' no competing inner background');
         await frame.locator('#options_button').click();
         assert.equal(await basicMenu.count(),0,slug+' native chat menu closed');
+        if(name==='Nacre'){
+          // Isolated native Quick Reply fixtures; the public preview deliberately omits QR.
+          const qrSurfaces=await frame.locator('body').evaluate(body=>{
+            const fixture=document.createElement('div');
+            fixture.innerHTML='<div class="ctx-blocker"><ul class="ctx-menu list-group"><li class="list-group-item ctx-item">Quick reply</li></ul></div><div id="qr--popout" class="qr--popout draggable"><div class="qr--body"><div class="qr--buttons qr--color" style="--qr--color:rgb(40, 80, 120)"><div class="qr--button">Quick reply</div></div></div></div>';
+            body.append(fixture);
+            try{
+              return ['.ctx-blocker .ctx-menu.list-group','#qr--popout'].map(sel=>{
+                const s=getComputedStyle(fixture.querySelector(sel));
+                return [s.backgroundColor,s.opacity];
+              });
+            }finally{fixture.remove();}
+          });
+          assert.deepEqual(qrSurfaces,[['rgb(28, 25, 33)','1'],['rgb(28, 25, 33)','1']],slug+' opaque quick reply surfaces');
+        }
         await frame.locator('[data-ir-tab="openai"]').click();
         assert.ok(await frame.locator('#openai_api-presets').isVisible());
         const toggle=frame.locator('.prompt-manager-toggle-action').first();
