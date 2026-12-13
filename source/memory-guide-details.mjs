@@ -868,8 +868,8 @@ export const memoryGuideDetails={
             "1. Review"
           ],
           "body": [
-            "새 Scene과 Nexus 변경을 제목별로 펼쳐 읽습니다.",
-            "Expand new Scenes and Nexus updates by title."
+            "새 Scene과 Nexus 변경을 제목별로 펼쳐 읽습니다. 보류된 Nexus 제안은 사유와 본문을 확인할 수 있으며, 승인하면 정상 항목만 로어북에 저장됩니다.",
+            "Expand new Scenes and Nexus updates by title. Held proposals show the reason and proposed text. Approval saves only valid items to the lorebooks."
           ]
         },
         {
@@ -890,8 +890,8 @@ export const memoryGuideDetails={
             "3. Save"
           ],
           "body": [
-            "완료된 사건은 Memory, 계속 알아야 할 사실과 현재 상태는 Nexus에 저장합니다.",
-            "Completed events go to Memory; facts and continuity go to Nexus."
+            "원문을 숨긴 뒤에도 같은 채팅의 기억 정비소에서 보류된 Nexus 제안을 열 수 있습니다. 교체할 기존 항목을 직접 고르고 변경 전후의 본문 전체를 확인해 저장하거나, 제안만 삭제하세요. 다시 수집할 필요는 없습니다.",
+            "After saving, even with messages hidden, open Held Nexus proposals in Memory Workshop in the same chat. Choose an existing entry and review the full replacement before saving, or discard the proposal. No recollection is needed."
           ]
         },
         {
@@ -1930,8 +1930,8 @@ export const memoryGuideDetails={
         {
           "kind": "paragraph",
           "body": [
-            "자동 탐색 또는 직접 선택으로 분석한 뒤, 대표 제목과 Scene 번호, 판단 이유를 보고 후보를 선택합니다. 같은 Scene이 포함된 후보는 동시에 선택할 수 없습니다. 판단 근거를 펼쳐 확인한 뒤 선택 항목 검토에서 변경안을 확인하고 저장하세요.",
-            "Choose automatic discovery or manual selection, then select candidates using their title, Scene numbers and reason. Candidates sharing a Scene cannot be selected together. Expand the supporting evidence, review selected changes and save."
+            "자동 탐색은 하나의 사건으로 이어지는 후보를 찾습니다. 판단 근거를 펼쳐 보고 겹치지 않는 후보를 선택하세요. 직접 선택은 서로 다른 사건도 합칠 수 있습니다. Scene 2~16개를 고르면 한 번의 AI 요청으로 선택한 기억 전체를 시간순으로 정리한 초안을 만듭니다. 초안을 검토하고 필요한 부분을 수정한 뒤 저장하세요.",
+            "Automatic discovery looks for parts of one incident. Review the evidence and select groups that do not overlap. Manual selection accepts separate events too. Choose 2–16 Scenes to draft one chronological entry from all selected memories in a single AI request. Review and edit the draft before saving."
           ]
         },
         {
@@ -2463,7 +2463,7 @@ export const memoryGuideDetails={
         {
           "kind": "option",
           "label": [
-            "STLO 권장 설정 자동 적용",
+            "예산관리기 권장 설정 자동 적용",
             "Apply recommended STLO settings automatically"
           ],
           "body": [
@@ -2474,7 +2474,7 @@ export const memoryGuideDetails={
         {
           "kind": "option",
           "label": [
-            "수집된 기억 자동 번역",
+            "수집된 기억 자동 번역 연동 (로북매)",
             "Automatically translate collected memories"
           ],
           "body": [

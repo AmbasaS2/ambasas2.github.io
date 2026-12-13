@@ -103,6 +103,12 @@ module.exports=async function checkMemory({page,visit,out}){
  await b('workshop','merge-all').click();assert.match(await b('workshop','merge-review').innerText(),/\(1\)/);
  await b('workshop','merge-review').click();assert.equal(await p('workshop').locator('.mb-proposal').count(),1);
  await b('workshop','apply').click();
+ await b('workshop','scene:merge').click();await p('workshop').locator('[data-merge-mode="manual"]').check();
+ await b('workshop','merge-next').click();await p('workshop').locator('[data-merge-scope="11"]').check();
+ await p('workshop').locator('[data-merge-scope="12"]').uncheck();await b('workshop','merge-scan').click();
+ assert.equal(await p('workshop').locator('[data-merge-choice]').count(),0);
+ assert.equal(await p('workshop').locator('.mb-proposal').count(),1);
+ assert.match(await p('workshop').innerText(),/011, 013/);await b('workshop','apply').click();
  await f('chat-settings','applyStloBudget').uncheck();assert.equal(await f('chat-settings','translateCollected').isChecked(),false);
  await b('chat-settings','companion-info:translateCollected').click();assert.match(await p('chat-settings').locator('[data-companion-help="translateCollected"]').innerText(),/추가 AI/);
  await f('chat-settings','translateCollected').check();assert.equal(await f('chat-settings','translateCollected').isChecked(),true);

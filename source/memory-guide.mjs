@@ -60,7 +60,7 @@ export function memoryGuide($,l){
  ex('nexus','🧹 Nexus 분석 및 정리','🧹 Nexus analysis and cleanup','분석을 누르고 중복과 충돌 제안을 선택하세요.','Analyze, then select duplicate/conflict proposals.')+
  ex('retcon','🪄 기억 조작','🪄 Memory revision','아래 설정 수정, 사건 추가, 타임스킵 버튼으로 요청을 입력하고 기억 분석하기를 누르세요.','Choose a fact revision, event insertion or time skip, then press Analyze memories.')+
  ex('retcon-review','변경안 검토와 편집','Review and edit changes','변경 전후를 펼치고 제안 번역으로 확인한 뒤 원하는 변경만 적용하세요.','Expand the changes, use Translate proposals and apply the changes you select.')+
- ex('scene-merge','✂️ Scene 병합','✂️ Merge scenes','자동 탐색 또는 직접 선택 후 병합 후보를 고르고, 판단 근거와 변경안을 확인하세요.','Choose automatic discovery or manual selection, select candidates, then inspect their evidence and proposed changes.')+
+ ex('scene-merge','✂️ Scene 병합','✂️ Merge scenes','자동 탐색으로 후보를 찾거나, 직접 선택으로 한 초안에 담을 Scene을 고르세요.','Discover candidates automatically or pick Scenes to draft one entry directly.')+
  ex('scene-split','Scene 분할','Split a scene','여러 사건이 섞인 Scene을 분리해 보세요.','Separate a Scene containing multiple events.')+
  ex('scene-shorten','사건 줄이기','Shorten a scene','긴 Scene을 골라 줄이는 제안을 검토하세요.','Choose a long Scene and inspect a shortening proposal.')+
  ex('inject','🗂️ 역할별 기억 주입 변경','🗂️ Bulk injection changes','역할 옆 주입 아이콘을 눌러 보세요.','Press the recall icon beside a role.')+
