@@ -634,6 +634,23 @@ fs.mkdirSync(out,{recursive:true});
           assert.deepEqual(enabled.radius,disabled.radius,slug+' unchanged row shape');
           assert.equal(enabled.bottom,'rgba(179, 154, 112, 0.2)',slug+' quiet prompt bottom seam');
         }
+        if(name==='Vitrail'){
+          await frame.locator('[data-action="openai-tab:parameters"]').click();
+          const rows=frame.locator('#range_block_openai > .range-block');
+          assert.ok(await rows.count()>=6,slug+' representative parameter rows rendered');
+          const paints=await rows.evaluateAll(nodes=>nodes.map(el=>{const s=getComputedStyle(el);return {background:s.backgroundColor,image:s.backgroundImage,radius:s.borderTopLeftRadius,edges:[s.borderTopWidth,s.borderRightWidth,s.borderBottomWidth,s.borderLeftWidth],shadow:s.boxShadow};}));
+          assert.ok(paints.every(s=>s.background==='rgba(0, 0, 0, 0)'&&s.image==='none'&&s.radius==='0px'&&s.edges.every(x=>x==='0px')&&s.shadow==='none'),slug+' all parameter rows have no callout surface');
+          const streaming=frame.locator('#range_block_openai .range-block:has(> .toggle-description)');
+          assert.equal(await streaming.count(),1,slug+' native toggle-description row included');
+          const stream=frame.locator('#stream_toggle');
+          const checked=await stream.isChecked();await stream.click();
+          assert.equal(await stream.isChecked(),!checked,slug+' streaming still toggles');
+          await stream.click();assert.equal(await stream.isChecked(),checked);
+          assert.ok(await frame.locator('#openai_max_tokens').isVisible()&&await frame.locator('#temp_openai').isVisible(),slug+' numeric and slider controls preserved');
+          if(lang==='ko')await frame.locator('#left-nav-panel').screenshot({path:out+'/vitrail-open-parameters.png'});
+          await frame.locator('[data-action="openai-tab:prompts"]').click();
+          assert.ok(await frame.locator('#completion_prompt_manager_list').isVisible(),slug+' return to prompts works');
+        }
         await frame.locator('[data-ir-tab="user"]').click();
         assert.ok(await frame.locator('#user-settings-block.openDrawer').isVisible());
         if(name==='Vitrail'){

@@ -59,7 +59,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761cab0f3934d04"),("Vitrail","vitrail-theme","8a97c97c70b08e6a97119036ae815588b3b2bbbc")]:
+for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761cab0f3934d04"),("Vitrail","vitrail-theme","d8e7c5dd24d2f22a38c5aad1cdcaee4c0dd554f4")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
     j=json.loads(data)
     assert j["name"] == {"Nacre":"🦋 Nacre_나비 자개","Vitrail":"💠 Vitrail_유리 정원"}[name] and name+" v1.0" in j["custom_css"]
@@ -103,6 +103,9 @@ for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761c
         assert "/* Flat glass fields with an antique-gold lead line; keep the native select arrow. */" not in css, "Redundant user-only field skin"
         assert "#WorldInfo .select2-selection--single,\n#WorldInfo .select2-selection--multiple {\n    border-radius: var(--vitrail-radius)" not in css, "Obsolete lorebook capsule style"
         assert "background:#e8dfed !important;" not in css, "Unexpected solid lilac command face"
+        parameter_row = css.split("body #left-nav-panel #range_block_openai > .range-block {", 1)[1].split("}", 1)[0]
+        assert "background:transparent !important;" in parameter_row and "border-radius:0 !important;" in parameter_row, "Parameter rows must remain open, not colored cards"
+        assert "#range_block_openai > .range-block:has(> .toggle-description)" not in css, "Obsolete toggle callout override"
         assert "/* Text commands are glass tabs; icon-only commands retain their bare glyph." not in css, "Competing user-settings button skin"
         assert "/* Icon-only controls do not sit inside glossy rectangular keycaps." not in css, "Competing transparent action-button skin"
     if name == "Nacre":
