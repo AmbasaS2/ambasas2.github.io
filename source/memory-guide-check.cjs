@@ -68,7 +68,7 @@ module.exports=async function checkMemory({page,visit,out}){
  assert.match(await p('injection').locator('.mb-recall-picker summary').first().innerText(),/벡터/);
  await p('injection').locator('[data-mbf="memoryPosition"]').selectOption('1');assert.equal(await p('injection').locator('[data-mbf="nexusPosition"]').inputValue(),'0');
  await b('advanced-ai','prompt-order').click();await b('advanced-ai','order-move:1:-1').click();await b('advanced-ai','order-save').click();await b('advanced-ai','prompt-order').click();assert.match(await p('advanced-ai').locator('.mb-list-line').first().innerText(),/추가 컨텍스트/);await b('advanced-ai','order-cancel').click();
- await f('auto','auto').check();await f('auto','unit').selectOption('messages');assert.equal(await f('auto','messages').inputValue(),'50');
+ await f('auto','auto').check();assert.equal(await f('auto','tokens').inputValue(),'40000');await f('auto','unit').selectOption('messages');assert.equal(await f('auto','messages').inputValue(),'50');
  await b('auto','tab:side').click();await b('auto','run').click();await b('auto','save').click();assert.match(await p('auto').locator('.mb-info').last().innerText(),/저장/);
  await b('side-run','source:scene').click();await b('side-run','review').click();await b('side-run','save').click();
  await f('npc','book').selectOption('new');await b('npc','review').click();await b('npc','save').click();assert.match(await p('npc').locator('.mb-info').last().innerText(),/등록/);
