@@ -657,6 +657,24 @@ fs.mkdirSync(out,{recursive:true});
         assert.equal(await frame.locator('.drawer-content.openDrawer').count(),0);
         assert.ok(await frame.locator('#chat').isVisible());
 
+        if(name==='Vitrail'){
+          await frame.locator('[data-ir-tab="world"]').click();
+          const compact=frame.locator('#WorldInfo #WIMultiSelector + .range-block .inline-drawer-header');
+          const contents=frame.locator('#WorldInfo #WIMultiSelector + .range-block .inline-drawer-content');
+          assert.ok(await compact.isVisible(),slug+' compact world activation header visible');
+          const compactSkin=await compact.evaluate(el=>{
+            const s=getComputedStyle(el),text=el.querySelector('b'),icon=el.querySelector('.inline-drawer-icon');
+            const r=el.getBoundingClientRect(),b=text.getBoundingClientRect(),i=icon.getBoundingClientRect();
+            return {background:s.backgroundColor,image:s.backgroundImage,shadow:s.boxShadow,border:s.borderTopWidth,radius:s.borderTopLeftRadius,nonoverlap:b.right<=i.left+.5,fits:b.left>=r.left-.5&&i.right<=r.right+.5};
+          });
+          assert.deepEqual([compactSkin.background,compactSkin.image,compactSkin.shadow,compactSkin.border,compactSkin.radius],['rgba(0, 0, 0, 0)','none','none','0px','0px'],slug+' no decorative overlap on compact world heading');
+          assert.ok(compactSkin.nonoverlap&&compactSkin.fits,slug+' label and disclosure icon fit without overlap');
+          assert.equal(await contents.isVisible(),false,slug+' activation starts collapsed');
+          await compact.click();assert.ok(await contents.isVisible(),slug+' activation expands');
+          await compact.click();assert.equal(await contents.isVisible(),false,slug+' activation collapses');
+          await page.locator('[data-decor-close]').click();
+        }
+
         // Exercise the native deletion state in all three chat layouts. The preview
         // is isolated; these actions only operate on its sample messages.
         for(const mode of ['1','0','2']){

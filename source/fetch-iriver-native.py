@@ -59,7 +59,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761cab0f3934d04"),("Vitrail","vitrail-theme","3ff9274050e3373383592e31ea4cbfcc15333596")]:
+for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761cab0f3934d04"),("Vitrail","vitrail-theme","130c9b5620d7236130c4c996d28a1ae238c0a0e9")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
     j=json.loads(data)
     assert j["name"] == {"Nacre":"🦋 Nacre_나비 자개","Vitrail":"💠 Vitrail_유리 정원"}[name] and name+" v1.0" in j["custom_css"]
@@ -95,6 +95,9 @@ for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761c
         command_face = re.search(r"background:([^;]+);", commands).group(1)
         assert "background:"+command_face+";" in enabled_prompt, "Enabled prompts must use the existing pearl command finish"
         assert "border-block-end-color:#b39a7033" in enabled_prompt, "Enabled prompt seam must remain subdued"
+        compact_wi = css.split("#WorldInfo #WIMultiSelector + .range-block .inline-drawer-header {", 1)[1].split("}", 1)[0]
+        assert "background: transparent !important;" in compact_wi and "border: 0 !important;" in compact_wi, "Compact lorebook activation heading must remain undecorated"
+        assert css.count("#WIMultiSelector + .range-block .inline-drawer-header, .mes_text *") == 2, "Both shared floral-heading rules must exclude compact lorebook headings"
         assert "background:#e8dfed !important;" not in css, "Unexpected solid lilac command face"
         assert "/* Text commands are glass tabs; icon-only commands retain their bare glyph." not in css, "Competing user-settings button skin"
         assert "/* Icon-only controls do not sit inside glossy rectangular keycaps." not in css, "Competing transparent action-button skin"
