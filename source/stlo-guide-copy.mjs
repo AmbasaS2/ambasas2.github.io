@@ -695,8 +695,8 @@ export const stloGuideCopy={
         [
           "판정 대상 / 미판정",
           "Candidates / unevaluated",
-          "Jev가 어떤 범위를 처리했는지 확인합니다.",
-          "Check the scope of review."
+          "Jev가 어떤 범위를 처리했는지 확인합니다. 미판정 항목은 탈락으로 간주하지 않으며 기존 발동 조건과 예산을 따릅니다.",
+          "Check the scope of review. Unevaluated entries are not treated as rejected; they follow their existing activation conditions and budgets."
         ],
         [
           "Jev 선택 / 예산 내 선택",

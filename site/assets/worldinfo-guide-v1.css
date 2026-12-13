@@ -343,8 +343,8 @@
 /* WI Report popup content (declared styles, no inline) */
 .popup.stwii-report-popup {
   box-sizing: border-box;
-  width: min(680px, calc(100dvw - 24px)) !important;
-  max-width: min(680px, calc(100dvw - 24px)) !important;
+  width: min(560px, calc(100dvw - 24px)) !important;
+  max-width: min(560px, calc(100dvw - 24px)) !important;
   max-height: calc(100dvh - 24px);
   min-height: 0;
 }
@@ -447,7 +447,7 @@
   font-family: var(--mainFontFamily, inherit);
   font-size: var(--mainFontSize, inherit);
   display: flex; flex-direction: column; gap: 12px;
-  box-sizing: border-box; width: min(660px, 100%); max-height: min(82dvh, 900px);
+  box-sizing: border-box; width: min(560px, 100%); max-height: min(86dvh, 900px);
   min-width: 0; padding: 16px;
   border: 1px solid var(--SmartThemeBorderColor, currentColor);
   border-color: color-mix(in srgb, var(--SmartThemeBodyColor, currentColor) 38%, transparent);
@@ -458,9 +458,8 @@
 }
 .stwii--reader-header {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-  flex: 0 0 auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  flex: 0 0 auto;
 }
-.stwii--reader-dialog.stwii--reader-dragging .stwii--reader-header { cursor: grabbing; }
 .stwii--reader-activation {
   flex: 0 0 auto;
   min-width: 0;
@@ -519,7 +518,7 @@
 .stwii--reader-body a { overflow-wrap: anywhere; }
 @media (max-width:600px) {
   .stwii--reader-dialog { padding: 12px; max-height: 86dvh; }
-  .stwii--reader-body { min-height: 0; height: 62dvh; }
+  .stwii--reader-body { min-height: 0; height: auto; max-height: min(62dvh, 550px); }
 }
 
 /* Separate Lore Insight dialog; scoped to its own UI. */
@@ -533,7 +532,7 @@
 .stwii--insight-button:focus-visible,.stwii--insight-measure:focus-visible {
   outline:2px solid var(--SmartThemeEmColor,currentColor);outline-offset:2px;
 }
-.stwii--insight-dialog {width:min(640px,100%);max-height:min(86dvh,900px);gap:9px;}
+.stwii--insight-dialog {gap:9px;}
 .stwii--insight-header {align-items:center;cursor:default;touch-action:auto;}
 .stwii--insight-title {margin:0;font-size:1.08em;font-weight:600;}
 .stwii--insight-body {min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:10px;line-height:1.45;}
@@ -771,12 +770,12 @@ html:not([data-theme=dark]) .wi-native{--SmartThemeBodyColor:#3d4356;--SmartThem
 .wi-native .stwii--reader-overlay.wi-reader-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .wi-native:has(.wi-reader-layer) .wi-chat{min-height:365px}
 .wi-native .stwii--reader-dialog{max-height:100%;font-family:inherit;font-size:14px;gap:9px;box-shadow:0 8px 22px #0004;min-width:0}
-.wi-native .stwii--reader-body{height:clamp(155px,40cqw,260px);padding:10px;font-size:13px;line-height:1.6}
+.wi-native .stwii--reader-body{height:auto;max-height:min(62dvh,260px);padding:10px;font-size:13px;line-height:1.6;overflow-y:auto}
 .wi-native .stwii--reader-body p{margin:6px 0}
 .wi-native .stwii--reader-body h3,.wi-native .stwii--reader-body h4{font-family:inherit;font-size:1em;margin:6px 0;color:inherit}
 .wi-native .stwii--reader-body ul{font-size:inherit;margin:6px 0}
 .wi-native .stwii--reader-close{display:grid;place-items:center;padding:0}
-.wi-native .stwii--insight-dialog{width:100%;max-width:640px;margin:auto;max-height:620px}
+.wi-native .stwii--insight-dialog{width:min(560px,100%);margin:auto;max-height:620px}
 .wi-native .stwii--insight-body{overflow:auto;max-height:540px}
 .wi-native .stwii--insight-body h4,.wi-native .stwii--insight-body p{margin:0;font-size:inherit;line-height:1.45}
 .wi-native .stwii--insight-card small{font-size:11px}
@@ -817,8 +816,8 @@ html:not([data-theme=dark]) .wi-native{--SmartThemeBodyColor:#3d4356;--SmartThem
 .wi-native.wi-context .stwii--panel{position:relative!important;inset:auto!important;width:100%;max-width:100%!important;max-height:none!important;overflow:visible!important;box-shadow:none;z-index:1}
 .wi-native.wi-context .stwii--config-panel{max-width:460px!important;margin:auto!important}
 .wi-native.wi-context .stwii--reader-overlay,.wi-native.wi-context .wi-reader-layer{position:relative!important;inset:auto!important;display:block;min-height:0;padding:10px;background:transparent}
-.wi-native.wi-context .stwii--reader-dialog{transform:none!important;margin:0 auto;width:100%;max-width:100%;height:auto;max-height:none!important;overflow:visible}
-.wi-native.wi-context .stwii--reader-body{height:auto;min-height:65px;max-height:none!important;overflow:visible;font-size:14px;line-height:1.7}
+.wi-native.wi-context .stwii--reader-dialog{margin:0 auto;width:min(560px,100%);max-width:100%;height:auto;max-height:none!important;overflow:visible}
+.wi-native.wi-context .stwii--reader-body{height:auto;min-height:0;max-height:min(62dvh,550px);overflow-y:auto;font-size:14px;line-height:1.7}
 .wi-native .wii-activation{display:grid;gap:5px;word-break:keep-all;overflow-wrap:anywhere}
 .wi-native .wii-activation strong{margin-right:5px}
 .wi-native.wi-context .stwii--insight-dialog{max-height:none!important}

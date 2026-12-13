@@ -68,11 +68,16 @@ module.exports=async function checkMemory({page,visit,out}){
  assert.match(await p('injection').locator('.mb-recall-picker summary').first().innerText(),/벡터/);
  await p('injection').locator('[data-mbf="memoryPosition"]').selectOption('1');assert.equal(await p('injection').locator('[data-mbf="nexusPosition"]').inputValue(),'0');
  await b('advanced-ai','prompt-order').click();await b('advanced-ai','order-move:1:-1').click();await b('advanced-ai','order-save').click();await b('advanced-ai','prompt-order').click();assert.match(await p('advanced-ai').locator('.mb-list-line').first().innerText(),/추가 컨텍스트/);await b('advanced-ai','order-cancel').click();
- await f('auto','auto').check();await f('auto','unit').selectOption('messages');assert.equal(await f('auto','messages').inputValue(),'50');
+ await f('auto','auto').check();assert.equal(await f('auto','tokens').inputValue(),'40000');await f('auto','unit').selectOption('messages');assert.equal(await f('auto','messages').inputValue(),'50');
  await b('auto','tab:side').click();await b('auto','run').click();await b('auto','save').click();assert.match(await p('auto').locator('.mb-info').last().innerText(),/저장/);
  await b('side-run','source:scene').click();await b('side-run','review').click();await b('side-run','save').click();
  await f('npc','book').selectOption('new');await b('npc','review').click();await b('npc','save').click();assert.match(await p('npc').locator('.mb-info').last().innerText(),/등록/);
- assert.equal(await p('workshop').locator('.mb-work-row').count(),12);
+ assert.equal(await p('workshop').locator('.mb-work-row').count(),16);
+ await b('workshop','open:keys-generate').click();await b('workshop','keys-list').click();assert.equal(await f('workshop','pickscene13').isChecked(),true);await b('workshop','keys-review').click();
+ await b('workshop','keys-language').click();assert.equal(await f('workshop','newscene13').count(),0);await b('workshop','keys-language').click();await f('workshop','newscene13').fill('reconciliation\npromise');await b('workshop','keys-apply').click();
+ await b('workshop','open:keys-clean').click();await b('workshop','keys-list').click();await f('workshop','pickscene12').check();await b('workshop','keys-review').click();assert.equal(await f('workshop','newscene12').inputValue(),'argument\nmisunderstanding');await b('workshop','keys-apply').click();
+ await b('workshop','open:keys-delete').click();await b('workshop','keys-list').click();await f('workshop','pickscene12').check();await b('workshop','keys-review').click();assert.equal(await f('workshop','secscene120').isChecked(),false);assert.match(await p('workshop').innerText(),/기본 키워드가 모두/);await b('workshop','keys-apply').click();
+ await b('workshop','open:held').click();await b('workshop','held-review').click();assert.equal(await b('workshop','held-save').isDisabled(),true);await f('workshop','heldTarget').selectOption('anchor');await f('workshop','heldTitle').fill('Promise');await b('workshop','held-language').click();assert.equal(await f('workshop','heldBody').count(),0);await b('workshop','held-language').click();await b('workshop','held-save').click();assert.equal(await b('workshop','open:held').count(),0);
  await b('workshop','open:retcon').click();await b('workshop','example:add').click();await b('workshop','analyze').click();
  assert.equal(await p('workshop').locator('.mb-proposal').count(),3);
  await f('workshop','c1').uncheck();assert.match(await b('workshop','apply').innerText(),/1개/);
@@ -108,7 +113,7 @@ module.exports=async function checkMemory({page,visit,out}){
  await p('workshop').locator('[data-merge-scope="12"]').uncheck();await b('workshop','merge-scan').click();
  assert.equal(await p('workshop').locator('[data-merge-choice]').count(),0);
  assert.equal(await p('workshop').locator('.mb-proposal').count(),1);
- assert.match(await p('workshop').innerText(),/011, 013/);await b('workshop','apply').click();
+ assert.match(await p('workshop').innerText(),/011, 013/);assert.match(await p('workshop').innerText(),/Timeline: Day 3/);assert.match(await p('workshop').innerText(),/They apologized/);await b('workshop','apply').click();
  await f('chat-settings','applyStloBudget').uncheck();assert.equal(await f('chat-settings','translateCollected').isChecked(),false);
  await b('chat-settings','companion-info:translateCollected').click();assert.match(await p('chat-settings').locator('[data-companion-help="translateCollected"]').innerText(),/추가 AI/);
  await f('chat-settings','translateCollected').check();assert.equal(await f('chat-settings','translateCollected').isChecked(),true);

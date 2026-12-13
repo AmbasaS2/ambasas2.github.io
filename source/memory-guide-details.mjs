@@ -1061,8 +1061,8 @@ export const memoryGuideDetails={
             "Token threshold"
           ],
           "body": [
-            "50,000토큰",
-            "50,000"
+            "40,000토큰",
+            "40,000"
           ]
         },
         {
@@ -1450,8 +1450,19 @@ export const memoryGuideDetails={
             "Keyword maintenance"
           ],
           "body": [
-            "기억 종류와 항목을 선택해 키워드를 생성하거나 청소·삭제합니다. 적용 전 변경 내용을 확인하세요.",
+            "기억 종류와 항목을 선택해 키워드를 생성하거나 청소하거나 삭제합니다. 적용 전 변경 내용을 확인하세요.",
             "Choose memory types and entries to generate, clean up or delete keywords. Review changes before applying them."
+          ]
+        },
+        {
+          "kind": "option",
+          "label": [
+            "보류된 Nexus 제안",
+            "Held Nexus proposals"
+          ],
+          "body": [
+            "보류된 제안이 있을 때만 나타납니다. 기존 기억을 수정하거나 새 항목으로 저장할 수 있습니다. 필요 없는 제안은 폐기하세요.",
+            "Appears only when a proposal is held. Update an existing memory or save it as a new entry. Discard proposals you do not need."
           ]
         },
         {
@@ -1536,7 +1547,7 @@ export const memoryGuideDetails={
             "Review and save"
           ],
           "body": [
-            "생성·청소 제안은 원문에서 한 줄에 하나씩 수정하세요. 제안 번역은 열람용입니다. 선택한 변경만 적용되며 주입 방식은 유지됩니다.",
+            "생성과 청소 제안은 원문에서 한 줄에 하나씩 수정하세요. 제안 번역은 열람용입니다. 선택한 변경만 적용되며 주입 방식은 유지됩니다.",
             "Edit proposed keywords in the original view, one per line. Proposal translations are read-only. Only approved changes are saved. Injection modes stay the same."
           ]
         }
@@ -1930,14 +1941,14 @@ export const memoryGuideDetails={
         {
           "kind": "paragraph",
           "body": [
-            "자동 탐색은 하나의 사건으로 이어지는 후보를 찾습니다. 판단 근거를 펼쳐 보고 겹치지 않는 후보를 선택하세요. 직접 선택은 서로 다른 사건도 합칠 수 있습니다. Scene 2~16개를 고르면 한 번의 AI 요청으로 선택한 기억 전체를 시간순으로 정리한 초안을 만듭니다. 초안을 검토하고 필요한 부분을 수정한 뒤 저장하세요.",
-            "Automatic discovery looks for parts of one incident. Review the evidence and select groups that do not overlap. Manual selection accepts separate events too. Choose 2–16 Scenes to draft one chronological entry from all selected memories in a single AI request. Review and edit the draft before saving."
+            "자동 탐색은 하나의 사건으로 이어지는 후보를 찾습니다. 판단 근거를 펼쳐 보고 겹치지 않는 후보를 선택하세요. 직접 선택은 서로 다른 사건도 합칠 수 있습니다. Scene 2~16개를 고르면 한 번의 AI 요청으로 선택한 기억 전체를 시간순으로 재구성합니다. 서로 다른 사건은 문단을 나누어 하나의 Scene에 정리합니다. 초안을 검토하고 필요한 부분을 수정한 뒤 저장하세요.",
+            "Automatic discovery looks for parts of one incident. Review the evidence and select groups that do not overlap. Manual selection accepts separate events too. Choose 2–16 Scenes to draft one chronological entry in a single AI request. Distinct events are organized into separate paragraphs within the merged Scene. Review and edit the draft before saving."
           ]
         },
         {
           "kind": "paragraph",
           "body": [
-            "판단 이유는 기억과 같은 언어로 작성됩니다. 제안 번역을 누르면 화면의 내용을 함께 번역합니다. 후보가 없으면 분석 범위와 제외·실패 안내를 확인하세요.",
+            "판단 이유는 기억과 같은 언어로 작성됩니다. 제안 번역을 누르면 화면의 내용을 함께 번역합니다. 후보가 없으면 분석 범위와 제외 또는 실패 안내를 확인하세요.",
             "Reasons use the language of your memories. Use Translate proposals to translate the current view. If there are no candidates, check the scope and any exclusion or failure notices."
           ]
         }
@@ -2014,8 +2025,8 @@ export const memoryGuideDetails={
             "AI / manual edit"
           ],
           "body": [
-            "AI는 Scene 부분만 줄입니다. 직접 편집할 때는 Timeline, Scene, Result 전체를 수정할 수 있습니다.",
-            "AI shortens only Scene prose. Manual editing may change Timeline, Scene and Result."
+            "AI는 Scene 부분만 줄이고 사건의 전환에 맞춰 문단을 나눕니다. Timeline과 Result는 그대로 유지합니다. 직접 편집할 때는 Timeline, Scene, Result 전체를 수정할 수 있습니다.",
+            "AI shortens only Scene prose, keeping meaningful paragraph breaks. Timeline and Result stay unchanged. Manual editing may change Timeline, Scene and Result."
           ]
         },
         {

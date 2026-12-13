@@ -21,6 +21,10 @@ async function check(page,visit,out){
  assert.equal(await quick.locator('.wii-lore-row').count(),6);
  await quick.locator('[data-wi="entry:scene"]').click();
  assert.match(await quick.locator('.stwii--reader-activation').innerText(),/Jev/);
+ const reader=quick.locator('.stwii--reader-dialog');const readerBox=await reader.boundingBox(),chatBox=await quick.locator('.wi-chat').boundingBox();
+ assert.ok(readerBox.width<=560.5);
+ assert.ok(Math.abs(readerBox.x+readerBox.width/2-(chatBox.x+chatBox.width/2))<=2,'reader centered in chat');
+ assert.equal(await reader.locator('[data-wi-drag="reader"]').count(),0);
  await quick.locator('[data-wi="close-reader"]').click();
  await book(quick).click({button:'right'});
  assert.ok(await quick.locator('.stwii--config-panel').isVisible());
