@@ -59,7 +59,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761cab0f3934d04"),("Vitrail","vitrail-theme","2c2dd3fa06226eecf9bfe8193272b44a5b15bdd4")]:
+for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761cab0f3934d04"),("Vitrail","vitrail-theme","f82ee9a0b164b79ef4fce769afb6bcfb87c1a372")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
     j=json.loads(data)
     assert j["name"] == {"Nacre":"🦋 Nacre_나비 자개","Vitrail":"💠 Vitrail_유리 정원"}[name] and name+" v1.0" in j["custom_css"]
@@ -86,8 +86,11 @@ for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761c
     assert j["border_color"].endswith(",0.39)"), "Repeated UI outlines must remain subdued"
     if name == "Vitrail":
         assert "background:linear-gradient(145deg,#faf7f2,#eee7f3 58%,#f5edf3)" not in css, "AI panel must use common glass buttons"
-        assert "/* Rounded glass commands:" in css and "border-radius:var(--vitrail-radius) !important;" in css, "Missing rounded glass command material"
-        assert "var(--decor-pearl) center / 120px 36px repeat #f9f6ed" in css, "Missing ivory pearl command surface"
+        assert "/* Pearl glass commands:" in css, "Missing pearl glass command material"
+        assert "var(--decor-pearl) center / 184px 94px repeat #e9e9dc" in css, "Missing soft pearl command surface"
+        commands = css.split("/* Pearl glass commands:", 1)[1].split("body :is(#top-settings-holder .drawer-content,#user-settings-block,#left-nav-panel,#right-nav-panel)\n:is(.standoutHeader", 1)[0]
+        assert "border:1px solid transparent !important;border-block-end-color:#b39a7033" in commands, "Commands must not have an enclosing stroke"
+        assert "border-radius:3px 9px 3px 9px !important;" in commands, "Missing asymmetric inlaid shape"
         assert "background:#e8dfed !important;" not in css, "Unexpected solid lilac command face"
         assert "/* Text commands are glass tabs; icon-only commands retain their bare glyph." not in css, "Competing user-settings button skin"
         assert "/* Icon-only controls do not sit inside glossy rectangular keycaps." not in css, "Competing transparent action-button skin"

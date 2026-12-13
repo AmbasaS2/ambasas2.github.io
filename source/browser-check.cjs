@@ -553,7 +553,7 @@ fs.mkdirSync(out,{recursive:true});
         assert.ok(await commandKey.isVisible(),slug+' preset customization command visible');
         const keySkin=await commandKey.evaluate(el=>{
           const s=getComputedStyle(el);
-          return {image:s.backgroundImage.slice(0,400),background:s.backgroundColor,top:s.borderTopColor,bottom:s.borderBottomColor,width:s.borderTopWidth,radius:s.borderTopLeftRadius,shadow:s.boxShadow};
+          return {image:s.backgroundImage.slice(0,400),background:s.backgroundColor,top:s.borderTopColor,bottom:s.borderBottomColor,left:s.borderLeftColor,right:s.borderRightColor,width:s.borderTopWidth,radius:s.borderTopLeftRadius,otherRadius:s.borderTopRightRadius,shadow:s.boxShadow};
         });
         if(name==='Nacre'){
           assert.ok(keySkin.image.startsWith('linear-gradient(145deg'),slug+' existing command material');
@@ -562,15 +562,16 @@ fs.mkdirSync(out,{recursive:true});
           assert.equal(keySkin.width,'1px',slug+' existing button geometry preserved');
           assert.equal(keySkin.radius,'3px',slug+' existing asymmetric corners preserved');
         }else{
-          assert.ok(keySkin.image.startsWith('linear-gradient(')&&keySkin.image.includes('rgba(255, 253, 247, 0.88)')&&keySkin.image.includes('data:image/webp;base64,'),slug+' original pearl texture and luminous glass finish');
-          assert.equal(keySkin.background,'rgb(249, 246, 237)',slug+' ivory glass command face');
-          assert.equal(keySkin.top,'rgba(179, 155, 115, 0.52)',slug+' fine antique gold rim');
-          assert.equal(keySkin.width,'1px');
-          assert.equal(keySkin.radius,'8px',slug+' quick-reply-like round corners');
+          assert.ok(keySkin.image.startsWith('linear-gradient(145deg')&&keySkin.image.includes('rgba(226, 232, 213, 0.8)')&&keySkin.image.includes('data:image/webp;base64,'),slug+' soft sage pearl material');
+          assert.equal(keySkin.background,'rgb(233, 233, 220)',slug+' soft glass fallback');
+          assert.deepEqual([keySkin.top,keySkin.left,keySkin.right],Array(3).fill('rgba(0, 0, 0, 0)'),slug+' no enclosing stroke');
+          assert.equal(keySkin.bottom,'rgba(179, 154, 112, 0.2)',slug+' understated bottom edge');
+          assert.equal(keySkin.width,'1px',slug+' unchanged border allocation');
+          assert.deepEqual([keySkin.radius,keySkin.otherRadius],['3px','9px'],slug+' asymmetric inlay corners');
           assert.ok(keySkin.shadow.includes('inset'),slug+' subtle glass highlight');
           const iconKey=frame.locator('#openai_api-presets .menu_button').first();
-          const iconSkin=await iconKey.evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderTopLeftRadius,s.backgroundImage.slice(0,400)]});
-          assert.deepEqual(iconSkin,['rgb(249, 246, 237)','8px',keySkin.image],slug+' real icon commands share the pearl finish');
+          const iconSkin=await iconKey.evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderTopLeftRadius,s.borderTopRightRadius,s.backgroundImage.slice(0,400),s.borderTopColor,s.borderLeftColor,s.borderRightColor]});
+          assert.deepEqual(iconSkin,['rgb(233, 233, 220)','3px','9px',keySkin.image,...Array(3).fill('rgba(0, 0, 0, 0)')],slug+' real icon commands share the pearl finish without a rim');
           const moveKey=frame.locator('#left-nav-panel [data-action="hint:move"]');
           assert.ok(await moveKey.isVisible(),slug+' move toggle command preview');
           const tabSkins=await frame.locator('.openai-tab-button').evaluateAll(nodes=>nodes.map(el=>{const s=getComputedStyle(el);return {active:el.classList.contains('active'),bg:s.backgroundColor,image:s.backgroundImage,radius:s.borderTopLeftRadius,bottom:s.borderBottomColor}}));
@@ -588,7 +589,7 @@ fs.mkdirSync(out,{recursive:true});
             fixture.innerHTML='<div id="custom_preset_container"><button id="custom_preset_toggle_btn" class="menu_button">Customize preset</button></div><div id="custom_preset_toggle_group_section"><button id="custom_preset_toggle_group_manage_btn" class="menu_button">Manage toggles</button><button id="custom_preset_toggle_move_btn" class="menu_button">Move toggles</button></div>';
             panel.append(fixture);
             probe.innerHTML='<button class="menu_button">Common command</button><button class="menu_button active">Active</button><button class="menu_button" disabled>Disabled</button>';
-            const skin=el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.backgroundImage,s.borderTopColor,s.borderBottomColor,s.borderTopLeftRadius,s.borderTopRightRadius,s.boxShadow,s.color]};
+            const skin=el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.backgroundImage,s.borderTopColor,s.borderBottomColor,s.borderTopLeftRadius,s.borderTopRightRadius,s.boxShadow,s.color,s.borderLeftColor,s.borderRightColor]};
             try{
               const controls=[...fixture.querySelectorAll('button')],refs=[...probe.querySelectorAll('button')];
               const normal=controls.map(skin),common=skin(refs[0]);
@@ -606,6 +607,10 @@ fs.mkdirSync(out,{recursive:true});
           assert.equal(fixtureSkin.active[0],'rgb(228, 226, 211)',slug+' selected pale olive glass face');
           assert.ok(fixtureSkin.active[1].includes('data:image/webp;base64,'),slug+' selected glass retains pearl texture');
           assert.deepEqual(fixtureSkin.disabled,fixtureSkin.commonDisabled,slug+' common disabled state');
+          assert.ok([...fixtureSkin.normal,fixtureSkin.active,fixtureSkin.disabled].every(s=>[s[2],s[8],s[9]].every(c=>c==='rgba(0, 0, 0, 0)')),slug+' no enclosing stroke in normal, active or disabled states');
+          await commandKey.hover();
+          const hoverEdges=await commandKey.evaluate(el=>{const s=getComputedStyle(el);return [s.borderTopColor,s.borderLeftColor,s.borderRightColor]});
+          assert.deepEqual(hoverEdges,Array(3).fill('rgba(0, 0, 0, 0)'),slug+' no enclosing stroke on hover');
         }
 
         const toggle=frame.locator('.prompt-manager-toggle-action').first();
@@ -624,9 +629,9 @@ fs.mkdirSync(out,{recursive:true});
             try{return [...fixture.children].map(skin)}finally{fixture.remove();}
           });
           assert.deepEqual(userSkins[0],userSkins[1],slug+' text and native glyph commands have the same glass material');
-          assert.equal(userSkins[0][0],'rgb(249, 246, 237)',slug+' user-panel ivory face');
-          assert.ok(userSkins[0][1].startsWith('linear-gradient(')&&userSkins[0][1].includes('rgba(255, 253, 247, 0.88)')&&userSkins[0][1].includes('data:image/webp;base64,'),slug+' user-panel pearl finish');
-          assert.deepEqual(userSkins[0].slice(2,5),['rgba(179, 155, 115, 0.52)','8px','8px'],slug+' user-panel rounded gold rim');
+          assert.equal(userSkins[0][0],'rgb(233, 233, 220)',slug+' user-panel soft sage face');
+          assert.ok(userSkins[0][1].startsWith('linear-gradient(145deg')&&userSkins[0][1].includes('rgba(226, 232, 213, 0.8)')&&userSkins[0][1].includes('data:image/webp;base64,'),slug+' user-panel pearl finish');
+          assert.deepEqual(userSkins[0].slice(2,5),['rgba(0, 0, 0, 0)','3px','9px'],slug+' user-panel borderless inlay');
         }
         const drawerMotion=await frame.locator('#user-settings-block.openDrawer').evaluate(el=>{const s=getComputedStyle(el);return [s.transitionProperty,s.animationName]});
         assert.deepEqual(drawerMotion,['none','none'],slug+' native drawer avoids repeated height animation');
