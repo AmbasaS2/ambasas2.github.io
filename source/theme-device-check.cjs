@@ -154,6 +154,22 @@ module.exports=async({page,visit,out})=>{
    const back=await geom();assert.ok(back.vw<=375&&!back.desktop&&Math.abs(back.chat.w-back.vw)<3,slug+' mobile restoration');
   }
  }
+ // The wallpaper picker is part of the theme header, not a third spaced toolbar item.
+ for(const lang of ['ko','en']){
+  for(const width of [320,390,530,1440]){
+   await page.setViewportSize({width,height:900});
+   await visit(lang+'/vitrail-theme.html');
+   const geometry=await page.locator('.vitrail-gallery').evaluate(g=>{
+    const r=sel=>{const b=g.querySelector(sel).getBoundingClientRect();return {x:b.left,y:b.top,right:b.right,bottom:b.bottom,w:b.width,h:b.height};};
+    return {head:r('.ir-selected'),title:r('.vitrail-preview-title'),variant:r('.ir-selected .ir-toggle'),bar:r('.ir-toolbar'),device:r('.ir-toolbar .ir-toggle'),close:r('[data-decor-close]'),variantInToolbar:g.querySelectorAll('.ir-toolbar [data-decor-variant]').length};
+   });
+   const {head,title,variant,bar,device,close,variantInToolbar}=geometry;
+   assert.equal(variantInToolbar,0,'Vitrail variant switch belongs in header');
+   assert.ok(variant.x>=head.x-1&&variant.right<=head.right+1&&variant.bottom<=head.bottom+1,'Variant fits header '+JSON.stringify(geometry));
+   assert.ok(title.right<=variant.x+1||title.bottom<=variant.y+1,'Title and variant controls do not overlap');
+   assert.ok(head.bottom<=bar.y+1&&Math.abs(device.y-close.y)<=3&&Math.abs(device.x-bar.x)<=2&&Math.abs(close.right-bar.right)<=2,'Device controls left, chat action right '+JSON.stringify(geometry));
+  }
+ }
  console.log('THEME DEVICE PASS: all three themes, 1100px desktop viewport on wide and phone-width guides, centered chat, side panels, settings columns, width control, zoom and mobile restoration');
  }finally{await page.setViewportSize(initial);}
 };
