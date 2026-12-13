@@ -1450,8 +1450,19 @@ export const memoryGuideDetails={
             "Keyword maintenance"
           ],
           "body": [
-            "기억 종류와 항목을 선택해 키워드를 생성하거나 청소·삭제합니다. 적용 전 변경 내용을 확인하세요.",
+            "기억 종류와 항목을 선택해 키워드를 생성하거나 청소하거나 삭제합니다. 적용 전 변경 내용을 확인하세요.",
             "Choose memory types and entries to generate, clean up or delete keywords. Review changes before applying them."
+          ]
+        },
+        {
+          "kind": "option",
+          "label": [
+            "보류된 Nexus 제안",
+            "Held Nexus proposals"
+          ],
+          "body": [
+            "보류된 제안이 있을 때만 나타납니다. 기존 기억을 수정하거나 새 항목으로 저장할 수 있습니다. 필요 없는 제안은 폐기하세요.",
+            "Appears only when a proposal is held. Update an existing memory or save it as a new entry. Discard proposals you do not need."
           ]
         },
         {
@@ -1536,7 +1547,7 @@ export const memoryGuideDetails={
             "Review and save"
           ],
           "body": [
-            "생성·청소 제안은 원문에서 한 줄에 하나씩 수정하세요. 제안 번역은 열람용입니다. 선택한 변경만 적용되며 주입 방식은 유지됩니다.",
+            "생성과 청소 제안은 원문에서 한 줄에 하나씩 수정하세요. 제안 번역은 열람용입니다. 선택한 변경만 적용되며 주입 방식은 유지됩니다.",
             "Edit proposed keywords in the original view, one per line. Proposal translations are read-only. Only approved changes are saved. Injection modes stay the same."
           ]
         }
