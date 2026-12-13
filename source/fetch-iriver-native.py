@@ -59,7 +59,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761cab0f3934d04"),("Vitrail","vitrail-theme","f82ee9a0b164b79ef4fce769afb6bcfb87c1a372")]:
+for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761cab0f3934d04"),("Vitrail","vitrail-theme","3ff9274050e3373383592e31ea4cbfcc15333596")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
     j=json.loads(data)
     assert j["name"] == {"Nacre":"🦋 Nacre_나비 자개","Vitrail":"💠 Vitrail_유리 정원"}[name] and name+" v1.0" in j["custom_css"]
@@ -91,6 +91,10 @@ for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761c
         commands = css.split("/* Pearl glass commands:", 1)[1].split("body :is(#top-settings-holder .drawer-content,#user-settings-block,#left-nav-panel,#right-nav-panel)\n:is(.standoutHeader", 1)[0]
         assert "border:1px solid transparent !important;border-block-end-color:#b39a7033" in commands, "Commands must not have an enclosing stroke"
         assert "border-radius:3px 9px 3px 9px !important;" in commands, "Missing asymmetric inlaid shape"
+        enabled_prompt = css.split("body #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt:not(.completion_prompt_manager_prompt_disabled) {", 1)[1].split("}", 1)[0]
+        command_face = re.search(r"background:([^;]+);", commands).group(1)
+        assert "background:"+command_face+";" in enabled_prompt, "Enabled prompts must use the existing pearl command finish"
+        assert "border-block-end-color:#b39a7033" in enabled_prompt, "Enabled prompt seam must remain subdued"
         assert "background:#e8dfed !important;" not in css, "Unexpected solid lilac command face"
         assert "/* Text commands are glass tabs; icon-only commands retain their bare glyph." not in css, "Competing user-settings button skin"
         assert "/* Icon-only controls do not sit inside glossy rectangular keycaps." not in css, "Competing transparent action-button skin"

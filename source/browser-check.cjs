@@ -614,8 +614,26 @@ fs.mkdirSync(out,{recursive:true});
         }
 
         const toggle=frame.locator('.prompt-manager-toggle-action').first();
-        const before=await toggle.getAttribute('class');await toggle.click();
+        const before=await toggle.getAttribute('class');
+        const promptRow=frame.locator('#completion_prompt_manager_list li.completion_prompt_manager_prompt').first();
+        const readPromptSkin=()=>promptRow.evaluate(el=>{const s=getComputedStyle(el);return {disabled:el.classList.contains('completion_prompt_manager_prompt_disabled'),background:s.backgroundColor,image:s.backgroundImage.slice(0,400),edges:[s.borderTopWidth,s.borderLeftWidth,s.borderRightWidth],radius:[s.borderTopLeftRadius,s.borderTopRightRadius],bottom:s.borderBottomColor};});
+        const beforePrompt=name==='Vitrail'?await readPromptSkin():null;
+        await toggle.click();
         assert.notEqual(await toggle.getAttribute('class'),before);
+        if(name==='Vitrail'){
+          await page.mouse.move(0,0);
+          const afterPrompt=await readPromptSkin();
+          assert.notEqual(afterPrompt.disabled,beforePrompt.disabled,slug+' prompt enabled state changes');
+          const enabled=beforePrompt.disabled?afterPrompt:beforePrompt;
+          const disabled=beforePrompt.disabled?beforePrompt:afterPrompt;
+          assert.equal(enabled.background,keySkin.background,slug+' enabled prompt matches command base color');
+          assert.equal(enabled.image,keySkin.image,slug+' enabled prompt matches command pearl material');
+          assert.equal(disabled.background,'rgba(0, 0, 0, 0)',slug+' disabled prompt stays transparent');
+          assert.equal(disabled.image,'none',slug+' disabled prompt has no pearl highlight');
+          assert.deepEqual(enabled.edges,['0px','0px','0px'],slug+' no enclosing prompt outline');
+          assert.deepEqual(enabled.radius,disabled.radius,slug+' unchanged row shape');
+          assert.equal(enabled.bottom,'rgba(179, 154, 112, 0.2)',slug+' quiet prompt bottom seam');
+        }
         await frame.locator('[data-ir-tab="user"]').click();
         assert.ok(await frame.locator('#user-settings-block.openDrawer').isVisible());
         if(name==='Vitrail'){

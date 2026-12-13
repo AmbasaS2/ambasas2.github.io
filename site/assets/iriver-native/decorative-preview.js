@@ -113,7 +113,7 @@ function draw(){
  let chat=root.querySelector('#chat');if(chat&&bottom!==null)chat.scrollTop=bottom;
 }
 async function loadTheme(){
- const res=await fetch('themes/'+themeKey+'.json?v='+(themeKey==='Vitrail'?'20261213-soft-inlay':'20261213-popup-content'));
+ const res=await fetch('themes/'+themeKey+'.json?v='+(themeKey==='Vitrail'?'20261213-pearl-prompts':'20261213-popup-content'));
  if(!res.ok)throw Error('Theme download failed');
  themeData=await res.json();
  if(typeof themeData.custom_css!=='string')throw Error('Invalid theme file');
