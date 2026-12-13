@@ -582,27 +582,21 @@ fs.mkdirSync(out,{recursive:true});
             const fixture=document.createElement('div');
             fixture.innerHTML='<div id="custom_preset_container"><button id="custom_preset_toggle_btn" class="menu_button">Customize preset</button></div><div id="custom_preset_toggle_group_section"><button id="custom_preset_toggle_group_manage_btn" class="menu_button">Manage toggles</button><button id="custom_preset_toggle_move_btn" class="menu_button">Move toggles</button></div>';
             panel.append(fixture);
-            const userPanel=body.querySelector('#user-settings-block');
-            const userFixture=document.createElement('div');
-            userFixture.innerHTML='<button class="menu_button">User command</button><div class="menu_button menu_button_icon fa-solid fa-pencil" role="button"></div>';
-            userPanel.append(userFixture);
             probe.innerHTML='<button class="menu_button">Common command</button><button class="menu_button active">Active</button><button class="menu_button" disabled>Disabled</button>';
             const skin=el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.backgroundImage,s.borderTopColor,s.borderBottomColor,s.borderTopLeftRadius,s.borderTopRightRadius,s.boxShadow,s.color]};
             try{
               const controls=[...fixture.querySelectorAll('button')],refs=[...probe.querySelectorAll('button')];
               const normal=controls.map(skin),common=skin(refs[0]);
-              const user=[...userFixture.children].map(skin);
               controls[0].classList.add('active');controls[1].disabled=true;
               // The visible drawer animates state changes, whereas the hidden comparison drawer
               // already has its final computed state. Force style calculation, then let transitions finish.
               void getComputedStyle(controls[0]).backgroundColor;
               void getComputedStyle(controls[1]).backgroundColor;
               await new Promise(resolve=>setTimeout(resolve,600));
-              return {normal,common,user,active:skin(controls[0]),commonActive:skin(refs[1]),disabled:skin(controls[1]),commonDisabled:skin(refs[2])};
-            }finally{fixture.remove();probe.remove();userFixture.remove();}
+              return {normal,common,active:skin(controls[0]),commonActive:skin(refs[1]),disabled:skin(controls[1]),commonDisabled:skin(refs[2])};
+            }finally{fixture.remove();probe.remove();}
           });
           assert.deepEqual(fixtureSkin.normal,[fixtureSkin.common,fixtureSkin.common,fixtureSkin.common],slug+' extension commands match common glass keys');
-          assert.deepEqual(fixtureSkin.user,[fixtureSkin.common,fixtureSkin.common],slug+' no missing skin on user panel text and glyph actions');
           assert.deepEqual(fixtureSkin.active,fixtureSkin.commonActive,slug+' common active state');
           assert.equal(fixtureSkin.active[0],'rgb(220, 208, 229)',slug+' selected glass face');
           assert.deepEqual(fixtureSkin.disabled,fixtureSkin.commonDisabled,slug+' common disabled state');
@@ -613,6 +607,19 @@ fs.mkdirSync(out,{recursive:true});
         assert.notEqual(await toggle.getAttribute('class'),before);
         await frame.locator('[data-ir-tab="user"]').click();
         assert.ok(await frame.locator('#user-settings-block.openDrawer').isVisible());
+        if(name==='Vitrail'){
+          // The preview constructs only the active panel. Check user controls after opening it,
+          // instead of assuming that a hidden user drawer exists while OpenAI is active.
+          const userSkins=await frame.locator('#user-settings-block.openDrawer').evaluate(panel=>{
+            const fixture=document.createElement('div');
+            fixture.innerHTML='<button class="menu_button">User command</button><div class="menu_button menu_button_icon fa-solid fa-pencil" role="button"></div>';
+            panel.append(fixture);
+            const skin=el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.backgroundImage,s.borderTopColor,s.borderTopLeftRadius,s.borderTopRightRadius,s.boxShadow,s.color]};
+            try{return [...fixture.children].map(skin)}finally{fixture.remove();}
+          });
+          assert.deepEqual(userSkins[0],userSkins[1],slug+' text and native glyph commands have the same glass material');
+          assert.deepEqual(userSkins[0].slice(0,5),['rgb(232, 223, 237)','none','rgba(188, 170, 132, 0.282)','8px','8px'],slug+' visible user-panel glass material');
+        }
         const drawerMotion=await frame.locator('#user-settings-block.openDrawer').evaluate(el=>{const s=getComputedStyle(el);return [s.transitionProperty,s.animationName]});
         assert.deepEqual(drawerMotion,['none','none'],slug+' native drawer avoids repeated height animation');
         await page.locator('[data-decor-close]').click();
