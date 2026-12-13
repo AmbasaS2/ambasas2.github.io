@@ -1446,6 +1446,17 @@ export const memoryGuideDetails={
         {
           "kind": "option",
           "label": [
+            "키워드 정비",
+            "Keyword maintenance"
+          ],
+          "body": [
+            "기억 종류와 항목을 선택해 키워드를 생성하거나 청소·삭제합니다. 적용 전 변경 내용을 확인하세요.",
+            "Choose memory types and entries to generate, clean up or delete keywords. Review changes before applying them."
+          ]
+        },
+        {
+          "kind": "option",
+          "label": [
             "🗂️ 기억 주입 변경",
             "🗂️ Change recall"
           ],
@@ -1474,6 +1485,59 @@ export const memoryGuideDetails={
           "body": [
             "이미 저장한 원문을 다시 수집하지 않기",
             "Avoid collecting preserved source ranges again."
+          ]
+        }
+      ]
+    },
+    {
+      "icon": "🔑",
+      "title": [
+        "키워드 정비",
+        "Keyword maintenance"
+      ],
+      "rows": [
+        {
+          "kind": "option",
+          "label": [
+            "키워드 생성",
+            "Generate keywords"
+          ],
+          "body": [
+            "자동 탐색은 기본 키워드가 없는 기억만 고릅니다. 기존 키워드를 다시 만들려면 직접 선택을 사용하세요.",
+            "Automatic selection finds memories without primary keywords. Choose manual selection to regenerate existing keywords."
+          ]
+        },
+        {
+          "kind": "option",
+          "label": [
+            "키워드 청소",
+            "Clean up keywords"
+          ],
+          "body": [
+            "기본 청소는 빈값과 중복을 정리합니다. 표현의 의미까지 검토하려면 AI 검토를 선택하세요.",
+            "Basic cleanup removes empty values and duplicates. Enable AI review to check relevance and suggest replacements."
+          ]
+        },
+        {
+          "kind": "option",
+          "label": [
+            "키워드 삭제",
+            "Delete keywords"
+          ],
+          "body": [
+            "삭제할 키워드를 선택하세요. 보조 키워드를 지우면 발동 조건이 바뀌고, 기본 키워드를 모두 지우면 키워드로 호출되지 않을 수 있습니다.",
+            "Select the keywords to remove. Removing secondary keywords can change activation conditions. Without primary keywords, keyword recall may stop working."
+          ]
+        },
+        {
+          "kind": "option",
+          "label": [
+            "검토와 저장",
+            "Review and save"
+          ],
+          "body": [
+            "생성·청소 제안은 원문에서 한 줄에 하나씩 수정하세요. 제안 번역은 열람용입니다. 선택한 변경만 적용되며 주입 방식은 유지됩니다.",
+            "Edit proposed keywords in the original view, one per line. Proposal translations are read-only. Only approved changes are saved. Injection modes stay the same."
           ]
         }
       ]
