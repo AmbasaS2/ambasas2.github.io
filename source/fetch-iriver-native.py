@@ -59,7 +59,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761cab0f3934d04"),("Vitrail","vitrail-theme","7a306228bdb448571cf43b22050e2e2d5f650bac")]:
+for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761cab0f3934d04"),("Vitrail","vitrail-theme","e0fffdb45a7a99856386b7111831e9ff02f85c5a")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
     j=json.loads(data)
     assert j["name"] == {"Nacre":"🦋 Nacre_나비 자개","Vitrail":"💠 Vitrail_유리 정원"}[name] and name+" v1.0" in j["custom_css"]
@@ -86,6 +86,9 @@ for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761c
     assert j["border_color"].endswith(",0.39)"), "Repeated UI outlines must remain subdued"
     if name == "Vitrail":
         assert "background:linear-gradient(145deg,#faf7f2,#eee7f3 58%,#f5edf3)" not in css, "AI panel must use common glass buttons"
+        assert "/* Rounded glass commands:" in css and "border-radius:var(--vitrail-radius) !important;" in css, "Missing rounded glass command material"
+        assert "/* Text commands are glass tabs; icon-only commands retain their bare glyph." not in css, "Competing user-settings button skin"
+        assert "/* Icon-only controls do not sit inside glossy rectangular keycaps." not in css, "Competing transparent action-button skin"
     if name == "Nacre":
         send = re.search(r'--composer-object-send:\s*url\("(data:image/svg\+xml(?:;base64)?,[^"]+)"\)', composer[1])
         assert send, "Missing SVG butterfly"

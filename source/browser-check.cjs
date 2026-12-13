@@ -563,9 +563,18 @@ fs.mkdirSync(out,{recursive:true});
           assert.equal(keySkin.radius,'3px',slug+' existing asymmetric corners preserved');
         }else{
           assert.equal(keySkin.image,'none',slug+' no AI-panel-only gradient');
-          assert.equal(keySkin.background,'rgb(249, 246, 237)',slug+' common glass command face');
+          assert.equal(keySkin.background,'rgb(232, 223, 237)',slug+' rounded lilac glass command face');
           assert.equal(keySkin.top,'rgba(188, 170, 132, 0.282)',slug+' common subtle rim');
           assert.equal(keySkin.width,'1px');
+          assert.equal(keySkin.radius,'8px',slug+' quick-reply-like round corners');
+          assert.ok(keySkin.shadow.includes('inset'),slug+' subtle glass highlight');
+          const iconKey=frame.locator('#openai_api-presets .menu_button').first();
+          const iconSkin=await iconKey.evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderTopLeftRadius]});
+          assert.deepEqual(iconSkin,['rgb(232, 223, 237)','8px'],slug+' real icon commands retain glass material');
+          const moveKey=frame.locator('#left-nav-panel [data-action="hint:move"]');
+          assert.ok(await moveKey.isVisible(),slug+' move toggle command preview');
+          const tabSkins=await frame.locator('.openai-tab-button').evaluateAll(nodes=>nodes.map(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderTopLeftRadius]}));
+          assert.ok(tabSkins.every(s=>s[1]==='8px')&&tabSkins.some(s=>s[0]==='rgb(220, 208, 229)')&&tabSkins.some(s=>s[0]==='rgb(242, 236, 239)'),slug+' tabs have distinct rounded selected and unselected faces');
           // Compare actual CustomPreset IDs against an ordinary command in a neutral drawer.
           const fixtureSkin=await frame.locator('body').evaluate(async body=>{
             const panel=body.querySelector('#left-nav-panel'),holder=body.querySelector('#top-settings-holder');
@@ -573,22 +582,29 @@ fs.mkdirSync(out,{recursive:true});
             const fixture=document.createElement('div');
             fixture.innerHTML='<div id="custom_preset_container"><button id="custom_preset_toggle_btn" class="menu_button">Customize preset</button></div><div id="custom_preset_toggle_group_section"><button id="custom_preset_toggle_group_manage_btn" class="menu_button">Manage toggles</button><button id="custom_preset_toggle_move_btn" class="menu_button">Move toggles</button></div>';
             panel.append(fixture);
+            const userPanel=body.querySelector('#user-settings-block');
+            const userFixture=document.createElement('div');
+            userFixture.innerHTML='<button class="menu_button">User command</button><div class="menu_button menu_button_icon fa-solid fa-pencil" role="button"></div>';
+            userPanel.append(userFixture);
             probe.innerHTML='<button class="menu_button">Common command</button><button class="menu_button active">Active</button><button class="menu_button" disabled>Disabled</button>';
             const skin=el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.backgroundImage,s.borderTopColor,s.borderBottomColor,s.borderTopLeftRadius,s.borderTopRightRadius,s.boxShadow,s.color]};
             try{
               const controls=[...fixture.querySelectorAll('button')],refs=[...probe.querySelectorAll('button')];
               const normal=controls.map(skin),common=skin(refs[0]);
+              const user=[...userFixture.children].map(skin);
               controls[0].classList.add('active');controls[1].disabled=true;
               // The visible drawer animates state changes, whereas the hidden comparison drawer
               // already has its final computed state. Force style calculation, then let transitions finish.
               void getComputedStyle(controls[0]).backgroundColor;
               void getComputedStyle(controls[1]).backgroundColor;
               await new Promise(resolve=>setTimeout(resolve,600));
-              return {normal,common,active:skin(controls[0]),commonActive:skin(refs[1]),disabled:skin(controls[1]),commonDisabled:skin(refs[2])};
-            }finally{fixture.remove();probe.remove();}
+              return {normal,common,user,active:skin(controls[0]),commonActive:skin(refs[1]),disabled:skin(controls[1]),commonDisabled:skin(refs[2])};
+            }finally{fixture.remove();probe.remove();userFixture.remove();}
           });
           assert.deepEqual(fixtureSkin.normal,[fixtureSkin.common,fixtureSkin.common,fixtureSkin.common],slug+' extension commands match common glass keys');
+          assert.deepEqual(fixtureSkin.user,[fixtureSkin.common,fixtureSkin.common],slug+' no missing skin on user panel text and glyph actions');
           assert.deepEqual(fixtureSkin.active,fixtureSkin.commonActive,slug+' common active state');
+          assert.equal(fixtureSkin.active[0],'rgb(220, 208, 229)',slug+' selected glass face');
           assert.deepEqual(fixtureSkin.disabled,fixtureSkin.commonDisabled,slug+' common disabled state');
         }
 
