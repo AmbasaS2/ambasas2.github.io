@@ -59,10 +59,10 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761cab0f3934d04"),("Vitrail","vitrail-theme","d8e7c5dd24d2f22a38c5aad1cdcaee4c0dd554f4")]:
-    data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
+for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761cab0f3934d04","Nacre","🦋 Nacre_나비 자개"),("Vitrail","vitrail-theme","a50eb470891dca9c82a3cc910ae52d990eb170d1","Vitrail-Blur","💠 Vitrail_유리 정원 Blur"),("Vitrail","vitrail-theme","a50eb470891dca9c82a3cc910ae52d990eb170d1","Vitrail-Clear","💠 Vitrail_유리 정원 Clear")]:
+    data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+file_name+".json")
     j=json.loads(data)
-    assert j["name"] == {"Nacre":"🦋 Nacre_나비 자개","Vitrail":"💠 Vitrail_유리 정원"}[name] and name+" v1.0" in j["custom_css"]
+    assert j["name"] == expected_name and name+" v1.0" in j["custom_css"]
     assert "iriver" not in j["custom_css"].lower(), "Decorative theme namespace must be independent"
     assert "Native deletion and danger states must take precedence" in j["custom_css"], "Missing native deletion state fix"
     assert "#dialogue_del_mes #dialogue_del_mes_ok.menu_button" in j["custom_css"], "Missing high-specificity destructive control fix"
@@ -114,4 +114,6 @@ for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761c
         mime, payload = send.group(1).split(",", 1)
         svg = base64.b64decode(payload, validate=True).decode("utf-8") if mime.endswith(";base64") else urllib.parse.unquote(payload)
         assert "rotate(-9 32 32)" not in svg, "Butterfly must be upright"
-    save("themes/"+name+".json",data)
+    save("themes/"+file_name+".json",data)
+    if file_name == "Vitrail-Blur":
+        save("themes/Vitrail.json",data)

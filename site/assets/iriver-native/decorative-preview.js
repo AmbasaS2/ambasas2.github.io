@@ -3,7 +3,10 @@
 const root=document.getElementById('preview-root'),ko=new URLSearchParams(location.search).get('lang')!=='en',t=(k,en)=>ko?k:en;
 document.documentElement.lang=ko?'ko':'en';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const themeKey=new URLSearchParams(location.search).get('theme')==='Nacre'?'Nacre':'Vitrail';
+const requestedTheme=new URLSearchParams(location.search).get('theme');
+const themeKey=requestedTheme==='Nacre'?'Nacre':'Vitrail';
+const initialThemeFile=themeKey==='Nacre'?'Nacre':requestedTheme==='Vitrail-Clear'?'Vitrail-Clear':'Vitrail-Blur';
+const themeCache=new Map();
 let themeData;
 const colors={main_text_color:'SmartThemeBodyColor',italics_text_color:'SmartThemeEmColor',underline_text_color:'SmartThemeUnderlineColor',quote_text_color:'SmartThemeQuoteColor',blur_tint_color:'SmartThemeBlurTintColor',chat_tint_color:'SmartThemeChatTintColor',user_mes_blur_tint_color:'SmartThemeUserMesBlurTintColor',bot_mes_blur_tint_color:'SmartThemeBotMesBlurTintColor',shadow_color:'SmartThemeShadowColor',border_color:'SmartThemeBorderColor'};
 const tabs=[
@@ -119,16 +122,21 @@ function draw(){
  const html=document.documentElement;html.style.setProperty('--fontScale',String(s.settings.fontScale));html.style.setProperty('--blurStrength',String(s.settings.blur));html.style.setProperty('--shadowWidth',String(s.settings.noShadows?0:s.settings.shadow));
  let chat=root.querySelector('#chat');if(chat&&bottom!==null)chat.scrollTop=bottom;
 }
-async function loadTheme(){
- const res=await fetch('themes/'+themeKey+'.json?v='+(themeKey==='Vitrail'?'20261213-open-parameters':'20261213-popup-content'));
- if(!res.ok)throw Error('Theme download failed');
- themeData=await res.json();
- if(typeof themeData.custom_css!=='string')throw Error('Invalid theme file');
+async function loadTheme(fileKey=initialThemeFile,initial=true){
+ let next=themeCache.get(fileKey);
+ if(!next){
+  const res=await fetch('themes/'+fileKey+'.json?v='+(themeKey==='Vitrail'?'20261213-vitrail-variants':'20261213-popup-content'));
+  if(!res.ok)throw Error('Theme download failed');
+  next=await res.json();
+  if(typeof next.custom_css!=='string')throw Error('Invalid theme file');
+  themeCache.set(fileKey,next);
+ }
+ themeData=next;
  for(const [k,v] of Object.entries(colors))document.documentElement.style.setProperty('--'+v,themeData[k]);
- const style=document.createElement('style');style.id='decorative-theme';style.textContent=themeData.custom_css;document.head.append(style);
- Object.assign(s.settings,{avatar:String(themeData.avatar_style),chatStyle:String(themeData.chat_display),media:themeData.media_display,notification:themeData.toastr_position,fontScale:themeData.font_scale,chatWidth:themeData.chat_width,blur:themeData.blur_strength,shadow:themeData.shadow_width,noBlur:themeData.fast_ui_mode,noShadows:themeData.noShadows,timer:themeData.timer_enabled,timestamps:themeData.timestamps_enabled,ids:themeData.mesIDDisplay_enabled,avatars:!themeData.hideChatAvatars_enabled,tokens:themeData.message_token_count_enabled,compact:themeData.compact_input_area});
+ let style=document.getElementById('decorative-theme');if(!style){style=document.createElement('style');style.id='decorative-theme';document.head.append(style);}style.textContent=themeData.custom_css;
+ if(initial)Object.assign(s.settings,{avatar:String(themeData.avatar_style),chatStyle:String(themeData.chat_display),media:themeData.media_display,notification:themeData.toastr_position,fontScale:themeData.font_scale,chatWidth:themeData.chat_width,blur:themeData.blur_strength,shadow:themeData.shadow_width,noBlur:themeData.fast_ui_mode,noShadows:themeData.noShadows,timer:themeData.timer_enabled,timestamps:themeData.timestamps_enabled,ids:themeData.mesIDDisplay_enabled,avatars:!themeData.hideChatAvatars_enabled,tokens:themeData.message_token_count_enabled,compact:themeData.compact_input_area});
  document.body.dataset.previewDark=String(themeKey==='Nacre');
- draw();root.dataset.theme=themeKey;root.dataset.ready='true';
+ draw();root.dataset.theme=themeKey;root.dataset.variant=fileKey;root.dataset.ready='true';
 }
 window.iriverCloseTab=()=>{s.tab='chat';s.menu='';draw()};
 function act(a){
@@ -170,5 +178,6 @@ root.addEventListener('input',ev=>{
  if(k==='chatWidth')syncDevice();
 });
 root.addEventListener('change',ev=>{let x=ev.target;if(['loreManager','timer','timestamps','avatar','chatStyle','ids','avatars','tokens','media','noBlur','noShadows'].includes(x.dataset.field))draw()});
-loadTheme().catch(err=>{root.textContent=t('테마 미리보기를 불러올 수 없습니다.','Unable to load theme preview.');console.error(err);});
+const initialTheme=loadTheme().catch(err=>{root.textContent=t('테마 미리보기를 불러올 수 없습니다.','Unable to load theme preview.');console.error(err);});
+window.themePreviewSetVariant=async variant=>{if(themeKey!=='Vitrail'||!['Blur','Clear'].includes(variant))throw Error('Invalid wallpaper variant');await initialTheme;if(root.dataset.ready!=='true')throw Error('Initial theme unavailable');await loadTheme('Vitrail-'+variant,false);};
 })();

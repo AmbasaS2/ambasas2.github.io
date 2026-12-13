@@ -796,7 +796,47 @@ fs.mkdirSync(out,{recursive:true});
         await frame.locator('[data-action="reset-chat"]').click();
         assert.equal(await frame.locator('#chat > .mes').count(),2,slug+' reset restores sample messages');
         const json=await page.request.get(base+'assets/iriver-native/themes/'+name+'.json');
-        assert.equal(json.status(),200);const published=await json.json();assert.equal(published.name,icon+' '+display);assert.ok(published.custom_css.includes('final sculpted composer objects'),'Updated v1.0 theme JSON');assert.ok(Math.max(...published.custom_css.split('\n').map(x=>x.length))<2048,'Bound embedded data line length');assert.ok(published.custom_css.includes('#user-settings-block #customCSS { white-space: pre !important;'),'Native CSS editor guard');assert.ok(await frame.locator('#decorative-theme').evaluate(el=>el.textContent.includes('final sculpted composer objects')),'Preview uses the selected A design');
+        assert.equal(json.status(),200);const published=await json.json();assert.equal(published.name,icon+' '+display+(name==='Vitrail'?' Blur':''));assert.ok(published.custom_css.includes('final sculpted composer objects'),'Updated v1.0 theme JSON');assert.ok(Math.max(...published.custom_css.split('\n').map(x=>x.length))<2048,'Bound embedded data line length');assert.ok(published.custom_css.includes('#user-settings-block #customCSS { white-space: pre !important;'),'Native CSS editor guard');assert.ok(await frame.locator('#decorative-theme').evaluate(el=>el.textContent.includes('final sculpted composer objects')),'Preview uses the selected A design');
+        if(name==='Vitrail'){
+          const blurButton=page.locator('[data-decor-variant=Blur]'),clearButton=page.locator('[data-decor-variant=Clear]');
+          const activeDownload=page.locator('[data-decor-download]');
+          assert.equal(await blurButton.getAttribute('aria-pressed'),'true');
+          const clearResponse=await page.request.get(base+'assets/iriver-native/themes/Vitrail-Clear.json');
+          assert.equal(clearResponse.status(),200);const clear=await clearResponse.json();
+          assert.equal(clear.name,icon+' '+display+' Clear');
+          const background=()=>frame.locator('#bg1').evaluate(async el=>{
+            const s=getComputedStyle(el),uri=s.backgroundImage.match(/url\(["']?(data:image\/[^"']+)["']?\)/)?.[1];
+            assertBrowser(uri,'Missing embedded artwork');
+            const img=new Image();img.src=uri;await img.decode();
+            let h=2166136261;for(let i=0;i<uri.length;i++)h=Math.imul(h^uri.charCodeAt(i),16777619);
+            return {hash:h,w:img.naturalWidth,h:img.naturalHeight,size:s.backgroundSize};
+            function assertBrowser(value,msg){if(!value)throw Error(msg);}
+          });
+          for(const device of ['mobile','desktop']){
+            await page.locator('[data-decor-device='+device+']').click();
+            await frame.locator('#preview-root[data-device='+device+']').waitFor();
+            const blurArt=await background();
+            await frame.locator('[data-ir-tab="user"]').click();
+            await clearButton.click();
+            await frame.locator('#preview-root[data-variant="Vitrail-Clear"][data-device='+device+']').waitFor();
+            await page.waitForFunction(()=>document.querySelector('[data-decor-variant=Clear]').getAttribute('aria-pressed')==='true');
+            assert.ok(await frame.locator('#user-settings-block.openDrawer').isVisible(),'Variant switch preserves open settings');
+            assert.equal(await frame.locator('#themes option').textContent(),clear.name);
+            assert.equal(await activeDownload.getAttribute('download'),'Vitrail-Clear.json');
+            assert.ok(await frame.locator('#decorative-theme').evaluate((el,css)=>el.textContent===css,clear.custom_css),'Clear preview uses exact published JSON');
+            await page.locator('[data-decor-close]').click();
+            const clearArt=await background();
+            assert.notEqual(clearArt.hash,blurArt.hash,device+' uses distinct Clear wallpaper');
+            assert.equal(clearArt.size,'cover');
+            assert.ok(device==='desktop'?clearArt.w>clearArt.h:clearArt.h>clearArt.w,'Correct wallpaper orientation');
+            await blurButton.click();
+            await frame.locator('#preview-root[data-variant="Vitrail-Blur"][data-device='+device+']').waitFor();
+            await page.waitForFunction(()=>document.querySelector('[data-decor-variant=Blur]').getAttribute('aria-pressed')==='true');
+            assert.deepEqual(await background(),blurArt,'Blur restores exact original wallpaper');
+            assert.equal(await activeDownload.getAttribute('download'),'Vitrail-Blur.json');
+          }
+          await page.locator('[data-decor-device=mobile]').click();
+        }
       }
     }
     await require('./theme-device-check.cjs')({page,visit,out});
