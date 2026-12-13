@@ -59,12 +59,13 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision in [("Nacre","nacre-theme","74f4ea67fa4a4bd392ee57e5328aac5e49e7e549"),("Vitrail","vitrail-theme","c0c71427268cbb1f30587fbbdd1b12059788be6d")]:
+for name,slug,revision in [("Nacre","nacre-theme","cf1e1d28e7aa55563f769b144bde6171efed56a1"),("Vitrail","vitrail-theme","47f259c74a98ea8b9984b0b69a7e158dc2dbdbe3")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
     j=json.loads(data)
     assert j["name"] == {"Nacre":"🦋 Nacre_나비 자개","Vitrail":"💠 Vitrail_유리 정원"}[name] and name+" v1.0" in j["custom_css"]
     assert "iriver" not in j["custom_css"].lower(), "Decorative theme namespace must be independent"
     assert "Native deletion and danger states must take precedence" in j["custom_css"], "Missing native deletion state fix"
+    assert "#dialogue_del_mes #dialogue_del_mes_ok.menu_button" in j["custom_css"], "Missing high-specificity destructive control fix"
     composer = j["custom_css"].rsplit("/* v1.0 — selected A finish: final sculpted composer objects.", 1)
     assert len(composer) == 2, "Missing final composer section"
     assert "padding:3px 8px 8px !important;" in composer[1], "Native composer spacing missing"

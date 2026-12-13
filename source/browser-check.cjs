@@ -549,7 +549,12 @@ fs.mkdirSync(out,{recursive:true});
           assert.equal(await frame.locator('#chat > .mes.selected').count(),2,slug+' all later cards selected');
           assert.equal((await cards.nth(0).evaluate(paint)).bg,expectedBg,slug+' selected assistant card '+mode);
           const del=frame.locator('#dialogue_del_mes_ok');
-          assert.ok(['rgb(140, 41, 47)','rgb(163, 52, 58)'].includes(await del.evaluate(el=>getComputedStyle(el).backgroundColor)),slug+' destructive button stays red');
+
+          const normalDanger=await del.evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.backgroundImage,s.color]});
+          assert.deepEqual(normalDanger,['rgb(140, 41, 47)','none','rgb(255, 255, 255)'],slug+' destructive button normal skin '+mode);
+          await del.hover();
+          const hoverDanger=await del.evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.backgroundImage,s.color,matchMedia('(hover: hover) and (pointer: fine)').matches]});
+          assert.deepEqual(hoverDanger.slice(0,3),[hoverDanger[3]?'rgb(163, 52, 58)':'rgb(140, 41, 47)','none','rgb(255, 255, 255)'],slug+' destructive button hover skin '+mode);
           await frame.locator('#dialogue_del_mes_cancel').click();
           assert.equal(await frame.locator('#chat > .mes.selected').count(),0);
           assert.equal(await frame.locator('.del_checkbox').count(),0);
