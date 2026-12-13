@@ -553,13 +553,39 @@ fs.mkdirSync(out,{recursive:true});
         assert.ok(await commandKey.isVisible(),slug+' preset customization command visible');
         const keySkin=await commandKey.evaluate(el=>{
           const s=getComputedStyle(el);
-          return {image:s.backgroundImage.slice(0,400),top:s.borderTopColor,bottom:s.borderBottomColor,width:s.borderTopWidth,radius:s.borderTopLeftRadius,shadow:s.boxShadow};
+          return {image:s.backgroundImage.slice(0,400),background:s.backgroundColor,top:s.borderTopColor,bottom:s.borderBottomColor,width:s.borderTopWidth,radius:s.borderTopLeftRadius,shadow:s.boxShadow};
         });
-        assert.ok(keySkin.image.startsWith('linear-gradient(145deg'),slug+' theme-specific command material');
-        assert.equal(keySkin.top,'rgba(0, 0, 0, 0)',slug+' no dark enclosing stroke');
-        assert.equal(keySkin.bottom,name==='Nacre'?'rgba(201, 176, 215, 0.282)':'rgba(179, 154, 112, 0.35)',slug+' subtle inlaid edge');
-        assert.equal(keySkin.width,'1px',slug+' existing button geometry preserved');
-        assert.equal(keySkin.radius,'3px',slug+' existing asymmetric corners preserved');
+        if(name==='Nacre'){
+          assert.ok(keySkin.image.startsWith('linear-gradient(145deg'),slug+' existing command material');
+          assert.equal(keySkin.top,'rgba(0, 0, 0, 0)',slug+' no dark enclosing stroke');
+          assert.equal(keySkin.bottom,'rgba(201, 176, 215, 0.282)',slug+' subtle inlaid edge');
+          assert.equal(keySkin.width,'1px',slug+' existing button geometry preserved');
+          assert.equal(keySkin.radius,'3px',slug+' existing asymmetric corners preserved');
+        }else{
+          assert.equal(keySkin.image,'none',slug+' no AI-panel-only gradient');
+          assert.equal(keySkin.background,'rgb(249, 246, 237)',slug+' common glass command face');
+          assert.equal(keySkin.top,'rgba(188, 170, 132, 0.282)',slug+' common subtle rim');
+          assert.equal(keySkin.width,'1px');
+          // Compare actual CustomPreset IDs against an ordinary command in a neutral drawer.
+          const fixtureSkin=await frame.locator('body').evaluate(body=>{
+            const panel=body.querySelector('#left-nav-panel'),holder=body.querySelector('#top-settings-holder');
+            const probe=document.createElement('div');probe.className='drawer-content';holder.append(probe);
+            const fixture=document.createElement('div');
+            fixture.innerHTML='<div id="custom_preset_container"><button id="custom_preset_toggle_btn" class="menu_button">Customize preset</button></div><div id="custom_preset_toggle_group_section"><button id="custom_preset_toggle_group_manage_btn" class="menu_button">Manage toggles</button><button id="custom_preset_toggle_move_btn" class="menu_button">Move toggles</button></div>';
+            panel.append(fixture);
+            probe.innerHTML='<button class="menu_button">Common command</button><button class="menu_button active">Active</button><button class="menu_button" disabled>Disabled</button>';
+            const skin=el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.backgroundImage,s.borderTopColor,s.borderBottomColor,s.borderTopLeftRadius,s.borderTopRightRadius,s.boxShadow,s.color]};
+            try{
+              const controls=[...fixture.querySelectorAll('button')],refs=[...probe.querySelectorAll('button')];
+              const normal=controls.map(skin),common=skin(refs[0]);
+              controls[0].classList.add('active');controls[1].disabled=true;
+              return {normal,common,active:skin(controls[0]),commonActive:skin(refs[1]),disabled:skin(controls[1]),commonDisabled:skin(refs[2])};
+            }finally{fixture.remove();probe.remove();}
+          });
+          assert.deepEqual(fixtureSkin.normal,[fixtureSkin.common,fixtureSkin.common,fixtureSkin.common],slug+' extension commands match common glass keys');
+          assert.deepEqual(fixtureSkin.active,fixtureSkin.commonActive,slug+' common active state');
+          assert.deepEqual(fixtureSkin.disabled,fixtureSkin.commonDisabled,slug+' common disabled state');
+        }
 
         const toggle=frame.locator('.prompt-manager-toggle-action').first();
         const before=await toggle.getAttribute('class');await toggle.click();
