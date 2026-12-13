@@ -567,7 +567,7 @@ fs.mkdirSync(out,{recursive:true});
           assert.equal(keySkin.top,'rgba(188, 170, 132, 0.282)',slug+' common subtle rim');
           assert.equal(keySkin.width,'1px');
           // Compare actual CustomPreset IDs against an ordinary command in a neutral drawer.
-          const fixtureSkin=await frame.locator('body').evaluate(body=>{
+          const fixtureSkin=await frame.locator('body').evaluate(async body=>{
             const panel=body.querySelector('#left-nav-panel'),holder=body.querySelector('#top-settings-holder');
             const probe=document.createElement('div');probe.className='drawer-content';holder.append(probe);
             const fixture=document.createElement('div');
@@ -579,6 +579,11 @@ fs.mkdirSync(out,{recursive:true});
               const controls=[...fixture.querySelectorAll('button')],refs=[...probe.querySelectorAll('button')];
               const normal=controls.map(skin),common=skin(refs[0]);
               controls[0].classList.add('active');controls[1].disabled=true;
+              // The visible drawer animates state changes, whereas the hidden comparison drawer
+              // already has its final computed state. Force style calculation, then let transitions finish.
+              void getComputedStyle(controls[0]).backgroundColor;
+              void getComputedStyle(controls[1]).backgroundColor;
+              await new Promise(resolve=>setTimeout(resolve,600));
               return {normal,common,active:skin(controls[0]),commonActive:skin(refs[1]),disabled:skin(controls[1]),commonDisabled:skin(refs[2])};
             }finally{fixture.remove();probe.remove();}
           });
