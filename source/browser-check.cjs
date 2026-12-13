@@ -526,6 +526,44 @@ fs.mkdirSync(out,{recursive:true});
         await page.locator('[data-decor-close]').click();
         assert.equal(await frame.locator('.drawer-content.openDrawer').count(),0);
         assert.ok(await frame.locator('#chat').isVisible());
+
+        // Exercise the native deletion state in all three chat layouts. The preview
+        // is isolated; these actions only operate on its sample messages.
+        for(const mode of ['1','0','2']){
+          await frame.locator('[data-ir-tab="user"]').click();
+          await frame.locator('#chat_display').selectOption(mode);
+          await page.locator('[data-decor-close]').click();
+          const cards=frame.locator('#chat > .mes');
+          const paint=el=>{const s=getComputedStyle(el);return {bg:s.backgroundColor,image:s.backgroundImage,outline:s.outlineColor,width:s.outlineWidth}};
+          const before=await cards.evaluateAll(nodes=>nodes.map(el=>{const s=getComputedStyle(el);return {bg:s.backgroundColor,image:s.backgroundImage,outline:s.outlineColor,width:s.outlineWidth}}));
+          await frame.locator('[data-action="start-delete"]').click();
+          await cards.nth(1).locator('.del_checkbox').click();
+          assert.equal(await frame.locator('#chat > .mes.selected').count(),1,slug+' selected suffix');
+          assert.equal(await cards.nth(1).locator('.del_checkbox').isChecked(),true);
+          assert.deepEqual(await cards.nth(0).evaluate(paint),before[0],slug+' preceding card unchanged');
+          const expectedBg=name==='Nacre'?'rgb(102, 0, 0)':'rgb(243, 194, 194)';
+          assert.equal((await cards.nth(1).evaluate(paint)).bg,expectedBg,slug+' selected user card '+mode);
+          assert.equal((await cards.nth(1).evaluate(paint)).width,'2px');
+          if(name==='Vitrail'&&mode==='1')assert.match((await cards.nth(1).evaluate(paint)).image,/rgb\(248, 212, 212\)/,slug+' glass gradient also turns red');
+          await cards.nth(0).locator('.del_checkbox').click();
+          assert.equal(await frame.locator('#chat > .mes.selected').count(),2,slug+' all later cards selected');
+          assert.equal((await cards.nth(0).evaluate(paint)).bg,expectedBg,slug+' selected assistant card '+mode);
+          const del=frame.locator('#dialogue_del_mes_ok');
+          assert.ok(['rgb(140, 41, 47)','rgb(163, 52, 58)'].includes(await del.evaluate(el=>getComputedStyle(el).backgroundColor)),slug+' destructive button stays red');
+          await frame.locator('#dialogue_del_mes_cancel').click();
+          assert.equal(await frame.locator('#chat > .mes.selected').count(),0);
+          assert.equal(await frame.locator('.del_checkbox').count(),0);
+          assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(el=>{const s=getComputedStyle(el);return {bg:s.backgroundColor,image:s.backgroundImage,outline:s.outlineColor,width:s.outlineWidth}})),before,slug+' exact normal skin restored '+mode);
+        }
+        await frame.locator('[data-ir-tab="user"]').click();
+        await frame.locator('#chat_display').selectOption('1');
+        await page.locator('[data-decor-close]').click();
+        await frame.locator('[data-action="start-delete"]').click();
+        await frame.locator('#chat > .mes').nth(1).locator('.del_checkbox').click();
+        await frame.locator('#dialogue_del_mes_ok').click();
+        assert.equal(await frame.locator('#chat > .mes').count(),1,slug+' deletes only selected sample suffix');
+        await frame.locator('[data-action="reset-chat"]').click();
+        assert.equal(await frame.locator('#chat > .mes').count(),2,slug+' reset restores sample messages');
         const json=await page.request.get(base+'assets/iriver-native/themes/'+name+'.json');
         assert.equal(json.status(),200);const published=await json.json();assert.equal(published.name,icon+' '+display);assert.ok(published.custom_css.includes('final sculpted composer objects'),'Updated v1.0 theme JSON');assert.ok(await frame.locator('#decorative-theme').evaluate(el=>el.textContent.includes('final sculpted composer objects')),'Preview uses the selected A design');
       }
