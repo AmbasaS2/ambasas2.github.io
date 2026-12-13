@@ -890,8 +890,8 @@ export const memoryGuideDetails={
             "3. Save"
           ],
           "body": [
-            "원문을 숨긴 뒤에도 같은 채팅의 기억 정비소에서 보류된 Nexus 제안을 열 수 있습니다. 교체할 기존 항목을 직접 고르고 변경 전후의 본문 전체를 확인해 저장하거나, 제안만 삭제하세요. 다시 수집할 필요는 없습니다.",
-            "After saving, even with messages hidden, open Held Nexus proposals in Memory Workshop in the same chat. Choose an existing entry and review the full replacement before saving, or discard the proposal. No recollection is needed."
+            "원문을 숨긴 뒤에도 같은 채팅의 기억 정비소에서 보류된 Nexus 제안을 열 수 있습니다. 첫 수집에서 책이 만들어지지 않았다면 메모리북 첫 화면에서 여세요. 기존 항목을 고르거나 새 항목의 종류를 직접 선택하고 본문을 확인한 뒤 저장하세요. 새 책이 필요하면 저장할 때 Nexus와 Memory를 함께 만듭니다. 번역 아이콘은 열람용이며 원문이 저장됩니다. 다시 수집하지 않고 제안만 삭제할 수도 있습니다.",
+            "Open Held Nexus proposals in Memory Workshop in the same chat, even after hiding the messages. If the first collection created no books, open the proposals from the Memory Books home screen. Choose an existing entry or explicitly select a new entry type, review the full text and save. If needed, saving creates both Nexus and Memory books. The translation icon is for reading only. Saving uses the original text. You can also discard the proposal without collecting again."
           ]
         },
         {
