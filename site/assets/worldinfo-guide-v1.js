@@ -38,7 +38,7 @@ const settingRows=[
  ['messages','☏',t('대화 메시지 위치 표시','Show chat message positions')],
  ['tokens','▦',t('주입 로어 토큰 합계 표시','Show injected lore token total')],
  ['original','文',t('원문으로 보기','View original text')],
- ['library','▱',t('로어북 서가 연동','Link Lorebook Library')],
+ ['library','▱',t('로북매 독립 서재 연동','Link Lorebook Library')],
  ['top','▣',t('책 버튼을 챗탑바에 표시','Show book in Chat Top Bar')],
  ['drag','✥',t('책 버튼 드래그 허용','Allow dragging the book button')]
 ];
@@ -109,7 +109,7 @@ function mount(root){
  function linkedReader(x){
   const record={book:x.book,title:x.en,translatedTitle:x.k,original:x.body,translation:x.kr,keys:x.keys,mode:x.mode};
   const src='../assets/lore-manager-native/preview.html?v=suite7&panel=linked&lang='+(ko?'ko':'en')+'&record='+encodeURIComponent(JSON.stringify(record));
-  return '<div class="wi-linked-library"><div class="wi-linked-heading"><span class="wi-library-crumb">'+t('독립 서재','Independent library')+' › '+e(x.book)+'</span>'+btn('close-reader',t('닫기','Close'),'wi-menu-button')+'</div><iframe title="'+e(t('로어북 매니저 독립 서재','Lorebook Manager library'))+'" class="wi-library-frame" src="'+e(src)+'"></iframe></div>';
+  return '<div class="wi-linked-library"><div class="wi-linked-heading"><span class="wi-library-crumb">'+t('독립 서재','Independent library')+' › '+e(x.book)+'</span>'+btn('close-reader',t('닫기','Close'),'wi-menu-button')+'</div><iframe title="'+e(t('로어북 매니저의 독립 서재','Lorebook Manager library'))+'" class="wi-library-frame" src="'+e(src)+'"></iframe></div>';
  }
  function reader(){
   const x=find(s.entry),original=s.original;
