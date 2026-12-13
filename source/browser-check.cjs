@@ -523,6 +523,8 @@ fs.mkdirSync(out,{recursive:true});
         assert.notEqual(await toggle.getAttribute('class'),before);
         await frame.locator('[data-ir-tab="user"]').click();
         assert.ok(await frame.locator('#user-settings-block.openDrawer').isVisible());
+        const drawerMotion=await frame.locator('#user-settings-block.openDrawer').evaluate(el=>{const s=getComputedStyle(el);return [s.transitionProperty,s.animationName]});
+        assert.deepEqual(drawerMotion,['none','none'],slug+' native drawer avoids repeated height animation');
         await page.locator('[data-decor-close]').click();
         assert.equal(await frame.locator('.drawer-content.openDrawer').count(),0);
         assert.ok(await frame.locator('#chat').isVisible());
