@@ -48,9 +48,9 @@ export function slothGuide($,l){
  preview('sloth-injection','mb','injection','기억의 기본 주입 방식','Default memory recall','기억 유형별 주입 방식과 Nexus, Memory의 삽입 위치를 확인하세요.','Inspect recall modes and separate insertion positions for Nexus and Memory.','memory-config')+
  opts('🧲 기본 주입 방식','🧲 Default recall',[
  ['Core / Current','Core / Current','기본 상시 주입. 현재 관계와 중요한 사실을 유지합니다.','Always-on by default, preserving facts and continuity.'],
- ['Anchor / NPC','Anchor / NPC','기본 벡터. 관련된 기억을 필요할 때 불러옵니다.','Vector by default, recalling relevant memories when needed.'],
- ['최근 Scene 3개','Latest three Scenes','기본 상시 주입. 이전 Scene은 벡터 또는 키워드로 전환합니다.','Always-on by default; older Scenes use vector or keyword recall.']])+
- note(['설정 적용','Applying settings',['새로 만드는 기억의 기본값입니다. 기존 항목을 바꾸려면 기억 정비소의 기억 주입 변경을 사용하세요.','정비소 또는 월드인포에서 직접 변경한 주입 방식은 자동 규칙보다 우선합니다.','벡터 호출에는 실리태번 벡터 저장소 설정이 필요합니다.'],['These are defaults for new entries. Use Workshop to change existing ones.','Manual recall settings take precedence over automation.','Vector recall requires SillyTavern’s vector storage.']])+
+ ['Anchor / NPC','Anchor / NPC','신규 설치 시 키워드로 불러옵니다.','New installs use keyword recall.'],
+ ['최근 Scene 3개','Latest three Scenes','기본 상시 주입. 신규 설치 시 이전 Scene은 키워드로 불러옵니다.','Always on by default. Older Scenes use keywords on new installs.']])+
+ note(['설정 적용','Applying settings',['업데이트해도 기존 설정과 로어북은 유지됩니다. 기존 항목을 바꾸려면 기억 정비소의 기억 주입 변경을 사용하세요.','정비소 또는 월드인포에서 직접 변경한 주입 방식은 자동 규칙보다 우선합니다.','벡터 호출에는 실리태번 벡터 저장소 설정이 필요합니다.'],['Updates keep your existing settings and lorebooks. Use Workshop to change existing ones.','Manual recall settings take precedence over automation.','Vector recall requires SillyTavern’s vector storage.']])+
  details('💡 이미 기억이 있거나 여러 AU를 한다면','💡 Existing memories and separate AUs',
  preview('sloth-branch','mb','branch','채팅별 로어북과 분기','Chat-specific books and branching','이 채팅에만 로어북 따로 지정을 선택해 보세요.','Try separate lorebooks for this chat.')+
  note(['기존 기억과 분기','Existing memories and branches',['한 권만 있다면 부족한 책을 지정하거나 첫 저장 시 만듭니다.','분기는 공용 기억이 기본입니다. 마지막 저장 시점이 일치할 때 원본 복사, 완전히 다른 AU라면 빈 책을 선택하세요.','원본은 먼저 백업하고 실제 저장한 원문 범위만 등록합니다. 기존 STMB_start/end만으로 수집 완료나 Scene 회전을 보장하지 않습니다.'],['Create only the missing book on first save if needed.','Branches share books by default. Copy at a matching checkpoint or choose empty books for a new AU.','Back up the originals and register only verified saved ranges. Old STMB_start/end metadata is not sufficient proof.']])+
