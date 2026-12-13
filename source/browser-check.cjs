@@ -675,6 +675,67 @@ fs.mkdirSync(out,{recursive:true});
           await page.locator('[data-decor-close]').click();
         }
 
+        if(name==='Vitrail'){
+          // Compare fields and headings to the approved user-settings finish across every native drawer.
+          const readField=el=>{const s=getComputedStyle(el);return {face:s.backgroundColor,radius:[s.borderTopLeftRadius,s.borderTopRightRadius,s.borderBottomRightRadius,s.borderBottomLeftRadius],edge:s.borderTopColor,bottom:s.borderBottomColor,shadow:s.boxShadow,image:s.backgroundImage};};
+          const nativeFieldExpected={face:'rgb(255, 253, 245)',radius:['2px','7px','2px','7px'],edge:'rgba(195, 180, 150, 0.44)',bottom:'rgb(179, 154, 112)',shadow:'none'};
+          const assertField=(skin,label)=>{
+            const {image,...paint}=skin;
+            assert.deepEqual(paint,nativeFieldExpected,slug+' '+label+' approved glass fields');
+          };
+          const checkField=async (selector,label)=>{
+            const el=frame.locator(selector).first();assert.ok(await el.isVisible(),slug+' '+label+' visible');
+            const skin=await el.evaluate(readField);assertField(skin,label);return skin;
+          };
+          const panelIds=[['user','user-settings-block'],['openai','left-nav-panel'],['profiles','rm_api_block'],['format','AdvancedFormatting'],['world','WorldInfo'],['backgrounds','Backgrounds'],['extensions','rm_extensions_block'],['persona','PersonaManagement'],['characters','right-nav-panel']];
+          for(const [tab,id] of panelIds){
+            await frame.locator('[data-ir-tab="'+tab+'"]').click();
+            const panel=frame.locator('#'+id+'.openDrawer');
+            assert.ok(await panel.isVisible(),slug+' '+tab+' panel visible');
+            const probes=await panel.evaluate(el=>{
+              // The guide mounts only one drawer; use native shapes inside that drawer.
+              const fixture=document.createElement('div');fixture.id='qa-glass-field-fixture';
+              fixture.innerHTML='<select><option>Default</option></select><input class="text_pole" type="search" value="Search"><span class="select2-container"><span class="select2-selection select2-selection--single"><span class="select2-selection__rendered">Model</span></span><span class="select2-selection select2-selection--multiple"><span class="select2-selection__choice">Lorebook</span></span></span>';
+              el.append(fixture);
+              const field=x=>{const s=getComputedStyle(x);return {face:s.backgroundColor,radius:[s.borderTopLeftRadius,s.borderTopRightRadius,s.borderBottomRightRadius,s.borderBottomLeftRadius],edge:s.borderTopColor,bottom:s.borderBottomColor,shadow:s.boxShadow,image:s.backgroundImage};};
+              try{return [...fixture.querySelectorAll('select,input,.select2-selection')].map(field)}finally{fixture.remove();}
+            });
+            for(const [i,skin] of probes.entries()){
+              assertField(skin,tab+' native field '+i);
+              if(i===0)assert.ok(skin.image.includes('data:image/svg+xml'),slug+' '+tab+' select arrow preserved');
+              else assert.equal(skin.image,'none',slug+' '+tab+' no obsolete field gradient');
+            }
+            if(tab==='profiles'){
+              await checkField('#main_api','API selector');
+              await checkField('#chat_completion_source','chat source selector');
+              const sort=panel.locator('#model_sorting_form .inline-drawer-header');
+              const heading=await sort.evaluate(el=>{const s=getComputedStyle(el);return {image:s.backgroundImage,radius:s.borderTopLeftRadius,edge:s.borderTopWidth,padding:parseFloat(s.paddingInlineStart),font:parseFloat(s.fontSize)};});
+              assert.ok(heading.image.includes('url(')&&heading.radius==='0px'&&heading.edge==='0px'&&heading.padding>=heading.font*1.9,slug+' model sorting is an open floral heading with safe icon space');
+              // Check the actual connection-manager and API-title markup, not just the guide wrapper.
+              const titles=await panel.evaluate(el=>{
+                const fixture=document.createElement('div');fixture.className='wide100p';fixture.innerHTML='<div class="flex-container alignItemsBaseline"><h3 class="margin0">Connection Profile</h3></div>';
+                const apiTitle=document.createElement('h3');apiTitle.id='title_api';apiTitle.textContent='API';
+                el.append(fixture,apiTitle);
+                const skin=x=>{const s=getComputedStyle(x);return {image:s.backgroundImage,padding:parseFloat(s.paddingInlineStart),font:parseFloat(s.fontSize)};};
+                try{return [skin(fixture.querySelector('h3')),skin(apiTitle)]}finally{fixture.remove();apiTitle.remove();}
+              });
+              assert.ok(titles.every(s=>s.image.includes('url(')&&s.padding>=s.font*1.7),slug+' native API titles reserve floral icon space');
+              if(lang==='ko')await panel.screenshot({path:out+'/vitrail-api-unified.png'});
+            }
+            if(tab==='world'){
+              await checkField('#world_info','lorebook selector');
+              const compact=panel.locator('#WIMultiSelector + .range-block .inline-drawer-header');
+              assert.equal(await compact.evaluate(el=>getComputedStyle(el).backgroundImage),'none',slug+' compact lorebook header exception retained');
+              if(lang==='ko')await panel.screenshot({path:out+'/vitrail-world-unified.png'});
+            }
+            if(tab==='user'){
+              await checkField('#ui_language_select','user language selector');
+              if(lang==='ko')await panel.screenshot({path:out+'/vitrail-user-unified.png'});
+            }
+            await page.locator('[data-decor-close]').click();
+          }
+        }
+
         // Exercise the native deletion state in all three chat layouts. The preview
         // is isolated; these actions only operate on its sample messages.
         for(const mode of ['1','0','2']){

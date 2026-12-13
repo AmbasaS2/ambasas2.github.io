@@ -59,7 +59,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761cab0f3934d04"),("Vitrail","vitrail-theme","130c9b5620d7236130c4c996d28a1ae238c0a0e9")]:
+for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761cab0f3934d04"),("Vitrail","vitrail-theme","8a97c97c70b08e6a97119036ae815588b3b2bbbc")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+name+".json")
     j=json.loads(data)
     assert j["name"] == {"Nacre":"🦋 Nacre_나비 자개","Vitrail":"💠 Vitrail_유리 정원"}[name] and name+" v1.0" in j["custom_css"]
@@ -88,7 +88,7 @@ for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761c
         assert "background:linear-gradient(145deg,#faf7f2,#eee7f3 58%,#f5edf3)" not in css, "AI panel must use common glass buttons"
         assert "/* Pearl glass commands:" in css, "Missing pearl glass command material"
         assert "var(--decor-pearl) center / 184px 94px repeat #e9e9dc" in css, "Missing soft pearl command surface"
-        commands = css.split("/* Pearl glass commands:", 1)[1].split("body :is(#top-settings-holder .drawer-content,#user-settings-block,#left-nav-panel,#right-nav-panel)\n:is(.standoutHeader", 1)[0]
+        commands = css.split("/* Pearl glass commands:", 1)[1].split("body :is(#top-settings-holder .drawer-content,#user-settings-block,#left-nav-panel,#right-nav-panel,#WorldInfo,#PersonaManagement,dialog.popup,#character_popup,#options,#extensionsMenu)", 1)[0]
         assert "border:1px solid transparent !important;border-block-end-color:#b39a7033" in commands, "Commands must not have an enclosing stroke"
         assert "border-radius:3px 9px 3px 9px !important;" in commands, "Missing asymmetric inlaid shape"
         enabled_prompt = css.split("body #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt:not(.completion_prompt_manager_prompt_disabled) {", 1)[1].split("}", 1)[0]
@@ -97,7 +97,11 @@ for name,slug,revision in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761c
         assert "border-block-end-color:#b39a7033" in enabled_prompt, "Enabled prompt seam must remain subdued"
         compact_wi = css.split("#WorldInfo #WIMultiSelector + .range-block .inline-drawer-header {", 1)[1].split("}", 1)[0]
         assert "background: transparent !important;" in compact_wi and "border: 0 !important;" in compact_wi, "Compact lorebook activation heading must remain undecorated"
-        assert css.count("#WIMultiSelector + .range-block .inline-drawer-header, .mes_text *") == 2, "Both shared floral-heading rules must exclude compact lorebook headings"
+        assert css.count("#WIMultiSelector + .range-block .inline-drawer-header, .mes_text *") == 1, "The single shared floral-heading rule must exclude compact lorebook headings"
+        assert "background-color:var(--glass-field) !important;" in css and "--glass-field:#fffdf5;" in css, "Missing common native glass field"
+        assert "#rm_api_block > .wide100p > .flex-container > h3," in css and "#WorldInfo > .flex-container > h3," in css, "Missing native panel title structure"
+        assert "/* Flat glass fields with an antique-gold lead line; keep the native select arrow. */" not in css, "Redundant user-only field skin"
+        assert "#WorldInfo .select2-selection--single,\n#WorldInfo .select2-selection--multiple {\n    border-radius: var(--vitrail-radius)" not in css, "Obsolete lorebook capsule style"
         assert "background:#e8dfed !important;" not in css, "Unexpected solid lilac command face"
         assert "/* Text commands are glass tabs; icon-only commands retain their bare glyph." not in css, "Competing user-settings button skin"
         assert "/* Icon-only controls do not sit inside glossy rectangular keycaps." not in css, "Competing transparent action-button skin"
