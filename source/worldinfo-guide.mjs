@@ -38,8 +38,8 @@ export function worldinfoGuide($,l){
  [t('🔮 Jev','🔮 Jev'),t('Jev가 선택한 것으로 확인된 기억입니다.','Verified as selected by Jev.')],
  [t('외부 / 지시 / 미확인','External / directive / unknown'),t('외부 확장, @@activate 지시 또는 원인을 확인할 수 없는 경우도 구분합니다.','Distinguishes external activation, @@activate directives and unknown causes.')]
  ])+
- ex('translation',t('저장 번역문과 독립 서재','Saved translations and independent library'),t('책 버튼 설정에서 원문 보기와 로어북 서가 연동을 바꾼 뒤 같은 항목을 다시 열어 보세요.','Change original text and library linking in book settings, then reopen the same entry.'))+
- note([t('저장 번역문','Saved translations'),t('로어북 매니저 원본·게으름뱅이 포크, 로어북 번역기에 저장된 번역을 읽습니다. 새 번역 요청이나 비용은 없으며 번역이 없거나 원문 변경으로 일치하지 않으면 원문을 표시합니다.','Reads saved translations from the original and Sloth Lorebook Manager or Lorebook Translator. No new translation request or cost; missing or stale translations fall back to the original.')],[t('독립 서재','Independent library'),t('호환 로어북 매니저 포크에서 해당 항목을 엽니다. 서재가 없거나 열기에 실패하면 기본 열람창으로 돌아갑니다. 서재에서는 서재 자체의 번역 표시 설정을 따릅니다.','Opens the entry in the compatible Sloth library. Falls back to the default reader if unavailable. The library follows its own translation setting.')]))+
+ ex('translation',t('저장 번역문과 독립 서재','Saved translations and independent library'),t('책 버튼 설정에서 원문 보기와 로북매 독립 서재 연동을 바꾼 뒤 같은 항목을 다시 열어 보세요.','Change original text and library linking in book settings, then reopen the same entry.'))+
+ note([t('저장 번역문','Saved translations'),t('로어북 매니저 원본·게으름뱅이 포크, 로어북 번역기에 저장된 번역을 읽습니다. 새 번역 요청이나 비용은 없으며 번역이 없거나 원문 변경으로 일치하지 않으면 원문을 표시합니다.','Reads saved translations from the original and Sloth Lorebook Manager or Lorebook Translator. No new translation request or cost; missing or stale translations fall back to the original.')],[t('독립 서재','Independent library'),t('호환 로어북 매니저의 독립 서재에서 해당 항목을 엽니다. 서재가 없거나 열기에 실패하면 기본 열람창으로 돌아갑니다. 서재에서는 서재 자체의 번역 표시 설정을 따릅니다.','Opens the entry in the compatible Sloth library. Falls back to the default reader if unavailable. The library follows its own translation setting.')]))+
  sec(t('③ ⚙️ 책 버튼 설정','③ ⚙️ Book-button settings'),
  ex('settings','',t('항목을 켜고 끈 뒤 책 버튼을 눌러 목록을 확인하세요. 우클릭(모바일 길게 누르기)으로 설정을 다시 엽니다.','Toggle settings, then press the book to inspect the list. Right-click or long-press to reopen settings.'))+
  options(t('⚙️ 설정마다 무엇이 달라지나요?','⚙️ What does each setting change?'),[
@@ -48,7 +48,7 @@ export function worldinfoGuide($,l){
  [t('대화 메시지 위치 표시 (켜짐)','Show chat positions (on)'),t('대화 메시지와 작가 노트의 위치를 구분합니다.','Distinguishes chat messages and Author’s Note.')],
  [t('주입 로어 토큰 합계 (꺼짐)','Token total (off)'),t('주입 확인 로어의 추정 토큰을 표시합니다.','Displays estimated verified lore tokens.')],
  [t('원문으로 보기 (꺼짐)','Original text (off)'),t('저장 번역이 있어도 원문을 표시합니다.','Displays originals even when saved translations exist.')],
- [t('로어북 서가 연동 (꺼짐)','Library link (off)'),t('호환 로어북 매니저의 해당 항목을 독립 서재에서 엽니다.','Opens the matching entry in the compatible library.')],
+ [t('로북매 독립 서재 연동 (꺼짐)','Library link (off)'),t('호환 로어북 매니저의 독립 서재에서 해당 항목을 엽니다.','Opens the matching entry in the compatible library.')],
  [t('챗탑바 표시 (꺼짐)','Chat Top Bar (off)'),t('책 버튼을 채팅 상단으로 옮깁니다.','Moves the book button into the chat top bar.')],
  [t('드래그 허용 (꺼짐)','Allow dragging (off)'),t('플로팅 책 버튼을 옮길 수 있습니다. 챗탑바에서는 숨겨지며 /wi-position-reset으로 위치를 초기화합니다.','Moves the floating book button. Hidden in Chat Top Bar; reset with /wi-position-reset.')]
  ])+

@@ -100,7 +100,7 @@ export function settingsPreviews($,d,l){
   place($,l,/로어북마다 예산 정하기|Set a budget for each lorebook/i,panel(l,'stlo-settings',t('로어북 예산 관리기 설정','Lorebook Ordering settings'),[[t('예산 관리','Budget'),budget],[t('Jev 호출','Jev'),jev]]),[/lorebook-ordering-00[234678]-|lorebook-ordering-011-|budget-manager|always-on-settings|budget-modes|jev-settings|jev-connection-methods|bonus\.svg/i]);
  }
  if(d.slug==='worldinfo-info'){
-  const w=block(t('책 버튼 설정','Book button settings'),toggleRows([['group','로어북별로 묶기','Group by lorebook',true],['order','주입 순서대로 표시','Show in injection order',true],['messages','대화 메시지 위치 표시','Show chat message positions',true],['tokens','주입 로어 토큰 합계 표시','Show injected lore tokens',false],['original','원문으로 보기','View original',false],['library','로어북 서가 연동','Link Lorebook Library',false],['top','책 버튼을 챗탑바에 표시','Show book button in Chat Top Bar',false],['drag','책 버튼 드래그 허용','Allow dragging book button',false]]))+state('worldinfo');
+  const w=block(t('책 버튼 설정','Book button settings'),toggleRows([['group','로어북별로 묶기','Group by lorebook',true],['order','주입 순서대로 표시','Show in injection order',true],['messages','대화 메시지 위치 표시','Show chat message positions',true],['tokens','주입 로어 토큰 합계 표시','Show injected lore tokens',false],['original','원문으로 보기','View original',false],['library','로북매 독립 서재 연동','Link Lorebook Library',false],['top','책 버튼을 챗탑바에 표시','Show book button in Chat Top Bar',false],['drag','책 버튼 드래그 허용','Allow dragging book button',false]]))+state('worldinfo');
   place($,l,/책 버튼의 설정 메뉴|Book-button settings/i,panel(l,'worldinfo-settings',t('월드인포인포 설정','WorldInfo Info settings'),[[t('설정','Settings'),w]]),[/worldinfo-info-00[45]-|wii-docked-settings|wii-ui-message-count/i]);
  }
  if(d.slug==='lore-manager'){
