@@ -1948,8 +1948,8 @@ export const memoryGuideDetails={
         {
           "kind": "paragraph",
           "body": [
-            "판단 이유는 기억과 같은 언어로 작성됩니다. 제안 번역을 누르면 화면의 내용을 함께 번역합니다. 후보가 없으면 분석 범위와 제외 또는 실패 안내를 확인하세요.",
-            "Reasons use the language of your memories. Use Translate proposals to translate the current view. If there are no candidates, check the scope and any exclusion or failure notices."
+            "판단 이유는 기억과 같은 언어로 작성됩니다. 번역 아이콘을 누르면 접힌 판단 근거와 본문까지 번역합니다. 다시 누르면 원문으로 돌아갑니다. 후보가 없으면 분석 범위와 제외 또는 실패 안내를 확인하세요.",
+            "Reasons use the language of your memories. The translation icon also translates collapsed evidence and Scene text. Click it again to view the originals. If there are no candidates, check the scope and any exclusion or failure notices."
           ]
         }
       ]
@@ -2014,8 +2014,8 @@ export const memoryGuideDetails={
             "Choose Scene"
           ],
           "body": [
-            "대상이 되는 Scene을 고른 뒤 줄인 내용을 이전 본문과 비교합니다.",
-            "Choose a Scene and compare shortened text with the original."
+            "Scene을 고른 뒤 남길 분량을 75%, 55%, 35% 중에서 선택하세요. 특히 살릴 내용을 지정하고 짧은 초안 만들기를 누르세요.",
+            "Select a Scene and choose how much to keep (75%, 55% or 35%). Set your priorities and click Make a shorter draft."
           ]
         },
         {

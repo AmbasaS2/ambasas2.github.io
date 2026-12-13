@@ -62,11 +62,16 @@ async function checkSTLO(page,visit,out){
  await b(p('quick'),'tab:report').click();assert.match(await p('quick').innerText(),/예산 보고서/);
  // Recommendation previews are opt-in, cancelable, and never activate Jev.
  const quick=p('quick');await b(quick,'tab:budget').click();
+ assert.equal(await quick.locator('.sg-title [data-st="recommend"]').count(),1);
+ assert.equal(await quick.locator('.sg-title [data-st="debug"]').count(),1);
+ await b(quick,'tab:jev').click();await b(quick,'recommend').click();
+ assert.ok(await quick.locator('.sg-recommend-panel').isVisible());
+ await b(quick,'recommend-cancel').click();await b(quick,'tab:budget').click();
  const compact=await quick.locator('.sg-window').evaluate(el=>({height:el.getBoundingClientRect().height,viewport:innerHeight,footer:el.querySelector('.sg-footer').getBoundingClientRect().bottom,bottom:el.getBoundingClientRect().bottom}));
  assert.ok(compact.height<=compact.viewport*.8+2&&compact.footer<=compact.bottom+1,JSON.stringify(compact));
  assert.equal(await quick.locator('.sg-footer [data-st="save"]').count(),1);
  await b(quick,'recommend').click();await f(quick,'withoutSloth').check();
- const preview=quick.locator('.sg-callout').filter({hasText:'권장 설정 미리보기'});
+ const preview=quick.locator('.sg-recommend-panel');
  assert.equal(await preview.getByText('Nexus',{exact:true}).count(),0);
  assert.equal(await preview.getByText('Memory',{exact:true}).count(),0);
  await b(quick,'recommend-cancel').click();assert.equal(await f(quick,'globalPercent').inputValue(),'25');

@@ -146,3 +146,6 @@
 [data-memory-preview] [data-merge-overlap]{color:var(--muted);display:block}
 [data-memory-preview] [data-merge-overlap][hidden]{display:none}
 [data-memory-preview] .mb-merge-source+ .mb-merge-source{margin-top:8px}
+@font-face{font-family:MemoryGlyphs;src:url(./iriver-native/webfonts/fa-solid-900.woff2) format('woff2');font-weight:900}
+[data-memory-preview] .mb-language-icon{font:900 1em MemoryGlyphs}
+[data-memory-preview] .mb-btn[aria-pressed=true] .mb-language-icon{color:var(--accent-strong)}

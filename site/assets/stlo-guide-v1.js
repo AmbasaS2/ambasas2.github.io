@@ -41,7 +41,13 @@ function mount(root,index){
  const preset=root.dataset.stloPreview,prefix='sg-'+index;
  const flow=root.dataset.slothRole?window.slothFlow:null;
  const linkedReport=Boolean(flow&&root.dataset.slothRole==='report');
- const full=preset==='quick';
+ const full=preset==='quick',managerGuide=!root.closest('.sl-example');
+ function headerTools(){
+  const label=t('디버그 로그','Debug logs');
+  const wand=btn('recommend',t('권장 설정','Recommended settings'),'sg-wand');
+  const debug=btn('debug','','sg-bug',false,'aria-label="'+label+'" title="'+label+'"');
+  return '<div class="sg-tools">'+(s.tab==='report'||preset==='debug'?'':wand+info(t("개발자가 장기 RP에 권장하는 설정입니다. 적용 후 자유롭게 변경할 수 있습니다.","Developer-recommended settings for long-term RP. You can change them freely after applying.")))+debug+'</div>';
+ }
  const bookFocus={cap:'cap',protection:'protection','book-jev':'jev',vector:'vector',order:'order',group:'group'}[preset];
  const jevFocus=['connection','injection','advanced','tendency','prompts','adaptive','partial'].includes(preset)?preset:'';
  const title={
@@ -116,7 +122,7 @@ function mount(root,index){
   return !s.withoutSloth&&pair.length===2?{percent:20,limit:22000,roles:pair}:{percent:10,limit:10000,roles:[]};
  }
  function recommended(){
-  if(!s.recommend)return actions(btn("recommend",t("권장 설정","Recommended settings")),info(t("개발자가 장기 RP에 권장하는 설정입니다. 적용 후 자유롭게 변경할 수 있습니다.","Developer-recommended settings for long-term RP. You can change them freely after applying.")));
+  if(!s.recommend)return "";
   const {percent,limit,roles}=recommendation(),target=Math.min(Math.round(32000*percent/100),limit);
   const change=(a,b)=>String(a)===String(b)?String(b):String(a)+" → "+String(b);
   const line=(l,v)=>'<div class="sg-between"><span>'+e(l)+'</span><strong>'+e(v)+'</strong></div>';
@@ -126,7 +132,7 @@ function mount(root,index){
   const reading=readModes.find(([id])=>id===jev.reading)?.[1]||jev.reading,scope=scopes.find(([id])=>id===jev.scope)?.[1]||jev.scope;
   const selection=jev.prompt==='builtin'?(tendencies.find(([id])=>id===jev.tendency)?.[1]||jev.tendency):t("사용자 프롬프트","Custom prompt");
   const help=t("Jev가 메시지와 로어를 글자 수 제한 없이 읽습니다. 기본 균형 프롬프트로 변경하며, 저장한 사용자 프롬프트와 연결·사용 여부는 유지합니다.\n\n책별 예산은 최대 허용량입니다. 남은 전체 예산은 다른 로어북에서도 쓸 수 있습니다. 기존 예산 무시·상시 주입 보호 설정은 유지합니다.\n\nNexus와 Memory가 모두 연결되면 20%, 최대 22,000토큰입니다. 그 외에는 10%, 최대 10,000토큰이며 개별 예산은 유지됩니다.","Jev reads messages and lore without character limits. The built-in Balanced prompt is selected; saved custom prompts, connection and on/off settings are kept.\n\nA book can use up to its cap; unused total budget is available to other books. Existing protection and budget exemptions stay.\n\nBoth books linked: 20% up to 22,000 tokens. Otherwise use 10% up to 10,000 and keep individual budgets.");
-  return '<section class="sg-callout sg-recommend-panel"><div class="sg-recommend-heading"><strong>'+t("권장 설정 미리보기","Recommended settings preview")+'</strong>'+info(help)+'</div><small>'+t("적용 후 설정 저장을 눌러 주세요.","After applying, press Save Settings.")+'</small>'+check("withoutSloth",t("연습: 게으름뱅이 메모리북 미사용","Practice: without Sloth Memory Books"),!!s.withoutSloth)+
+  return '<section class="sg-callout sg-recommend-panel"><div class="sg-recommend-heading"><strong>'+(managerGuide?t("권장 설정","Recommended settings"):t("권장 설정 미리보기","Recommended settings preview"))+'</strong>'+info(help)+'</div><small>'+t("적용 후 설정 저장을 눌러 주세요.","After applying, press Save Settings.")+'</small>'+check("withoutSloth",t("연습: 게으름뱅이 메모리북 미사용","Practice: without Sloth Memory Books"),!!s.withoutSloth)+
    '<div class="sg-recommend-section">'+t("예산 관리","Budget")+'</div>'+line(t("컨텍스트 %","Context %"),change(s.globalPercent+"%",percent+"%"))+line(t("예산 상한","Budget cap"),change(n(s.globalCap),n(limit)))+line(t("전체 로어북 예산","Total lorebook budget"),change(n(total()),n(target)))+
    roles.map(b=>line(b.id,change(b.mode==='none'?t("개별 제한 없음","No individual limit"):b.mode==='ignore'?t("예산 무시","Ignore budget"):n(cap(b)), "6,000"))).join("")+
    '<div class="sg-recommend-section">'+t("Jev 호출","Jev recall")+'</div>'+line(t("Jev 전체 예산","Total Jev budget"),change(n(jev.budget),n(target)))+
@@ -137,7 +143,7 @@ function mount(root,index){
  function budget(){
   const available=['NPC','Quidditch','Hogsmeade','Weave'].filter((id,i)=>!books.some(b=>b.id===id)&&(s.all||i<2));
   if(!available.includes(s.add))s.add=available[0]||'';
-  return '<div class="sg-callout sg-global-budget"><div class="sg-between"><span>'+t('현재 RP 최대 컨텍스트','Current RP context')+'</span><strong>32,000 '+t('토큰','tokens')+'</strong></div><div class="sg-pair">'+field(t('컨텍스트 %','Context %'),input('globalPercent',s.globalPercent,t('컨텍스트 %','Context %'),1,100))+field(t('예산 한도 (토큰)','Budget cap (tokens)'),input('globalCap',s.globalCap,t('예산 한도','Budget cap'),0,65536))+'</div></div><div class="sg-total"><span>'+t('전체 로어북 예산','Total lorebook budget')+'</span><strong data-global-total>'+n(total())+' '+t('토큰','tokens')+'</strong>'+info(t('최대 컨텍스트 × 컨텍스트 %. 예산 한도가 이보다 작으면 한도를 적용합니다. 0은 토큰 한도만 없다는 뜻입니다.\n\n설정 저장을 누르면 실리태번의 월드 인포 설정에 반영됩니다. 최대 컨텍스트는 현재 RP 프리셋을 따릅니다.','Max context × context %. A lower nonzero token cap takes precedence. A cap of 0 removes only the token cap.\n\nSave Settings applies changes to SillyTavern’s World Info settings. Max context follows the current RP preset.'))+'</div>'+(!bookFocus&&(preset==='budget'||full)?recommended():'')+'<div class="sg-list-head"><span>'+t('로어북','Lorebook')+'</span><span>'+t('우선 점수','Priority score')+' '+info(priorityHelp)+'</span><span>'+t('최대 주입량','Maximum injection')+' '+info(limitHelp)+'</span></div>'+(bookFocus&&bookFocus!=='order'?books.filter(b=>b.id==='Memory'):books).map(bookCard).join('')+
+  return '<div class="sg-callout sg-global-budget"><div class="sg-between"><span>'+t('현재 RP 최대 컨텍스트','Current RP context')+'</span><strong>32,000 '+t('토큰','tokens')+'</strong></div><div class="sg-pair">'+field(t('컨텍스트 %','Context %'),input('globalPercent',s.globalPercent,t('컨텍스트 %','Context %'),1,100))+field(t('예산 한도 (토큰)','Budget cap (tokens)'),input('globalCap',s.globalCap,t('예산 한도','Budget cap'),0,65536))+'</div></div><div class="sg-total"><span>'+t('전체 로어북 예산','Total lorebook budget')+'</span><strong data-global-total>'+n(total())+' '+t('토큰','tokens')+'</strong>'+info(t('최대 컨텍스트 × 컨텍스트 %. 예산 한도가 이보다 작으면 한도를 적용합니다. 0은 토큰 한도만 없다는 뜻입니다.\n\n설정 저장을 누르면 실리태번의 월드 인포 설정에 반영됩니다. 최대 컨텍스트는 현재 RP 프리셋을 따릅니다.','Max context × context %. A lower nonzero token cap takes precedence. A cap of 0 removes only the token cap.\n\nSave Settings applies changes to SillyTavern’s World Info settings. Max context follows the current RP preset.'))+'</div>'+(!managerGuide&&!bookFocus&&(preset==='budget'||full)?(s.recommend?recommended():actions(btn("recommend",t("권장 설정","Recommended settings")),info(t("개발자가 장기 RP에 권장하는 설정입니다. 적용 후 자유롭게 변경할 수 있습니다.","Developer-recommended settings for long-term RP. You can change them freely after applying.")))):'')+'<div class="sg-list-head"><span>'+t('로어북','Lorebook')+'</span><span>'+t('우선 점수','Priority score')+' '+info(priorityHelp)+'</span><span>'+t('최대 주입량','Maximum injection')+' '+info(limitHelp)+'</span></div>'+(bookFocus&&bookFocus!=='order'?books.filter(b=>b.id==='Memory'):books).map(bookCard).join('')+
   '<div class="sg-filter-help">'+check('all',t('모든 로어북 보기','Show all lorebooks'),s.all)+info(t('모든 로어북 보기를 켜면 추가 목록에 다른 책도 표시됩니다. 로어북을 활성화하는 기능은 아닙니다.','Show all lorebooks expands the add list only. It does not activate them.'))+'</div>'+
   '<div class="sg-add-row">'+sel('add',available.length?available.map(id=>[id,id]):[['',t('추가할 책 없음','No available books')]],s.add,t('로어북 선택','Choose lorebook'))+btn('add',t('＋ 로어북 추가','＋ Add lorebook'),'',!s.add)+'</div>'+actions(btn('save',t('설정 저장','Save Settings'),'primary'));
  }
@@ -245,11 +251,11 @@ function mount(root,index){
   const f=document.activeElement,focus=f&&root.contains(f)?{a:f.dataset.st,n:f.dataset.sf,value:f.type==='radio'?f.value:null}:null;
   const previousScroll=root.querySelector('.sg-view')?.scrollTop||0;const before=focus?f.getBoundingClientRect():null;
   const active=s.menu||s.closed?'<div class="sg-extension-menu"><small>'+t('확장 메뉴','Extensions')+'</small>'+btn('open','⚖ '+t('로어북 예산 관리기','Lorebook Budget Management'),'menu')+'</div>':
-  '<div class="sg-window"><header class="sg-title">'+t('📚 게으름뱅이 로어북 예산 관리기','📚 Lorebook Ordering (Sloth)')+'</header><div class="sg-tabs" role="tablist">'+[['budget',t('예산 관리','Budget')],['jev',t('Jev 호출','Jev recall')],['report',t('검색 결과','Search results')]].map(([id,l])=>btn('tab:'+id,l,'tab',false,'role="tab" aria-selected="'+(s.tab===id)+'"')).join('')+'</div><div class="sg-view" role="tabpanel">'+(s.tab==='budget'?budget():s.tab==='jev'?jevTab():report())+(s.notice?status(s.notice):'')+'</div><footer class="sg-footer">'+btn('close',t('닫기','Close'))+btn('debug',t('🐞 디버그 로그','🐞 Debug logs'),'debug')+'</footer>'+(s.confirm?'<div class="sg-confirm">'+status(t('저장하지 않은 변경 사항이 있습니다.','You have unsaved changes.'))+actions(btn('close-confirm',t('저장하지 않고 닫기','Discard and close')),btn('close-cancel',t('취소','Cancel')) )+'</div>':'')+(s.debug?'<div class="sg-debug"><div class="sg-between"><strong>'+t('디버그 로그','Debug logs')+'</strong>'+btn('debug-dismiss','×','icon')+'</div><pre>[STLO] Budget manager opened\n[STLO] 3 linked lorebooks\n[STLO] Settings saved</pre>'+actions(btn('log-copy',t('복사','Copy')),btn('debug-close',t('닫기','Close')))+'</div>':'')+'</div>';
+  '<div class="sg-window"><header class="sg-title">'+t('🦥 로어북 예산 관리기','🦥 Lorebook Budget Management')+'</header><div class="sg-tabs" role="tablist">'+[['budget',t('예산 관리','Budget')],['jev',t('Jev 호출','Jev recall')],['report',t('검색 결과','Search results')]].map(([id,l])=>btn('tab:'+id,l,'tab',false,'role="tab" aria-selected="'+(s.tab===id)+'"')).join('')+'</div><div class="sg-view" role="tabpanel">'+(s.tab==='budget'?budget():s.tab==='jev'?jevTab():report())+(s.notice?status(s.notice):'')+'</div><footer class="sg-footer">'+btn('close',t('저장 없이 닫기','Close without saving'))+'</footer>'+(s.confirm?'<div class="sg-confirm">'+status(t('저장하지 않은 변경 사항이 있습니다.','You have unsaved changes.'))+actions(btn('close-confirm',t('저장하지 않고 닫기','Discard and close')),btn('close-cancel',t('취소','Cancel')) )+'</div>':'')+(s.debug?'<div class="sg-debug"><div class="sg-between"><strong>'+t('디버그 로그','Debug logs')+'</strong>'+btn('debug-dismiss','×','icon')+'</div><pre>[STLO] Budget manager opened\n[STLO] 3 linked lorebooks\n[STLO] Settings saved</pre>'+actions(btn('log-copy',t('복사','Copy')),btn('debug-close',t('닫기','Close')))+'</div>':'')+'</div>';
   root.innerHTML=active;
   const win=root.querySelector('.sg-window'),view=root.querySelector('.sg-view');
   if(win&&view&&!full){
-   win.classList.add('sg-focused');win.querySelector('.sg-title').textContent=title;
+   win.classList.add('sg-focused');if(!managerGuide||!['budget','debug'].includes(preset))win.querySelector('.sg-title').textContent=title;
    win.querySelector('.sg-tabs')?.remove();win.querySelector('.sg-footer')?.remove();view.removeAttribute('role');
    if(bookFocus){
     if(bookFocus!=='cap')view.querySelector('.sg-total')?.remove();
@@ -287,9 +293,16 @@ function mount(root,index){
      if(inj)inj.replaceChildren(...[label,scope,threshold].filter(Boolean));
     }
    }
-   if(preset==='debug')view.innerHTML='<div class="sg-debug-launch">'+btn('debug',t('🐞 디버그 로그','🐞 Debug logs'),'debug')+'</div>';
+   if(preset==='debug'&&managerGuide)view.hidden=true;
+   else if(preset==='debug')view.innerHTML='<div class="sg-debug-launch">'+btn('debug',t('🐞 디버그 로그','🐞 Debug logs'),'debug')+'</div>';
   }
   if(view&&!s.menu&&!s.closed){
+   if(managerGuide&&(full||preset==='budget'||preset==='debug')){
+    const heading=win.querySelector('.sg-title');
+    heading.innerHTML='<span>'+e(heading.textContent)+'</span>'+headerTools();
+    heading.classList.add('sg-manager-heading');
+    if(s.recommend)view.insertAdjacentHTML('afterbegin',recommended());
+   }
    const c=companion();
    if(c){const save=view.querySelector('[data-st="save"]')?.closest('.sg-actions');if(save)save.insertAdjacentHTML('beforebegin',c);else view.insertAdjacentHTML('beforeend',c)}
    const save=view.querySelector('[data-st="save"]')?.closest('.sg-actions'),msg=view.querySelector(':scope > .sg-status');
@@ -301,7 +314,7 @@ function mount(root,index){
     if(footer&&saveButton){footer.prepend(saveButton);save.remove();}
    }
   }
-  if(view)view.scrollTop=previousScroll;
+  if(view)view.scrollTop=managerGuide&&s.recommend?0:previousScroll;
   if(focus){const next=[...root.querySelectorAll('[data-st],[data-sf]')].find(x=>!x.disabled&&(focus.a&&x.dataset.st===focus.a||focus.n&&x.dataset.sf===focus.n&&(focus.value===null||x.value===focus.value)));if(next){next.focus({preventScroll:true});const after=next.getBoundingClientRect();if(before&&before.bottom>=0&&before.top<=innerHeight&&Math.abs(after.top-before.top)>2)window.scrollBy({top:after.top-before.top,behavior:'instant'})}}
  }
  function updateBook(b,k,v){
@@ -346,7 +359,7 @@ function mount(root,index){
  root.addEventListener('click',async ev=>{
   const b=ev.target.closest('[data-st]');if(!b||b.disabled)return;const [a,id,i]=b.dataset.st.split(':');s.notice='';
   if(a==='open'){s.menu=false;s.closed=false}
-  else if(a==='tab'){s.tab=id;if(id==='report')s.report=jev.on?'jev':preset==='report-jev'?'jev':'budget'}
+  else if(a==='tab'){s.recommend=false;s.tab=id;if(id==='report')s.report=jev.on?'jev':preset==='report-jev'?'jev':'budget'}
   else if(a==='close'){if(s.globalPercent!==savedPercent||s.globalCap!==savedCap||JSON.stringify(books)!==savedBooks||JSON.stringify(jev)!==savedJev)s.confirm='close';else s.closed=true}
   else if(a==='close-confirm'){books=JSON.parse(savedBooks);jev=JSON.parse(savedJev);s.globalPercent=savedPercent;s.globalCap=savedCap;s.recommendedDraft=false;s.recommend=false;s.closed=true;s.confirm=''}
   else if(a==='close-cancel')s.confirm='';
