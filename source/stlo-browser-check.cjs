@@ -85,7 +85,9 @@ async function checkSTLO(page,visit,out){
  await b(quick,'recommend').click();await f(quick,'withoutSloth').check();await b(quick,'recommend-apply').click();await b(quick,'save').click();
  assert.equal(await f(quick,'b:Nexus:mode').inputValue(),'none');assert.equal(await f(quick,'b:Memory:cap').inputValue(),'2000');
  await b(quick,'close').click();assert.equal(await b(quick,'close-confirm').count(),0);await b(quick,'open').click();
- assert.equal(await f(quick,'globalPercent').inputValue(),'20');
+ assert.equal(await f(quick,'globalPercent').inputValue(),'10');
+ assert.equal(await f(quick,'globalCap').inputValue(),'10000');
+ await b(quick,'tab:jev').click();assert.equal(await f(quick,'j:budget').inputValue(),'3200');
 
  const cap=p('cap');await f(cap,'b:Memory:mode').selectOption('percent');assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/2,000/);
  await f(cap,'b:Memory:cap').fill('50');assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/4,000/);
