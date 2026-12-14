@@ -46,7 +46,7 @@ function mount(root,index){
   const label=t('디버그 로그','Debug logs');
   const wand=btn('recommend',t('권장 설정','Recommended settings'),'sg-wand');
   const debug=btn('debug','','sg-bug',false,'aria-label="'+label+'" title="'+label+'"');
-  return '<div class="sg-tools">'+(s.tab==='report'||preset==='debug'?'':wand)+previewHelpButton(s.tab)+debug+'</div>';
+  return '<div class="sg-tools">'+(s.tab==='report'||preset==='debug'?'':wand)+debug+'</div>';
  }
  const bookFocus={cap:'cap',protection:'protection','book-jev':'jev',vector:'vector',order:'order',group:'group'}[preset];
  const jevFocus=['connection','injection','advanced','tendency','prompts','adaptive','partial'].includes(preset)?preset:'';
@@ -299,7 +299,7 @@ function mount(root,index){
   if(view&&!s.menu&&!s.closed){
    if(managerGuide&&(full||preset==='budget'||preset==='debug')){
     const heading=win.querySelector('.sg-title');
-    heading.innerHTML='<span>'+e(heading.textContent)+'</span>'+headerTools();
+    heading.innerHTML='<div class="sg-title-group"><span>'+e(heading.textContent)+'</span>'+previewHelpButton(s.tab)+'</div>'+headerTools();
     heading.classList.add('sg-manager-heading');
     if(s.recommend)view.insertAdjacentHTML('afterbegin',recommended());
    }
