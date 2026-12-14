@@ -169,3 +169,8 @@
 .sg-recommend-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 9px;padding:6px 8px;border-radius:5px;background:var(--sg-soft)}
 .sg-recommend-options>div{display:grid;gap:1px;align-content:start;overflow-wrap:anywhere}
 .sg-recommend-options strong{font-weight:600}
+@media(max-width:480px){
+ .sg-window .sg-manager-heading:has(.preview-help){flex-wrap:wrap}
+ .sg-manager-heading:has(.preview-help)>span{flex-basis:calc(100% - 50px)}
+ .sg-manager-heading:has(.preview-help) .sg-tools{max-width:100%}
+}

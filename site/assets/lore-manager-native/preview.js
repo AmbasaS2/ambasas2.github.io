@@ -101,9 +101,24 @@ function fitFrame(){
 }
 function openEditor(book,entry){
  library.close();document.body.dataset.lmContext='settings';menu.hidden=true;
- mountSettings(workspace,{data,prefs,panel:'integrated',notify,dialog,library,book,entry,t,e});fitFrame();
+ mountSettings(workspace,{data,prefs,quickGuide,panel:'integrated',notify,dialog,library,book,entry,t,e});fitFrame();
+}
+function quickGuide(topic){
+ const rows={
+  settings:["번역과 편집","Translation and editing","번역 언어와 연결 프로필을 고른 뒤 한 항목부터 번역해 보세요. 여러 책을 번역할 때는 미번역 항목만 선택하면 기존 번역을 유지할 수 있습니다.","Choose a language and connection profile, then try one entry. For several books, translate missing entries only to keep existing translations.","표현만 다듬으려면 번역문을 편집하세요. 원문을 바꾸면 RP에 쓰이는 내용도 달라집니다.","Edit the translation to improve the wording you read. Editing the source also changes what the RP can use."],
+  shelf:["독립 서재","Standalone library","책을 연 뒤 제목을 누르면 본문이 열립니다. 제목 옆 아이콘을 누르면 그 항목의 주입 방식을 바로 바꿀 수 있습니다.","Open a book and select a title to read it. Select the icon beside the title to change that entry’s injection mode immediately.","상시는 매번 후보가 되고 키워드는 등록한 단어로 발동합니다. 벡터는 실리태번의 벡터 검색 설정이 필요합니다. 주입 안 함을 선택해도 본문은 남습니다.","Always on considers the entry each time. Keywords uses existing keys. Vector requires SillyTavern vector search. No injection keeps the entry for reading.","주입 방식을 바꿔도 키워드는 생성되지 않습니다. 번역문은 읽기용입니다.","Changing the mode does not create keywords. Translations are for reading."]
+ }[topic].filter((_,i)=>i%2===(ko?0:1));
+ return dialog(rows.shift(),'<section data-quick-guide>'+rows.map(x=>'<p>'+e(x)+'</p>').join('')+'</section>',[[t('닫기','Close'),true]]);
 }
 library=createStandaloneLibrary({
+ openGuide:()=>quickGuide('shelf'),
+ saveInjection:async(book,original,mode)=>{
+  const entry=books[book].entries[original.uid];
+  entry.constant=mode==='constant';
+  entry.vectorized=mode==='vectorized';
+  entry.disable=mode==='disabled';
+  return safeCopy(books[book]);
+ },
  document,allowAutomaticFocus:()=>!initializing,listBooks:()=>Object.keys(books),linkedBooks:()=>new Set(['Nexus','Memory','World','NPC',linkedBook].filter(Boolean)),getCharacterName:()=>t('리무스 루핀','Remus Lupin'),
  loadBook:async book=>books[book]?safeCopy(books[book]):null,loadTranslations:async()=>true,probeTranslationFiles:async()=>null,
  translationFor:libraryTranslation,searchTranslationFor:(book,entry)=>translations[book]?.[entry.uid],renderReadMarkdown:localMarkdown,
@@ -148,7 +163,7 @@ const observer=new MutationObserver(records=>{
 observer.observe(document.body,{childList:true,subtree:true});
 new ResizeObserver(()=>fitFrame()).observe(workspace);
 async function init(){
- if(settingsPanels.has(panel)){mountSettings(workspace,{data,prefs,panel:panel==='suite-tokens'?'tokens':panel,book:panel==='suite-tokens'?(books.Memory?'Memory':Object.keys(books)[0]):undefined,notify,dialog,library,t,e});fitFrame();return}
+ if(settingsPanels.has(panel)){mountSettings(workspace,{data,prefs,quickGuide,panel:panel==='suite-tokens'?'tokens':panel,book:panel==='suite-tokens'?(books.Memory?'Memory':Object.keys(books)[0]):undefined,notify,dialog,library,t,e});fitFrame();return}
  if(panel==='quick'){fitFrame();return}
  sizeFrame(panel==='window'?660:panel==='linked'?580:640);
  await new Promise(resolve=>requestAnimationFrame(resolve));

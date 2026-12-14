@@ -117,7 +117,7 @@ function preview(root){
  function settings(){
   const label=(k,en)=>title(t(k,en));
   const advanced=(key,heading,content)=>'<details class="kg-advanced" data-advanced="'+key+'"'+(s.openSections?.has(key)?' open':'')+'><summary>'+E(heading)+'</summary><div class="kg-advanced-inner">'+content+'</div></details>';
-  const wrap=(body)=>'<div class="kg-settings-heading">'+th()[1]+' '+t('콩고물 톡 설정','Konggomul Talk settings')+'</div>'+body+buttons(B('back-settings',t('대화로 돌아가기','Return to conversation'),'primary'));
+  const wrap=(body)=>'<div class="kg-settings-heading">'+th()[1]+' '+t('콩고물 톡 설정','Konggomul Talk settings')+previewHelpButton('kt')+'</div>'+body+buttons(B('back-settings',t('대화로 돌아가기','Return to conversation'),'primary'));
   if(id==='appearance')return wrap(label('공통 설정','Common settings')+common());
   if(id==='context')return wrap(personal());
   if(id==='context-group')return wrap(groupSettings());

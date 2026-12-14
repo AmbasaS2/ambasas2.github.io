@@ -37,6 +37,8 @@ module.exports=async function checkMemory({page,visit,out}){
  const p=id=>page.locator('[data-memory-preview="'+id+'"]');
  const b=(id,a)=>p(id).locator('[data-mb="'+a+'"]');
  const f=(id,a)=>p(id).locator('[data-mbf="'+a+'"]');
+ assert.equal(await b('tutorial','next').count(),0);
+ await b('tutorial','reopen').click();
  assert.match(await p('tutorial').innerText(),/기억을 작성할 AI를 선택하세요\. 요약 프롬프트는 원하는 분량에 따라 선택해 주세요\./);
  assert.equal(await b('tutorial','prev').isDisabled(),true);
  await b('tutorial','next').click();assert.match(await p('tutorial').innerText(),/로어북 준비/);
