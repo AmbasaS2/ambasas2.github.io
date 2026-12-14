@@ -152,10 +152,11 @@
 @font-face{font-family:STLOGlyphs;src:url(./iriver-native/webfonts/fa-solid-900.woff2) format('woff2');font-weight:900}
 .sg-window .sg-manager-heading,.sg-tools{display:flex;align-items:center;gap:4px 8px}
 .sg-window .sg-manager-heading{flex-wrap:wrap}
-.sg-manager-heading>span{flex:1 1 auto;min-width:min(100%,10em);text-align:start;overflow-wrap:anywhere;word-break:keep-all}
+.sg-manager-heading>.sg-title-group{display:flex;align-items:center;flex:1 1 auto;min-width:min(100%,10em);gap:3px}
+.sg-title-group>span{flex:0 1 auto;min-width:0;text-align:start;overflow-wrap:anywhere;word-break:keep-all}
 .sg-tools{flex:0 1 auto;justify-content:flex-end;gap:4px;min-width:0;max-width:100%;margin-inline-start:auto}
-.sg-tools>.preview-help,.sg-tools .sg-bug{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:0;min-height:0;flex:0 0 auto;border:0;background:transparent;padding:0;opacity:.55}
-.sg-tools>.preview-help:hover,.sg-tools .sg-bug:hover{opacity:1}
+.sg-title-group>.preview-help,.sg-tools .sg-bug{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:0;min-height:0;flex:0 0 auto;border:0;background:transparent;padding:0;opacity:.55}
+.sg-title-group>.preview-help:hover,.sg-tools .sg-bug:hover{opacity:1}
 .sg-tools .sg-wand{display:inline-flex;align-items:center;gap:4px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;padding-inline:6px}
 .sg-tools .sg-bug{flex:none;border:0;background:transparent;padding:4px}
 .sg-wand:before,.sg-bug:before{font:900 1em STLOGlyphs}
