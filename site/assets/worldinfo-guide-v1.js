@@ -17,7 +17,7 @@ const why={
 const icons={constant:'🔵',keyword:'🟢',vector:'🔗',sticky:'📌',jev:'🔮',external:'↗',decorator:'@',unknown:'?'};
 const entries=[
  ['core','Nexus','마루더즈의 약속','The Marauders’ pact','constant','constant',[],49,'yes','리무스, 시리우스, 제임스, 피터는 서로의 비밀을 지켜 주기로 약속했다.','Remus, Sirius, James and Peter have sworn to keep each other’s secrets.'],
- ['scene','Memory','도서관에서의 화해','Reconciliation in the library','vector','jev',[],96,'yes','제임스는 도서관에서 리무스에게 사과했다. 친구들은 다음 보름달 계획을 함께 세우기로 했다.','James apologized to Remus in the library. The friends agreed to plan for the next full moon together.'],
+ ['scene','Memory','도서관에서의 화해','Reconciliation in the library','vector','jev',[],96,'yes','제임스는 도서관에서 리무스에게 사과했다.\n\n시리우스는 빌린 책을 서가에 돌려놓았다.\n\n친구들은 다음 보름달 계획을 함께 세우기로 했다.','James apologized to Remus in the library.\n\nSirius returned a book to the shelf.\n\nThe friends agreed to plan for the next full moon together.'],
  ['james','Characters','제임스 포터','James Potter','keyword','keyword',['James','제임스'],61,'yes','퀴디치와 장난을 좋아하지만 친구들에게는 충실하다. 시리우스와 늘 새로운 장난을 계획한다.','He loves Quidditch and mischief, but is loyal to his friends. He is always planning a new prank with Sirius.'],
  ['library','Hogwarts','금서 구역','Restricted Section','vector','keyword',['library','도서관'],75,'yes','도서관 뒤편의 금서 구역. 허가 없이는 출입할 수 없으며 밤에는 사서의 감시를 피해야 한다.','The Restricted Section lies behind the library. Entry requires permission, and after dark students must evade the librarian.'],
  ['sirius','Characters','시리우스 블랙','Sirius Black','keyword','sticky',[],63,'yes','리무스와 함께 비밀 통로를 찾고 있다. 아직 제임스에게는 말하지 않았다.','He is looking for a secret passage with Remus and has not told James yet.'],
@@ -57,7 +57,7 @@ function mount(root){
  if(['docked','order','reasons'].includes(preset))s.screen='list';
  if(preset==='docked'){s.top=true;s.tokens=true}
  if(preset==='order')s.group=false;
- if(preset==='reader'){s.screen='reader';s.entry='james'}
+ if(preset==='reader'){s.screen='reader';s.entry='scene'}
  if(preset==='reasons')s.entry='library';
  if(['translation','settings'].includes(preset))s.screen='settings';
  if(preset==='debug')s.screen='debug';
@@ -103,8 +103,9 @@ function mount(root){
  function config(){
   return '<div class="stwii--panel stwii--config-panel stwii--isActive"'+panelPos(true)+'><div class="stwii--config-heading">'+t('게으름뱅이 월드인포인포 설정','WorldInfo Info (Sloth) settings')+'</div>'+settingRows.filter(([id])=>!(id==='drag'&&s.top)&&!(id==='top'&&!s.hasTop)).map(([id,icon,name])=>'<label class="stwii--configRow"><i aria-hidden="true">'+icon+'</i><div>'+e(name)+'</div><input type="checkbox" role="switch" data-wi-field="'+id+'"'+(s[id]?' checked':'')+'></label>').join('')+btn('insight','▥ '+t('로어 인사이트 보기','View Lore Insight'),'stwii--insight-button')+btn('debug','🐞 '+t('디버그 로그','Debug logs'),'stwii--insight-button')+'</div>';
  }
+ function bodyForText(text){return String(text??'').split(/\r?\n[ \t]*\r?\n+/).map(p=>'<p>'+e(p)+'</p>').join('');}
  function bodyFor(x,original){
-  return '<p>'+e(original?x.body:t(x.kr,x.body))+'</p>';
+  return bodyForText(original?x.body:t(x.kr,x.body));
  }
  function linkedReader(x){
   const record={book:x.book,title:x.en,translatedTitle:x.k,original:x.body,translation:x.kr,keys:x.keys,mode:x.mode};
@@ -115,13 +116,13 @@ function mount(root){
   const x=find(s.entry),original=s.original;
   if(!x)return '<div class="wi-context-reopen">'+btn('book-open',t('로어 목록 열기','Open lore list'),'wi-menu-button')+'</div>';
   if(s.screen==='library')return linkedReader(x);
-  const partial=x.id==='scene';
+  const partial=!flow&&x.id==='scene'&&x.reason==='jev';
   const label=t('로북매 독립 서재에서 이 항목 열기','Open this entry in Lorebook Manager’s standalone library');
   const library=s.libraryAvailable?'<button type="button" class="stwii--reader-close wi-open-library" data-wi="open-library" title="'+e(label)+'" aria-label="'+e(label)+'"><svg class="fa-solid fa-book-open" width="16" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true"><path d="M1 1Q5 0 9 2V15Q5 13 1 14ZM11 2Q15 0 19 1V14Q15 13 11 15Z"/></svg></button>':'';
-  const activation=partial?'<span>🔮 '+t('Jev 기억 호출','Jev memory recall')+' · 0.87 · '+t('부분 주입','Partial injection')+'</span>'+btn('injected',s.injected?t('원문 전체','Full entry'):t('실제 주입 내용','Injected text'),'wi-reader-switch'):'';
+  const activation=x.reason==='jev'?'<span>🔮 '+t('Jev 기억 호출','Jev memory recall')+(partial?' · 0.87 · '+t('부분 주입','Partial injection'):'')+'</span>'+(partial?btn('injected',s.injected?t('원문 전체','Full entry'):t('실제 주입 내용','Injected text'),'wi-reader-switch'):''):'';
   const reason=icons[x.reason]+' '+texts[x.reason]+(x.keys.length?' ('+x.keys.join(', ')+')':'')+(x.id==='outlet'?' + '+t('아웃렛 경유','Via outlet'):'')+(x.id==='james'?' / '+t('보조 조건: 친구','Secondary condition: friend'):'');
   const mode={constant:t('상시 활성화','Constant'),keyword:t('일반 키워드','Normal'),vector:t('벡터화','Vectorized')}[x.mode];
-  return '<div class="stwii--reader-overlay wi-reader-layer" data-wi-backdrop="reader"><section class="stwii--reader-dialog" role="dialog" aria-label="'+e(t('로어 항목','Lore entry'))+'"'+'><div class="stwii--reader-header"'+'><div class="stwii--reader-title">'+e(original?x.en:t(x.k,x.en))+'</div>'+library+btn('close-reader','×','stwii--reader-close','aria-label="'+t('닫기','Close')+'"')+'</div><div class="stwii--reader-activation wii-activation">'+(activation||'<div><strong>'+t('설정','Mode')+'</strong> '+e(mode)+'</div><div><strong>'+t('실제 발동','Actual activation')+'</strong> '+e(reason)+'</div>')+'</div><div class="stwii--reader-body mes_text" tabindex="0">'+(partial&&s.injected?'<p>'+e(x.body.split('. ')[0])+'.</p><p>[…]</p>':bodyFor(x,original))+'</div></section></div>';
+  return '<div class="stwii--reader-overlay wi-reader-layer" data-wi-backdrop="reader"><section class="stwii--reader-dialog" role="dialog" aria-label="'+e(t('로어 항목','Lore entry'))+'"'+'><div class="stwii--reader-header"'+'><div class="stwii--reader-title">'+e(original?x.en:t(x.k,x.en))+'</div>'+library+btn('close-reader','×','stwii--reader-close','aria-label="'+t('닫기','Close')+'"')+'</div><div class="stwii--reader-activation wii-activation">'+(activation||'<div><strong>'+t('설정','Mode')+'</strong> '+e(mode)+'</div><div><strong>'+t('실제 발동','Actual activation')+'</strong> '+e(reason)+'</div>')+'</div><div class="stwii--reader-body mes_text" tabindex="0">'+(partial&&s.injected?bodyForText([x.body.split('\n\n')[0],'[…]',x.body.split('\n\n')[2]].join('\n\n')):bodyFor(x,original))+'</div></section></div>';
  }
  function groupSection(label,fn){
   let groups=new Map();visible().forEach(x=>{let k=fn(x);let v=groups.get(k)||[];v.push(x);groups.set(k,v)});
