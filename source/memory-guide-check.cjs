@@ -54,12 +54,14 @@ module.exports=async function checkMemory({page,visit,out}){
  assert.equal(await manual.getAttribute('href'),'https://ambasas2.github.io/ko/memory-books.html');
  assert.equal(await manual.getAttribute('target'),'_blank');
  await guide.locator('.ag-preview-close').click();
+ await guide.waitFor({state:'detached'});
  assert.equal(await guide.count(),0);
  await guideTrigger.click();
  assert.equal(await guide.locator('.ag-count').innerText(),'1 / 6');
  await guide.locator('[data-guide-page="links"]').click();
  assert.equal(await guide.locator('.ag-controls button').last().isDisabled(),true);
  await guide.locator('.ag-preview-close').click();
+ await guide.waitFor({state:'detached'});
  await b('quick','memory').click();
  await b('quick','review').click();
  await b('quick','finish').click();
