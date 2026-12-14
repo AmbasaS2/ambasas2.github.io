@@ -1767,7 +1767,7 @@ const ambasaTutorialData = {
               ],
               "body": [
                 "나한테 말해도 됐잖아.",
-                "You could have told me."
+                "나한테 말해도 됐잖아."
               ],
               "icon": "language"
             },
@@ -2673,8 +2673,8 @@ const ambasaTutorialData = {
                 "All"
               ],
               "body": [
-                "앨리스 / 리무스 / 앤드류",
-                "Alice / Remus / Andrew"
+                "앨리스 / 벤 / 클라라",
+                "Alice / Ben / Clara"
               ],
               "icon": "tag"
             },
@@ -2684,8 +2684,8 @@ const ambasaTutorialData = {
                 "Magic"
               ],
               "body": [
-                "앨리스 / 리무스",
-                "Alice / Remus"
+                "앨리스 / 벤",
+                "Alice / Ben"
               ],
               "icon": "tag"
             },
@@ -2695,8 +2695,8 @@ const ambasaTutorialData = {
                 "Magic + Adventure"
               ],
               "body": [
-                "리무스\n두 태그를 모두 가진 캐릭터만 표시됩니다.",
-                "Remus\nOnly characters with both tags remain."
+                "벤\n두 태그를 모두 가진 캐릭터만 표시됩니다.",
+                "Ben\nOnly characters with both tags remain."
               ],
               "icon": "tag"
             }
