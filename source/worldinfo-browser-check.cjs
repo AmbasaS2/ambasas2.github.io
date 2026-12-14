@@ -21,6 +21,16 @@ async function check(page,visit,out){
  assert.equal(await quick.locator('.wii-lore-row').count(),6);
  await quick.locator('[data-wi="entry:scene"]').click();
  assert.match(await quick.locator('.stwii--reader-activation').innerText(),/Jev/);
+ assert.match(await quick.locator('.stwii--reader-body').innerText(),/빌린 책|returned a book/);
+ await quick.locator('[data-wi="injected"]').click();
+ const excerpt=await quick.locator('.stwii--reader-body').innerText();
+ assert.match(excerpt,/James apologized to Remus/);
+ assert.match(excerpt,/next full moon/);
+ assert.match(excerpt,/\[…\]/);
+ assert.doesNotMatch(excerpt,/returned a book/);
+ await quick.locator('[data-wi="injected"]').click();
+ assert.match(await quick.locator('.stwii--reader-body').innerText(),/빌린 책|returned a book/);
+ assert.ok(await quick.locator('[data-wi="open-library"]').isVisible());
  const reader=quick.locator('.stwii--reader-dialog');const readerBox=await reader.boundingBox(),chatBox=await quick.locator('.wi-chat').boundingBox();
  assert.ok(readerBox.width<=560.5);
  assert.ok(Math.abs(readerBox.x+readerBox.width/2-(chatBox.x+chatBox.width/2))<=2,'reader centered in chat');
