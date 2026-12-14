@@ -836,3 +836,7 @@ html:not([data-theme=dark]) .wi-native{--SmartThemeBodyColor:#3d4356;--SmartThem
 .wi-native .wi-msg>div:last-child{min-width:0}
 .wi-native .wi-msg p{word-break:keep-all;overflow-wrap:anywhere}
 @container(max-width:360px){.wi-native.wi-context .wi-context-body,.wi-native.wi-context .stwii--reader-overlay{padding:7px}.wi-native .wi-context-toolbar{padding:8px}.wi-native .stwii--insight-card small{font-size:12px}}
+
+.wi-native .wi-open-library{margin-inline-start:auto}
+.wi-native .wii-activation:has(.wi-reader-switch){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.wi-native .wi-reader-switch{white-space:nowrap;color:inherit;font:inherit;border:1px solid var(--SmartThemeBorderColor,currentColor);border-radius:6px;background:transparent;cursor:pointer;padding:3px 6px}

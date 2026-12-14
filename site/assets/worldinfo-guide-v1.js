@@ -115,9 +115,13 @@ function mount(root){
   const x=find(s.entry),original=s.original;
   if(!x)return '<div class="wi-context-reopen">'+btn('book-open',t('로어 목록 열기','Open lore list'),'wi-menu-button')+'</div>';
   if(s.screen==='library')return linkedReader(x);
+  const partial=x.id==='scene';
+  const label=t('로북매 독립 서재에서 이 항목 열기','Open this entry in Lorebook Manager’s standalone library');
+  const library=s.libraryAvailable?'<button type="button" class="stwii--reader-close wi-open-library" data-wi="open-library" title="'+e(label)+'" aria-label="'+e(label)+'"><svg class="fa-solid fa-book-open" width="16" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true"><path d="M1 1Q5 0 9 2V15Q5 13 1 14ZM11 2Q15 0 19 1V14Q15 13 11 15Z"/></svg></button>':'';
+  const activation=partial?'<span>🔮 '+t('Jev 기억 호출','Jev memory recall')+' · 0.87 · '+t('부분 주입','Partial injection')+'</span>'+btn('injected',s.injected?t('원문 전체','Full entry'):t('실제 주입 내용','Injected text'),'wi-reader-switch'):'';
   const reason=icons[x.reason]+' '+texts[x.reason]+(x.keys.length?' ('+x.keys.join(', ')+')':'')+(x.id==='outlet'?' + '+t('아웃렛 경유','Via outlet'):'')+(x.id==='james'?' / '+t('보조 조건: 친구','Secondary condition: friend'):'');
   const mode={constant:t('상시 활성화','Constant'),keyword:t('일반 키워드','Normal'),vector:t('벡터화','Vectorized')}[x.mode];
-  return '<div class="stwii--reader-overlay wi-reader-layer" data-wi-backdrop="reader"><section class="stwii--reader-dialog" role="dialog" aria-label="'+e(t('로어 항목','Lore entry'))+'"'+'><div class="stwii--reader-header"'+'><div class="stwii--reader-title">'+e(original?x.en:t(x.k,x.en))+'</div>'+btn('close-reader','×','stwii--reader-close','aria-label="'+t('닫기','Close')+'"')+'</div><div class="stwii--reader-activation wii-activation"><div><strong>'+t('설정','Mode')+'</strong> '+e(mode)+'</div><div><strong>'+t('실제 발동','Actual activation')+'</strong> '+e(reason)+'</div></div><div class="stwii--reader-body mes_text" tabindex="0">'+bodyFor(x,original)+'</div></section></div>';
+  return '<div class="stwii--reader-overlay wi-reader-layer" data-wi-backdrop="reader"><section class="stwii--reader-dialog" role="dialog" aria-label="'+e(t('로어 항목','Lore entry'))+'"'+'><div class="stwii--reader-header"'+'><div class="stwii--reader-title">'+e(original?x.en:t(x.k,x.en))+'</div>'+library+btn('close-reader','×','stwii--reader-close','aria-label="'+t('닫기','Close')+'"')+'</div><div class="stwii--reader-activation wii-activation">'+(activation||'<div><strong>'+t('설정','Mode')+'</strong> '+e(mode)+'</div><div><strong>'+t('실제 발동','Actual activation')+'</strong> '+e(reason)+'</div>')+'</div><div class="stwii--reader-body mes_text" tabindex="0">'+(partial&&s.injected?'<p>'+e(x.body.split('. ')[0])+'.</p><p>[…]</p>':bodyFor(x,original))+'</div></section></div>';
  }
  function groupSection(label,fn){
   let groups=new Map();visible().forEach(x=>{let k=fn(x);let v=groups.get(k)||[];v.push(x);groups.set(k,v)});
@@ -142,7 +146,7 @@ function mount(root){
   const kw=flow?visible().filter(x=>x.reason==='keyword').flatMap(x=>x.keys.map(k=>[k,x])):[['James',find('james')],['library',find('library')]];
   return '<div class="stwii--reader-overlay"><section class="stwii--reader-dialog" role="dialog" aria-label="'+t('로어 호출 키워드 보고서','Lore activation keyword report')+'"><div class="stwii--reader-header stwii--insight-header"><strong class="stwii-report-title">'+t('로어 호출 키워드 보고서','Lore activation keyword report')+'</strong>'+btn('close-report','×','stwii--reader-close','aria-label="'+t('닫기','Close')+'"')+'</div><div class="stwii-report-container"><div class="stwii-report-summary">'+t('주입된 로어 '+s.count+'개 · 기록된 키워드 2종',s.count+' inserted lore · 2 recorded keywords')+'</div><details class="stwii-report-drawer" open><summary>'+t('호출 키워드 빈도','Keyword frequency')+'</summary><table class="stwii-report-table"><thead><tr><th>'+t('키워드','Keyword')+'</th><th class="stwii-report-table-count">'+t('발생 횟수','Hits')+'</th><th>'+t('로어 항목','Lore entries')+'</th></tr></thead><tbody>'+kw.map(([k,x])=>'<tr><td>'+k+'</td><td class="stwii-report-table-count">1</td><td><details class="stwii-report-drawer"><summary>'+t('1개 항목','1 entry')+'</summary><ul><li>'+e(x.book+' / '+title(x))+'</li></ul></details></td></tr>').join('')+'</tbody></table></details>'+[1,2].map((n,i)=>'<details class="stwii-report-drawer" '+(i===0?'open':'')+'><summary>'+t('재귀 '+n+'회차: '+(i===0?'2':'1')+'개','Recursion round '+n+': '+(i===0?'2':'1'))+'</summary><ul>'+(i===0?[find('core'),find('james')]:[find('library')]).map(x=>'<li>'+e(x.book+' / '+title(x))+' '+e(x.keys.length?'('+x.keys[0]+')':t('(강제 활성화)','(forced activation)'))+'</li>').join('')+'</ul></details>').join('')+'</div></section></div>';
  }
- const debug=()=>'<div class="stwii--reader-overlay"><section class="stwii--reader-dialog wi-debug" role="dialog"><div class="stwii--reader-header stwii--insight-header"><strong>'+t('디버그 로그','Debug logs')+'</strong>'+btn('close-debug','×','stwii--reader-close')+'</div><pre>WorldInfo Info (Sloth) 1.7.1-ambasa.43\n[worldinfo] capture: request\n[worldinfo] verified: '+s.count+'\n[worldinfo] excluded: 1\n[worldinfo] unresolved: 1\n[worldinfo] token summary: '+total()+'</pre>'+btn('copy-log',t('로그 복사','Copy log'),'wi-menu-button')+(s.notice?'<small role="status">'+e(s.notice)+'</small>':'')+'</section></div>';
+ const debug=()=>'<div class="stwii--reader-overlay"><section class="stwii--reader-dialog wi-debug" role="dialog"><div class="stwii--reader-header stwii--insight-header"><strong>'+t('디버그 로그','Debug logs')+'</strong>'+btn('close-debug','×','stwii--reader-close')+'</div><pre>WorldInfo Info (Sloth) 1.7.1-ambasa.44\n[worldinfo] capture: request\n[worldinfo] verified: '+s.count+'\n[worldinfo] excluded: 1\n[worldinfo] unresolved: 1\n[worldinfo] token summary: '+total()+'</pre>'+btn('copy-log',t('로그 복사','Copy log'),'wi-menu-button')+(s.notice?'<small role="status">'+e(s.notice)+'</small>':'')+'</section></div>';
  function chat(){
   const dock=s.top&&s.screen==='list';
   if(flowRole==='rp'){
@@ -200,7 +204,9 @@ function mount(root){
   if(id==='book'){if(suppress){suppress=false;return}if(s.screen==='settings'){s.screen='list'}else s.screen=s.screen==='list'?'closed':'list'}
   else if(id==='book-open')s.screen='list';
   else if(id==='settings-open')s.screen='settings';
-  else if(id==='entry'){s.entry=v;s.screen=s.library&&s.libraryAvailable?'library':'reader'}
+  else if(id==='entry'){s.entry=v;s.injected=false;s.screen=s.library&&s.libraryAvailable?'library':'reader'}
+  else if(id==='injected')s.injected=!s.injected;
+  else if(id==='open-library'&&s.libraryAvailable)s.screen='library';
   else if(id==='close-reader')s.screen='list';
   else if(id==='insight')s.screen='insight';
   else if(id==='close-insight')s.screen=contextual?'settings':'closed';

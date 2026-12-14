@@ -454,15 +454,15 @@ Jev recall → Advanced Jev settings → Turn on **Partial injection (experiment
 <details>
 <summary>💡 Which memories qualify?</summary>
 
-Only long memories meeting all of the following conditions:
+Ordinary lore and Scene memories qualify under these conditions:
 
 - Built-in selection prompt
 - No message/lore reading limits
-- An eligible memory with a clear Timeline/Scene/Result structure
+- At least two body paragraphs separated by blank lines
 
-Within the existing Jev request, full text and safe paragraph excerpts are offered as choices.<br />Full text is always an option and no new AI request is added.
+Jev can select paragraphs that are far apart in the same request.<br />Scene memories keep their Timeline and Result.<br />Always-on entries, outlets and entries with macros stay intact.
 
-If assessment is uncertain, the original text has changed or the selection is invalid, the full text is retained.<br />When excerpts are used, original paragraphs are selected and omitted sections are marked.
+If the excerpt probability is below 0.85, the original text has changed or the selection is incomplete, the full text is retained.<br />When excerpts are used, original paragraphs are selected and omitted sections are marked.
 
 </details>
 
@@ -471,7 +471,7 @@ If assessment is uncertain, the original text has changed or the selection is in
 
 No.<br />Activation, recursion and budget checks finish using the full original text first.<br />Even if an excerpt frees up space, additional lore is not inserted.<br />The saved original text is also unchanged.
 
-Only excerpts meeting the extension's estimated savings and request-size requirements are offered.<br />The report's removed-character count is not actual token savings.
+If paragraph questions do not fit in the existing request, the full entry stays.<br />The report's removed-character count is not actual token savings.
 
 </details>
 
@@ -1038,15 +1038,15 @@ Jev 호출 → Jev 고급 설정 → <b>부분 주입 (실험)</b> 스위치 켜
 <details>
 <summary>💡 어떤 기억에 적용되나요?</summary>
 
-아래 조건을 모두 충족하는 긴 기억에만 적용합니다.
+다음 조건에서 일반 로어와 Scene 기억에 적용할 수 있습니다.
 
 - 내장 판정 프롬프트 사용
 - 메시지/로어 읽기 제한 없음
-- Timeline/Scene/Result 구조가 분명한 적격 기억
+- 빈 줄로 나뉜 본문 문단이 두 개 이상인 항목
 
-기존 Jev 요청 안에서 원문 전체와 안전한 문단 발췌를 선택지로 제시합니다.<br />원문 전체도 항상 선택할 수 있고 새 AI 요청은 추가하지 않습니다.
+Jev는 같은 요청에서 서로 떨어진 문단도 함께 고를 수 있습니다.<br />Scene 기억의 Timeline과 Result는 유지합니다.<br />상시 주입, Outlet, 매크로가 있는 항목은 발췌하지 않습니다.
 
-판정이 불확실하거나 원문이 바뀌었거나 선택이 유효하지 않으면 원문 전체를 유지합니다.<br />발췌할 때는 원문 문단을 골라 생략된 부분을 표시합니다.
+발췌 확률이 0.85 미만이거나 원문이 바뀌었거나 문단 선택이 불완전하면 원문 전체를 유지합니다.<br />발췌할 때는 원문 문단을 골라 생략된 부분을 표시합니다.
 </details>
 
 <details>
@@ -1054,7 +1054,7 @@ Jev 호출 → Jev 고급 설정 → <b>부분 주입 (실험)</b> 스위치 켜
 
 아니요.<br />발동, 재귀, 예산 검사를 원문 전체 기준으로 먼저 끝냅니다.<br />발췌로 공간이 남아도 다른 로어를 추가로 넣지 않습니다.<br />저장된 원문 역시 그대로 유지합니다.
 
-확장 자체의 추정치와 요청 크기 조건에 맞는 발췌만 제안합니다.<br />보고서에 표시되는 줄인 문자 수는 실제 토큰 절감량이 아닙니다.
+기존 요청에 문단 질문이 들어가지 않으면 전문을 유지합니다.<br />보고서에 표시되는 줄인 문자 수는 실제 토큰 절감량이 아닙니다.
 </details>
 
 > [!IMPORTANT]

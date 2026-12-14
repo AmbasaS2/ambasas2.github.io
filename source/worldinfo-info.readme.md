@@ -87,7 +87,7 @@ Tap a lore title to open a read-only reader over the chat.<br />
 Read the entry and see why it actually activated this time. Markdown makes it look nice!
 
 The reader shows the full currently stored text.<br />
-If Jev partial injection is enabled, check STLO Search results to see the excerpt actually used.
+For partially injected entries, select **Injected text** to read the excerpt and **Full entry** to return.<br />When Lorebook Manager is connected, the book icon beside Close opens the same entry in its standalone library.
 
 Drag the reader's header to move it.<br />
 Desktop and mobile positions are remembered separately.
@@ -454,7 +454,7 @@ https://github.com/AmbasaS2/SillyTavern-WorldInfoInfo
 로어의 본문과 이번에 왜 발동했는지를 읽을 수 있어요. 마크다운으로 예쁘게 표시합니다!
 
 열람창은 현재 저장된 원문 전체를 보여 줍니다.<br />
-Jev의 부분 주입을 켰다면 실제로 발췌한 부분은 STLO 검색 결과에서 확인하세요.
+부분 주입된 항목은 <b>실제 주입 내용</b>을 눌러 발췌문을 확인하고 <b>원문 전체</b>로 돌아갈 수 있습니다.<br />로어북 매니저가 연결되면 닫기 왼쪽의 책 아이콘으로 같은 항목을 독립 서재에서 열 수 있습니다.
 
 열람창 헤더를 드래그하면 위치를 옮길 수 있고, 모바일과 PC의 위치를 각각 기억합니다.
 
