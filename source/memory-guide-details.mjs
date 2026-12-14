@@ -943,8 +943,8 @@ export const memoryGuideDetails={
             "Unfinished events"
           ],
           "body": [
-            "미완결 사건은 채팅 원문에 남습니다. 이미 수집된 범위는 제외합니다.",
-            "Unfinished events remain in chat; previously collected ranges are excluded."
+            "미완결로 판정된 사건의 원문은 채팅에 남습니다. 완료 사건과 같은 메시지를 사용했더라도 Hide하지 않고 다음 수집 대상으로 남겨 둡니다.",
+            "Messages classified as unfinished are not hidden by collection and remain eligible for the next collection, even when they overlap a completed event."
           ]
         }
       ]
@@ -2014,8 +2014,8 @@ export const memoryGuideDetails={
             "Choose Scene"
           ],
           "body": [
-            "Scene을 고른 뒤 남길 분량을 75%, 55%, 35% 중에서 선택하세요. 특히 살릴 내용을 지정하고 짧은 초안 만들기를 누르세요.",
-            "Select a Scene and choose how much to keep (75%, 55% or 35%). Set your priorities and click Make a shorter draft."
+            "Scene을 고른 뒤 남길 분량을 75%, 55%, 35% 중에서 선택하세요. 75%는 세부 정보, 55%는 주요 전개, 35%는 핵심 기억을 우선합니다. 특히 살릴 내용을 지정하고 짧은 초안 만들기를 누르세요.",
+            "Select a Scene and choose how much to keep (75%, 55% or 35%). 75% prioritizes detail, 55% the main developments, and 35% essential continuity. Set your priorities and click Make a shorter draft."
           ]
         },
         {
