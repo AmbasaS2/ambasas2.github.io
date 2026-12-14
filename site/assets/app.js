@@ -61,8 +61,8 @@ if(location.hash){let target=document.getElementById(decodeURIComponent(location
 })();
 // The interactive guide uses local examples. Only create the dialog on demand.
 function previewHelpButton(topic, showLabel = false, cls = '') {
- const label = document.body.dataset.lang === 'ko' ? '빠른 안내' : 'Quick guide';
- return '<button type="button" class="preview-help '+cls+'" aria-label="'+label+'" title="'+label+'" data-help-topic="'+topic+'" onclick="event.stopPropagation();openPreviewHelp(this)"><span aria-hidden="true">?</span>'+(showLabel?' '+label:'')+'</button>';
+ const label = document.body.dataset.lang === 'ko' ? '사용 안내' : 'User guide';
+ return '<button type="button" class="preview-help '+cls+'" aria-label="'+label+'" title="'+label+'" data-help-topic="'+topic+'" onclick="event.stopPropagation();openPreviewHelp(this)"><span aria-hidden="true" class="preview-help-icon"><svg viewBox="0 0 24 24" width="1em" height="1em"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM8.7 8.7a3.35 3.35 0 1 1 5.63 2.47l-.9.82a2.05 2.05 0 0 0-.68 1.53v.48h-1.9v-.48a3.95 3.95 0 0 1 1.3-2.93l.9-.82a1.45 1.45 0 1 0-2.45-1.07H8.7ZM12 16.1a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg></span>'+(showLabel?' '+label:'')+'</button>';
 }
 /* AMBASA_GUIDE_DATA_BEGIN */
 const ambasaTutorialData = {
@@ -2942,16 +2942,17 @@ function buildAmbasaGuide(doc, guide, ko, topic, slug, options = {}) {
 /* AMBASA_GUIDE_RENDERER_END */
 function openPreviewHelp(trigger) {
  const topic=trigger.dataset.helpTopic;
- const aliases={mb:["memory-books","workshop"],budget:["lorebook-ordering","budget"],jev:["lorebook-ordering","jev"],report:["lorebook-ordering","report"],wi:["worldinfo-info","list"],fo:["folio","layout"],kt:["konggomul-talk","modes"],map:["map","board"],settings:["phrase-desk","start"],notes:["phrase-desk","notes"],"map-settings":["map","start"],"kt-settings":["konggomul-talk","start"],"mb-settings":["memory-books","start"]};
+ const aliases={mb:["memory-books","workshop"],budget:["lorebook-ordering","budget"],jev:["lorebook-ordering","jev"],report:["lorebook-ordering","report"],wi:["worldinfo-info","list"],fo:["folio","layout"],kt:["konggomul-talk","modes"],map:["map","board"],settings:["phrase-desk","start"],notes:["phrase-desk","notes"],"map-settings":["map","start"],"kt-settings":["konggomul-talk","start"],"mb-settings":["memory-books","start"],"mb-collect":["memory-books","collect"],"mb-recall":["memory-books","recall"],"mb-auto":["memory-books","auto"],"mb-links":["memory-books","links"],"kt-context":["konggomul-talk","context"],"kt-layout":["konggomul-talk","layout"]};
  const [slug,start]=aliases[topic]||[];
  if(!ambasaTutorialData[slug])return;
  const ko=document.body.dataset.lang==='ko';
  const dialog=document.createElement('dialog');
  dialog.className='preview-help-dialog';
+ dialog.setAttribute('aria-label',ambasaTutorialData[slug].title[ko?0:1]);
  dialog.append(buildAmbasaGuide(document,ambasaTutorialData[slug],ko,start,slug,{web:true}));
  const close=document.createElement('button');
  close.type='button';close.className='ag-preview-close';close.textContent=ko?'닫기':'Close';
  close.onclick=()=>dialog.close();dialog.append(close);
- dialog.onclose=()=>dialog.remove();
+ dialog.onclose=()=>{dialog.remove();if(trigger.isConnected)trigger.focus({preventScroll:true});};
  document.body.append(dialog);dialog.showModal();
 }
