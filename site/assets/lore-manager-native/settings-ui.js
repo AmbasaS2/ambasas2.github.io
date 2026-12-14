@@ -12,7 +12,7 @@ function zipFiles(files){
  const end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,central.reduce((a,b)=>a+b.length,0),true);v.setUint32(16,offset,true);return new Blob([...parts,...central,end],{type:'application/zip'});
 }
 function download(name,data,type='application/json'){const url=URL.createObjectURL(data instanceof Blob?data:new Blob([JSON.stringify(data,null,2)],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-export function mountSettings(host,{data,prefs,panel,notify,dialog,library,book,entry,t,e}){
+export function mountSettings(host,{data,prefs,quickGuide,panel,notify,dialog,library,book,entry,t,e}){
  const {books,translations,prepared,types,tags}=data;
  host.dataset.lmSettingsPanel=panel;
  if(!prefs.settings)prefs.settings={source:'en',target:'ko',provider:'profile',profile:'Lorebook AI',tokens:8192,content:true,title:true,keywords:true,hide:true,prompt:'',mode:'native',linked:true,icons:true,stats:false,filters:true,bulk:true,autoBackup:false};
@@ -39,6 +39,13 @@ export function mountSettings(host,{data,prefs,panel,notify,dialog,library,book,
  const tablist=document.createElement('div');tablist.className='slb-settings-tabs';tablist.setAttribute('role','tablist');
  for(const [id,name] of panels){const b=document.createElement('button');b.type='button';b.className='slb-settings-tab';b.id='slb-settings-tab-'+id;b.setAttribute('role','tab');b.textContent=name;b.onclick=()=>activate(id);tablist.append(b)}
  content.prepend(tablist);
+ const guide=document.createElement('button');
+ guide.type='button';
+ guide.className='menu_button menu_button_icon';
+ guide.innerHTML='<i class="fa-solid fa-circle-question" aria-hidden="true"></i>';
+ guide.append(t('빠른 안내','Quick guide'));
+ guide.onclick=()=>quickGuide('settings');
+ content.prepend(guide);
  function activate(id){tab=id;for(const [key,name,sel] of panels){const p=root.querySelector(sel),b=$('slb-settings-tab-'+key),active=id===key;p.hidden=!active;p.open=active;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1}
   if(id==='data')renderBackups();
  }

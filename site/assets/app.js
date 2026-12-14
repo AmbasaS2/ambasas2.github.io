@@ -59,3 +59,38 @@ all('.filter').forEach(b=>b.addEventListener('click',()=>{all('.filter').forEach
 document.addEventListener('click',e=>{let a=e.target.closest('a[href^="#"]');if(!a)return;let id=decodeURIComponent(a.hash.slice(1)),target=document.getElementById(id);if(target)for(let p=target.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true});
 if(location.hash){let target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target){for(let p=target.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;requestAnimationFrame(()=>target.scrollIntoView())}}
 })();
+// The interactive guide uses local examples. Only create the dialog on demand.
+function previewHelpButton(topic, showLabel = false, cls = '') {
+ const label = document.body.dataset.lang === 'ko' ? '빠른 안내' : 'Quick guide';
+ return '<button type="button" class="preview-help '+cls+'" aria-label="'+label+'" title="'+label+'" data-help-topic="'+topic+'" onclick="event.stopPropagation();openPreviewHelp(this)"><span aria-hidden="true">?</span>'+(showLabel?' '+label:'')+'</button>';
+}
+function openPreviewHelp(trigger) {
+ const rows = {
+  mb: ["기억 정비소","Memory Workshop","병합할 Scene을 직접 고르거나 자동 탐색으로 관련 후보를 찾으세요. 초안을 확인한 뒤 저장하세요. 되돌리기를 지원하는 작업은 저장 후에도 취소할 수 있습니다.","Choose Scenes yourself to draft a merge, or let automatic search suggest related Scenes. Review the draft before saving. Use Undo to reverse supported changes."],
+  budget: ["예산 관리","Budget","권장 설정에서 현재 캐릭터의 추천값을 미리 보세요. 적용한 뒤 설정 저장을 눌러야 반영됩니다.","Preview recommended values for this character. Apply them, then save settings to keep them.","전체 예산은 모든 책이 함께 씁니다. 책별 한도는 그 책이 쓸 수 있는 최대량이라서 해당 분량을 예약하지는 않습니다.","All books share the total budget. A book limit caps its use without reserving tokens."],
+  jev: ["Jev 기억 호출","Jev recall","연결 프로필을 고르고 현재 캐릭터에서 Jev를 켜세요. 전체 항목을 검토하면 키워드가 맞지 않는 기억도 후보가 됩니다.","Choose a connection profile and enable Jev for this character. Reviewing all entries also considers memories without a keyword match.","읽기 방식은 Jev가 검토할 분량을 정합니다. 부분 주입은 선택된 항목에서 RP에 보낼 문단을 고릅니다. 판단이 불확실하면 전문을 씁니다.","Reading mode controls how much Jev reviews. Partial injection selects passages for the RP request. Uncertain excerpts fall back to the full text."],
+  report: ["검색 결과","Search results","응답을 생성한 뒤 후보와 Jev가 선택한 항목을 비교하세요. 점수가 높아도 남은 예산에 따라 제외될 수 있습니다.","After generating a reply, compare candidates with Jev’s selections. Even a high score may not fit the remaining budget.","최종 요청에 들어간 내용은 월드인포인포에서 확인하세요.","Use WorldInfo Info to check what reached the final request."],
+  wi: ["주입된 로어 확인","Check injected lore","답변 생성 후 책 버튼을 누르고 목록의 항목을 여세요. 활성화 보고서에서 발동 이유를, 인사이트에서 최종 요청에 포함된 근거를 볼 수 있습니다.","After a reply, open the book and select an entry. The activation report explains what triggered it. Insights shows the evidence in the final request.","부분 주입 항목에서는 원문 전체와 실제 주입 내용을 바꿔 볼 수 있습니다. 확인 불가는 주입 여부를 판별할 근거가 부족하다는 뜻입니다.","For partial entries, switch between the full text and the injected passages. Unconfirmed means there was too little evidence to tell whether the entry was used.","독립 서재가 연결돼 있으면 열람창의 펼친 책 아이콘으로 같은 항목을 열 수 있습니다.","When the library is connected, the open-book icon in the reader takes you to the same entry."],
+  fo: ["캐릭터와 채팅 찾기","Find characters and chats","채팅을 닫고 첫 화면에서 이름이나 태그로 캐릭터를 찾으세요. 초상화나 이름을 누르면 저장된 채팅을 고를 수 있습니다.","Close the current chat, then search by name or tag on the welcome screen. Select a portrait or name to choose a saved chat.","자주 쓰는 캐릭터는 고정하세요. 화면에 보이는 카드 수는 PC와 모바일에서 따로 조절할 수 있습니다.","Pin characters you use often. Adjust the number of visible cards separately for desktop and mobile."],
+  kt: ["대화방 사용법","Using rooms","연결 프로필을 고르고 대화할 캐릭터의 방을 여세요. 같은 캐릭터와 다른 설정으로 대화하려면 새 방을 만드세요.","Choose a connection profile and open a room for your character. Create another room to try a different setup with the same character.","기존 방에 한 명을 초대할 때는 게스트 톡을, 여러 명이 함께 이야기할 때는 그룹 톡을 사용하세요. 대화는 메인 RP와 따로 이어집니다.","Use Guest Talk to invite someone into the current room, or Group Talk for a conversation with several characters. These chats stay separate from the main RP."],
+  map: ["지도와 수첩","Map and notebook","연결 프로필을 고르고 확장 메뉴에서 지도를 여세요. 같은 장소에서 이야기가 이어지면 갱신하고, 배경이 달라졌다면 새 지도를 만드세요.","Choose a profile and open Map from Extensions. Refresh to continue at the same location, or create a new map when the setting changes.","새 지도를 만들어도 수첩은 남습니다. 지도에서 살펴본 정보 중 RP에 쓸 내용만 직접 적용하세요.","Creating a new map keeps your notebook. Apply only the discoveries you want to bring into the RP."],
+  settings: ["채팅 번역","Chat translation","연결 프로필과 번역 언어를 고른 뒤 메시지의 번역 버튼으로 먼저 확인하세요. 매번 번역하고 싶을 때만 자동 번역을 켜세요.","Choose a profile and target language. Try the translation button on one message before enabling automatic translation.","원문을 다시 읽으려면 표시를 전환하세요. 번역 버튼을 길게 누르면 새로 번역하므로 AI 사용량이 추가될 수 있습니다.","Switch views to reread the original. Holding the translation button requests a fresh translation and may use additional AI credits."],
+  notes: ["표현 노트","Phrase notebook","병기 번역에서 다시 보고 싶은 표현을 저장하세요. 노트에 보이지 않으면 언어와 학습 상태 필터를 확인하세요.","Save an expression from a bilingual translation. If you cannot find it in the notebook, check the language and study status filters.","아직 헷갈리는 표현을 골라 복습하고 학습 달력에서 기록을 확인하세요.","Review expressions you still find difficult and check your activity in the study calendar."],
+ }[trigger.dataset.helpTopic];
+ const ko = document.body.dataset.lang === 'ko';
+ const dialog = document.createElement('dialog');
+ dialog.className = 'preview-help-dialog';
+ rows.forEach((text,i)=>{
+  if (i%2 !== (ko?0:1)) return;
+  const line=document.createElement(i<2?'strong':'p');
+  line.textContent=text;
+  dialog.append(line);
+ });
+ const close=document.createElement('button');
+ close.textContent=ko?'닫기':'Close';
+ close.onclick=()=>dialog.close();
+ dialog.append(close);
+ dialog.onclose=()=>dialog.remove();
+ document.body.append(dialog);
+ dialog.showModal();
+}

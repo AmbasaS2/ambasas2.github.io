@@ -34,7 +34,7 @@ export function loreManagerGuide($,l){
  frame('window','내 화면에 맞게','Make it fit your screen','제목줄을 끌고 오른쪽 아래 모서리로 크기를 바꾸세요. −로 접고 작은 아이콘을 끌거나 눌러 복원합니다.','Drag the title bar and bottom-right corner. Minimize with −, drag the launcher, or click it to restore.')+
  notes(['최소화와 닫기','Minimize and close','−는 작은 버튼으로 접고, ×는 완전히 종료합니다. 같은 탭을 새로고침하면 열려 있던 서재는 작은 버튼으로 복원됩니다.','− collapses to a launcher; × closes completely. Reloading the same tab restores an open library as a launcher.'],['PC와 모바일','PC and mobile','760px 기준으로 직접 변경한 위치와 크기를 각각 기억합니다. 화면이나 키보드 때문에 자동 조정된 위치는 저장하지 않습니다. 블랙베리는 최대 350px입니다.','Manually changed position and size are remembered separately at the 760px breakpoint. Automatic viewport or keyboard adjustments are not stored. BlackBerry is capped at 350px.']))+
  sec('② 📚 서재 열고 책 고르기','② 📚 Open the library and choose a book',
- frame('shelf','서가','Bookshelf','책을 열어 항목을 읽고 서가로 돌아와 이어 읽기를 눌러 보세요.','Open a book, read an entry, return to the shelf and resume reading.','preview-library-shelf')+
+ frame('shelf','서가','Bookshelf','책을 열고 제목 옆 아이콘을 눌러 상시, 키워드, 벡터, 주입 안 함 중 하나를 선택하세요.\n실제 서재에서는 선택한 항목에 바로 저장됩니다.','Open a book and select the icon beside a title to choose Always on, Keywords, Vector or No injection.\nThe library saves the change to that entry immediately.','preview-library-shelf')+
  frame('search','서가에서 검색하기','Search across books','초콜릿, 시리우스, chocolate 등을 입력하고 Enter 또는 돋보기를 누르세요.','Type chocolate, Sirius or a Korean translation and press Enter or the magnifier.')+
  frame('book-search','책 안에서 검색하기','Search inside a book','Memory의 검색창에 편지나 letter를 입력해 보세요. Esc로 검색창을 닫습니다.','Search for letter in Memory. Press Esc to close the field.')+
  frame('tags','태그와 즐겨찾기','Tags and favorites','책의 태그 패널에서 분류와 즐겨찾기를 지정하고 톱니바퀴에서 연결 책만 표시를 바꿔 보세요.','Set a book’s tags and favorites, then toggle linked books only in the gear settings.')+
@@ -57,7 +57,7 @@ export function loreManagerGuide($,l){
  frame('reader','원문과 번역문 읽기/수정하기','Read and edit originals and translations','원문/번역을 전환하고 … 메뉴에서 수정, 번역, 로어북 바로가기, 참고 이미지를 눌러 보세요.','Switch original/translation, and explore Edit, Translate, Open lorebook and reference images in the … menu.','preview-library-reading')+
  notes(['로어북 바로가기','Open lorebook','월드 인포 편집기의 해당 항목을 엽니다. 보이지 않으면 원래 편집기의 검색 필터를 해제하세요. Foldy의 페이지 이동은 Foldy를 따릅니다.','Opens the matching World Info entry. Clear the native editor’s search filter if needed. Page navigation follows Foldy.']))+
  sec('④ ⚙️ 편집 화면 설정','④ ⚙️ Choose your editor mode',
- frame('settings','확장 관리 → 로어북 매니저','Extensions → Lorebook Manager','화면 모드를 선택하고 번역, 화면, 데이터 탭을 눌러 보세요.','Choose an editor mode and explore Translation, Display and Data.')+
+ frame('settings','확장 관리 → 로어북 매니저','Extensions → Lorebook Manager','화면 모드를 선택하고 번역, 화면, 데이터 탭을 눌러 보세요.\n확장 설정의 빠른 안내에서 번역과 편집 방법을 확인하세요.\n서재에서는 톱니바퀴를 누른 뒤 물음표를 선택하세요.','Choose an editor mode and explore Translation, Display and Data.\nOpen Quick guide in extension settings for translation and editing.\nIn the library, open the gear menu and select the question mark.')+
  options('⚙️ 어떤 화면을 선택할까요?','⚙️ Which editor mode?',[
  ['실리태번 기본 화면','Native SillyTavern','원래 편집창은 유지하고 독립 서재만 별도로 사용합니다.','Keeps the original editor and opens the independent library separately.'],
  ['로어북 매니저 통합 화면','Integrated editor','편집, 번역과 일괄 편집을 한 화면에서 사용합니다.','Combines editing, translation and bulk editing.'],

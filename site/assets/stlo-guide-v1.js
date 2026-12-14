@@ -299,7 +299,7 @@ function mount(root,index){
   if(view&&!s.menu&&!s.closed){
    if(managerGuide&&(full||preset==='budget'||preset==='debug')){
     const heading=win.querySelector('.sg-title');
-    heading.innerHTML='<span>'+e(heading.textContent)+'</span>'+headerTools();
+    heading.innerHTML='<span>'+e(heading.textContent)+'</span>'+previewHelpButton(s.tab)+headerTools();
     heading.classList.add('sg-manager-heading');
     if(s.recommend)view.insertAdjacentHTML('afterbegin',recommended());
    }

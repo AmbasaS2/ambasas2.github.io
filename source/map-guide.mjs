@@ -27,7 +27,7 @@ export function mapGuide($,l){
  sec(t('3. 지도판 확인','3. Look around the map board'),
  example('board','',t('다른 장소를 눌러도 RP 속 현재 위치는 바뀌지 않아요. 인물과 발견 버튼, 현재 위치, 지도판 아래 손잡이도 사용해 보세요.','Selecting another place does not move the RP characters. Try People, Discoveries, Current location and the resize handle.'))+
  note([t('표식','Markers'),t('장소 옆 숫자는 퀘스트 수입니다. 표식을 숨겨도 수첩과 반영 정보는 유지됩니다. 좁은 화면에서는 표식 목록도 이용하세요.','Numbers show quest counts. Hiding markers preserves notebook and applied information. Use the marker list on narrow screens.')])+
- example('toolbar',t('상단 버튼','Top buttons'),t('상단의 아이콘을 하나씩 눌러 보세요. 버튼별 동작 안내가 지도 위에 표시됩니다.','Press each toolbar icon. Its behavior is explained above the board.')))+
+ example('toolbar',t('상단 버튼','Top buttons'),t('상단의 아이콘을 하나씩 눌러 보세요. 버튼별 동작 안내가 지도 위에 표시됩니다.\n확장 설정이나 지도 도구 모음에서 물음표를 누르면 지도와 수첩 사용법을 볼 수 있습니다.','Press each toolbar icon. Its behavior is explained above the board.\nSelect the question mark in extension settings or on the map toolbar for help with the map and notebook.')))+
  sec(t('4. 미니맵의 장소, 인물, 퀘스트 확인','4. Locations, people and quests'),
  example('location',t('장소','Locations'),t('도서관을 선택한 상태입니다. 장소 카드의 새로고침은 이 장소만 갱신합니다.','The library is selected. Refresh on its card updates only this location.'))+
  example('person',t('인물','People'),t('시리우스의 발자국을 열어 둔 상태입니다. 상세 확인, 추적과 지도에 표시를 눌러 보세요.','Sirius’s footprints are open. Try the details, tracking and showing him on the map.'))+
