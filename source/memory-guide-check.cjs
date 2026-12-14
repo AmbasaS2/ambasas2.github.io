@@ -49,7 +49,10 @@ module.exports=async function checkMemory({page,visit,out}){
  assert.equal(await guide.locator('[data-guide-demo-choice]').count(),4);
  await guide.locator('[data-guide-demo-choice="3"]').click();
  assert.equal(await guide.locator('[data-guide-demo-choice="3"]').getAttribute('aria-pressed'),'true');
- assert.equal(await guide.locator('a.ag-manual').innerText(),'사용설명서 바로가기');
+ const manual=guide.getByRole('link',{name:'사용설명서 바로가기',exact:true});
+ assert.ok(await manual.isVisible());
+ assert.equal(await manual.getAttribute('href'),'https://ambasas2.github.io/ko/memory-books.html');
+ assert.equal(await manual.getAttribute('target'),'_blank');
  await guide.locator('.ag-preview-close').click();
  assert.equal(await guide.count(),0);
  await guideTrigger.click();
