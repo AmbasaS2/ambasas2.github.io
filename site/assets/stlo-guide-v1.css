@@ -150,9 +150,13 @@
 .sg-window.sg-interactive>:is(.sg-title,.sg-tabs,.sg-footer,.sg-confirm,.sg-debug){flex-shrink:0}
 .sg-window.sg-interactive>.sg-title{padding-block:8px 5px}
 @font-face{font-family:STLOGlyphs;src:url(./iriver-native/webfonts/fa-solid-900.woff2) format('woff2');font-weight:900}
-.sg-window .sg-manager-heading,.sg-tools{display:flex;align-items:center;gap:6px}
-.sg-manager-heading>span{flex:1;text-align:start;overflow-wrap:anywhere;word-break:keep-all}
-.sg-tools{max-width:58%;margin-left:auto}
+.sg-window .sg-manager-heading,.sg-tools{display:flex;align-items:center;gap:4px 8px}
+.sg-window .sg-manager-heading{flex-wrap:wrap}
+.sg-manager-heading>.sg-title-group{display:flex;align-items:center;flex:1 1 auto;min-width:min(100%,10em);gap:3px}
+.sg-title-group>span{flex:0 1 auto;min-width:0;text-align:start;overflow-wrap:anywhere;word-break:keep-all}
+.sg-tools{flex:0 1 auto;justify-content:flex-end;gap:4px;min-width:0;max-width:100%;margin-inline-start:auto}
+.sg-title-group>.preview-help,.sg-tools .sg-bug{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:0;min-height:0;flex:0 0 auto;border:0;background:transparent;padding:0;opacity:.55}
+.sg-title-group>.preview-help:hover,.sg-tools .sg-bug:hover{opacity:1}
 .sg-tools .sg-wand{display:inline-flex;align-items:center;gap:4px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;padding-inline:6px}
 .sg-tools .sg-bug{flex:none;border:0;background:transparent;padding:4px}
 .sg-wand:before,.sg-bug:before{font:900 1em STLOGlyphs}
@@ -170,7 +174,7 @@
 .sg-recommend-options>div{display:grid;gap:1px;align-content:start;overflow-wrap:anywhere}
 .sg-recommend-options strong{font-weight:600}
 @media(max-width:480px){
- .sg-window .sg-manager-heading:has(.preview-help){flex-wrap:wrap}
- .sg-manager-heading:has(.preview-help)>span{flex-basis:calc(100% - 50px)}
- .sg-manager-heading:has(.preview-help) .sg-tools{max-width:100%}
+ .sg-window .sg-manager-heading{gap:4px}
+ .sg-tools{gap:2px}
+ .sg-tools .sg-wand{padding-inline:6px}
 }

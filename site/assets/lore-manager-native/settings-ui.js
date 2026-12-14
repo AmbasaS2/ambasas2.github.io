@@ -43,9 +43,12 @@ export function mountSettings(host,{data,prefs,quickGuide,panel,notify,dialog,li
  guide.type='button';
  guide.className='menu_button menu_button_icon';
  guide.innerHTML='<i class="fa-solid fa-circle-question" aria-hidden="true"></i>';
- guide.append(t('빠른 안내','Quick guide'));
- guide.onclick=()=>quickGuide('settings');
- content.prepend(guide);
+ guide.id='slb-settings-guide';
+ guide.setAttribute('aria-label',guide.title=t('사용 안내','User guide'));
+ const header=root.querySelector('.inline-drawer-header'),chevron=header?.querySelector('.inline-drawer-icon');
+ if(chevron)header.insertBefore(guide,chevron);else content.prepend(guide);
+ guide.style.cssText='flex:0 0 auto;margin-inline-start:auto;margin-block:0;padding:0;min-width:1.8em;width:1.8em;height:1.8em;border:0;background:transparent;box-shadow:none;';
+ guide.onclick=ev=>{ev.preventDefault();ev.stopPropagation();return quickGuide('settings');};
  function activate(id){tab=id;for(const [key,name,sel] of panels){const p=root.querySelector(sel),b=$('slb-settings-tab-'+key),active=id===key;p.hidden=!active;p.open=active;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1}
   if(id==='data')renderBackups();
  }

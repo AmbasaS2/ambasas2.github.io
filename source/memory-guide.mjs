@@ -20,7 +20,7 @@ export function memoryGuide($,l){
  const sec=(a,b,body)=>'<section class="guide-section mb-manual-section"><h3>'+esc(t(a,b))+'</h3>'+body+'</section>';
  quick.nextUntil(related).remove();
  quick.after(note(['⚙️ 처음 한 번','⚙️ First setup','기억을 작성할 AI를 선택하고 원하는 분량의 요약 프롬프트를 선택하세요. 로어북을 미리 만들 필요는 없습니다. 첫 저장에서 준비됩니다.','Choose the collection AI and preferred summary length. No need to prepare lorebooks: the first save can create and link them.'],['📕 평소에는','📕 Day to day','RP → 입력창 옆 책 아이콘 → 기억 수집 → 결과 확인 후 저장 → 다시 RP!','RP, book icon beside the input, collect, review and save, then resume RP.'])+
- ex('tutorial','빠른 사용 안내','Quick guide','열어 둔 설정이나 기억 정비소에서 물음표를 눌러 해당 안내부터 읽어 보세요.','Select the question mark to start with the open settings section or Memory Workshop.')+
+ ex('tutorial','사용 안내','User guide','물음표를 눌러 해당 화면의 사용 안내를 여세요. 목차와 화살표로 페이지를 이동하고 연습용 예시를 체험할 수 있습니다.','Select the question mark to open the guide for that screen. Navigate using the contents and arrows, and try the practice examples.')+
  ex('quick','메모리북 열어보기','Open Memory Books','기억 수집을 눌러 리무스와 있었던 사건을 저장해 보세요.','Collect and save an event with Remus.','memory-collect')+
  '<h2>'+t('📖 사용 설명서','📖 User guide')+'</h2>'+
  sec('1. 📚 모드와 로어북 준비','1. 📚 Choose mode and lorebooks',

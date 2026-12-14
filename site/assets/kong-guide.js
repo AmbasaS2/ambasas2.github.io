@@ -129,7 +129,7 @@ function preview(root){
  function globalSettings(){
   const modeFields=row(t('모드 선택','Display mode'),S('dock',[['floating',t('플로팅 모드','Floating')],['left',t('도킹 모드 (아이콘 왼쪽)','Docked (icon left)')],['right',t('도킹 모드 (아이콘 오른쪽)','Docked (icon right)')]],s.dock))+(s.dock!=='floating'?row(t('도킹 위치','Dock position'),S('position',[['above',t('입력창 위','Above input')],['below',t('입력창 아래','Below input')]],s.position)):'');
   const dataButtons='<div class="kg-global-data">'+B('cleanup-menu',t('대화 데이터 정리','Conversation data cleanup'),'wide')+B('debug',t('디버그 로그','Debug logs'),'wide')+'</div>';
-  return '<div class="kg-global-settings"><strong>🐕 '+t('콩고물 톡','Konggomul Talk')+'</strong>'+(id==='dock'?modeFields:id==='cleanup'?dataButtons:modeFields+profileField()+dataButtons)+(s.screen==='global'&&id!=='cleanup'?buttons(B('open-panel',t('콩톡 열기','Open Kongtalk'),'primary')):'')+'</div>';
+  return '<div class="kg-global-settings"><div class="ag-preview-settings-heading"><strong>🐕 '+t('콩고물 톡','Konggomul Talk')+'</strong>'+previewHelpButton('kt-settings')+'</div>'+(id==='dock'?modeFields:id==='cleanup'?dataButtons:modeFields+profileField()+dataButtons)+(s.screen==='global'&&id!=='cleanup'?buttons(B('open-panel',t('콩톡 열기','Open Kongtalk'),'primary')):'')+'</div>';
  }
  function modalContent(){let m=s.modal;if(!m)return '';let text='',body='',actions='';
   if(m.type==='rename'){text=t('대화방 이름 변경','Rename room');body=row(t('새 이름','New name'),T('modalName',m.value));actions=buttons(B('modal-cancel',t('취소','Cancel')),B('modal-confirm',t('저장','Save'),'primary'))}
