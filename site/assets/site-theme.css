@@ -416,6 +416,8 @@ body > .top .bar .brand small{grid-column:2}
 .folio-settings-callout-heading .preview-help,.kg-settings-heading .preview-help{margin-inline-start:auto}
 .ag-preview-settings-heading{display:flex;align-items:center;gap:6px;min-width:0}
 .ag-preview-settings-heading .preview-help{margin-inline-start:auto}
+:is(.sc-field,.kg-field)>.ag-preview-settings-heading{width:100%;gap:4px}
+:is(.sc-field,.kg-field)>.ag-preview-settings-heading>.preview-help{flex:0 0 auto;width:1.8em;height:1.8em;padding:0}
 
 
 .kg-settings-heading:has(.preview-help){display:flex;align-items:center;gap:6px;min-width:0}
