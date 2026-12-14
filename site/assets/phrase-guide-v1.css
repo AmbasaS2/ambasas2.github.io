@@ -45,3 +45,8 @@
 
 .pg-workspace .pd-two.pg-three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @container(max-width:440px){.pg-workspace .pd-two.pg-three{grid-template-columns:1fr}}
+
+/* Settings help is separate from the drawer toggle, before its chevron. */
+.pg-workspace .pg-settings-guide-header{position:relative;min-width:0}
+.pg-workspace .pg-settings-guide-header>.pg-drawer>b{padding-inline-end:2.2em;min-width:0}
+.pg-workspace .pg-settings-guide-header>.preview-help{position:absolute;inset-inline-end:1.6em;inset-block-start:50%;transform:translateY(-50%);width:1.8em;height:1.8em;padding:0;border:0;background:transparent;box-shadow:none}

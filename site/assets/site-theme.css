@@ -417,3 +417,6 @@ body > .top .bar .brand small{grid-column:2}
 .ag-preview-settings-heading{display:flex;align-items:center;gap:6px;min-width:0}
 .ag-preview-settings-heading .preview-help{margin-inline-start:auto}
 
+
+.kg-settings-heading:has(.preview-help){display:flex;align-items:center;gap:6px;min-width:0}
+.mg-toolbar>.preview-help{align-self:center}
