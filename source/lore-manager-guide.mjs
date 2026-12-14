@@ -57,7 +57,7 @@ export function loreManagerGuide($,l){
  frame('reader','원문과 번역문 읽기/수정하기','Read and edit originals and translations','원문/번역을 전환하고 … 메뉴에서 수정, 번역, 로어북 바로가기, 참고 이미지를 눌러 보세요.','Switch original/translation, and explore Edit, Translate, Open lorebook and reference images in the … menu.','preview-library-reading')+
  notes(['로어북 바로가기','Open lorebook','월드 인포 편집기의 해당 항목을 엽니다. 보이지 않으면 원래 편집기의 검색 필터를 해제하세요. Foldy의 페이지 이동은 Foldy를 따릅니다.','Opens the matching World Info entry. Clear the native editor’s search filter if needed. Page navigation follows Foldy.']))+
  sec('④ ⚙️ 편집 화면 설정','④ ⚙️ Choose your editor mode',
- frame('settings','확장 관리 → 로어북 매니저','Extensions → Lorebook Manager','화면 모드를 선택하고 번역, 화면, 데이터 탭을 눌러 보세요.\n확장 설정의 빠른 안내에서 번역과 편집 방법을 확인하세요.\n서재에서는 톱니바퀴를 누른 뒤 물음표를 선택하세요.','Choose an editor mode and explore Translation, Display and Data.\nOpen Quick guide in extension settings for translation and editing.\nIn the library, open the gear menu and select the question mark.')+
+ frame('settings','확장 관리 → 로어북 매니저','Extensions → Lorebook Manager','화면 모드를 선택하고 번역, 화면, 데이터 탭을 눌러 보세요.\n확장 설정을 펼친 뒤 번역, 화면, 데이터 탭 오른쪽의 물음표를 누르면 사용 안내가 열립니다.\n서재에서는 톱니바퀴를 누른 뒤 물음표를 선택하세요.','Choose an editor mode and explore Translation, Display and Data.\nExpand extension settings and select the question mark to the right of the Translation, Display and Data tabs to open the user guide.\nIn the library, open the gear menu and select the question mark.')+
  options('⚙️ 어떤 화면을 선택할까요?','⚙️ Which editor mode?',[
  ['실리태번 기본 화면','Native SillyTavern','원래 편집창은 유지하고 독립 서재만 별도로 사용합니다.','Keeps the original editor and opens the independent library separately.'],
  ['로어북 매니저 통합 화면','Integrated editor','편집, 번역과 일괄 편집을 한 화면에서 사용합니다.','Combines editing, translation and bulk editing.'],
