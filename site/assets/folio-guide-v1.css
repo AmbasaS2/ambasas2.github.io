@@ -2175,3 +2175,27 @@
 
 [data-folio-preview] .fg-enabled-row{display:flex;align-items:center;gap:4px}
 [data-folio-preview] .fg-enabled-row .folio-enabled-setting>span{flex:0 1 auto}
+
+[data-folio-preview] :is(.fg-advanced,.fg-lore){max-height:min(720px,84dvh)}
+[data-folio-preview] .fg-advanced .fg-people-header strong{flex:1}
+[data-folio-preview] .fg-advanced textarea{min-height:76px}
+[data-folio-preview] .fg-people-layer:has(.fg-lore){position:relative;align-items:center;min-height:min(370px,78dvh)}
+[data-folio-preview] .fg-lore{overflow:visible}
+[data-folio-preview] .fg-lore .fg-people-body{position:static}
+[data-folio-preview] .fg-lore .fg-book-dropdown{position:absolute;z-index:2;inset-inline:16px;top:calc(50% - 65px);max-height:min(36dvh,245px);overflow:auto}
+[data-folio-preview] .fg-lore-entry{align-self:stretch}
+[data-folio-preview] .fg-lore-entry span,[data-folio-preview] .fg-book-row span{flex:1;text-align:start}
+[data-folio-preview] .fg-book-row{display:flex;align-items:center;gap:4px;padding:4px 6px;border:1px solid var(--folio-line);border-radius:6px;background:color-mix(in srgb,var(--folio-ink) 5%,transparent)}
+[data-folio-preview] .fg-book-row .fg-people-action{flex:1;justify-content:space-between;background:transparent}
+[data-folio-preview] :is(.fg-book-list,.fg-book-options){display:flex;flex-direction:column;gap:4px;overflow:auto;max-height:min(24dvh,190px);overscroll-behavior:contain}
+[data-folio-preview] .fg-lore .fg-book-row~.fg-field-head{border-top:1px solid var(--folio-line);padding-top:8px}
+[data-folio-preview] .fg-book-options>*{justify-content:flex-start;flex:none;display:flex;align-items:center;gap:7px;cursor:pointer;padding:6px}
+[data-folio-preview] .fg-lore input[type=search]{width:100%;margin-bottom:5px}
+[data-folio-preview] .fg-book-dropdown{padding:6px;border:1px solid var(--folio-line);border-radius:6px;box-shadow:0 3px 10px #0002;background:var(--folio-surface)}
+[data-folio-preview] .fg-book-overlay{position:absolute;inset:0;display:grid;place-items:center;padding:8px;background:#0003;z-index:3}
+[data-folio-preview] .fg-book-overlay .fg-people-panel{width:min(380px,100%);max-height:100%;font-size:1em}
+[data-folio-preview] .fg-book-overlay .fg-people-body{overflow:hidden;gap:4px}
+[data-folio-preview] .fg-book-overlay .fg-book-options{flex:1 1 auto;min-height:0}
+[data-folio-preview] .fg-book-overlay button:disabled{opacity:.45}
+[data-folio-preview] .fg-sheet-counts{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.81em;color:var(--muted)}
+[data-folio-preview] .fg-field-head small{font-weight:400;color:var(--muted)}
