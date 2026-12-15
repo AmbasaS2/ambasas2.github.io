@@ -46,8 +46,7 @@ export function folioGuide($,l){
    [t("관리창 열기","Open management"),t("초상화나 이름을 누르면 바로 열립니다.","Click a portrait or name to open management directly.")],
    [t("기본 정보","Profile"),t("이름, 사진, 설명과 삽입 위치를 수정합니다.","Edit the name, portrait, description and prompt position.")],
    [t("태그","Tags"),t("+를 눌러 새 태그를 입력하거나 기존 태그를 선택하세요.","Use + to enter a new tag or choose an existing one.")],
-   [t("연결 설정","Connections"),t("기본 페르소나를 지정하거나 캐릭터와 연결합니다.","Set the default persona or connect it to characters.")],
-   [t("로어북 연결","Lorebook connection"),t("페르소나에는 로어북 하나를 연결할 수 있습니다.","A persona can have one linked lorebook.")],
+   [t("연결 설정","Connections"),t("기본 페르소나를 지정하거나 캐릭터와 연결합니다. 로어북 연결에서는 페르소나에 사용할 책 하나를 선택합니다.","Set the default persona or connect it to characters. Under Lorebook connection, select one book for the persona.")],
    [t("현재 페르소나로 사용","Activate persona"),t("카드를 우클릭하거나 길게 누른 뒤 선택하세요.","Use the card’s right-click or long-press menu.")],
    [t("채팅 고정","Chat lock"),t("채팅 안에서 설정합니다.","Set this within the chat.")]
   ]]
@@ -58,8 +57,8 @@ export function folioGuide($,l){
    [t("번역","Translation"),t("저장된 번역문을 표시합니다. 없으면 번역을 요청합니다.","Shows a saved translation or requests one if missing.")],
    [t("재번역","Retranslate"),t("해당 항목만 다시 번역합니다.","Requests a new translation for that field only.")],
    [t("전체화면","Expand"),t("전체화면 아이콘을 누르면 크게 편집할 수 있습니다.","Use the Expand icon to edit in a larger window.")],
-   [t("자동 원문 반영 ON","Original sync on"),t("번역문에서 바꾼 부분만 원문에 반영합니다. 수정할 위치가 불분명하면 번역문만 저장합니다.","Only the edited passage is applied to the original. If Folio cannot identify the passage, it saves just the translation.")],
-   [t("자동 원문 반영 OFF","Original sync off"),t("번역문만 저장합니다. 원문에도 적용하려면 해당 항목의 체크 표시를 누르세요.","Only the translation is saved. Select the check mark beside the field to apply the edit to the original.")]
+   [t("자동 원문 반영 ON","Original sync ON"),t("번역문에서 바꾼 부분만 원문에 반영합니다. 수정할 위치가 불분명하면 번역문만 저장합니다.","Only the edited passage is applied to the original. If Folio cannot identify the passage, it saves just the translation.")],
+   [t("자동 원문 반영 OFF","Original sync OFF"),t("번역문만 저장합니다. 원문에도 적용하려면 해당 항목의 체크 표시를 누르세요.","Only the translation is saved. Select the check mark beside the field to apply the edit to the original.")]
   ]],
   [t("🖼️ 멀티 아바타 연동","🖼️ Multi Avatar integration"),[
    [t("추가 이미지","Additional images"),t("멀티 아바타 v1.4.0 이상(공개 API v1 지원)이 설치되어 있으면 버튼이 나타납니다.","The button appears when compatible Multi Avatar 1.4.0 or later with public API v1 is installed.")],
