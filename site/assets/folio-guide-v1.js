@@ -169,7 +169,7 @@ function folio(root){
  const totalBooks=sh=>sh.extra.length+Number(Boolean(sh.world));
  const countBooks=sh=>t(totalBooks(sh)+'개',String(totalBooks(sh)));
  const loreTitle=t('로어북 연결','Lorebook connection'),extraTitle=t('추가 로어북','Additional lorebooks');
- const loreEntry=sh=>nativeBtn('sheet-sub:lore','fg-people-action fg-lore-entry',glyph('book')+'<span>'+loreTitle+'</span>'+countBooks(sh)+' ›');
+ const loreEntry=sh=>nativeBtn('sheet-sub:lore','fg-people-action fg-lore-entry',glyph('book')+'<span>'+t('연결된 로어북','Linked lorebooks')+'</span>'+countBooks(sh)+' ›');
  let picker='',selected=new Set();
  function loreOptions(sh,query){
   const options=books.filter(name=>name!==sh.world&&!sh.extra.includes(name)&&name.toLowerCase().includes(query.toLowerCase()));

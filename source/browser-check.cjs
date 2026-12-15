@@ -165,7 +165,7 @@ fs.mkdirSync(out,{recursive:true});
     async function checkFolioBooks(panel){
       const click=key=>panel.locator('[data-cp="'+key+'"]').click();
       await click('manage:0');
-      assert.match(await panel.locator('.fg-lore-entry').innerText(),/3/);
+      assert.match(await panel.locator('.fg-lore-entry').innerText(),/(연결된 로어북|Linked lorebooks)\s*3/);
       await click('sheet-sub:lore');
       await click('book-toggle');
       await panel.locator('[data-cpf="findBook"]').fill('hogw');
