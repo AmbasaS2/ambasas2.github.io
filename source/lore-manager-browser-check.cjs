@@ -98,6 +98,8 @@ async function checkLoreManager(page,visit,out){
  await settings.locator('dialog [data-guide-active="start"]').waitFor();
  await settings.locator('dialog [data-guide-page="shelf"]').click();
  assert.match(await settings.locator('dialog .ag-body').innerText(),/태그 선택/);
+ // The settings preview can grow to 740px while the guide is open.
+ await page.locator('iframe[data-lm-preview="settings"]').evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
  await settings.locator('dialog').getByRole('button',{name:'닫기',exact:true}).click();
  await settings.locator('[data-settings-group="translation-basic"] .slb-settings-info').click();
  await settings.locator('.lm-help').first().waitFor();
