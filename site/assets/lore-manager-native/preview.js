@@ -1,4 +1,4 @@
-import {createStandaloneLibrary} from './library-shelf.js?v=focus1';
+import {createStandaloneLibrary} from './library-shelf.js?v=reader153';
 import {configureUiLocale} from './ui-language.js';
 import {fixtures} from './fixtures.js';
 import {mountSettings} from './settings-ui.js?v=backup1';
@@ -36,7 +36,7 @@ if(panel==='linked'){
   }
  }catch{}
 }
-const prefs={theme:['mac','blackberry','ebook','antique'].includes(panel)?panel:'mac',rows:3,launcher:44,linked:true,favorites:[],memory:['continuous','page'].includes(panel)?panel:'timeline',size:{},position:{},pageSize:5,order:'normal',recent:null,auto:false,sync:false,retranslate:false};
+const prefs={theme:['mac','blackberry','ebook','antique'].includes(panel)?panel:'mac',rows:3,launcher:44,fontScale:100,linked:true,favorites:[],tagOrder:[...new Set(Object.values(tags).flat())],memory:['continuous','page'].includes(panel)?panel:'timeline',size:{},position:{},pageSize:5,order:'normal',recent:null,auto:false,sync:false,retranslate:false};
 const workspace=document.querySelector('#lm-workspace'),menu=document.querySelector('#lm-menu'),toast=document.querySelector('#lm-toast');
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastTimer;
@@ -67,6 +67,32 @@ function localMarkdown(el,text){
  }
 }
 const entryImages={},covers={};
+const linkedNames=new Set(['Nexus','Memory','World','NPC',linkedBook].filter(Boolean));
+const maps=[books,translations,prepared,types,tags,entryImages,covers];
+// These callbacks change sample records in this frame only. No server calls.
+function renameSampleBook(book,next){
+ if(!books[book]||Object.hasOwn(books,next))throw Error(t('이미 있는 이름입니다.','A book with this name already exists.'));
+ for(const map of maps)if(Object.hasOwn(map,book)){map[next]=map[book];delete map[book]}
+ if(linkedNames.delete(book))linkedNames.add(next);
+ prefs.favorites=prefs.favorites.map(name=>name===book?next:name);
+ if(prefs.recent?.book===book)prefs.recent={...prefs.recent,book:next};
+}
+function deleteSampleBook(book){
+ for(const uid of Object.keys(entryImages[book]||{}))imageSave(entryImages[book],uid,null);
+ imageSave(covers,book,null);
+ for(const map of maps)delete map[book];
+ linkedNames.delete(book);prefs.favorites=prefs.favorites.filter(name=>name!==book);
+ if(prefs.recent?.book===book)prefs.recent=null;
+}
+function renameSampleTag(tag,next){
+ if(prefs.tagOrder.includes(next)&&tag!==next)throw Error(t('이미 있는 태그입니다.','This tag already exists.'));
+ for(const name of Object.keys(tags))tags[name]=[...new Set(tags[name].map(value=>value===tag?next:value))];
+ prefs.tagOrder=prefs.tagOrder.map(value=>value===tag?next:value);
+}
+function deleteSampleTag(tag){
+ for(const name of Object.keys(tags))tags[name]=tags[name].filter(value=>value!==tag);
+ prefs.tagOrder=prefs.tagOrder.filter(value=>value!==tag);
+}
 function imageSave(map,key,file){if(map[key])URL.revokeObjectURL(map[key]);if(file)map[key]=URL.createObjectURL(file);else delete map[key]}
 const safeCopy=v=>structuredClone(v);
 const translate=(book,entry)=>{const r=prepared[book]?.[entry.uid];if(!r)throw Error(t('저장된 번역을 찾을 수 없습니다.','No prepared translation is available.'));translations[book]??={};translations[book][entry.uid]=safeCopy(r);return translations[book][entry.uid]};
@@ -199,8 +225,8 @@ function quickGuide(topic){
             "Search and filters"
           ],
           "body": [
-            "제목, 키워드, 원문과 저장된 번역을 검색합니다. 연결 책, 즐겨찾기와 정렬로 원하는 책을 찾으세요.",
-            "Search titles, keys, source and saved translations. Use linked books, favorites and sorting."
+            "제목, 키워드, 원문과 저장된 번역을 검색합니다. 전체, 현재 캐릭터, 태그 선택 또는 별 버튼으로 책을 골라 보세요.",
+            "Search titles, keys, source and saved translations. Filter books by All, Current character, tag or the star button."
           ]
         },
         {
@@ -232,8 +258,8 @@ function quickGuide(topic){
             "Library settings"
           ],
           "body": [
-            "톱니바퀴에서 표시 방식과 로꾸 옵션을 설정할 수 있습니다.",
-            "Use the gear menu for reading display and appearance options."
+            "톱니바퀴에서 테마, 글씨 크기와 표시 방식을 설정할 수 있습니다.",
+            "Use the gear menu for the theme, text size and reading display."
           ]
         }
       ],
@@ -430,8 +456,8 @@ function quickGuide(topic){
             "Edit translation"
           ],
           "body": [
-            "읽기 좋은 표현만 바꿀 때 번역문을 수정합니다. 저장된 원문은 유지됩니다.",
-            "Edit the translation when you only want to improve reading. The saved source remains."
+            "읽기 좋은 표현만 바꿀 때 번역문을 수정합니다. 원문 자동 반영이 꺼져 있으면 저장된 원문은 유지됩니다.",
+            "Edit the translation to improve reading. With original sync off, the saved source remains unchanged."
           ]
         },
         {
@@ -644,18 +670,35 @@ library=createStandaloneLibrary({
   entry.disable=mode==='disabled';
   return safeCopy(books[book]);
  },
- document,allowAutomaticFocus:()=>!initializing,listBooks:()=>Object.keys(books),linkedBooks:()=>new Set(['Nexus','Memory','World','NPC',linkedBook].filter(Boolean)),getCharacterName:()=>t('리무스 루핀','Remus Lupin'),
+ document,allowAutomaticFocus:()=>!initializing,listBooks:()=>Object.keys(books),linkedBooks:()=>new Set(linkedNames),getCharacterName:()=>t('리무스 루핀','Remus Lupin'),
  loadBook:async book=>books[book]?safeCopy(books[book]):null,loadTranslations:async()=>true,probeTranslationFiles:async()=>null,
  translationFor:libraryTranslation,searchTranslationFor:(book,entry)=>translations[book]?.[entry.uid],renderReadMarkdown:localMarkdown,
  saveContent:async(book,uid,old,next)=>{const entry=books[book].entries[uid];entry.content=next;translateOriginal(book,entry);return safeCopy(books[book])},
  saveTranslation:async(book,entry,next)=>{translations[book]??={};translations[book][entry.uid]={...(translations[book][entry.uid]||prepared[book]?.[entry.uid]||{}),text:next};if(prefs.sync){books[book].entries[entry.uid].content=next;return safeCopy(books[book])}return null},
+ saveTitle:async(book,entry,kind,next)=>{
+  if(kind==='source'){books[book].entries[entry.uid].comment=next;translateOriginal(book,books[book].entries[entry.uid]);return safeCopy(books[book])}
+  translations[book]??={};translations[book][entry.uid]={...(translations[book][entry.uid]||prepared[book]?.[entry.uid]||{}),title:next};
+  if(prefs.sync){books[book].entries[entry.uid].comment=next;return safeCopy(books[book])}
+ },
+ deleteEntry:async(book,entry)=>{
+  for(const map of [books[book].entries,translations[book],prepared[book]])if(map)delete map[entry.uid];
+  imageSave(entryImages[book]||{},entry.uid,null);
+  if(prefs.recent?.book===book&&String(prefs.recent.uid)===String(entry.uid))prefs.recent=null;
+  return safeCopy(books[book]);
+ },
+ renameBook:async(book,next)=>renameSampleBook(book,next),deleteBook:async book=>deleteSampleBook(book),
+ getEditSync:()=>({toTranslation:prefs.retranslate,toSource:prefs.sync}),
  translateOne:async(book,entry)=>translate(book,entry),autoTranslateOne:async(book,entry)=>prefs.auto?translate(book,entry):null,reviseDraft,
  openAdvanced:(book,entry)=>openEditor(book,entry),getType:book=>types[book]||'general',getTypeMap:()=>types,setType:async(book,type)=>types[book]=type,
- getTags:book=>tags[book]||[],getTagMap:()=>tags,setTags:async(book,value)=>tags[book]=[...value],
+ getTags:book=>tags[book]||[],getTagMap:()=>tags,
+ getTagOrder:()=>prefs.tagOrder,setTagOrder:async order=>prefs.tagOrder=[...order],
+ renameGlobalTag:async(tag,next)=>renameSampleTag(tag,next),deleteGlobalTag:async tag=>deleteSampleTag(tag),
+ setTags:async(book,value)=>{tags[book]=[...value];prefs.tagOrder=[...new Set([...prefs.tagOrder,...value])]},
+
  getEntryImage:(book,entry)=>entryImages[book]?.[entry.uid]||'',getEntryImageMap:book=>entryImages[book]||null,
  uploadEntryImage:async(book,entry,file)=>{entryImages[book]??={};imageSave(entryImages[book],entry.uid,file)},removeEntryImage:async(book,entry)=>imageSave(entryImages[book]||{},entry.uid,null),
  getBookCover:book=>covers[book]||'',getBookCoverMap:()=>covers,uploadBookCover:async(book,file)=>imageSave(covers,book,file),removeBookCover:async book=>imageSave(covers,book,null),
- getTheme:()=>prefs.theme,setTheme:async v=>prefs.theme=v,getLauncherSize:()=>prefs.launcher,setLauncherSize:async v=>prefs.launcher=v,
+ getTheme:()=>prefs.theme,setTheme:async v=>prefs.theme=v,getLauncherSize:()=>prefs.launcher,setLauncherSize:async v=>prefs.launcher=v,getFontScale:()=>prefs.fontScale,setFontScale:async v=>prefs.fontScale=v,
  getWindowSize:n=>prefs.size[n]||{width:Math.min(prefs.theme==='blackberry'?350:460,innerWidth-16),height:Math.min(640,innerHeight-16)},setWindowSize:(v,n)=>prefs.size[n]=v,getWindowPosition:n=>prefs.position[n]||null,setWindowPosition:(v,n)=>prefs.position[n]=v,
  getShelfRows:()=>prefs.rows,setShelfRows:async v=>prefs.rows=v,getListPageSize:()=>prefs.pageSize,setListPageSize:async v=>prefs.pageSize=v,getListOrder:()=>prefs.order,setListOrder:async v=>prefs.order=v,
  getMemoryView:()=>prefs.memory,setMemoryView:async v=>prefs.memory=v,getLinkedOnly:()=>prefs.linked,setLinkedOnly:async v=>prefs.linked=v,getFavorites:()=>prefs.favorites,setFavorites:async v=>prefs.favorites=[...v],
@@ -706,7 +749,6 @@ async function init(){
   }else{
    document.querySelector('[data-action="select-book"][data-book="'+book+'"]')?.click();
    for(let i=0;i<60&&!document.querySelector('.slb-library-reader-frame');i++)await new Promise(r=>setTimeout(r,16));
-   if(panel==='book-search')document.querySelector('[data-action="reader-search-toggle"]')?.click();
   }
  }
  if(['theme','window'].includes(panel))document.querySelector('[data-action="settings"]')?.click();
