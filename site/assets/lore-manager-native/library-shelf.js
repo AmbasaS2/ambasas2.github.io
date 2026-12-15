@@ -297,6 +297,8 @@ function appendTimelineInline(target, source) {
 
 export function createStandaloneLibrary({
     document: doc,
+    // Embedded guide panels initialize offscreen without stealing keyboard focus.
+    allowAutomaticFocus = () => true,
     listBooks,
     linkedBooks,
     loadBook,
@@ -4540,7 +4542,7 @@ export function createStandaloneLibrary({
             initial: kind === 'source' ? String(entry.comment ?? '') : String(info.title ?? ''), textarea: null };
         if (previous && (previous.uid !== edit.uid || previous.field !== 'title')) replaceEditSurface(previous.uid, previous.field);
         replaceTitleHeading(uid);
-        edit.textarea?.focus();
+        if (allowAutomaticFocus()) edit.textarea?.focus();
         edit.textarea?.select?.();
     }
     async function showEdit(uid, requestedKind = null) {
@@ -4564,7 +4566,7 @@ export function createStandaloneLibrary({
         if (getType(currentBook) !== 'memory') selectedUid = String(uid);
         if (previousEdit && (previousEdit.uid !== String(uid) || previousEdit.field === 'title')) replaceEditSurface(previousEdit.uid, previousEdit.field);
         replaceEntryDetail(uid);
-        edit.textarea?.focus();
+        if (allowAutomaticFocus()) edit.textarea?.focus();
     }
     async function runDraftRevision(uid, fromPointer = false) {
         if (!reviseDraft || !edit || edit.field === 'title' || edit.uid !== String(uid) || saving || !isOpen() || minimized) return;
@@ -5314,7 +5316,7 @@ export function createStandaloneLibrary({
     function open({ resumePosition = null, entryPending = false } = {}) {
         if (isOpen()) {
             if (minimized) setMinimized(false);
-            else overlay.querySelector('.slb-library-shell')?.focus();
+            else if (allowAutomaticFocus()) overlay.querySelector('.slb-library-shell')?.focus();
             return;
         }
         minimized = false;
@@ -5378,7 +5380,7 @@ export function createStandaloneLibrary({
             resumeLibraryInteraction();
             if (!entryPending) bookList();
             rememberLibrarySession();
-            shell.focus({ preventScroll: true });
+            if (allowAutomaticFocus()) shell.focus({ preventScroll: true });
         }
     }
     function onTranslationsCleared() {
