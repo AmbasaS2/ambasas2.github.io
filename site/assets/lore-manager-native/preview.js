@@ -258,8 +258,8 @@ function quickGuide(topic){
             "Library settings"
           ],
           "body": [
-            "톱니바퀴에서 테마, 글씨 크기와 표시 방식을 설정할 수 있습니다.",
-            "Use the gear menu for the theme, text size and reading display."
+            "톱니바퀴에서 테마, 글씨 크기와 표시 방식을 설정할 수 있습니다. 현재 캐릭터에 연결된 로어북이 없으면 모든 책이 표시됩니다.",
+            "Use the gear menu for the theme, text size and reading display. All books are shown if the current character has no linked lorebooks."
           ]
         }
       ],
@@ -687,7 +687,6 @@ library=createStandaloneLibrary({
   return safeCopy(books[book]);
  },
  renameBook:async(book,next)=>renameSampleBook(book,next),deleteBook:async book=>deleteSampleBook(book),
- getEditSync:()=>({toTranslation:prefs.retranslate,toSource:prefs.sync}),
  translateOne:async(book,entry)=>translate(book,entry),autoTranslateOne:async(book,entry)=>prefs.auto?translate(book,entry):null,reviseDraft,
  openAdvanced:(book,entry)=>openEditor(book,entry),getType:book=>types[book]||'general',getTypeMap:()=>types,setType:async(book,type)=>types[book]=type,
  getTags:book=>tags[book]||[],getTagMap:()=>tags,
