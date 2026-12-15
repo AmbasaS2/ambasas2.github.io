@@ -82,7 +82,8 @@ async function checkLoreManager(page,visit,out){
  await leaf.locator('#slb-library-search').waitFor();
  await leaf.locator('#slb-library-search').fill('letter');await leaf.locator('#slb-library-search').press('Enter');
  const theme=await get('theme');
- await theme.locator('[data-action="settings"]').click();
+ if(!await theme.locator('#slb-library-settings-panel').isVisible())await theme.locator('[data-action="settings"]').click();
+ await theme.locator('#slb-library-font-scale').waitFor({state:'visible'});
  await theme.locator('#slb-library-font-scale').evaluate(el=>{el.value='115';el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));});
  assert.equal(await theme.locator('#slb-library-font-scale').inputValue(),'115');
  await theme.locator('[data-action="quick-guide"]').click();
