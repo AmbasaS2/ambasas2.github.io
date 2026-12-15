@@ -38,7 +38,7 @@ Extensions menu to the left of the chat input → **Lorebook Manager** → choos
 
 Looking for a particular lore entry?<br />
 Enter a term in the shelf search field and press Enter.<br />
-Inside a book, choose **Search**.
+Use the search field inside a book to search only that book.
 
 ## 📖 How to use
 
@@ -74,7 +74,7 @@ Extensions menu to the left of the chat input → **Lorebook Manager**
 #### Search the library
 
 Type a title, keyword or phrase in the shelf search field and press Enter or the magnifier.<br />
-Inside a book, choose **Search** to open its search field.
+Inside a book, enter a query in the search field and press Enter or the magnifier.
 
 Search the entire library or just the book you are reading.<br />
 Saved translations are searchable too!
@@ -83,8 +83,8 @@ Saved translations are searchable too!
 <summary>💡 Search scope</summary>
 
 - Shelf magnifier: search original entries and saved translations across all books (up to 100 entry results).
-- **Search** inside a book searches its original entries and saved translations.
-- Typing alone does not start a search.<br />The shelf search stays available, and the in-book search can be closed with Esc.
+- The in-book search field searches that book’s original entries and saved translations.
+- Typing alone does not start a search.<br />Both search fields stay visible.
 
 </details>
 
@@ -94,8 +94,8 @@ Tap the gear at the upper right of the shelf.
 
 <p align="left"><img src="assets/readme/notion-guide/en/library-settings.webp" alt="Lorebook library settings" width="480" /></p>
 
-- **Tags / categories:** show only the books you want.
-- **Favorites:** mark a book in its tag panel to show it first.
+- **Tags / categories:** choose Untagged or a saved tag from the shelf dropdown. Use Save or Manage in the book’s tag picker.
+- **Favorites:** Select the star beside a book title. The shelf star toggles the favorites filter.
 - **Show only books linked to current character:** shows all books if none are linked.
 - **Resume reading:** tap the book and entry title displayed on the shelf to return to the same entry.<br />Your reading position in a long entry is restored too.
 
@@ -480,7 +480,7 @@ https://github.com/AmbasaS2/lore-manager
 입력창 왼쪽 확장 메뉴 → <b>로어북 매니저</b> → 읽고 싶은 책 선택 → 원하는 로어 제목 누르기!<br />
 독립 서재로 읽고 검색하기만 할 거라면 월드 인포 화면은 바꾸지 않아도 됩니다.
 
-찾고 싶은 로어가 있다면?<br />서재 검색칸에 단어를 입력하고 Enter를 누르세요.<br />책 안에서는 <b>검색</b>을 누릅니다.
+찾고 싶은 로어가 있다면?<br />서재 검색칸에 단어를 입력하고 Enter를 누르세요.<br />책 안에서는 검색창을 사용하세요.
 
 ## 📖 사용 설명서
 
@@ -515,7 +515,7 @@ https://github.com/AmbasaS2/lore-manager
 
 #### 서가에서 검색하기
 
-서재 검색창에 제목, 키워드 또는 본문의 단어를 입력하고 돋보기나 Enter를 누르세요.<br />책 안에서는 <b>검색</b>을 눌러 검색창을 엽니다.
+서재 검색창에 제목, 키워드 또는 본문의 단어를 입력하고 돋보기나 Enter를 누르세요.<br />책 안에서는 검색창에 입력하고 Enter 또는 돋보기를 누르세요.
 
 서재 전체에서 찾거나 읽고 있는 책 안에서만 찾을 수 있습니다.<br />저장된 번역도 검색 가능!
 
@@ -523,8 +523,8 @@ https://github.com/AmbasaS2/lore-manager
 <summary>💡 검색 범위?</summary>
 
 - 서가 돋보기: 전체 책의 원문+저장 번역 검색 (최대 100개 항목)
-- 책 안 <b>검색</b> 버튼은 현재 책의 원문과 저장 번역에서 검색합니다.
-- 입력 중 자동 검색하지 않습니다.<br />서재 검색창은 유지되며 책 내부 검색창은 Esc로 닫을 수 있습니다.
+- 책 안 검색창은 현재 책의 원문과 저장 번역에서 검색합니다.
+- 입력 중 자동 검색하지 않습니다.<br />서가와 책 안 검색창은 항상 표시됩니다.
 </details>
 
 #### 책이 많아서 찾기 힘들다면?
@@ -533,8 +533,8 @@ https://github.com/AmbasaS2/lore-manager
 
 <p align="left"><img src="assets/readme/notion-guide/ko/library-settings.webp" alt="로어북 서재 설정 확대" width="480" /></p>
 
-- <b>태그/분류:</b> 원하는 책만 모아 보기
-- <b>즐겨찾기:</b> 책의 태그 패널에서 지정하면 위쪽에 표시
+- <b>태그/분류:</b> 태그 선택 메뉴에서 미분류나 원하는 태그를 고릅니다. 책의 태그 창에서 저장 또는 관리를 사용하세요.
+- <b>즐겨찾기:</b> 책 제목 옆 별을 눌러 지정합니다. 서가의 별로 즐겨찾기만 보거나 이전 범위로 돌아갈 수 있어요.
 - <b>현재 캐릭터에 연결된 로어북만 보기:</b> 연결된 책이 없다면 전체 표시
 - <b>이어 읽기:</b> 서재에 표시된 책과 항목 제목을 누르면 같은 항목으로 돌아갑니다.<br />긴 항목에서는 읽던 본문 위치도 복원합니다.
 
