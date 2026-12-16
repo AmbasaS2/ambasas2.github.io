@@ -905,7 +905,7 @@ fs.mkdirSync(out,{recursive:true});
                 const style=getComputedStyle(el);
                 return [style.backgroundColor,style.backdropFilter];
               });
-              assert.deepEqual(pane,[value==='Blur'?'rgba(65, 63, 81, 0.7)':'rgba(0, 0, 0, 0)','none']);
+              assert.deepEqual(pane,[value==='Blur'?'rgba(65, 63, 81, 0.56)':'rgba(0, 0, 0, 0)','none']);
             }
             const outerArt=name==='Vitrail'?'Vitrail-Dark-Clear':file;
             assert.ok(await page.locator('body').evaluate((el,f)=>getComputedStyle(el).backgroundImage.includes(f+'-wallpaper'),outerArt));
