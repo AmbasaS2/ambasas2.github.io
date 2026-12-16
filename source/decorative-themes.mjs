@@ -8,7 +8,7 @@ export const decorativeThemes=[
  {slug:'vitrail-dark-theme',repo:'vitrail-theme',themeFile:'Vitrail-Dark-Blur.json',icon:'💠',en:'Vitrail Dark',ko:'유리정원 다크',koDesc:'눈 쌓인 스테인드글라스와 보랏빛 히아신스.',enDesc:'Snow on stained glass, framed by violet hyacinths.',mode:'dark'}
 ].map(d=>({...d,id:d.slug,group:'theme',decorative:true,base:'https://raw.githubusercontent.com/AmbasaS2/'+d.repo+'/main/',branch:'main',file:'README.md'}));
 
-const version='20261216-veil';
+const version='20261216-frames';
 function editions(d,l){
  const options=d.repo==='nacre-theme'?[
   ['Nacre',t(l,'다크','Dark'),t(l,'검은 옻칠 위에 오색 자개로 나비와 매화, 파도를 새겼어요.','Iridescent butterflies, plum blossoms and waves stand out against black lacquer.')],
