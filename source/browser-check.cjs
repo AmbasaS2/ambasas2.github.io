@@ -63,6 +63,11 @@ fs.mkdirSync(out,{recursive:true});
     await page.screenshot({path:out+'/desktop-dark.png',fullPage:true});
     await page.reload({waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('html').getAttribute('data-theme'),'dark','Stored Nacre survives reload');
+    const checkGuideTools=async key=>{
+      const family=key==='Nacre'?'nacre-':key.startsWith('Vitrail-Dark')?'Vitrail-Dark-':key.startsWith('Vitrail')?'vitrail-':key+'-';
+      const art=await page.evaluate(()=>['.brand-icon','#menu','#search-open','a.lang','#guide-font-toggle','#theme'].map((s,i)=>getComputedStyle(document.querySelector(s),i?'::before':null).backgroundImage));
+      assert.ok(art.every(src=>src.includes('/site-art/'+family)),key+' matching controls '+JSON.stringify(art));
+    };
     const checkGuideStart=async (lang,siteMode)=>{
       const dark=siteMode==='dark';
       for(const [slug,key] of [['nacre',dark?'Nacre':'Nacre-Pearl'],['vitrail',dark?'Vitrail-Dark-Blur':'Vitrail-Blur'],['iriver',dark?'Ravenclaw_Dark':'Plum_Milk']]){
@@ -77,6 +82,7 @@ fs.mkdirSync(out,{recursive:true});
         }else{
           await frame.locator('#preview-root[data-ready=true][data-variant="'+key+'"]').waitFor();
           assert.equal(await page.locator('html').getAttribute('data-guide-art'),key);
+          await checkGuideTools(key);
           assert.equal(await page.locator('[data-decor-download]').getAttribute('download'),key+'.json');
         }
       }
@@ -919,6 +925,7 @@ fs.mkdirSync(out,{recursive:true});
             assert.ok(rows,file+' '+device+' preserves the original two composer rows');
             assert.equal(await choice.getAttribute('aria-pressed'),'true');
             assert.equal(await page.locator('html').getAttribute('data-guide-art'),file);
+            await checkGuideTools(file);
             if(name==='Vitrail'){
               const pane=await frame.locator('#chat').evaluate(el=>{
                 const style=getComputedStyle(el);

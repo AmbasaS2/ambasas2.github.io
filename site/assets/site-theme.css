@@ -106,8 +106,9 @@
   --site-key-size:400% 400%;
 }
 
-/* White Pearl for the shared site. The three theme guides own their palettes. */
-:root[data-page-skin=site][data-theme=light]{
+/* The shared light site and light Nacre guides use the same inlay controls. */
+:root[data-page-skin=site][data-theme=light],
+:root[data-guide-art^="Nacre-"]{
   --bg:#efedea;--paper:#fffefc;--surface:#f6f4f1;--deep:#e6e2e2;
   --text:#423b39;--muted:#675e5b;--accent:#806877;--accent-strong:#715a61;
   --line:#c1bab4;--soft:#ece6e5;--blue:#e5eaec;--green:#e4ede9;

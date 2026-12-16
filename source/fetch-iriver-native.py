@@ -162,8 +162,13 @@ for key in ["Nacre-Pearl","Nacre-Silver","Vitrail-Dark-Blur","Vitrail-Dark-Clear
         art.mkdir(exist_ok=True)
         (art/(key+"-"+field+(".svg" if svg else ".webp"))).write_bytes(data)
 
-    # Reuse the White Pearl controls without loading the theme JSON in site pages.
-    if key == "Nacre-Pearl":
+    # Export guide chrome from the same artwork as the selected preview.
+    if key == "Vitrail-Dark-Blur":
+        for field, prop, ext in [("tools","vitrail-illustration-sheet","webp"),("rim","composer-surround-rim","svg")]:
+            match = re.search(r'--'+prop+r':\s*url\("data:image/([^,]+),([^"]+)"\)', css)
+            assert match and match[1] == ("svg+xml;base64" if ext == "svg" else "webp;base64")
+            (art / ("Vitrail-Dark-"+field+"."+ext)).write_bytes(base64.b64decode(match[2], validate=True))
+    if key in ("Nacre-Pearl","Nacre-Silver"):
         for field, prop in {
             "emblem": "composer-object-send", "home": "composer-object-extensions",
             "menu": "composer-object-menu", "rim": "composer-surround-rim",
@@ -192,3 +197,8 @@ for key in ["Nacre-Pearl","Nacre-Silver","Vitrail-Dark-Blur","Vitrail-Dark-Clear
 <stop offset="1" stop-color="#b6a4a0" stop-opacity="0"/></linearGradient></defs>
 <rect width="100%" height="1" y="48%" fill="url(#line)"/>
 <image width="100%" height="100%" preserveAspectRatio="xMidYMid meet" href="data:image/webp;base64,{flower}"/></svg>''')
+
+nacre_css = json.loads((out/"themes/Nacre.json").read_bytes())["custom_css"].replace(chr(92)+chr(10),"")
+flower = re.search(r'--composer-object-extensions:\s*url\("data:image/webp;base64,([^"]+)"\)', nacre_css)
+assert flower
+(out.parent/"site-art/nacre-blossom.webp").write_bytes(base64.b64decode(flower[1],validate=True))
