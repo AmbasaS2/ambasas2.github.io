@@ -34,7 +34,7 @@
   --site-header:#201b26;
   --site-inlay:#bc9d7166;
   --site-border:#987c58;
-  --site-key-search:url("site-art/nacre-search.webp");
+  --site-key-search:url("site-art/nacre-lens.svg");
   --site-key-language:url("site-art/nacre-language.svg");
   --site-key-font:url("site-art/nacre-font.webp");
   --site-key-menu:url("site-art/nacre-menu.svg");
@@ -123,7 +123,7 @@
   --site-reading:rgba(252,251,249,.89);--site-side:rgba(248,247,245,.92);--site-header:#f5f3ef;
   --site-emblem:url("site-art/Nacre-Pearl-emblem.webp");
   --site-home-art:url("site-art/Nacre-Pearl-home.webp");
-  --site-key-search:url("site-art/Nacre-Pearl-search.webp");
+  --site-key-search:url("site-art/nacre-lens.svg");
   --site-key-language:url("site-art/Nacre-Pearl-language.webp");
   --site-key-font:url("site-art/Nacre-Pearl-font.webp");
   --site-key-menu:url("site-art/Nacre-Pearl-menu.webp");
@@ -159,6 +159,8 @@ body > .top .brand-icon{
   width:53px;height:53px;flex:0 0 53px;
 }
 body > .top .brand-icon img{opacity:0}
+:root:is([data-page-skin=site],[data-page-skin=nacre]) body > .top .brand-icon{display:none}
+body > .top #search-open span{display:inline}
 body > .top .brand strong{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:600;letter-spacing:.015em}
 body > .top .brand small{font-size:10px;letter-spacing:.12em}
 body > .top .top-tools{gap:12px;align-items:center}

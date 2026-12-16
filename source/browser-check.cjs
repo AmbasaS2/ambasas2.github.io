@@ -66,7 +66,9 @@ fs.mkdirSync(out,{recursive:true});
     const checkGuideTools=async key=>{
       const family=key==='Nacre'?'nacre-':key.startsWith('Vitrail-Dark')?'Vitrail-Dark-':key.startsWith('Vitrail')?'vitrail-':key+'-';
       const art=await page.evaluate(()=>['.brand-icon','#menu','#search-open','a.lang','#guide-font-toggle','#theme'].map((s,i)=>getComputedStyle(document.querySelector(s),i?'::before':null).backgroundImage));
-      assert.ok(art.every(src=>src.includes('/site-art/'+family)),key+' matching controls '+JSON.stringify(art));
+      assert.ok(art.every((src,i)=>src.includes('/site-art/'+(i===2&&key.startsWith('Nacre')?'nacre-lens.svg':family))),key+' matching controls '+JSON.stringify(art));
+      assert.ok(await page.locator('#search-open span').isVisible());
+      if(key.startsWith('Nacre'))assert.ok(await page.locator('.brand-icon').isHidden());
     };
     const checkGuideStart=async (lang,siteMode)=>{
       const dark=siteMode==='dark';
