@@ -59,7 +59,17 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","a95b800ecd529ec09fbdde25e1f1cd6ad6c98e7c","Nacre","🦋 Nacre_나비 자개"),("Vitrail","vitrail-theme","ad73d10c0827c6da164738912cf83958e47ebebe","Vitrail-Blur","💠 Vitrail_유리 정원 Blur"),("Vitrail","vitrail-theme","ad73d10c0827c6da164738912cf83958e47ebebe","Vitrail-Clear","💠 Vitrail_유리 정원 Clear")]:
+def check_nacre_buttons(css):
+    icons = set()
+    for role in ("menu", "extensions", "send"):
+        match = re.search(r'--composer-object-'+role+r':\s*url\("data:image/webp;base64,([^"]+)"\)', css)
+        assert match, "Missing nacre inlay: " + role
+        data = base64.b64decode(match[1], validate=True)
+        assert data[:4] == b"RIFF" and data[8:12] == b"WEBP" and len(data) == 8 + int.from_bytes(data[4:8], "little")
+        icons.add(data)
+    assert len(icons) == 3, "Expected distinct fan, blossom and butterfly"
+
+for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","954619a398290d4718b57130787b7caddd710ae3","Nacre","🦋 Nacre_나비 자개"),("Vitrail","vitrail-theme","ad73d10c0827c6da164738912cf83958e47ebebe","Vitrail-Blur","💠 Vitrail_유리 정원 Blur"),("Vitrail","vitrail-theme","ad73d10c0827c6da164738912cf83958e47ebebe","Vitrail-Clear","💠 Vitrail_유리 정원 Clear")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+file_name+".json")
     j=json.loads(data)
     assert j["name"] == expected_name and name+" v1.0" in j["custom_css"]
@@ -109,18 +119,14 @@ for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","a95b8
         assert "/* Text commands are glass tabs; icon-only commands retain their bare glyph." not in css, "Competing user-settings button skin"
         assert "/* Icon-only controls do not sit inside glossy rectangular keycaps." not in css, "Competing transparent action-button skin"
     if name == "Nacre":
-        send = re.search(r'--composer-object-send:\s*url\("(data:image/svg\+xml(?:;base64)?,[^"]+)"\)', composer[1])
-        assert send, "Missing SVG butterfly"
-        mime, payload = send.group(1).split(",", 1)
-        svg = base64.b64decode(payload, validate=True).decode("utf-8") if mime.endswith(";base64") else urllib.parse.unquote(payload)
-        assert "rotate(-9 32 32)" not in svg, "Butterfly must be upright"
+        check_nacre_buttons(composer[1])
     save("themes/"+file_name+".json",data)
     if file_name == "Vitrail-Blur":
         save("themes/Vitrail.json",data)
 
 # The light inlays and winter garden share the preview host with the originals.
 for slug, revision, files in [
-    ("nacre-theme","a95b800ecd529ec09fbdde25e1f1cd6ad6c98e7c",{
+    ("nacre-theme","954619a398290d4718b57130787b7caddd710ae3",{
         "Nacre-Pearl":"🦋 Nacre_나비 자개 Light · 백자개",
         "Nacre-Silver":"🦋 Nacre_나비 자개 Light · 은백"}),
     ("vitrail-theme","ad73d10c0827c6da164738912cf83958e47ebebe",{
@@ -133,6 +139,8 @@ for slug, revision, files in [
         assert theme["name"]==label and "iriver" not in css.lower()
         assert max(map(len,css.splitlines()))<2048 and "@import" not in css
         assert all(token in css for token in ["--decor-wallpaper:", "--decor-wallpaper-mobile:", "#dialogue_del_mes #dialogue_del_mes_ok.menu_button", "#chat .mes .swipes-counter", "--composer-object-send:"])
+        if key.startswith("Nacre"):
+            check_nacre_buttons(css.replace(chr(92) + "\n", ""))
         save("themes/"+key+".json",data)
 
 # Share the exact inlay and winter artwork with the surrounding guide.

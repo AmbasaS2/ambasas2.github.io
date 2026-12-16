@@ -2,11 +2,6 @@ const assert=require('node:assert/strict');
 // Check decoded artwork, independent of its supported serialization.
 const embeddedImages=css=>Array.from(css.matchAll(/url\("(data:image\/(?:svg\+xml(?:;base64)?|webp;base64|png;base64),[^"]+)"\)/g),m=>m[1]);
 const isSVG=uri=>/^data:image\/svg\+xml(?:;base64)?,/.test(uri);
-const svgText=uri=>{
- assert.ok(isSVG(uri),'Expected SVG artwork');
- const i=uri.indexOf(','),data=uri.slice(i+1);
- return uri.slice(0,i).endsWith(';base64')?Buffer.from(data,'base64').toString('utf8'):decodeURIComponent(data);
-};
 async function checkObjects(frame,slug){
  if(slug==='iriver-theme')return;
  const wallpaper=await frame.locator('#bg1').evaluate(async el=>{const st=getComputedStyle(el),size=st.backgroundSize,portrait=matchMedia('(max-width:600px), (max-aspect-ratio:3/4)').matches,m=st.backgroundImage.match(/url\(["']?(data:image\/[^"']+)["']?\)/);if(!m)throw Error('Embedded wallpaper missing');const im=new Image();im.src=m[1];await im.decode();return {size,w:im.naturalWidth,h:im.naturalHeight,portrait,vw:innerWidth,vh:innerHeight};});
@@ -31,7 +26,7 @@ async function checkObjects(frame,slug){
   })};
  });
  assert.ok(values.buttons.every(x=>x.width>=12&&x.height>=12&&x.width<=26.1&&x.height<=26.1&&x.width<=x.w+1&&x.height<=x.h+1),slug+' object dimensions '+JSON.stringify(values.buttons.map(({image,...x})=>x)));
- assert.ok(values.buttons.every(x=>(embeddedImages(x.image).length===1&&(slug==='vitrail-theme'?embeddedImages(x.image)[0].startsWith('data:image/webp;base64,'):isSVG(embeddedImages(x.image)[0])))&&x.content==='""'&&x.after==='none'&&x.background==='rgba(0, 0, 0, 0)'&&x.border==='0px'&&x.borderImage==='none'),slug+' object-only buttons');
+ assert.ok(values.buttons.every(x=>(embeddedImages(x.image).length===1&&embeddedImages(x.image)[0].startsWith('data:image/webp;base64,'))&&x.content==='""'&&x.after==='none'&&x.background==='rgba(0, 0, 0, 0)'&&x.border==='0px'&&x.borderImage==='none'),slug+' object-only buttons');
  if(slug==='vitrail-theme'){
   assert.equal(new Set(values.buttons.map(x=>x.image)).size,1,slug+' shared original illustration sheet');
   assert.equal(new Set(values.buttons.map(x=>x.position)).size,3,slug+' distinct illustrated controls');
@@ -63,7 +58,13 @@ async function checkObjects(frame,slug){
  assert.ok(fieldRepeats.slice(0,2).every(x=>x==='no-repeat'),slug+' no tiled field ornaments');
  assert.ok(values.field.padding>=values.field.fontSize*.95+3.5,slug+' native text clearance');
  if(slug==='nacre-theme')assert.ok(fieldSizes.includes('100% 100%'),slug+' original lacquer field gradient size');
- if(slug==='nacre-theme')assert.ok(!svgText(embeddedImages(values.buttons.find(x=>x.id==='send_but').image)[0]).includes('rotate(-9 32 32)'),slug+' upright butterfly');
+ if(slug==='nacre-theme'){
+  const artwork=values.buttons.map(x=>embeddedImages(x.image)[0]);
+  const sizes=await frame.locator('#send_form').evaluate(async (_,urls)=>Promise.all(urls.map(async url=>{
+   const im=new Image();im.src=url;await im.decode();return [im.naturalWidth,im.naturalHeight];
+  })),artwork);
+  assert.ok(sizes.every(([w,h])=>w===96&&h===96),'Nacre inlays decode at 96px');
+ }
  assert.ok(Math.abs(values.field.gap)<=2,slug+' iRiver send alignment '+JSON.stringify({height:values.field.height,gap:values.field.gap}));
  await frame.locator('#send_form').evaluate(async (el,theme)=>{
    // Stress the existing toolbar using test-only buttons, not runtime UI changes.
