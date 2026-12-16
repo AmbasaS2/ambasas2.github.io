@@ -14,10 +14,11 @@
   const dark=m.dataset.decorMode==='dark';
   return v?(dark?'Vitrail-Dark-':'Vitrail-')+v.dataset.decorVariant:dark?'Nacre':e.dataset.decorEdition;
  }
- function sync(changed){
+ function sync(changed,save=false){
   const key=keyFor(mode,edition,effect),light=mode.dataset.decorMode==='light';
   root.dataset.theme=mode.dataset.decorMode;
   root.dataset.guideArt=key;
+  root.dispatchEvent(new CustomEvent("guide-mode-change",{detail:{save}}));
   if(edition)edition.parentElement.hidden=!light;
   buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===mode||x===edition||x===effect)));
   download.href=document.querySelector('.decor-files a[download="'+key+'.json"]').href;
@@ -34,14 +35,18 @@
   }
   if(language)language.search=url.search;
  }
- function enable(){if(!busy&&typeof frame.contentWindow.themePreviewSetVariant==='function')buttons.forEach(b=>b.disabled=false)}
+ const toggle=document.querySelector('#theme');
+ toggle.disabled=true;
+ function enable(){if(!busy&&typeof frame.contentWindow.themePreviewSetVariant==='function'){toggle.disabled=false;buttons.forEach(b=>b.disabled=false)}}
  frame.addEventListener('load',enable);
  sync(false);
  const initial=new URL(frame.dataset.src,location.href);
  initial.searchParams.set('theme',root.dataset.guideArt);
  frame.src=initial.href;
- gallery.addEventListener('click',async ev=>{
-  const b=ev.target.closest('button');if(!b)return;
+ gallery.addEventListener('click',ev=>select(ev.target.closest('button'),false));
+ root.addEventListener('guide-mode-request',ev=>select(modes.find(b=>b.dataset.decorMode===ev.detail),true));
+ async function select(b,siteToggle){
+  if(!b)return;
   if(b.dataset.decorDevice){
    viewport.setDevice(b.dataset.decorDevice);
    all('[data-decor-device]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
@@ -49,16 +54,16 @@
   else if(buttons.includes(b)&&!busy&&(b.getAttribute('aria-pressed')!=='true'||!error.hidden)){
    const next=editions.includes(b)?b:edition,glass=effects.includes(b)?b:effect;
    const target=modes.includes(b)?b:mode,key=keyFor(target,next,glass);
-   busy=true;buttons.forEach(x=>x.disabled=true);error.hidden=true;
+   busy=true;toggle.disabled=true;buttons.forEach(x=>x.disabled=true);error.hidden=true;
    gallery.setAttribute('aria-busy','true');
    try{
     await frame.contentWindow.themePreviewSetVariant(key);
     mode=target;edition=next;effect=glass;
-    sync(true);
+    sync(true,siteToggle);
    }catch(err){
     error.textContent=document.documentElement.lang==='ko'?'미리보기를 불러오지 못했습니다. 다시 선택해 주세요.':'Could not load the preview. Please select the theme again.';
     error.hidden=false;
    }finally{busy=false;gallery.removeAttribute('aria-busy');enable()}
   }
- });
+ }
 })();

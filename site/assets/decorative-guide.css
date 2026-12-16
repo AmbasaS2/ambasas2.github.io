@@ -41,8 +41,8 @@
 .decor-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin-bottom:12px}
 .decorative-gallery .decor-heading h2{margin:0}
 .decor-choices:empty{display:none}
-/* Keep guide controls independent of the destination of the site-mode toggle. */
-:root[data-guide-art^="Nacre-"] body > .top #theme{--tool-art:var(--site-home-art)}
+/* The mode control shows the destination finish. */
+:root[data-guide-art^="Nacre-"] body > .top #theme{--tool-art:url("site-art/nacre-blossom.webp")}
 :root[data-guide-art="Nacre-Silver"]{
  --site-header:#efefef;--surface:#f5f5f5;--soft:#e7e8eb;--accent-strong:#535462;--site-border:#a4a4aa;
  --site-wallpaper:url("site-art/Nacre-Silver-wallpaper.webp");
@@ -59,7 +59,7 @@
  --site-key-font:url("site-art/Nacre-Silver-font.webp");
 }
 :root[data-page-skin=vitrail] body > .top #theme{
- --tool-art:var(--site-key-menu);--tool-size:400% 400%;--tool-position:0% 33.333333%;
+ --tool-art:url("site-art/Vitrail-Dark-tools.webp");--tool-size:400% 400%;--tool-position:0% 33.333333%;
 }
 :root[data-guide-art^="Vitrail-Dark"]{
  --site-reading:rgba(30,30,42,.9);--site-side:rgba(36,35,48,.9);--site-header:#22212e;
@@ -95,4 +95,5 @@
  --site-wallpaper-mobile:url("site-art/Vitrail-Clear-wallpaper-mobile.svg");
 }
 .decor-choices .decor-editions[hidden]{display:none!important}
-:root[data-guide-art="Nacre"] body > .top #theme{--tool-art:url("site-art/nacre-blossom.webp")}
+:root[data-guide-art="Nacre"] body > .top #theme{--tool-art:url("site-art/Nacre-Pearl-home.webp")}
+:root[data-guide-art^="Vitrail-Dark"] body > .top #theme{--tool-art:url("site-art/vitrail-tools.webp")}

@@ -190,6 +190,8 @@ body > .top #guide-font-toggle{--tool-art:var(--site-key-font);--tool-position:v
 body > .top #theme{--tool-art:var(--site-key-theme);--tool-position:center;--tool-size:contain}
 body > .top #theme[data-next-theme=light]{--tool-art:url("site-art/Nacre-Pearl-emblem.webp")}
 body > .top #theme[data-next-theme=dark]{--tool-art:url("site-art/nacre-emblem.svg")}
+body > .top #theme[data-next-theme=dark]::before{filter:brightness(.64) contrast(1.15)}
+body > .top #theme[data-next-theme=light]::before{filter:brightness(1.12)}
 body > .top #menu{display:none}
 body > .top #search-open kbd{display:none}
 body > .top .guide-font-panel{
