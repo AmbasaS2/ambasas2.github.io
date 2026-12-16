@@ -890,6 +890,14 @@ fs.mkdirSync(out,{recursive:true});
             await choice.click();
             await frame.locator('#preview-root[data-variant="'+file+'"][data-device="'+device+'"]').waitFor();
             await page.waitForFunction(f=>document.querySelector('[data-decor-download]').download===f+'.json',file);
+            const rows=await frame.locator('#nonQRFormItems').evaluate(form=>{
+              const rect=id=>form.querySelector('#'+id).getBoundingClientRect();
+              const field=rect('send_textarea'),send=rect('send_but');
+              return getComputedStyle(form).flexWrap==='wrap' &&
+                ['options_button','extensionsMenuButton'].every(id=>rect(id).bottom<=field.top+1) &&
+                send.left>=field.right-1 && Math.abs(send.bottom-field.bottom)<=1;
+            });
+            assert.ok(rows,file+' '+device+' preserves the original two composer rows');
             assert.equal(await choice.getAttribute('aria-pressed'),'true');
             assert.equal(await page.locator('html').getAttribute('data-guide-art'),file);
             assert.ok(await page.locator('body').evaluate((el,f)=>getComputedStyle(el).backgroundImage.includes(f+'-wallpaper'),file));
