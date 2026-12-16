@@ -120,7 +120,7 @@ for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","8d5d3
 
 # The light inlays and winter garden share the preview host with the originals.
 for slug, revision, files in [
-    ("nacre-theme","8d5d32ec10dd24afb6637170ad3589cf74ef5fc4",{
+    ("nacre-theme","46b6fe2d724370f2c1fa569219c4741c5ad7753b",{
         "Nacre-Pearl":"🦋 Nacre_나비 자개 Light · 백자개",
         "Nacre-Silver":"🦋 Nacre_나비 자개 Light · 은백"}),
     ("vitrail-theme","e6082cbb60851f0f39b4b64a511b3117018d6216",{
