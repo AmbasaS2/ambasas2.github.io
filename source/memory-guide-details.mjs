@@ -2478,8 +2478,8 @@ export const memoryGuideDetails={
             "Apply recommended STLO settings automatically"
           ],
           "body": [
-            "호환 STLO를 함께 설치하면 표시됩니다. 켜면 수집 저장 후 예산이 지정되지 않은 Memory와 Nexus 책에 한 번만 권장값을 적용합니다. 사용자가 지정하거나 이후 수정한 값은 유지합니다.",
-            "Shown with compatible STLO. When enabled, applies recommended budgets once to each unconfigured Memory or Nexus book after a collection saves. Manual settings and later edits are preserved."
+            "호환 STLO를 함께 설치하면 표시됩니다. 켜면 수집 저장 후 예산이 지정되지 않은 Memory와 Nexus 책에 한 번만 권장값을 적용합니다. 미설정 우선 점수는 Nexus 4, Memory 2로 지정합니다. 사용자가 지정하거나 이후 수정한 값은 유지합니다.",
+            "Shown with compatible STLO. When enabled, applies recommended budgets once to each unconfigured Memory or Nexus book after a collection saves, setting unset priority scores to Nexus 4 and Memory 2. Manual settings and later edits are preserved."
           ]
         },
         {
