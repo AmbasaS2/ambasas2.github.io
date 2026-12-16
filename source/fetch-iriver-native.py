@@ -69,7 +69,7 @@ def check_nacre_buttons(css):
         icons.add(data)
     assert len(icons) == 3, "Expected distinct fan, blossom and butterfly"
 
-for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","2ab37bcb562b25804ffabcafcc930f6ef720a7df","Nacre","🦋 Nacre_나비 자개"),("Vitrail","vitrail-theme","ad73d10c0827c6da164738912cf83958e47ebebe","Vitrail-Blur","💠 Vitrail_유리 정원 Blur"),("Vitrail","vitrail-theme","ad73d10c0827c6da164738912cf83958e47ebebe","Vitrail-Clear","💠 Vitrail_유리 정원 Clear")]:
+for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","a0a8ac7d78dc310c9b2fd32a7f188f602d5ad3f0","Nacre","🦋 Nacre_나비 자개"),("Vitrail","vitrail-theme","3c4f2783a73a6a614f69c9e0939a8ac3f7a28e6e","Vitrail-Blur","💠 Vitrail_유리 정원 Blur"),("Vitrail","vitrail-theme","3c4f2783a73a6a614f69c9e0939a8ac3f7a28e6e","Vitrail-Clear","💠 Vitrail_유리 정원 Clear")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+file_name+".json")
     j=json.loads(data)
     assert j["name"] == expected_name and name+" v1.0" in j["custom_css"]
@@ -126,10 +126,10 @@ for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","2ab37
 
 # The light inlays and winter garden share the preview host with the originals.
 for slug, revision, files in [
-    ("nacre-theme","84f6777cdca53e360baf0397125df7c79efe4ce8",{
+    ("nacre-theme","a0a8ac7d78dc310c9b2fd32a7f188f602d5ad3f0",{
         "Nacre-Pearl":"🦋 Nacre_나비 자개 Light · 백자개",
         "Nacre-Silver":"🦋 Nacre_나비 자개 Light · 은백"}),
-    ("vitrail-theme","397b849c8a290d126e365cdea6028cee0e70b798",{
+    ("vitrail-theme","3c4f2783a73a6a614f69c9e0939a8ac3f7a28e6e",{
         "Vitrail-Dark-Blur":"💠 Vitrail_유리 정원 Dark Blur",
         "Vitrail-Dark-Clear":"💠 Vitrail_유리 정원 Dark Clear"})]:
     for key, label in files.items():
