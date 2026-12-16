@@ -14,3 +14,7 @@
 
 /* Device switching must not cross-fade portrait and landscape artwork. */
 html:root, #preview-root #bg1 {transition: none !important;}
+
+/* Scoped backgrounds resolve on the preview device, independent of host width. */
+body[data-preview-device="desktop"] #preview-root #bg1{--decor-art:var(--decor-wallpaper)}
+body[data-preview-device="mobile"] #preview-root #bg1{--decor-art:var(--decor-wallpaper-mobile)}

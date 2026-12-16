@@ -126,10 +126,10 @@ for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","2ab37
 
 # The light inlays and winter garden share the preview host with the originals.
 for slug, revision, files in [
-    ("nacre-theme","2ab37bcb562b25804ffabcafcc930f6ef720a7df",{
+    ("nacre-theme","84f6777cdca53e360baf0397125df7c79efe4ce8",{
         "Nacre-Pearl":"🦋 Nacre_나비 자개 Light · 백자개",
         "Nacre-Silver":"🦋 Nacre_나비 자개 Light · 은백"}),
-    ("vitrail-theme","ad73d10c0827c6da164738912cf83958e47ebebe",{
+    ("vitrail-theme","397b849c8a290d126e365cdea6028cee0e70b798",{
         "Vitrail-Dark-Blur":"💠 Vitrail_유리 정원 Dark Blur",
         "Vitrail-Dark-Clear":"💠 Vitrail_유리 정원 Dark Clear"})]:
     for key, label in files.items():
@@ -138,7 +138,7 @@ for slug, revision, files in [
         css=theme["custom_css"]
         assert theme["name"]==label and "iriver" not in css.lower()
         assert max(map(len,css.splitlines()))<2048 and "@import" not in css
-        assert all(token in css for token in ["--decor-wallpaper:", "--decor-wallpaper-mobile:", "#dialogue_del_mes #dialogue_del_mes_ok.menu_button", "#chat .mes .swipes-counter", "--composer-object-send:"])
+        assert all(token in css for token in ["--decor-wallpaper:", "--decor-wallpaper-mobile:", "#dialogue_del_mes #dialogue_del_mes_ok.menu_button", "#chat .mes .swipes-counter", "--composer-object-send:" if key.startswith("Nacre") else "--decor-composer-icon:var(--vitrail-illustration-sheet)"])
         if key.startswith("Nacre"):
             check_nacre_buttons(css.replace(chr(92) + "\n", ""))
         save("themes/"+key+".json",data)
