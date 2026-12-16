@@ -5,10 +5,10 @@ export const decorativeThemes=[
  {slug:'nacre-theme',repo:'nacre-theme',themeFile:'Nacre.json',icon:'🦋',en:'Nacre Dark',ko:'나비 자개 다크',koDesc:'검은 옻칠에 매화와 나비를 새긴 오색 자개.',enDesc:'Iridescent plum blossoms and butterflies on black lacquer.',mode:'dark'},
  {slug:'nacre-light-theme',repo:'nacre-theme',themeFile:'Nacre-Pearl.json',icon:'🦋',en:'Nacre Light',ko:'나비 자개 라이트',koDesc:'진주빛 물결을 담은 백자개와 은백.',enDesc:'Pearlescent waves in White Pearl and Silver.',mode:'light'},
  {slug:'vitrail-theme',repo:'vitrail-theme',themeFile:'Vitrail-Blur.json',icon:'💠',en:'Vitrail Light',ko:'유리정원 라이트',koDesc:'아이리스가 피는 햇살 가득한 유리 온실.',enDesc:'A sunlit stained-glass conservatory filled with irises.',mode:'light'},
- {slug:'vitrail-dark-theme',repo:'vitrail-theme',themeFile:'Vitrail-Dark-Blur.json',icon:'💠',en:'Vitrail Dark',ko:'유리정원 다크',koDesc:'눈 내리는 밤, 히아신스가 핀 겨울 정원.',enDesc:'A snowy night garden framed by hyacinths.',mode:'dark'}
+ {slug:'vitrail-dark-theme',repo:'vitrail-theme',themeFile:'Vitrail-Dark-Blur.json',icon:'💠',en:'Vitrail Dark',ko:'유리정원 다크',koDesc:'눈 쌓인 스테인드글라스와 보랏빛 히아신스.',enDesc:'Snow on stained glass, framed by violet hyacinths.',mode:'dark'}
 ].map(d=>({...d,id:d.slug,group:'theme',decorative:true,base:'https://raw.githubusercontent.com/AmbasaS2/'+d.repo+'/main/',branch:'main',file:'README.md'}));
 
-const version='20261216-inlays';
+const version='20261216-glass';
 function editions(d,l){
  const options=d.repo==='nacre-theme'?[
   ['Nacre',t(l,'다크','Dark'),t(l,'검은 옻칠 위에 오색 자개로 나비와 매화, 파도를 새겼어요.','Iridescent butterflies, plum blossoms and waves stand out against black lacquer.')],
@@ -16,7 +16,7 @@ function editions(d,l){
   ['Nacre-Silver',t(l,'은백','Silver'),t(l,'나비와 파도를 은회색으로 차분하게 담았어요.','Silver and soft grey bring out the contours of the wings and waves.')]
  ]:[
   ['Vitrail',t(l,'라이트','Light'),t(l,'아이리스가 피는 유리 온실에 앤티크 골드로 테두리를 둘렀어요.','Irises and antique gold frame a sunlit glass conservatory.')],
-  ['Vitrail-Dark',t(l,'겨울 밤','Winter Night'),t(l,'어두운 정원에 눈이 쌓이고 보랏빛 히아신스가 채팅창을 감싸요.','Snow settles over a moonlit garden, with violet hyacinths framing the chat.')]
+  ['Vitrail-Dark',t(l,'겨울 밤','Winter Night'),t(l,'스테인드글라스 창틀에 눈이 쌓이고 보랏빛 히아신스가 채팅창을 감싸요.','Snow rests on the curves of the stained glass, with violet hyacinths framing the chat.')]
  ];
  return options.filter(([file])=>d.themeFile===file+'.json'||d.themeFile===file+'-Blur.json'||(d.slug==='nacre-light-theme'&&file==='Nacre-Silver'));
 }
