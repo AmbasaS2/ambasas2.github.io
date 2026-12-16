@@ -17,7 +17,7 @@
   }else if(b.hasAttribute('data-decor-close'))frame.contentWindow.iriverCloseTab?.();
   else if(buttons.includes(b)&&!busy&&(b.getAttribute('aria-pressed')!=='true'||!error.hidden)){
    const next=editions.includes(b)?b:edition,glass=effects.includes(b)?b:effect;
-   const key=next.dataset.decorEdition+(glass?'-'+glass.dataset.decorVariant:'');
+   const key=(next?.dataset.decorEdition||gallery.dataset.family)+(glass?'-'+glass.dataset.decorVariant:'');
    busy=true;buttons.forEach(x=>x.disabled=true);error.hidden=true;
    gallery.setAttribute('aria-busy','true');
    try{
@@ -26,7 +26,8 @@
     const href=new URL(download.href);
     href.pathname=href.pathname.slice(0,href.pathname.lastIndexOf('/')+1)+key+'.json';
     download.href=href.href;download.download=key+'.json';
-    label.textContent=edition.textContent+(effect?' · '+effect.textContent:'');
+    document.documentElement.dataset.guideArt=key;
+    label.textContent=effect?effect.textContent:edition.textContent;
     buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===edition||x===effect)));
    }catch(err){
     error.textContent=document.documentElement.lang==='ko'?'미리보기를 불러오지 못했습니다. 다시 선택해 주세요.':'Could not load the preview. Please select the theme again.';

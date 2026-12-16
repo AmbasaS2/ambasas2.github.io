@@ -525,7 +525,7 @@ fs.mkdirSync(out,{recursive:true});
     for(const lang of ['ko','en']){
       for(const [slug,name,display,icon] of [['nacre-theme','Nacre','Nacre_나비 자개','🦋'],['vitrail-theme','Vitrail','Vitrail_유리 정원','💠']]){
         await visit(lang+'/'+slug+'.html');
-        assert.equal(await page.locator('h1').textContent(),display);
+        assert.equal(await page.locator('h1').textContent(),name==='Nacre'?(lang==='ko'?'나비 자개 다크':'Nacre Dark'):(lang==='ko'?'유리정원 라이트':'Vitrail Light'));
         const frame=page.frameLocator('#iriver-native-frame');
         await frame.locator('#preview-root[data-ready=true][data-theme="'+name+'"]').waitFor();
         assert.equal(await frame.locator('#top-settings-holder .drawer-icon').count(),9);
@@ -866,9 +866,23 @@ fs.mkdirSync(out,{recursive:true});
           }
           await page.locator('[data-decor-device=mobile]').click();
         }
+        const sibling=name==='Nacre'?'nacre-light-theme':'vitrail-dark-theme';
+        assert.equal(await page.locator('.decor-sibling').getAttribute('href'),sibling+'.html');
+        assert.equal(await page.locator('.decor-files a').count(),name==='Nacre'?1:2);
+        if(name==='Vitrail'){
+          await page.locator('[data-decor-variant=Clear]').click();
+          await page.waitForFunction(()=>document.documentElement.dataset.guideArt==='Vitrail-Clear');
+          assert.ok(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundImage.includes('Vitrail-Clear-wallpaper')));
+        }
+        await visit(lang+'/'+sibling+'.html');
+        const first=name==='Nacre'?'Nacre-Pearl':'Vitrail-Dark-Blur';
+        await frame.locator('#preview-root[data-ready=true][data-variant="'+first+'"]').waitFor();
+        assert.equal(await page.locator('html').getAttribute('data-theme'),name==='Nacre'?'light':'dark');
+        assert.equal(await page.locator('.decor-sibling').getAttribute('href'),slug+'.html');
+        assert.equal(await page.locator('.decor-files a').count(),2);
         const variants=name==='Nacre'
-          ? [['edition','Nacre-Pearl','Nacre-Pearl'],['edition','Nacre-Silver','Nacre-Silver'],['edition','Nacre','Nacre']]
-          : [['edition','Vitrail-Dark','Vitrail-Dark-Blur'],['variant','Clear','Vitrail-Dark-Clear'],['edition','Vitrail','Vitrail-Clear'],['variant','Blur','Vitrail-Blur']];
+          ? [['edition','Nacre-Silver','Nacre-Silver'],['edition','Nacre-Pearl','Nacre-Pearl']]
+          : [['variant','Clear','Vitrail-Dark-Clear'],['variant','Blur','Vitrail-Dark-Blur']];
         for(const device of ['desktop','mobile']){
           await page.locator('[data-decor-device='+device+']').click();
           for(const [kind,value,file] of variants){
@@ -877,6 +891,8 @@ fs.mkdirSync(out,{recursive:true});
             await frame.locator('#preview-root[data-variant="'+file+'"][data-device="'+device+'"]').waitFor();
             await page.waitForFunction(f=>document.querySelector('[data-decor-download]').download===f+'.json',file);
             assert.equal(await choice.getAttribute('aria-pressed'),'true');
+            assert.equal(await page.locator('html').getAttribute('data-guide-art'),file);
+            assert.ok(await page.locator('body').evaluate((el,f)=>getComputedStyle(el).backgroundImage.includes(f+'-wallpaper'),file));
             const href=await page.locator('[data-decor-download]').evaluate(a=>a.href);
             assert.ok(new URL(href).pathname.endsWith('/'+file+'.json'));
             const item=await page.request.get(href);

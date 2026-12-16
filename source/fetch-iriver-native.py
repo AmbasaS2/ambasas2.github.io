@@ -134,3 +134,22 @@ for slug, revision, files in [
         assert max(map(len,css.splitlines()))<2048 and "@import" not in css
         assert all(token in css for token in ["--decor-wallpaper:", "--decor-wallpaper-mobile:", "#dialogue_del_mes #dialogue_del_mes_ok.menu_button", "#chat .mes .swipes-counter", "--composer-object-send:"])
         save("themes/"+key+".json",data)
+
+# Share the exact inlay and winter artwork with the surrounding guide.
+# The browser requests only the selected finish and viewport.
+for key in ["Nacre-Pearl","Nacre-Silver","Vitrail-Dark-Blur","Vitrail-Dark-Clear","Vitrail-Clear"]:
+    theme=json.loads((out/"themes"/(key+".json")).read_bytes())
+    css=theme["custom_css"].replace("\\"+"\n","")
+    for field in ("wallpaper","wallpaper-mobile","corner-tl","corner-br","divider"):
+        if key=="Vitrail-Clear" and "wallpaper" not in field:
+            continue
+        prop=field.replace("corner-","flower-")
+        match=re.search(r'--decor-'+prop+r':\s*url\("data:image/([^,]+),([^"]+)"\)',css)
+        assert match,(key,field)
+        mime,payload=match.groups()
+        svg=key=="Vitrail-Clear" and field=="wallpaper-mobile"
+        assert mime==("svg+xml" if svg else "webp;base64"), (key,field,mime)
+        data=urllib.parse.unquote_to_bytes(payload) if svg else base64.b64decode(payload,validate=True)
+        art=out.parent/"site-art"
+        art.mkdir(exist_ok=True)
+        (art/(key+"-"+field+(".svg" if svg else ".webp"))).write_bytes(data)

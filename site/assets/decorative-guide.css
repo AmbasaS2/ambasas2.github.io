@@ -37,3 +37,55 @@
 .decor-files strong{min-width:7em}
 .decor-files .primary{margin:0}
 @media(max-width:480px){.decor-files strong{min-width:5.6em}.decor-choices{gap:5px}.decor-choices .ir-toggle button{padding:7px 8px}}
+
+.decor-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin-bottom:12px}
+.decorative-gallery .decor-heading h2{margin:0}
+.decor-sibling{color:var(--accent-strong);font-size:13px;font-weight:650;white-space:nowrap}
+.decor-choices:empty{display:none}
+.nacre-light-theme-card .mini-device.light{background:#f3f2ef;color:#59504c;border-color:#aca194}
+.vitrail-dark-theme-card .mini-device.dark{background:#272634;color:#efe9f3;border-color:#9c8a77}
+:root[data-guide-art^="Nacre-"]{
+ --site-reading:rgba(252,251,249,.89);--site-side:rgba(248,247,245,.89);--site-header:#f5f3ef;
+ --paper:#fffefc;--surface:#f6f4f1;--line:#c1bab4;--bg:#efedea;--site-border:#ad9e92;
+ --text:#423b39;--muted:#675e5b;--accent-strong:#715a61;--soft:#ece6e5;--site-material:none;
+ --site-emblem:url("site-art/nacre-emblem.svg");--site-home-art:var(--site-emblem);--site-home-size:contain;--site-home-pos:center;
+}
+:root[data-guide-art="Nacre-Silver"]{--site-header:#efefef;--surface:#f5f5f5;--soft:#e7e8eb;--accent-strong:#535462;--site-border:#a4a4aa}
+:root[data-guide-art^="Vitrail-Dark"]{
+ --site-reading:rgba(30,30,42,.9);--site-side:rgba(36,35,48,.9);--site-header:#22212e;
+ --bg:#181822;--paper:#262532;--surface:#302e3c;--soft:#403c50;--line:#766c7a;--site-border:#948795;
+ --text:#f0eaf0;--muted:#c8c1ce;--accent-strong:#e4d3ac;--site-emblem:url("site-art/vitrail-emblem.svg");
+ --site-home-art:var(--site-emblem);--site-material:none;
+}
+:root[data-guide-art="Nacre-Pearl"]{
+ --site-wallpaper:url("site-art/Nacre-Pearl-wallpaper.webp");
+ --site-wallpaper-mobile:url("site-art/Nacre-Pearl-wallpaper-mobile.webp");
+ --site-corner-tl:url("site-art/Nacre-Pearl-corner-tl.webp");
+ --site-corner-br:url("site-art/Nacre-Pearl-corner-br.webp");
+ --site-divider:url("site-art/Nacre-Pearl-divider.webp");
+}
+:root[data-guide-art="Nacre-Silver"]{
+ --site-wallpaper:url("site-art/Nacre-Silver-wallpaper.webp");
+ --site-wallpaper-mobile:url("site-art/Nacre-Silver-wallpaper-mobile.webp");
+ --site-corner-tl:url("site-art/Nacre-Silver-corner-tl.webp");
+ --site-corner-br:url("site-art/Nacre-Silver-corner-br.webp");
+ --site-divider:url("site-art/Nacre-Silver-divider.webp");
+}
+:root[data-guide-art="Vitrail-Dark-Blur"]{
+ --site-wallpaper:url("site-art/Vitrail-Dark-Blur-wallpaper.webp");
+ --site-wallpaper-mobile:url("site-art/Vitrail-Dark-Blur-wallpaper-mobile.webp");
+ --site-corner-tl:url("site-art/Vitrail-Dark-Blur-corner-tl.webp");
+ --site-corner-br:url("site-art/Vitrail-Dark-Blur-corner-br.webp");
+ --site-divider:url("site-art/Vitrail-Dark-Blur-divider.webp");
+}
+:root[data-guide-art="Vitrail-Dark-Clear"]{
+ --site-wallpaper:url("site-art/Vitrail-Dark-Clear-wallpaper.webp");
+ --site-wallpaper-mobile:url("site-art/Vitrail-Dark-Clear-wallpaper-mobile.webp");
+ --site-corner-tl:url("site-art/Vitrail-Dark-Clear-corner-tl.webp");
+ --site-corner-br:url("site-art/Vitrail-Dark-Clear-corner-br.webp");
+ --site-divider:url("site-art/Vitrail-Dark-Clear-divider.webp");
+}
+:root[data-guide-art="Vitrail-Clear"]{
+ --site-wallpaper:url("site-art/Vitrail-Clear-wallpaper.webp");
+ --site-wallpaper-mobile:url("site-art/Vitrail-Clear-wallpaper-mobile.svg");
+}

@@ -99,7 +99,7 @@ module.exports=async({page,visit,out})=>{
   await page.setViewportSize({width,height:900});
   await visit('ko/index.html');
   const cards=await page.locator('.theme-index-card').evaluateAll(xs=>xs.map(x=>{const p=x.querySelector('.theme-card-preview').getBoundingClientRect(),t=x.lastElementChild.getBoundingClientRect();return {w:p.width,h:p.height,side:t.left>=p.right-1}}));
-  assert.equal(cards.length,3,'three theme cards');
+  assert.equal(cards.length,5,'iRiver and four separate decorative theme guides');
   assert.ok(cards.every(x=>x.side&&Math.abs(x.w-cards[0].w)<1&&Math.abs(x.h-cards[0].h)<1),'unified theme preview columns');
   for(const slug of ['iriver-theme','nacre-theme','vitrail-theme']){
    await visit('ko/'+slug+'.html');
