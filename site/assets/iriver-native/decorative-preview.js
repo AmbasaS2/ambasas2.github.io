@@ -126,7 +126,7 @@ function draw(){
 async function loadTheme(fileKey=initialThemeFile,initial=true){
  let next=themeCache.get(fileKey);
  if(!next){
-  const res=await fetch('themes/'+fileKey+'.json?v='+'20261216-pearl-winter');
+  const res=await fetch('themes/'+fileKey+'.json?v='+encodeURIComponent(new URLSearchParams(location.search).get('v') || '20261216-ivory'));
   if(!res.ok)throw Error('Theme download failed');
   next=await res.json();
   if(typeof next.custom_css!=='string')throw Error('Invalid theme file');
