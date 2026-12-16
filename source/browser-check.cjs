@@ -900,7 +900,12 @@ fs.mkdirSync(out,{recursive:true});
             assert.ok(rows,file+' '+device+' preserves the original two composer rows');
             assert.equal(await choice.getAttribute('aria-pressed'),'true');
             assert.equal(await page.locator('html').getAttribute('data-guide-art'),file);
-            assert.ok(await page.locator('body').evaluate((el,f)=>getComputedStyle(el).backgroundImage.includes(f+'-wallpaper'),file));
+            if(name==='Vitrail'){
+              const frost=await frame.locator('#chat').evaluate(el=>getComputedStyle(el).backdropFilter);
+              assert.equal(frost,value==='Blur'?'blur(4px)':'none');
+            }
+            const outerArt=name==='Vitrail'?'Vitrail-Dark-Clear':file;
+            assert.ok(await page.locator('body').evaluate((el,f)=>getComputedStyle(el).backgroundImage.includes(f+'-wallpaper'),outerArt));
             const href=await page.locator('[data-decor-download]').evaluate(a=>a.href);
             assert.ok(new URL(href).pathname.endsWith('/'+file+'.json'));
             const item=await page.request.get(href);

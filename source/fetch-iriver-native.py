@@ -123,7 +123,7 @@ for slug, revision, files in [
     ("nacre-theme","34e925fac4243f00cedfd7b0f3924abd53f8c081",{
         "Nacre-Pearl":"🦋 Nacre_나비 자개 Light · 백자개",
         "Nacre-Silver":"🦋 Nacre_나비 자개 Light · 은백"}),
-    ("vitrail-theme","60306b1acafcaa595a190aaf32233d62d01362b9",{
+    ("vitrail-theme","5f1f068234fed84804ed793e5cab184121df7b9f",{
         "Vitrail-Dark-Blur":"💠 Vitrail_유리 정원 Dark Blur",
         "Vitrail-Dark-Clear":"💠 Vitrail_유리 정원 Dark Clear"})]:
     for key, label in files.items():

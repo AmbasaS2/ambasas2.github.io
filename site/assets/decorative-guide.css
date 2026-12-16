@@ -72,8 +72,8 @@
  --site-divider:url("site-art/Nacre-Silver-divider.webp");
 }
 :root[data-guide-art="Vitrail-Dark-Blur"]{
- --site-wallpaper:url("site-art/Vitrail-Dark-Blur-wallpaper.webp?v=20261216-glass");
- --site-wallpaper-mobile:url("site-art/Vitrail-Dark-Blur-wallpaper-mobile.webp?v=20261216-glass");
+ --site-wallpaper:url("site-art/Vitrail-Dark-Clear-wallpaper.webp?v=20261216-glass");
+ --site-wallpaper-mobile:url("site-art/Vitrail-Dark-Clear-wallpaper-mobile.webp?v=20261216-glass");
  --site-corner-tl:url("site-art/Vitrail-Dark-Blur-corner-tl.webp");
  --site-corner-br:url("site-art/Vitrail-Dark-Blur-corner-br.webp");
  --site-divider:url("site-art/Vitrail-Dark-Blur-divider.webp");

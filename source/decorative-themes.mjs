@@ -8,7 +8,7 @@ export const decorativeThemes=[
  {slug:'vitrail-dark-theme',repo:'vitrail-theme',themeFile:'Vitrail-Dark-Blur.json',icon:'💠',en:'Vitrail Dark',ko:'유리정원 다크',koDesc:'눈 쌓인 스테인드글라스와 보랏빛 히아신스.',enDesc:'Snow on stained glass, framed by violet hyacinths.',mode:'dark'}
 ].map(d=>({...d,id:d.slug,group:'theme',decorative:true,base:'https://raw.githubusercontent.com/AmbasaS2/'+d.repo+'/main/',branch:'main',file:'README.md'}));
 
-const version='20261216-shell';
+const version='20261216-frost';
 function editions(d,l){
  const options=d.repo==='nacre-theme'?[
   ['Nacre',t(l,'다크','Dark'),t(l,'검은 옻칠 위에 오색 자개로 나비와 매화, 파도를 새겼어요.','Iridescent butterflies, plum blossoms and waves stand out against black lacquer.')],
@@ -24,7 +24,7 @@ const url=file=>'../assets/iriver-native/themes/'+file+'.json?v='+version;
 export function decorativeRender(d,l){
  const glass=d.repo==='vitrail-theme',items=editions(d,l);
  const design=items.map(([,label,desc])=>'<p><strong>'+label+'</strong> · '+desc+'</p>');
- const variants=glass?[t(l,'Blur는 배경이 부드럽게 흐려지고, Clear는 유리와 꽃의 윤곽이 선명하게 보여요.','Blur softens the background. Clear keeps the glass and flowers in sharp focus.')]:[];
+ const variants=glass?[d.slug==='vitrail-dark-theme'?t(l,'Blur는 채팅창 뒤만 은은하게 흐려져요. Clear는 채팅창 안에서도 스테인드글라스가 선명하게 보여요.','Blur softens the glass only behind the chat. Clear keeps the stained glass sharp throughout.'):t(l,'Blur는 배경이 부드럽게 흐려지고, Clear는 유리와 꽃의 윤곽이 선명하게 보여요.','Blur softens the background. Clear keeps the glass and flowers in sharp focus.')]:[];
  const downloads=items.map(([file,label])=>'<div class="decor-files"><strong>'+label+'</strong>'+ (glass?['Blur','Clear']:['']).map(effect=>{
    const key=file+(effect?'-'+effect:'');
    return '<a class="primary" download="'+key+'.json" href="'+url(key)+'" aria-label="'+label+' '+effect+' '+t(l,'다운로드','download')+'">'+(effect||'JSON')+' ↓</a>';
