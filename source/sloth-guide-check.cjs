@@ -35,7 +35,7 @@ async function check(page,visit,out){
  await tokenView.locator('#lm-world-book').selectOption('Nexus');assert.match(await tokenView.locator('#slb-token-strip').innerText(),/240 t/);
  await c.locator('[data-mb="menu"]').click();await c.locator('[data-mb="memory"]').click();await c.locator('[data-mb="review"]').click();await c.locator('[data-mb="finish"]').click();
  assert.equal(await c.locator('.mb-native-record').count(),3);
- await c.locator('[data-record="scene1"] summary').click();await c.locator('[data-mb="translate:scene1"]').click();assert.match(await c.locator('[data-record="scene1"]').innerText(),/약속/);
+ await c.locator('[data-record="scene1"] summary').click();await c.locator('[data-mb="translate-all"]').click();assert.match(await c.locator('[data-record="scene1"]').innerText(),/약속/);
  await c.locator('[data-mb="save"]').click();assert.match(await page.locator('[data-flow-status="collection"]').innerText(),/저장 완료/);
  assert.equal(await page.evaluate(()=>window.slothFlow.get().saved.records.length),3);
  const send=async()=>{await rp.locator('.wi-composer button').click();await page.waitForFunction(()=>!!window.slothFlow.get().run)};

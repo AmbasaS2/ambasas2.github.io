@@ -67,9 +67,15 @@ module.exports=async function checkMemory({page,visit,out}){
  await b('quick','finish').click();
  assert.equal(await p('quick').locator('.mb-native-record').count(),3);
  await p('quick').locator('[data-record="scene0"] summary').click();
- await b('quick','translate:scene0').click();
+ assert.equal(await p('quick').locator('[data-record] [data-mb^="translate:"]').count(),0);
+ await b('quick','translate-all').click();
+ assert.match(await p('quick').locator('[data-record="scene1"] summary').innerText(),/약속/);
+ assert.match(await p('quick').locator('[data-record="core"] summary').innerText(),/핵심 기억/);
  assert.match(await p('quick').locator('[data-record="scene0"]').innerText(),/붉은 편지/);
  assert.equal(await p('quick').locator('[data-record="scene0"]').evaluate(x=>x.open),true);
+ await b('quick','translate-all').click();
+ assert.match(await p('quick').locator('[data-record="scene0"]').innerText(),/The red letter/);
+ assert.match(await p('quick').locator('[data-record="core"] summary').innerText(),/Core Memory/);
  await b('quick','cancel').click();await b('quick','confirm').click();
  assert.match(await p('quick').locator('.mb-info').last().innerText(),/취소/);
  await b('mini','menu').click();assert.equal(await p('mini').locator('.mb-mini-item').count(),5);
