@@ -5,10 +5,41 @@
  const frame=gallery.querySelector('iframe'),viewport=window.mountThemePreviewViewport(gallery.querySelector('.ir-device'),frame,gallery);
  const all=sel=>[...gallery.querySelectorAll(sel)],editions=all('[data-decor-edition]'),effects=all('[data-decor-variant]'),buttons=[...editions,...effects];
  const download=gallery.querySelector('[data-decor-download]'),label=gallery.querySelector('[data-decor-download-label]'),error=gallery.querySelector('[data-decor-error]');
- let edition=editions[0],effect=effects[0],busy=false;
- function enable(){if(!busy)buttons.forEach(b=>b.disabled=false)}
+ const root=document.documentElement,modes=all('[data-decor-mode]'),language=document.querySelector('a.lang[hreflang]');
+ buttons.push(...modes);
+ let mode=modes.find(x=>x.dataset.decorMode===root.dataset.theme);
+ let edition=editions.find(x=>x.dataset.decorEdition===root.dataset.guideArt)||editions[0];
+ let effect=effects.find(x=>root.dataset.guideArt.endsWith(x.dataset.decorVariant)),busy=false;
+ function keyFor(m,e,v){
+  const dark=m.dataset.decorMode==='dark';
+  return v?(dark?'Vitrail-Dark-':'Vitrail-')+v.dataset.decorVariant:dark?'Nacre':e.dataset.decorEdition;
+ }
+ function sync(changed){
+  const key=keyFor(mode,edition,effect),light=mode.dataset.decorMode==='light';
+  root.dataset.theme=mode.dataset.decorMode;
+  root.dataset.guideArt=key;
+  if(edition)edition.parentElement.hidden=!light;
+  buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===mode||x===edition||x===effect)));
+  download.href=document.querySelector('.decor-files a[download="'+key+'.json"]').href;
+  download.download=key+'.json';
+  label.textContent=[mode.textContent,effect?.textContent||(light&&edition?.textContent)].filter(Boolean).join(' · ');
+  frame.title=gallery.dataset.family+' · '+label.textContent;
+  const url=new URL(location.href);
+  if(changed){
+   url.searchParams.set('mode',mode.dataset.decorMode);
+   if(edition){
+    if(key==='Nacre-Silver')url.searchParams.set('finish','silver');else url.searchParams.delete('finish');
+   }else if(effect.dataset.decorVariant==='Clear')url.searchParams.set('effect','clear');else url.searchParams.delete('effect');
+   history.replaceState(history.state,'',url);
+  }
+  if(language)language.search=url.search;
+ }
+ function enable(){if(!busy&&typeof frame.contentWindow.themePreviewSetVariant==='function')buttons.forEach(b=>b.disabled=false)}
  frame.addEventListener('load',enable);
- if(typeof frame.contentWindow.themePreviewSetVariant==='function')enable();
+ sync(false);
+ const initial=new URL(frame.dataset.src,location.href);
+ initial.searchParams.set('theme',root.dataset.guideArt);
+ frame.src=initial.href;
  gallery.addEventListener('click',async ev=>{
   const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.decorDevice){
@@ -17,18 +48,13 @@
   }else if(b.hasAttribute('data-decor-close'))frame.contentWindow.iriverCloseTab?.();
   else if(buttons.includes(b)&&!busy&&(b.getAttribute('aria-pressed')!=='true'||!error.hidden)){
    const next=editions.includes(b)?b:edition,glass=effects.includes(b)?b:effect;
-   const key=(next?.dataset.decorEdition||gallery.dataset.family)+(glass?'-'+glass.dataset.decorVariant:'');
+   const target=modes.includes(b)?b:mode,key=keyFor(target,next,glass);
    busy=true;buttons.forEach(x=>x.disabled=true);error.hidden=true;
    gallery.setAttribute('aria-busy','true');
    try{
     await frame.contentWindow.themePreviewSetVariant(key);
-    edition=next;effect=glass;
-    const href=new URL(download.href);
-    href.pathname=href.pathname.slice(0,href.pathname.lastIndexOf('/')+1)+key+'.json';
-    download.href=href.href;download.download=key+'.json';
-    document.documentElement.dataset.guideArt=key;
-    label.textContent=effect?effect.textContent:edition.textContent;
-    buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===edition||x===effect)));
+    mode=target;edition=next;effect=glass;
+    sync(true);
    }catch(err){
     error.textContent=document.documentElement.lang==='ko'?'미리보기를 불러오지 못했습니다. 다시 선택해 주세요.':'Could not load the preview. Please select the theme again.';
     error.hidden=false;

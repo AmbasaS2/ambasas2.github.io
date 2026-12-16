@@ -59,7 +59,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","63c29b6e2d78930341049b717d52239e9130e57d","Nacre","🦋 Nacre_나비 자개"),("Vitrail","vitrail-theme","862f59cf6961dc76b1793c30df26cda2cf74c5b5","Vitrail-Blur","💠 Vitrail_유리 정원 Blur"),("Vitrail","vitrail-theme","862f59cf6961dc76b1793c30df26cda2cf74c5b5","Vitrail-Clear","💠 Vitrail_유리 정원 Clear")]:
+for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","ba3001428619cafa15a8993ca5b13fdb1310bf47","Nacre","🦋 Nacre_나비 자개"),("Vitrail","vitrail-theme","ad73d10c0827c6da164738912cf83958e47ebebe","Vitrail-Blur","💠 Vitrail_유리 정원 Blur"),("Vitrail","vitrail-theme","ad73d10c0827c6da164738912cf83958e47ebebe","Vitrail-Clear","💠 Vitrail_유리 정원 Clear")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+file_name+".json")
     j=json.loads(data)
     assert j["name"] == expected_name and name+" v1.0" in j["custom_css"]
@@ -120,10 +120,10 @@ for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","63c29
 
 # The light inlays and winter garden share the preview host with the originals.
 for slug, revision, files in [
-    ("nacre-theme","63c29b6e2d78930341049b717d52239e9130e57d",{
+    ("nacre-theme","ba3001428619cafa15a8993ca5b13fdb1310bf47",{
         "Nacre-Pearl":"🦋 Nacre_나비 자개 Light · 백자개",
         "Nacre-Silver":"🦋 Nacre_나비 자개 Light · 은백"}),
-    ("vitrail-theme","862f59cf6961dc76b1793c30df26cda2cf74c5b5",{
+    ("vitrail-theme","ad73d10c0827c6da164738912cf83958e47ebebe",{
         "Vitrail-Dark-Blur":"💠 Vitrail_유리 정원 Dark Blur",
         "Vitrail-Dark-Clear":"💠 Vitrail_유리 정원 Dark Clear"})]:
     for key, label in files.items():

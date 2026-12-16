@@ -40,10 +40,7 @@
 
 .decor-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin-bottom:12px}
 .decorative-gallery .decor-heading h2{margin:0}
-.decor-sibling{color:var(--accent-strong);font-size:13px;font-weight:650;white-space:nowrap}
 .decor-choices:empty{display:none}
-.nacre-light-theme-card .mini-device.light{background:#f3f2ef;color:#59504c;border-color:#aca194}
-.vitrail-dark-theme-card .mini-device.dark{background:#272634;color:#efe9f3;border-color:#9c8a77}
 :root[data-guide-art^="Nacre-"]{
  --site-reading:rgba(252,251,249,.89);--site-side:rgba(248,247,245,.89);--site-header:#f5f3ef;
  --paper:#fffefc;--surface:#f6f4f1;--line:#c1bab4;--bg:#efedea;--site-border:#ad9e92;
@@ -89,3 +86,4 @@
  --site-wallpaper:url("site-art/Vitrail-Clear-wallpaper.webp");
  --site-wallpaper-mobile:url("site-art/Vitrail-Clear-wallpaper-mobile.svg");
 }
+.decor-choices .decor-editions[hidden]{display:none!important}

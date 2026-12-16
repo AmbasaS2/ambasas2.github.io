@@ -525,7 +525,7 @@ fs.mkdirSync(out,{recursive:true});
     for(const lang of ['ko','en']){
       for(const [slug,name,display,icon] of [['nacre-theme','Nacre','Nacre_나비 자개','🦋'],['vitrail-theme','Vitrail','Vitrail_유리 정원','💠']]){
         await visit(lang+'/'+slug+'.html');
-        assert.equal(await page.locator('h1').textContent(),name==='Nacre'?(lang==='ko'?'나비 자개 다크':'Nacre Dark'):(lang==='ko'?'유리정원 라이트':'Vitrail Light'));
+        assert.equal(await page.locator('h1').textContent(),name==='Nacre'?(lang==='ko'?'나비 자개':'Nacre'):(lang==='ko'?'유리정원':'Vitrail'));
         const frame=page.frameLocator('#iriver-native-frame');
         await frame.locator('#preview-root[data-ready=true][data-theme="'+name+'"]').waitFor();
         assert.equal(await frame.locator('#top-settings-holder .drawer-icon').count(),9);
@@ -866,20 +866,19 @@ fs.mkdirSync(out,{recursive:true});
           }
           await page.locator('[data-decor-device=mobile]').click();
         }
-        const sibling=name==='Nacre'?'nacre-light-theme':'vitrail-dark-theme';
-        assert.equal(await page.locator('.decor-sibling').getAttribute('href'),sibling+'.html');
-        assert.equal(await page.locator('.decor-files a').count(),name==='Nacre'?1:2);
+        assert.equal(await page.locator('.decor-files a').count(),name==='Nacre'?3:4);
         if(name==='Vitrail'){
           await page.locator('[data-decor-variant=Clear]').click();
           await page.waitForFunction(()=>document.documentElement.dataset.guideArt==='Vitrail-Clear');
           assert.ok(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundImage.includes('Vitrail-Clear-wallpaper')));
+          await page.locator('[data-decor-variant=Blur]').click();
         }
-        await visit(lang+'/'+sibling+'.html');
+        const mode=name==='Nacre'?'light':'dark';
+        await page.locator('[data-decor-mode='+mode+']').click();
         const first=name==='Nacre'?'Nacre-Pearl':'Vitrail-Dark-Blur';
+        await page.waitForFunction(f=>document.documentElement.dataset.guideArt===f,first);
         await frame.locator('#preview-root[data-ready=true][data-variant="'+first+'"]').waitFor();
-        assert.equal(await page.locator('html').getAttribute('data-theme'),name==='Nacre'?'light':'dark');
-        assert.equal(await page.locator('.decor-sibling').getAttribute('href'),slug+'.html');
-        assert.equal(await page.locator('.decor-files a').count(),2);
+        assert.equal(await page.locator('html').getAttribute('data-theme'),mode);
         const variants=name==='Nacre'
           ? [['edition','Nacre-Silver','Nacre-Silver'],['edition','Nacre-Pearl','Nacre-Pearl']]
           : [['variant','Clear','Vitrail-Dark-Clear'],['variant','Blur','Vitrail-Dark-Blur']];
