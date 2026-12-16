@@ -866,6 +866,26 @@ fs.mkdirSync(out,{recursive:true});
           }
           await page.locator('[data-decor-device=mobile]').click();
         }
+        const variants=name==='Nacre'
+          ? [['edition','Nacre-Pearl','Nacre-Pearl'],['edition','Nacre-Silver','Nacre-Silver'],['edition','Nacre','Nacre']]
+          : [['edition','Vitrail-Dark','Vitrail-Dark-Blur'],['variant','Clear','Vitrail-Dark-Clear'],['edition','Vitrail','Vitrail-Clear'],['variant','Blur','Vitrail-Blur']];
+        for(const device of ['desktop','mobile']){
+          await page.locator('[data-decor-device='+device+']').click();
+          for(const [kind,value,file] of variants){
+            const choice=page.locator('[data-decor-'+kind+'="'+value+'"]');
+            await choice.click();
+            await frame.locator('#preview-root[data-variant="'+file+'"][data-device="'+device+'"]').waitFor();
+            await page.waitForFunction(f=>document.querySelector('[data-decor-download]').download===f+'.json',file);
+            assert.equal(await choice.getAttribute('aria-pressed'),'true');
+            const href=await page.locator('[data-decor-download]').evaluate(a=>a.href);
+            assert.ok(new URL(href).pathname.endsWith('/'+file+'.json'));
+            const item=await page.request.get(href);
+            assert.ok(item.ok());
+            const theme=await item.json();
+            assert.ok(await frame.locator('#decorative-theme').evaluate((el,css)=>el.textContent===css,theme.custom_css));
+            assert.equal(await page.locator('.decor-files a[download="'+file+'.json"]').count(),1);
+          }
+        }
       }
     }
     await require('./theme-device-check.cjs')({page,visit,out});

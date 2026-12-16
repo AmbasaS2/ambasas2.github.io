@@ -1,26 +1,37 @@
-(()=>{'use strict';
- const gallery=document.querySelector('.decorative-gallery');if(!gallery)return;
- const frame=gallery.querySelector('iframe'),root=gallery.querySelector('.ir-device'),viewport=window.mountThemePreviewViewport(root,frame,gallery);
- const variants=[...gallery.querySelectorAll('[data-decor-variant]')],download=gallery.querySelector('[data-decor-download]'),error=gallery.querySelector('[data-decor-error]'),ko=document.documentElement.lang==='ko';
- let busy=false;
- function enableVariants(){if(!busy)variants.forEach(b=>b.disabled=false);}
- if(variants.length){frame.addEventListener('load',enableVariants);if(typeof frame.contentWindow.themePreviewSetVariant==='function')enableVariants();}
+(()=>{
+ 'use strict';
+ const gallery=document.querySelector('.decorative-gallery');
+ if(!gallery)return;
+ const frame=gallery.querySelector('iframe'),viewport=window.mountThemePreviewViewport(gallery.querySelector('.ir-device'),frame,gallery);
+ const all=sel=>[...gallery.querySelectorAll(sel)],editions=all('[data-decor-edition]'),effects=all('[data-decor-variant]'),buttons=[...editions,...effects];
+ const download=gallery.querySelector('[data-decor-download]'),label=gallery.querySelector('[data-decor-download-label]'),error=gallery.querySelector('[data-decor-error]');
+ let edition=editions[0],effect=effects[0],busy=false;
+ function enable(){if(!busy)buttons.forEach(b=>b.disabled=false)}
+ frame.addEventListener('load',enable);
+ if(typeof frame.contentWindow.themePreviewSetVariant==='function')enable();
  gallery.addEventListener('click',async ev=>{
   const b=ev.target.closest('button');if(!b)return;
-  if(b.dataset.decorDevice){const d=b.dataset.decorDevice;viewport.setDevice(d);gallery.querySelectorAll('[data-decor-device]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}
-  else if(b.hasAttribute('data-decor-close'))frame.contentWindow.iriverCloseTab?.();
-  else if(b.dataset.decorVariant&&!busy&&b.getAttribute('aria-pressed')!=='true'){
-   const variant=b.dataset.decorVariant;if(!['Blur','Clear'].includes(variant))return;
-   busy=true;variants.forEach(x=>x.disabled=true);error.hidden=true;
+  if(b.dataset.decorDevice){
+   viewport.setDevice(b.dataset.decorDevice);
+   all('[data-decor-device]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  }else if(b.hasAttribute('data-decor-close'))frame.contentWindow.iriverCloseTab?.();
+  else if(buttons.includes(b)&&!busy&&(b.getAttribute('aria-pressed')!=='true'||!error.hidden)){
+   const next=editions.includes(b)?b:edition,glass=effects.includes(b)?b:effect;
+   const key=next.dataset.decorEdition+(glass?'-'+glass.dataset.decorVariant:'');
+   busy=true;buttons.forEach(x=>x.disabled=true);error.hidden=true;
+   gallery.setAttribute('aria-busy','true');
    try{
-    await frame.contentWindow.themePreviewSetVariant(variant);
-    variants.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-    gallery.querySelector('[data-decor-variant-label]').textContent=variant;
-    gallery.querySelector('[data-decor-download-label]').textContent=variant;
-    download.download='Vitrail-'+variant+'.json';
-    const href=new URL(download.href);href.pathname=href.pathname.replace(/Vitrail-(Blur|Clear)\.json$/,'Vitrail-'+variant+'.json');download.href=href.href;
-   }catch(err){error.textContent=ko?'미리보기를 불러오지 못했습니다. 다시 시도해 주세요.':'Unable to load the preview. Please try again.';error.hidden=false;console.error(err);}
-   finally{busy=false;enableVariants();}
+    await frame.contentWindow.themePreviewSetVariant(key);
+    edition=next;effect=glass;
+    const href=new URL(download.href);
+    href.pathname=href.pathname.slice(0,href.pathname.lastIndexOf('/')+1)+key+'.json';
+    download.href=href.href;download.download=key+'.json';
+    label.textContent=edition.textContent+(effect?' · '+effect.textContent:'');
+    buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===edition||x===effect)));
+   }catch(err){
+    error.textContent=document.documentElement.lang==='ko'?'미리보기를 불러오지 못했습니다. 다시 선택해 주세요.':'Could not load the preview. Please select the theme again.';
+    error.hidden=false;
+   }finally{busy=false;gallery.removeAttribute('aria-busy');enable()}
   }
  });
 })();

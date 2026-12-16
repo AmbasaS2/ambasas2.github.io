@@ -59,7 +59,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
-for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","3a5860d16bdd2beba73a84452761cab0f3934d04","Nacre","🦋 Nacre_나비 자개"),("Vitrail","vitrail-theme","a50eb470891dca9c82a3cc910ae52d990eb170d1","Vitrail-Blur","💠 Vitrail_유리 정원 Blur"),("Vitrail","vitrail-theme","a50eb470891dca9c82a3cc910ae52d990eb170d1","Vitrail-Clear","💠 Vitrail_유리 정원 Clear")]:
+for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","8d5d32ec10dd24afb6637170ad3589cf74ef5fc4","Nacre","🦋 Nacre_나비 자개"),("Vitrail","vitrail-theme","e6082cbb60851f0f39b4b64a511b3117018d6216","Vitrail-Blur","💠 Vitrail_유리 정원 Blur"),("Vitrail","vitrail-theme","e6082cbb60851f0f39b4b64a511b3117018d6216","Vitrail-Clear","💠 Vitrail_유리 정원 Clear")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+file_name+".json")
     j=json.loads(data)
     assert j["name"] == expected_name and name+" v1.0" in j["custom_css"]
@@ -117,3 +117,20 @@ for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","3a586
     save("themes/"+file_name+".json",data)
     if file_name == "Vitrail-Blur":
         save("themes/Vitrail.json",data)
+
+# The light inlays and winter garden share the preview host with the originals.
+for slug, revision, files in [
+    ("nacre-theme","8d5d32ec10dd24afb6637170ad3589cf74ef5fc4",{
+        "Nacre-Pearl":"🦋 Nacre_나비 자개 Light · 백자개",
+        "Nacre-Silver":"🦋 Nacre_나비 자개 Light · 은백"}),
+    ("vitrail-theme","e6082cbb60851f0f39b4b64a511b3117018d6216",{
+        "Vitrail-Dark-Blur":"💠 Vitrail_유리 정원 Dark Blur",
+        "Vitrail-Dark-Clear":"💠 Vitrail_유리 정원 Dark Clear"})]:
+    for key, label in files.items():
+        data=download(f"https://raw.githubusercontent.com/AmbasaS2/{slug}/{revision}/{key}.json")
+        theme=json.loads(data)
+        css=theme["custom_css"]
+        assert theme["name"]==label and "iriver" not in css.lower()
+        assert max(map(len,css.splitlines()))<2048 and "@import" not in css
+        assert all(token in css for token in ["--decor-wallpaper:", "--decor-wallpaper-mobile:", "#dialogue_del_mes #dialogue_del_mes_ok.menu_button", "#chat .mes .swipes-counter", "--composer-object-send:"])
+        save("themes/"+key+".json",data)
