@@ -161,3 +161,34 @@ for key in ["Nacre-Pearl","Nacre-Silver","Vitrail-Dark-Blur","Vitrail-Dark-Clear
         art=out.parent/"site-art"
         art.mkdir(exist_ok=True)
         (art/(key+"-"+field+(".svg" if svg else ".webp"))).write_bytes(data)
+
+    # Reuse the White Pearl controls without loading the theme JSON in site pages.
+    if key == "Nacre-Pearl":
+        for field, prop in {
+            "emblem": "composer-object-send", "home": "composer-object-extensions",
+            "menu": "composer-object-menu", "rim": "composer-surround-rim",
+            "search": "decor-nav0", "language": "decor-nav1", "font": "decor-nav2",
+        }.items():
+            ext = "svg" if field == "rim" else "webp"
+            match = re.search(r'--'+prop+r':\s*url\("data:image/([^,]+),([^"]+)"\)', css)
+            assert match and match[1] == ("svg+xml;base64" if ext == "svg" else "webp;base64"), field
+            (art / (key+"-"+field+"."+ext)).write_bytes(base64.b64decode(match[2], validate=True))
+
+        # Fade the lacquer backing at the inner edge of each light reading panel.
+        for corner,w,h,origin in (("tl",115,75,"0%"),("br",95,72,"100%")):
+            base = art / (key+"-corner-"+corner)
+            image = base64.b64encode(base.with_suffix(".webp").read_bytes()).decode()
+            base.with_suffix(".svg").write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">
+<defs><radialGradient id="fade" cx="{origin}" cy="{origin}" r="98%">
+<stop offset=".24" stop-color="white"/><stop offset=".55" stop-color="white" stop-opacity=".28"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="m"><rect width="100%" height="100%" fill="url(#fade)"/></mask></defs>
+<image width="{w}" height="{h}" mask="url(#m)" href="data:image/webp;base64,{image}"/></svg>''')
+        # Keep the round blossom centered even when the rule changes width.
+        flower = base64.b64encode((art / (key+"-divider.webp")).read_bytes()).decode()
+        (art / (key+"-divider.svg")).write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<defs><linearGradient id="line"><stop stop-color="#b6a4a0" stop-opacity="0"/><stop offset=".35" stop-color="#ad9d97"/>
+<stop offset=".5" stop-color="#c5baba" stop-opacity="0"/><stop offset=".65" stop-color="#ad9d97"/>
+<stop offset="1" stop-color="#b6a4a0" stop-opacity="0"/></linearGradient></defs>
+<rect width="100%" height="1" y="48%" fill="url(#line)"/>
+<image width="100%" height="100%" preserveAspectRatio="xMidYMid meet" href="data:image/webp;base64,{flower}"/></svg>''')

@@ -106,6 +106,34 @@
   --site-key-size:400% 400%;
 }
 
+/* White Pearl for the shared site. The three theme guides own their palettes. */
+:root[data-page-skin=site][data-theme=light]{
+  --bg:#efedea;--paper:#fffefc;--surface:#f6f4f1;--deep:#e6e2e2;
+  --text:#423b39;--muted:#675e5b;--accent:#806877;--accent-strong:#715a61;
+  --line:#c1bab4;--soft:#ece6e5;--blue:#e5eaec;--green:#e4ede9;
+  --yellow:#f3ede2;--purple:#ede6ee;--on-accent:#fffefc;
+  --site-metal:#8e7e79;--site-active:#715a61;--site-border:#ad9e92;--site-inlay:#b9adb138;
+  --site-wallpaper:url("site-art/Nacre-Pearl-wallpaper.webp");
+  --site-wallpaper-mobile:url("site-art/Nacre-Pearl-wallpaper-mobile.webp");
+  --site-corner-tl:url("site-art/Nacre-Pearl-corner-tl.svg");
+  --site-corner-br:url("site-art/Nacre-Pearl-corner-br.svg");
+  --site-divider:url("site-art/Nacre-Pearl-divider.svg");
+  --site-rim:url("site-art/Nacre-Pearl-rim.svg");--site-material:none;
+  --site-reading:rgba(252,251,249,.89);--site-side:rgba(248,247,245,.92);--site-header:#f5f3ef;
+  --site-emblem:url("site-art/Nacre-Pearl-emblem.webp");
+  --site-home-art:url("site-art/Nacre-Pearl-home.webp");
+  --site-key-search:url("site-art/Nacre-Pearl-search.webp");
+  --site-key-language:url("site-art/Nacre-Pearl-language.webp");
+  --site-key-font:url("site-art/Nacre-Pearl-font.webp");
+  --site-key-menu:url("site-art/Nacre-Pearl-menu.webp");
+  --site-home-size:contain;--site-key-size:contain;--site-home-pos:center;
+  --site-search-pos:center;--site-language-pos:center;--site-font-pos:center;--site-menu-pos:center;
+  --site-card-face:linear-gradient(115deg,#ede7e9e0,#fffefbf2 53%,#e5edeae3);
+  --site-card-alt:linear-gradient(115deg,#e6edebe0,#fffefcf2 54%,#eee8efe3);
+  --site-card-suite:linear-gradient(110deg,#e9e3ece8,#fcfaf8f2 56%,#e2ebe8e3);
+  --site-card-line:#95848a85;--site-card-inlay:#ffffffbd;
+}
+
 :root{--bar:82px}
 body{
   background-color:var(--bg);
@@ -157,7 +185,7 @@ body > .top #search-open{--tool-art:var(--site-key-search);--tool-position:var(-
 body > .top :is(.lang,#lang){--tool-art:var(--site-key-language);--tool-position:var(--site-language-pos)}
 body > .top #guide-font-toggle{--tool-art:var(--site-key-font);--tool-position:var(--site-font-pos)}
 body > .top #theme{--tool-art:var(--site-key-theme);--tool-position:center;--tool-size:contain}
-body > .top #theme[data-next-theme=light]{--tool-art:url("site-art/vitrail-emblem.svg")}
+body > .top #theme[data-next-theme=light]{--tool-art:url("site-art/Nacre-Pearl-emblem.webp")}
 body > .top #theme[data-next-theme=dark]{--tool-art:url("site-art/nacre-emblem.svg")}
 body > .top #menu{display:none}
 body > .top #search-open kbd{display:none}
