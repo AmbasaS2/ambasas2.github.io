@@ -901,8 +901,11 @@ fs.mkdirSync(out,{recursive:true});
             assert.equal(await choice.getAttribute('aria-pressed'),'true');
             assert.equal(await page.locator('html').getAttribute('data-guide-art'),file);
             if(name==='Vitrail'){
-              const frost=await frame.locator('#chat').evaluate(el=>getComputedStyle(el).backdropFilter);
-              assert.equal(frost,value==='Blur'?'blur(4px)':'none');
+              const pane=await frame.locator('#chat').evaluate(el=>{
+                const style=getComputedStyle(el);
+                return [style.backgroundColor,style.backdropFilter];
+              });
+              assert.deepEqual(pane,[value==='Blur'?'rgba(65, 63, 81, 0.7)':'rgba(0, 0, 0, 0)','none']);
             }
             const outerArt=name==='Vitrail'?'Vitrail-Dark-Clear':file;
             assert.ok(await page.locator('body').evaluate((el,f)=>getComputedStyle(el).backgroundImage.includes(f+'-wallpaper'),outerArt));
