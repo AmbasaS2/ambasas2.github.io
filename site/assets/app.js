@@ -175,8 +175,8 @@ const ambasaTutorialData = {
               "Review"
             ],
             "body": [
-              "완결된 Scene, Nexus 변경안과 원문 범위를 확인합니다. 보존할 내용이 맞는지 읽어 보세요.",
-              "Review completed Scenes, proposed Nexus changes and their source ranges."
+              "전체 번역을 누르면 새 Scene과 Nexus 변경안을 함께 읽을 수 있어요. 원문 보기로 돌아가도 번역은 남아 있어요.",
+              "Select Translate all to preview new Scenes and Nexus changes together. View original keeps the translations available."
             ]
           },
           {
@@ -517,8 +517,8 @@ const ambasaTutorialData = {
               "Lorebook Manager translation"
             ],
             "body": [
-              "수집된 기억 자동 번역 연동을 켜면 저장한 기억의 번역을 로북매에서 볼 수 있습니다. 원문은 보존됩니다.",
-              "Enable the integration to read translations of collected memories in Lorebook Manager. Originals are kept."
+              "자동 번역 연동을 켜면 저장할 때 로북매가 미리 본 번역을 이어서 써요. 제목과 본문을 이미 번역했다면 체크한 호출 키워드만 추가로 번역해요.",
+              "When automatic translation is linked, Lorebook Manager reuses matching previews on save. If you previewed the title and body, only selected keywords still need translation."
             ]
           },
           {
@@ -1509,8 +1509,8 @@ const ambasaTutorialData = {
               "Translate an entry"
             ],
             "body": [
-              "본문, 제목과 키워드를 지원하는 번역 옵션에서 필요한 항목을 선택합니다. 미번역만 대상으로 삼으면 기존 번역을 유지할 수 있습니다.",
-              "Choose supported body, title and keyword translation options. Translating only missing entries preserves saved translations."
+              "번역 옵션에서 본문, 제목, 호출 키워드를 선택하세요. 메모리북 자동 번역 연동을 켜면 저장할 때 선택한 항목 중 번역이 빠진 것만 요청해요.",
+              "Choose body, title or trigger keywords in Translation options. When Memory Books auto-translation is linked, saving requests only missing translations for the fields you selected."
             ]
           },
           {

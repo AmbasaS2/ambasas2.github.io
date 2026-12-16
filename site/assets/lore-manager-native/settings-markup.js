@@ -34,7 +34,7 @@ export const settingsMarkup=()=>`
                 </div>
                 <small id="slb-ai-status" role="status"></small>
                 </div></section>
-                <section class="slb-settings-group slb-settings-group-help" data-settings-group="translation-options"><div class="slb-settings-group-heading"><i class="fa-solid fa-sliders" aria-hidden="true"></i><strong>${uiHtml("번역 옵션")}</strong></div><button type="button" class="slb-settings-info" aria-label="${uiHtml("번역 옵션")}: ${uiHtml("도움말")}" data-slb-help="${uiHtml("제목·키워드는 읽기용으로 번역되며 실제 발동 설정은 바뀌지 않습니다.")}"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button><div class="slb-settings-group-body">
+                <section class="slb-settings-group slb-settings-group-help" data-settings-group="translation-options"><div class="slb-settings-group-heading"><i class="fa-solid fa-sliders" aria-hidden="true"></i><strong>${uiHtml("번역 옵션")}</strong></div><button type="button" class="slb-settings-info" aria-label="${uiHtml("번역 옵션")}: ${uiHtml("도움말")}" data-slb-help="${uiHtml("제목과 호출 키워드 번역은 읽기용이며 발동 설정은 그대로입니다. 메모리북 연동 시 원문과 번역 언어가 일치하는 미리보기를 재사용하고 체크한 항목 중 빠진 것만 번역합니다.")}"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button><div class="slb-settings-group-body">
                 <fieldset class="slb-translation-targets">
                     <legend>${uiHtml("번역할 항목")}</legend>
                     <div class="slb-mobile-display-options">

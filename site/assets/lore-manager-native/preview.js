@@ -445,8 +445,8 @@ function quickGuide(topic){
             "Translate an entry"
           ],
           "body": [
-            "본문, 제목과 키워드를 지원하는 번역 옵션에서 필요한 항목을 선택합니다. 미번역만 대상으로 삼으면 기존 번역을 유지할 수 있습니다.",
-            "Choose supported body, title and keyword translation options. Translating only missing entries preserves saved translations."
+            "번역 옵션에서 본문, 제목, 호출 키워드를 선택하세요. 메모리북 자동 번역 연동을 켜면 저장할 때 선택한 항목 중 번역이 빠진 것만 요청해요.",
+            "Choose body, title or trigger keywords in Translation options. When Memory Books auto-translation is linked, saving requests only missing translations for the fields you selected."
           ]
         },
         {
