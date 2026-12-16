@@ -156,5 +156,5 @@ export function originalReading($,slug,lang){
  }
  if(JSON.stringify(panels())!==JSON.stringify(before))throw Error(slug+' preview order changed');
  for(const {n,text} of notes)if($(n).text().replace(/\s+/g,'')!==text)throw Error(slug+' explanation changed');
- $.root().append('<link rel="stylesheet" href="../assets/suite-reading.css?v=reading1"><link rel="stylesheet" href="../assets/original-reading.css?v=1">');
+ $.root().append('<link rel="stylesheet" href="../assets/suite-reading.css?v=panels490"><link rel="stylesheet" href="../assets/original-reading.css?v=1">');
 }

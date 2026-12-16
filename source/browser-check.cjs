@@ -166,6 +166,11 @@ fs.mkdirSync(out,{recursive:true});
         assert.equal(await page.locator('.demo-reference').count(),0,lang+'/'+slug+' obsolete image disclosure');
         assert.equal(await page.locator('#zoom-original').count(),0,lang+'/'+slug+' original image button');
         assert.equal(await page.locator('article.doc a').filter({hasText:/^(?:원본 화면 보기|전체 화면 보기|원래 설명 이미지 보기|View original screen|View full screen|View original illustration)$/i}).count(),0,lang+'/'+slug+' duplicate original link');
+        const panelAttr={'phrase-desk':'phrase',folio:'folio','lorebook-ordering':'stlo','worldinfo-info':'wii','lore-manager':'lm'}[slug];
+        if(panelAttr){
+          const widths=await page.locator('article.doc [data-'+panelAttr+'-preview]').evaluateAll(nodes=>nodes.map(x=>x.getBoundingClientRect().width).filter(Boolean));
+          assert.ok(widths.length&&widths.every(w=>w<=491),lang+'/'+slug+' preview widths '+widths);
+        }
         const maxImages={'konggomul-talk':0,'map':0,'phrase-desk':0,'folio':0,'memory-books':0,'lorebook-ordering':0,'worldinfo-info':0,'lore-manager':0,'sloth-guide':0};
         if(slug==='lorebook-ordering')for(const id of ['preview-stlo-budget','preview-stlo-jev'])assert.equal(await page.locator('#'+id).count(),1,lang+' missing integration anchor '+id);
         if(slug in maxImages){const n=await page.locator('article.doc img[src*="/assets/notion/"],article.doc img[src*="/assets/github/"]').count();assert.ok(n<=maxImages[slug],lang+'/'+slug+' redundant images: '+n);console.log('IMAGE_AUDIT '+lang+'/'+slug+' '+n);}

@@ -62,3 +62,22 @@
  .doc.suite-reading .suite-theme-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
  .doc.suite-reading .suite-outcome{font-size:14px;padding:8px 9px}
 }
+
+/* Match the standalone reader without narrowing headings, hints or notes.
+   Query the panel itself so controls wrap at its actual available width. */
+.doc.suite-reading :is([data-phrase-preview],[data-folio-preview],[data-stlo-preview],[data-wii-preview],iframe.lm-guide-frame.lm-wide){
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  max-width:490px;
+  min-width:0;
+  margin-inline:auto;
+}
+.doc.suite-reading :is([data-phrase-preview],[data-folio-preview],[data-stlo-preview],[data-wii-preview]){
+  container-type:inline-size;
+}
+.doc.suite-reading [data-wii-preview] .stwii-report-table th.stwii-report-table-count{
+  white-space:normal;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}

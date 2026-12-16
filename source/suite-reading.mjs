@@ -232,5 +232,5 @@ export function suiteReading($,slug,lang){
  if(slug==='lore-manager')makeThemeComparison($,lang);
  if(JSON.stringify(beforePanels)!==JSON.stringify(panels()))throw Error('Guide preview order changed '+slug);
  for(const {n,text} of noteSnapshot)if($(n).text().replace(/\s+/g,'')!==text)throw Error('Guide explanation changed '+slug);
- $.root().append('<link rel="stylesheet" href="../assets/suite-reading.css?v=reading1"><script defer src="../assets/suite-reading.js?v=reading1"></script>');
+ $.root().append('<link rel="stylesheet" href="../assets/suite-reading.css?v=panels490"><script defer src="../assets/suite-reading.js?v=reading1"></script>');
 }
