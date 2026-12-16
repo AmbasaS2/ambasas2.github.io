@@ -1,4 +1,4 @@
-// Guide choices are independent of the visitor's general site preference.
+// Explicit guide links take priority over the saved site mode.
 (()=>{
  const root=document.documentElement,page=location.pathname.split('/').pop();
  const skin=({'nacre-theme.html':'nacre','vitrail-theme.html':'vitrail','iriver-theme.html':'iriver'})[page]||'site';
@@ -7,7 +7,7 @@
  root.dataset.theme=root.dataset.siteTheme=stored==='dark'?'dark':'light';
  if(skin!=='nacre'&&skin!=='vitrail')return;
  const params=new URLSearchParams(location.search),mode=params.get('mode');
- const dark=mode==='dark'||(mode!=='light'&&skin==='nacre');
+ const dark=mode==='dark'||(mode!=='light'&&root.dataset.siteTheme==='dark'&&!(skin==='nacre'&&params.get('finish')==='silver'));
  root.dataset.theme=dark?'dark':'light';
  root.dataset.guideArt=skin==='nacre'
   ?(dark?'Nacre':params.get('finish')==='silver'?'Nacre-Silver':'Nacre-Pearl')

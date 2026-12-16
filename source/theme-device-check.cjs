@@ -103,7 +103,7 @@ module.exports=async({page,visit,out})=>{
   assert.equal(cards.length,3,'iRiver, Nacre and Vitrail');
   assert.ok(cards.every(x=>x.side&&Math.abs(x.w-cards[0].w)<1&&Math.abs(x.h-cards[0].h)<1),'unified theme preview columns');
   for(const slug of ['iriver-theme','nacre-theme','vitrail-theme']){
-   await visit('ko/'+slug+'.html');
+   await visit('ko/'+slug+'.html'+(slug==='nacre-theme'?'?mode=dark':slug==='vitrail-theme'?'?mode=light':''));
    const frame=page.frameLocator('#iriver-native-frame'),root=frame.locator('#preview-root');
    await frame.locator('#preview-root[data-ready=true][data-device=mobile]').waitFor();
    // The parent class and child data-device change before the iframe viewport is laid out.

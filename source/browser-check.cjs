@@ -63,15 +63,32 @@ fs.mkdirSync(out,{recursive:true});
     await page.screenshot({path:out+'/desktop-dark.png',fullPage:true});
     await page.reload({waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('html').getAttribute('data-theme'),'dark','Stored Nacre survives reload');
-    await visit('ko/vitrail-theme.html');
-    assert.equal(await page.locator('html').getAttribute('data-theme'),'light','Vitrail guide is fixed to its own theme');
+    const checkGuideStart=async (lang,siteMode)=>{
+      const dark=siteMode==='dark';
+      for(const [slug,key] of [['nacre',dark?'Nacre':'Nacre-Pearl'],['vitrail',dark?'Vitrail-Dark-Blur':'Vitrail-Blur'],['iriver',dark?'Ravenclaw_Dark':'Plum_Milk']]){
+        await visit(lang+'/'+slug+'-theme.html');
+        assert.equal(await page.locator('html').getAttribute('data-theme'),siteMode);
+        const frame=page.frameLocator('#iriver-native-frame');
+        if(slug==='iriver'){
+          await frame.locator('#preview-root[data-ready=true][data-palette="'+key+'"]').waitFor();
+          assert.equal(await page.locator('[data-ir-palette][aria-pressed=true]').getAttribute('data-ir-palette'),key);
+          assert.equal(await page.locator('#ir-json-download').getAttribute('download'),'iRiver_'+key+'_Default_Dialogue.json');
+          assert.ok((await page.locator('#ir-zip-download').getAttribute('href')).endsWith('_'+key+'.zip'));
+        }else{
+          await frame.locator('#preview-root[data-ready=true][data-variant="'+key+'"]').waitFor();
+          assert.equal(await page.locator('html').getAttribute('data-guide-art'),key);
+          assert.equal(await page.locator('[data-decor-download]').getAttribute('download'),key+'.json');
+        }
+      }
+    };
+    await checkGuideStart('ko','dark');
+    await visit('ko/vitrail-theme.html?mode=light');
     assert.equal(await page.locator('html').getAttribute('data-site-theme'),'dark');
     await checkSiteArtwork(page,'vitrail');
     await page.locator('#theme').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
-    assert.equal(await page.locator('html').getAttribute('data-site-theme'),'light','Toggle on fixed page changes only general preference');
-    await visit('en/nacre-theme.html');
-    assert.equal(await page.locator('html').getAttribute('data-theme'),'dark','Nacre guide is fixed to its own theme');
+    await checkGuideStart('en','light');
+    await visit('en/nacre-theme.html?mode=dark');
     assert.equal(await page.locator('html').getAttribute('data-site-theme'),'light');
     await checkSiteArtwork(page,'nacre');
     await page.locator('#theme').click();
@@ -527,7 +544,7 @@ fs.mkdirSync(out,{recursive:true});
     }
     for(const lang of ['ko','en']){
       for(const [slug,name,display,icon] of [['nacre-theme','Nacre','Nacre_나비 자개','🦋'],['vitrail-theme','Vitrail','Vitrail_유리 정원','💠']]){
-        await visit(lang+'/'+slug+'.html');
+        await visit(lang+'/'+slug+'.html?mode='+(name==='Nacre'?'dark':'light'));
         assert.equal(await page.locator('h1').textContent(),name==='Nacre'?(lang==='ko'?'나비 자개':'Nacre'):(lang==='ko'?'유리정원':'Vitrail'));
         const frame=page.frameLocator('#iriver-native-frame');
         await frame.locator('#preview-root[data-ready=true][data-theme="'+name+'"]').waitFor();
