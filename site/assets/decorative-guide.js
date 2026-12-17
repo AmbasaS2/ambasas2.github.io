@@ -21,9 +21,10 @@
   root.dispatchEvent(new CustomEvent("guide-mode-change",{detail:{save}}));
   if(edition)edition.parentElement.hidden=!light;
   buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===mode||x===edition||x===effect)));
-  download.href=document.querySelector('.decor-files a[download="'+key+'.json"]').href;
-  download.download=key+'.json';
-  label.textContent=[mode.textContent,effect?.textContent||(light&&edition?.textContent)].filter(Boolean).join(' · ');
+  const link=gallery.querySelector('.decor-files a[data-file="'+key+'"]');
+  download.href=link.href;
+  download.download=link.download;
+  label.textContent=[link.dataset.label,effect?.textContent].filter(Boolean).join(' · ');
   frame.title=gallery.dataset.family+' · '+label.textContent;
   const url=new URL(location.href);
   if(changed){

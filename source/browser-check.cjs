@@ -1,3 +1,12 @@
+const decorNames={
+  "Nacre": "🦋 나비자개 흑자개",
+  "Nacre-Pearl": "🦋 나비자개 백자개",
+  "Nacre-Silver": "🦋 나비자개 은백",
+  "Vitrail-Blur": "💠 유리정원 아이리스 블러",
+  "Vitrail-Clear": "💠 유리정원 아이리스 클리어",
+  "Vitrail-Dark-Blur": "💠 유리정원 히아신스 블러",
+  "Vitrail-Dark-Clear": "💠 유리정원 히아신스 클리어"
+};
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -83,13 +92,13 @@ fs.mkdirSync(out,{recursive:true});
         if(slug==='iriver'){
           await frame.locator('#preview-root[data-ready=true][data-palette="'+key+'"]').waitFor();
           assert.equal(await page.locator('[data-ir-palette][aria-pressed=true]').getAttribute('data-ir-palette'),key);
-          assert.equal(await page.locator('#ir-json-download').getAttribute('download'),'iRiver_'+key+'_Default_Dialogue.json');
+          assert.equal(await page.locator('#ir-json-download').getAttribute('download'),'🎧 iRiver_'+key+'_Default_Dialogue.json');
           assert.ok((await page.locator('#ir-zip-download').getAttribute('href')).endsWith('_'+key+'.zip'));
         }else{
           await frame.locator('#preview-root[data-ready=true][data-variant="'+key+'"]').waitFor();
           assert.equal(await page.locator('html').getAttribute('data-guide-art'),key);
           await checkGuideTools(key);
-          assert.equal(await page.locator('[data-decor-download]').getAttribute('download'),key+'.json');
+          assert.equal(await page.locator('[data-decor-download]').getAttribute('download'),decorNames[key]+'.json');
         }
       }
     };
@@ -560,10 +569,10 @@ fs.mkdirSync(out,{recursive:true});
       const filename='iRiver_'+palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.json';
       const pageUrl=page.url();
       const [download]=await Promise.all([page.waitForEvent('download',{timeout:15000}),downloadLink.click()]);
-      assert.equal(download.suggestedFilename(),filename);
+      assert.equal(download.suggestedFilename(),'🎧 '+filename);
       assert.equal(await download.failure(),null);
       const downloaded=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
-      assert.equal(downloaded.name,'iRiver '+palette+' '+(variant==='default'?'Default':'Highlighter'));
+      assert.equal(downloaded.name,'🎧 iRiver '+palette+' '+(variant==='default'?'Default':'Highlighter'));
       assert.ok(downloaded.custom_css.includes('iRiver Theme v2.1.1'));
       assert.equal(page.url(),pageUrl,'JSON download must not navigate away');
     }
@@ -878,14 +887,14 @@ fs.mkdirSync(out,{recursive:true});
         await frame.locator('[data-action="reset-chat"]').click();
         assert.equal(await frame.locator('#chat > .mes').count(),2,slug+' reset restores sample messages');
         const json=await page.request.get(base+'assets/iriver-native/themes/'+name+'.json');
-        assert.equal(json.status(),200);const published=await json.json();assert.equal(published.name,icon+' '+display+(name==='Vitrail'?' Blur':''));assert.ok(published.custom_css.includes('final sculpted composer objects'),'Updated v1.0 theme JSON');assert.ok(Math.max(...published.custom_css.split('\n').map(x=>x.length))<2048,'Bound embedded data line length');assert.ok(published.custom_css.includes('#user-settings-block #customCSS { white-space: pre !important;'),'Native CSS editor guard');assert.ok(await frame.locator('#decorative-theme').evaluate(el=>el.textContent.includes('final sculpted composer objects')),'Preview uses the selected A design');
+        assert.equal(json.status(),200);const published=await json.json();assert.equal(published.name,decorNames[name==='Nacre'?'Nacre':'Vitrail-Blur']);assert.ok(published.custom_css.includes('final sculpted composer objects'),'Updated v1.0 theme JSON');assert.ok(Math.max(...published.custom_css.split('\n').map(x=>x.length))<2048,'Bound embedded data line length');assert.ok(published.custom_css.includes('#user-settings-block #customCSS { white-space: pre !important;'),'Native CSS editor guard');assert.ok(await frame.locator('#decorative-theme').evaluate(el=>el.textContent.includes('final sculpted composer objects')),'Preview uses the selected A design');
         if(name==='Vitrail'){
           const blurButton=page.locator('[data-decor-variant=Blur]'),clearButton=page.locator('[data-decor-variant=Clear]');
           const activeDownload=page.locator('[data-decor-download]');
           assert.equal(await blurButton.getAttribute('aria-pressed'),'true');
           const clearResponse=await page.request.get(base+'assets/iriver-native/themes/Vitrail-Clear.json');
           assert.equal(clearResponse.status(),200);const clear=await clearResponse.json();
-          assert.equal(clear.name,icon+' '+display+' Clear');
+          assert.equal(clear.name,decorNames['Vitrail-Clear']);
           const background=()=>frame.locator('#bg1').evaluate(async el=>{
             const s=getComputedStyle(el),uri=s.backgroundImage.match(/url\(["']?(data:image\/[^"']+)["']?\)/)?.[1];
             assertBrowser(uri,'Missing embedded artwork');
@@ -904,7 +913,7 @@ fs.mkdirSync(out,{recursive:true});
             await page.waitForFunction(()=>document.querySelector('[data-decor-variant=Clear]').getAttribute('aria-pressed')==='true');
             assert.ok(await frame.locator('#user-settings-block.openDrawer').isVisible(),'Variant switch preserves open settings');
             assert.equal(await frame.locator('#themes option').textContent(),clear.name);
-            assert.equal(await activeDownload.getAttribute('download'),'Vitrail-Clear.json');
+            assert.equal(await activeDownload.getAttribute('download'),decorNames['Vitrail-Clear']+'.json');
             assert.ok(await frame.locator('#decorative-theme').evaluate((el,css)=>el.textContent===css,clear.custom_css),'Clear preview uses exact published JSON');
             await page.locator('[data-decor-close]').click();
             const clearArt=await background();
@@ -915,7 +924,7 @@ fs.mkdirSync(out,{recursive:true});
             await frame.locator('#preview-root[data-variant="Vitrail-Blur"][data-device='+device+']').waitFor();
             await page.waitForFunction(()=>document.querySelector('[data-decor-variant=Blur]').getAttribute('aria-pressed')==='true');
             assert.deepEqual(await background(),blurArt,'Blur restores exact original wallpaper');
-            assert.equal(await activeDownload.getAttribute('download'),'Vitrail-Blur.json');
+            assert.equal(await activeDownload.getAttribute('download'),decorNames['Vitrail-Blur']+'.json');
           }
           await page.locator('[data-decor-device=mobile]').click();
         }
@@ -941,7 +950,7 @@ fs.mkdirSync(out,{recursive:true});
             const choice=page.locator('[data-decor-'+kind+'="'+value+'"]');
             await choice.click();
             await frame.locator('#preview-root[data-variant="'+file+'"][data-device="'+device+'"]').waitFor();
-            await page.waitForFunction(f=>document.querySelector('[data-decor-download]').download===f+'.json',file);
+            await page.waitForFunction(f=>document.querySelector('[data-decor-download]').download===f+'.json',decorNames[file]);
             const rows=await frame.locator('#nonQRFormItems').evaluate(form=>{
               const rect=id=>form.querySelector('#'+id).getBoundingClientRect();
               const field=rect('send_textarea'),send=rect('send_but');
@@ -966,9 +975,9 @@ fs.mkdirSync(out,{recursive:true});
             assert.ok(new URL(href).pathname.endsWith('/'+file+'.json'));
             const item=await page.request.get(href);
             assert.ok(item.ok());
-            const theme=await item.json();
+            const theme=await item.json();assert.equal(theme.name,decorNames[file]);
             assert.ok(await frame.locator('#decorative-theme').evaluate((el,css)=>el.textContent===css,theme.custom_css));
-            assert.equal(await page.locator('.decor-files a[download="'+file+'.json"]').count(),1);
+            assert.equal(await page.locator('.decor-files a[download="'+decorNames[file]+'.json"]').count(),1);
           }
         }
       }
@@ -1012,7 +1021,7 @@ fs.mkdirSync(out,{recursive:true});
         assert.ok(state.themeCSS.endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.css?v=20261217-ir-menus'));
         const filename='iRiver_'+palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.json';
         const jsonLink=page.locator('#ir-json-download');
-        assert.equal(await jsonLink.getAttribute('download'),filename);
+        assert.equal(await jsonLink.getAttribute('download'),'🎧 '+filename);
         assert.equal(await jsonLink.evaluate(a=>new URL(a.href).origin),new URL(base).origin);
         assert.ok((await jsonLink.getAttribute('href')).endsWith('/'+filename));
       }

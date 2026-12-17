@@ -6,7 +6,7 @@ import concurrent.futures, json, pathlib, urllib.request, urllib.parse, time, re
 out=pathlib.Path("public/assets/iriver-native")
 out.mkdir(parents=True, exist_ok=True)
 ST="https://raw.githubusercontent.com/SillyTavern/SillyTavern/4ed13724115cd156200cf0ea9249828c5c0ed21f/"
-IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/c79fae863a40164a3bf5d5f2c895119d6d201b84/"
+IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/50fa3e793c7de8394601e6336c1c4a38eee8c5db/"
 TABS="https://raw.githubusercontent.com/AmbasaS2/SillyTavern-ChatCompletionTabs/840158d3c9955718c1e9c0428fba07a7f6df397a/"
 def download(url):
     for n in range(3):
@@ -49,8 +49,9 @@ def theme(item):
     filename="iRiver_"+key+"_"+variant+".json"
     css=j["custom_css"]
     assert "::picker(select)" in css and "--iriver-highlight" in css
+    assert j["name"].startswith("🎧 iRiver ")
     if key in ("Light","Dark"):
-        assert j["name"]=="iRiver "+key+(" Default" if variant=="Default_Dialogue" else " Highlighter")
+        assert j["name"]=="🎧 iRiver "+key+(" Default" if variant=="Default_Dialogue" else " Highlighter")
     assert "iRiver Theme v2.1.1" in css and ".mes_text q" in css
     assert j["timer_enabled"] and j["timestamps_enabled"]
     assert "/* Quick Reply: compact native controls" in css and "/* Native lorebook long-press controls:" in css
@@ -74,7 +75,7 @@ def check_nacre_buttons(css):
         icons.add(data)
     assert len(icons) == 3, "Expected distinct fan, blossom and butterfly"
 
-for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","bd65d3ef738b76006655c28963d0d6680c30f0e4","Nacre","🦋 Nacre_나비 자개"),("Vitrail","vitrail-theme","283c142908a20991064eeb8ef124b21e89b756c6","Vitrail-Blur","💠 Vitrail_유리 정원 Blur"),("Vitrail","vitrail-theme","283c142908a20991064eeb8ef124b21e89b756c6","Vitrail-Clear","💠 Vitrail_유리 정원 Clear")]:
+for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","cca81ea9bc7197d762805ed0d04ebb7d1a07f60c","Nacre","🦋 나비자개 흑자개"),("Vitrail","vitrail-theme","0e977ed99a69d02b07cb8e40955594f5eeff343c","Vitrail-Blur","💠 유리정원 아이리스 블러"),("Vitrail","vitrail-theme","0e977ed99a69d02b07cb8e40955594f5eeff343c","Vitrail-Clear","💠 유리정원 아이리스 클리어")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+file_name+".json")
     j=json.loads(data)
     assert j["name"] == expected_name and name+" v1.0" in j["custom_css"]
@@ -131,12 +132,12 @@ for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","bd65d
 
 # The light inlays and winter garden share the preview host with the originals.
 for slug, revision, files in [
-    ("nacre-theme","bd65d3ef738b76006655c28963d0d6680c30f0e4",{
-        "Nacre-Pearl":"🦋 Nacre_나비 자개 Light · 백자개",
-        "Nacre-Silver":"🦋 Nacre_나비 자개 Light · 은백"}),
-    ("vitrail-theme","283c142908a20991064eeb8ef124b21e89b756c6",{
-        "Vitrail-Dark-Blur":"💠 Vitrail_유리 정원 Dark Blur",
-        "Vitrail-Dark-Clear":"💠 Vitrail_유리 정원 Dark Clear"})]:
+    ("nacre-theme","cca81ea9bc7197d762805ed0d04ebb7d1a07f60c",{
+        "Nacre-Pearl":"🦋 나비자개 백자개",
+        "Nacre-Silver":"🦋 나비자개 은백"}),
+    ("vitrail-theme","0e977ed99a69d02b07cb8e40955594f5eeff343c",{
+        "Vitrail-Dark-Blur":"💠 유리정원 히아신스 블러",
+        "Vitrail-Dark-Clear":"💠 유리정원 히아신스 클리어"})]:
     for key, label in files.items():
         data=download(f"https://raw.githubusercontent.com/AmbasaS2/{slug}/{revision}/{key}.json")
         theme=json.loads(data)

@@ -5,7 +5,7 @@ const root=document.querySelector('#iriver-preview'),ko=document.documentElement
 const buttons=[...gallery.querySelectorAll('[data-ir-palette]')],base=gallery.dataset.irBase;
 const initialPalette=document.documentElement.dataset.siteTheme==='dark'?'Ravenclaw_Dark':'Plum_Milk';
 let s={palette:initialPalette,variant:'default',device:'mobile'},loaded=false;
-const frame=document.createElement('iframe');frame.id='iriver-native-frame';frame.title=t('아이리버 실리태번 테마 체험','iRiver SillyTavern theme preview');frame.src='../assets/iriver-native/index.html?v=20261217-ir-menus&palette='+initialPalette+'&lang='+(ko?'ko':'en');const viewport=window.mountThemePreviewViewport(root,frame,gallery);
+const frame=document.createElement('iframe');frame.id='iriver-native-frame';frame.title=t('아이리버 실리태번 테마 체험','iRiver SillyTavern theme preview');frame.src='../assets/iriver-native/index.html?v=20261217-names&palette='+initialPalette+'&lang='+(ko?'ko':'en');const viewport=window.mountThemePreviewViewport(root,frame,gallery);
 function apply(){
  const p=data[s.palette];if(!p)return;
  root.dataset.palette=s.palette;root.dataset.variant=s.variant;
@@ -19,7 +19,7 @@ function apply(){
  const filename='iRiver_'+s.palette+'_'+(s.variant==='default'?'Default_Dialogue':'Highlighter')+'.json';
  const jsonLink=gallery.querySelector('#ir-json-download');
  jsonLink.href='../assets/iriver-native/themes/'+filename;
- jsonLink.download=filename;
+ jsonLink.download="🎧 "+filename;
  gallery.querySelector('#ir-zip-download').href=base+'downloads/iRiver_Theme_'+s.palette+'.zip';
  if(loaded)frame.contentWindow.iriverSelect(s.palette,s.variant,s.device);
 }
