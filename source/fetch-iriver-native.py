@@ -79,14 +79,14 @@ def check_nacre_buttons(css):
         icons.add(data)
     assert len(icons) == 3, "Expected distinct fan, blossom and butterfly"
 
-for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","b1facc1e71d0d3f8892ccc13068237367875c038","Nacre","🦋 Nacre 나비자개 흑자개"),("Vitrail","vitrail-theme","3b18bc1949900f600e909d731b32e335b5c245fb","Vitrail-Blur","💠 Vitrail 유리정원 아이리스 Blur"),("Vitrail","vitrail-theme","3b18bc1949900f600e909d731b32e335b5c245fb","Vitrail-Clear","💠 Vitrail 유리정원 아이리스 Clear")]:
+for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","14a7e44e93022bbf5c4300bbd11d822ac21a5f70","Nacre","🦋 Nacre 나비자개 흑자개"),("Vitrail","vitrail-theme","9dd110dc901ac38f3d046b4da9f912249c6f7317","Vitrail-Blur","💠 Vitrail 유리정원 아이리스 Blur"),("Vitrail","vitrail-theme","9dd110dc901ac38f3d046b4da9f912249c6f7317","Vitrail-Clear","💠 Vitrail 유리정원 아이리스 Clear")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+file_name+".json")
     j=json.loads(data)
     assert j["name"] == expected_name and name+" v1.0" in j["custom_css"]
     assert "iriver" not in j["custom_css"].lower(), "Decorative theme namespace must be independent"
     assert "Native deletion and danger states must take precedence" in j["custom_css"], "Missing native deletion state fix"
     assert "#dialogue_del_mes #dialogue_del_mes_ok.menu_button" in j["custom_css"], "Missing high-specificity destructive control fix"
-    assert "#top-settings-holder > .drawer > .drawer-content {\n    transition-property: none !important;\n    animation: none !important;\n}" in j["custom_css"], "Missing drawer performance fix"
+    assert ".drawer-icon.openIcon { transform: scale(1.2);" in j["custom_css"] and "transition-property:none" not in "".join(j["custom_css"].split()).split("#top-settings-holder>.drawer>.drawer-content{")[-1].split("}")[0], "Expected native drawer motion and active icon scale"
     # CSS escaped newlines preserve the URL bytes and avoid giant text-editor lines.
     css = j["custom_css"].replace("\\" + "\n", "")
     assert max(map(len, j["custom_css"].splitlines())) < 2048, "Oversized CSS editor line"
@@ -136,10 +136,10 @@ for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","b1fac
 
 # The light inlays and winter garden share the preview host with the originals.
 for slug, revision, files in [
-    ("nacre-theme","b1facc1e71d0d3f8892ccc13068237367875c038",{
+    ("nacre-theme","14a7e44e93022bbf5c4300bbd11d822ac21a5f70",{
         "Nacre-Pearl":"🦋 Nacre 나비자개 백자개",
         "Nacre-Silver":"🦋 Nacre 나비자개 은백"}),
-    ("vitrail-theme","3b18bc1949900f600e909d731b32e335b5c245fb",{
+    ("vitrail-theme","9dd110dc901ac38f3d046b4da9f912249c6f7317",{
         "Vitrail-Dark-Blur":"💠 Vitrail 유리정원 히아신스 Blur",
         "Vitrail-Dark-Clear":"💠 Vitrail 유리정원 히아신스 Clear"})]:
     for key, label in files.items():

@@ -753,8 +753,8 @@ fs.mkdirSync(out,{recursive:true});
           assert.ok(userSkins[0][1].startsWith('linear-gradient(145deg')&&userSkins[0][1].includes('rgba(226, 232, 213, 0.8)')&&userSkins[0][1].includes('data:image/webp;base64,'),slug+' user-panel pearl finish');
           assert.deepEqual(userSkins[0].slice(2,5),['rgba(0, 0, 0, 0)','3px','9px'],slug+' user-panel borderless inlay');
         }
-        const drawerMotion=await frame.locator('#user-settings-block.openDrawer').evaluate(el=>{const s=getComputedStyle(el);return [s.transitionProperty,s.animationName]});
-        assert.deepEqual(drawerMotion,['none','none'],slug+' native drawer avoids repeated height animation');
+        const drawerMotion=await frame.locator('#user-settings-block.openDrawer').evaluate(el=>{const s=getComputedStyle(el);return [s.transitionProperty,s.transitionTimingFunction]});
+        assert.deepEqual(drawerMotion,['height, display','ease-in-out'],slug+' native drawer uses standard height transition');
         await page.locator('[data-decor-close]').click();
         assert.equal(await frame.locator('.drawer-content.openDrawer').count(),0);
         assert.ok(await frame.locator('#chat').isVisible());
