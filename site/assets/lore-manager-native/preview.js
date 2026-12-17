@@ -1,7 +1,7 @@
-import {createStandaloneLibrary} from './library-shelf.js?v=reader-cards1';
-import {configureUiLocale} from './ui-language.js?v=reader-cards1';
+import {createStandaloneLibrary} from './library-shelf.js?v=reader-cards2';
+import {configureUiLocale} from './ui-language.js?v=reader-cards2';
 import {fixtures} from './fixtures.js?v=reader-pager1';
-import {mountSettings} from './settings-ui.js?v=reader-pager1';
+import {mountSettings} from './settings-ui.js?v=reader-cards2';
 const params=new URLSearchParams(location.search),panel=params.get('panel')||'shelf',ko=params.get('lang')!=='en',t=(k,en)=>ko?k:en;
 document.documentElement.lang=ko?'ko':'en';configureUiLocale(()=>ko?'ko':'en');
 const data=fixtures(),{books,translations,prepared,types,tags}=data;

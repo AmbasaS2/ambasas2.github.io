@@ -1,4 +1,4 @@
-import { uiText } from './ui-language.js?v=reader-pager1';
+import { uiText } from './ui-language.js?v=reader-cards2';
 import { loreLanguageName } from './lore-language.js';
 import { normalizeLibraryRecent, readLibrarySession, writeLibrarySession, writeLibrarySessionPosition } from './library-session.js';
 export { normalizeLibraryRecent, readLibrarySessionPosition, writeLibrarySessionPosition } from './library-session.js';
