@@ -1,3 +1,4 @@
+const paletteIcons={"Plum_Milk":"🥛","Blueberry_Cheesecake":"🫐","Fig_Campagne":"🥖","Finder_Blue":"📁","Fog_Gray":"🌫️","Pistachio_Cherry":"🍒","Redbean_Cream":"🍨","Light":"☀️","Dark":"🌙","Riddle_Diary":"📓","Gryffindor_Dark":"🦁","Slytherin_Dark":"🐍","Ravenclaw_Dark":"🦅","Hufflepuff_Dark":"🦡"};
 const decorNames={
   "Nacre": "🦋 Nacre 나비자개 흑자개",
   "Nacre-Pearl": "🦋 Nacre 나비자개 백자개",
@@ -92,7 +93,7 @@ fs.mkdirSync(out,{recursive:true});
         if(slug==='iriver'){
           await frame.locator('#preview-root[data-ready=true][data-palette="'+key+'"]').waitFor();
           assert.equal(await page.locator('[data-ir-palette][aria-pressed=true]').getAttribute('data-ir-palette'),key);
-          assert.equal(await page.locator('#ir-json-download').getAttribute('download'),'🎧 iRiver_'+key+'_Default_Dialogue.json');
+          assert.equal(await page.locator('#ir-json-download').getAttribute('download'),paletteIcons[key]+' iRiver_'+key+'_Default_Dialogue.json');
           assert.ok((await page.locator('#ir-zip-download').getAttribute('href')).endsWith('_'+key+'.zip'));
         }else{
           await frame.locator('#preview-root[data-ready=true][data-variant="'+key+'"]').waitFor();
@@ -569,10 +570,10 @@ fs.mkdirSync(out,{recursive:true});
       const filename='iRiver_'+palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.json';
       const pageUrl=page.url();
       const [download]=await Promise.all([page.waitForEvent('download',{timeout:15000}),downloadLink.click()]);
-      assert.equal(download.suggestedFilename(),'🎧 '+filename);
+      assert.equal(download.suggestedFilename(),paletteIcons[palette]+' '+filename);
       assert.equal(await download.failure(),null);
       const downloaded=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
-      assert.equal(downloaded.name,'🎧 iRiver '+palette+' '+(variant==='default'?'Default':'Highlighter'));
+      assert.equal(downloaded.name,paletteIcons[palette]+' iRiver '+palette+' '+(variant==='default'?'Default':'Highlighter'));
       assert.ok(downloaded.custom_css.includes('iRiver Theme v2.1.1'));
       assert.equal(page.url(),pageUrl,'JSON download must not navigate away');
     }
@@ -1021,7 +1022,7 @@ fs.mkdirSync(out,{recursive:true});
         assert.ok(state.themeCSS.endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.css?v=20261217-ir-menus'));
         const filename='iRiver_'+palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.json';
         const jsonLink=page.locator('#ir-json-download');
-        assert.equal(await jsonLink.getAttribute('download'),'🎧 '+filename);
+        assert.equal(await jsonLink.getAttribute('download'),paletteIcons[palette]+' '+filename);
         assert.equal(await jsonLink.evaluate(a=>new URL(a.href).origin),new URL(base).origin);
         assert.ok((await jsonLink.getAttribute('href')).endsWith('/'+filename));
       }

@@ -6,7 +6,7 @@ import concurrent.futures, json, pathlib, urllib.request, urllib.parse, time, re
 out=pathlib.Path("public/assets/iriver-native")
 out.mkdir(parents=True, exist_ok=True)
 ST="https://raw.githubusercontent.com/SillyTavern/SillyTavern/4ed13724115cd156200cf0ea9249828c5c0ed21f/"
-IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/50fa3e793c7de8394601e6336c1c4a38eee8c5db/"
+IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/e71371c29fde0841c9f57345cc3708e394f63ad0/"
 TABS="https://raw.githubusercontent.com/AmbasaS2/SillyTavern-ChatCompletionTabs/840158d3c9955718c1e9c0428fba07a7f6df397a/"
 def download(url):
     for n in range(3):
@@ -49,9 +49,9 @@ def theme(item):
     filename="iRiver_"+key+"_"+variant+".json"
     css=j["custom_css"]
     assert "::picker(select)" in css and "--iriver-highlight" in css
-    assert j["name"].startswith("🎧 iRiver ")
-    if key in ("Light","Dark"):
-        assert j["name"]=="🎧 iRiver "+key+(" Default" if variant=="Default_Dialogue" else " Highlighter")
+    icon, separator, label = j["name"].partition(" iRiver ")
+    assert icon and separator and " " not in icon
+    assert label == key.replace("_", " ")+(" Default" if variant=="Default_Dialogue" else " Highlighter")
     assert "iRiver Theme v2.1.1" in css and ".mes_text q" in css
     assert j["timer_enabled"] and j["timestamps_enabled"]
     assert "/* Quick Reply: compact native controls" in css and "/* Native lorebook long-press controls:" in css
@@ -59,9 +59,12 @@ def theme(item):
     save("themes/"+key+"_"+variant+".css",css.encode())
     # Serve the exact upstream JSON on the guide origin so HTML download works.
     save("themes/"+filename,data)
-    return filename
+    return key, icon
 with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
     result=list(pool.map(theme,[(key,mode,v) for key,mode in palettes for v in ("Default_Dialogue","Highlighter")]))
+icons = dict(result)
+assert len(icons) == len(set(icons.values())) == 14 and all(icons[k] == v for k,v in result)
+save("palette-icons.js", ("window.iRiverIcons="+json.dumps(icons,ensure_ascii=False)+";").encode())
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
 # Decorative themes: use the exact published v1.0 JSON, including embedded art.
