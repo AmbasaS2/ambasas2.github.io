@@ -6,7 +6,7 @@ import concurrent.futures, json, pathlib, urllib.request, urllib.parse, time, re
 out=pathlib.Path("public/assets/iriver-native")
 out.mkdir(parents=True, exist_ok=True)
 ST="https://raw.githubusercontent.com/SillyTavern/SillyTavern/4ed13724115cd156200cf0ea9249828c5c0ed21f/"
-IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/60dc4e5606f8124810d32e6f2bb4f5a9a5fc9ae1/"
+IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/c79fae863a40164a3bf5d5f2c895119d6d201b84/"
 TABS="https://raw.githubusercontent.com/AmbasaS2/SillyTavern-ChatCompletionTabs/840158d3c9955718c1e9c0428fba07a7f6df397a/"
 def download(url):
     for n in range(3):
@@ -45,7 +45,12 @@ def theme(item):
     filename="iRiver_"+key+"_"+variant+".json"
     data=download(IR+"themes/"+mode+"/"+filename)
     j=json.loads(data)
+    key={"Milk":"Light","Ink":"Dark"}.get(key,key)
+    filename="iRiver_"+key+"_"+variant+".json"
     css=j["custom_css"]
+    assert "::picker(select)" in css and "--iriver-highlight" in css
+    if key in ("Light","Dark"):
+        assert j["name"]=="iRiver "+key+(" Default" if variant=="Default_Dialogue" else " Highlighter")
     assert "iRiver Theme v2.1.1" in css and ".mes_text q" in css
     assert j["timer_enabled"] and j["timestamps_enabled"]
     assert "/* Quick Reply: compact native controls" in css and "/* Native lorebook long-press controls:" in css

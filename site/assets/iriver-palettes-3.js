@@ -168,7 +168,7 @@ Object.assign(window.iRiverPalettes ||= {}, {
 
 // Monochrome palettes extracted from 60dc4e5606f8124810d32e6f2bb4f5a9a5fc9ae1
 Object.assign(window.iRiverPalettes ||= {}, {
-  "Milk": {
+  "Light": {
     "mode": "light",
     "default": {
       "blur_strength": 4,
@@ -209,7 +209,7 @@ Object.assign(window.iRiverPalettes ||= {}, {
       "quote": "quotes: none;\n    color: var(--SmartThemeBodyColor);\n    background-color: color-mix(in srgb, var(--SmartThemeBorderColor) 28%, transparent 72%);\n    border: 0;\n    margin: 0 0.06em;\n    padding: 0.08em 0.30em;\n    border-radius: 2px;\n    font: inherit;\n    box-decoration-break: clone;\n    -webkit-box-decoration-break: clone;"
     }
   },
-  "Ink": {
+  "Dark": {
     "mode": "dark",
     "default": {
       "blur_strength": 4,

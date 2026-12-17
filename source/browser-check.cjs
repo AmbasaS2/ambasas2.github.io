@@ -553,7 +553,7 @@ fs.mkdirSync(out,{recursive:true});
       assert.doesNotMatch(await page.locator('article.doc').innerText(),/감사 크레딧|커스텀 CSS와 업데이트|Acknowledgements|Custom CSS and updates|Persistent-Custom-CSS/i);
       assert.equal(await page.locator('article.doc h2').count(),1);
       assert.ok(await page.locator('article.doc a[href$="/LICENSE"]').isVisible());
-      const palette=lang==='ko'?'Milk':'Ink',variant=lang==='ko'?'default':'highlighter';
+      const palette=lang==='ko'?'Light':'Dark',variant=lang==='ko'?'default':'highlighter';
       await page.locator('[data-ir-palette="'+palette+'"]').click();
       await page.locator('[data-ir-variant="'+variant+'"]').click();
       const downloadLink=page.locator('#ir-json-download');
@@ -992,7 +992,7 @@ fs.mkdirSync(out,{recursive:true});
     assert.ok(await native.locator('html').evaluate(()=>[...document.fonts].some(f=>f.family.includes('Font Awesome')&&f.status==='loaded')),'Font Awesome font file missing');
     const checks=await page.evaluate(()=>Object.keys(window.iRiverPalettes));
     assert.equal(checks.length,14);
-    assert.ok(checks.includes('Milk')&&checks.includes('Ink'),'monochrome palettes available');
+    assert.ok(checks.includes('Light')&&checks.includes('Dark'),'monochrome palettes available');
     const initialTheme=await page.locator('html').getAttribute('data-theme');
     await page.locator('[data-filter=all]').click();
     for(const palette of checks){
@@ -1003,13 +1003,13 @@ fs.mkdirSync(out,{recursive:true});
         const state=await nativeRoot.evaluate(el=>({palette:el.dataset.palette,variant:el.dataset.variant,actual:getComputedStyle(document.documentElement).getPropertyValue('--SmartThemeBodyColor').trim(),expected:window.iRiverPalettes[el.dataset.palette][el.dataset.variant].main_text_color,quote:getComputedStyle(el.querySelector('.mes_text q')).backgroundColor,themeCSS:document.querySelector('#native-theme').getAttribute('href')}));
         assert.equal(state.palette,palette);assert.equal(state.variant,variant);assert.equal(state.actual,state.expected);
         assert.equal(state.quote==='rgba(0, 0, 0, 0)',variant==='default');
-        if(palette==='Milk'||palette==='Ink'){
+        if(palette==='Light'||palette==='Dark'){
           const bot=await native.locator('#chat > .mes[is_user="false"][is_system="false"]').first().evaluate(el=>getComputedStyle(el).backgroundColor);
           const user=await native.locator('#chat > .mes[is_user="true"][is_system="false"]').first().evaluate(el=>getComputedStyle(el).backgroundColor);
-          assert.equal(bot,palette==='Milk'?'rgb(255, 255, 255)':'rgb(32, 32, 32)',palette+' character bubble');
-          assert.equal(user,palette==='Milk'?'rgb(233, 233, 233)':'rgb(51, 51, 51)',palette+' user bubble');
+          assert.equal(bot,palette==='Light'?'rgb(255, 255, 255)':'rgb(32, 32, 32)',palette+' character bubble');
+          assert.equal(user,palette==='Light'?'rgb(233, 233, 233)':'rgb(51, 51, 51)',palette+' user bubble');
         }
-        assert.ok(state.themeCSS.endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.css?v=20261211-milk-ink-bubbles'));
+        assert.ok(state.themeCSS.endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.css?v=20261217-ir-menus'));
         const filename='iRiver_'+palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.json';
         const jsonLink=page.locator('#ir-json-download');
         assert.equal(await jsonLink.getAttribute('download'),filename);
