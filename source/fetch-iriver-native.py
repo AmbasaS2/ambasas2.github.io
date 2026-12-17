@@ -75,7 +75,7 @@ def check_nacre_buttons(css):
         icons.add(data)
     assert len(icons) == 3, "Expected distinct fan, blossom and butterfly"
 
-for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","cca81ea9bc7197d762805ed0d04ebb7d1a07f60c","Nacre","🦋 나비자개 흑자개"),("Vitrail","vitrail-theme","0e977ed99a69d02b07cb8e40955594f5eeff343c","Vitrail-Blur","💠 유리정원 아이리스 블러"),("Vitrail","vitrail-theme","0e977ed99a69d02b07cb8e40955594f5eeff343c","Vitrail-Clear","💠 유리정원 아이리스 클리어")]:
+for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","d3dcbc53eb11473b7a08377f15b15651b6b6c6bc","Nacre","🦋 Nacre 나비자개 흑자개"),("Vitrail","vitrail-theme","c906eef5c9805b6b800e252f18bd8640995502e9","Vitrail-Blur","💠 Vitrail 유리정원 아이리스 Blur"),("Vitrail","vitrail-theme","c906eef5c9805b6b800e252f18bd8640995502e9","Vitrail-Clear","💠 Vitrail 유리정원 아이리스 Clear")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+file_name+".json")
     j=json.loads(data)
     assert j["name"] == expected_name and name+" v1.0" in j["custom_css"]
@@ -132,12 +132,12 @@ for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","cca81
 
 # The light inlays and winter garden share the preview host with the originals.
 for slug, revision, files in [
-    ("nacre-theme","cca81ea9bc7197d762805ed0d04ebb7d1a07f60c",{
-        "Nacre-Pearl":"🦋 나비자개 백자개",
-        "Nacre-Silver":"🦋 나비자개 은백"}),
-    ("vitrail-theme","0e977ed99a69d02b07cb8e40955594f5eeff343c",{
-        "Vitrail-Dark-Blur":"💠 유리정원 히아신스 블러",
-        "Vitrail-Dark-Clear":"💠 유리정원 히아신스 클리어"})]:
+    ("nacre-theme","d3dcbc53eb11473b7a08377f15b15651b6b6c6bc",{
+        "Nacre-Pearl":"🦋 Nacre 나비자개 백자개",
+        "Nacre-Silver":"🦋 Nacre 나비자개 은백"}),
+    ("vitrail-theme","c906eef5c9805b6b800e252f18bd8640995502e9",{
+        "Vitrail-Dark-Blur":"💠 Vitrail 유리정원 히아신스 Blur",
+        "Vitrail-Dark-Clear":"💠 Vitrail 유리정원 히아신스 Clear"})]:
     for key, label in files.items():
         data=download(f"https://raw.githubusercontent.com/AmbasaS2/{slug}/{revision}/{key}.json")
         theme=json.loads(data)
