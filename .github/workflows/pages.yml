@@ -3,24 +3,20 @@ on:
   push:
     branches: [main]
     paths: ['site/**', 'source/**', 'package/**', '.github/workflows/pages.yml']
+  pull_request:
+    branches: [main]
+    paths: ['site/**', 'source/**', 'package/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
-  pages: write
-  id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'main' }}
   cancel-in-progress: true
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/configure-pages@v6
       - name: Generate bilingual guides
         run: |
           cp source/build-package.json source/package.json
@@ -31,22 +27,6 @@ jobs:
         run: |
           set -eu
           mkdir -p public
-          cat package/site.part.* | base64 -d > /tmp/site.zip
-          python3 - <<'PY'
-          import pathlib, zipfile
-          root = pathlib.Path("public").resolve()
-          with zipfile.ZipFile("/tmp/site.zip") as z:
-              for item in z.infolist():
-                  name = item.filename.replace(chr(92), "/")
-                  dest = (root / name).resolve()
-                  if not dest.is_relative_to(root):
-                      raise ValueError("Unsafe archive path")
-                  if name.endswith("/"):
-                      dest.mkdir(parents=True, exist_ok=True)
-                  else:
-                      dest.parent.mkdir(parents=True, exist_ok=True)
-                      dest.write_bytes(z.read(item))
-          PY
           cp -a site/. public/
           python3 source/fetch-iriver-native.py
           python3 source/assemble.py
@@ -69,9 +49,24 @@ jobs:
           curl --fail --retry 5 --retry-connrefused --retry-delay 1 http://localhost:8765/ko/index.html -o /tmp/docs-preview.html
           node source/browser-check.cjs
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
           path: public
           include-hidden-files: true
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
       - name: Verify Pages artifact visibility
         env:
           GH_TOKEN: ${{ github.token }}

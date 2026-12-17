@@ -1,0 +1,12 @@
+/site/index.html
+/site/ko/*.html
+/site/en/*.html
+/site/ko/search.json
+/site/en/search.json
+/source/package.json
+/source/package-lock.json
+/source/node_modules/
+/image-map.json
+/build-report.json
+/public/
+/qa-screenshots/
