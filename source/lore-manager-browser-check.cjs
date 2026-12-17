@@ -51,6 +51,9 @@ async function checkLoreManager(page,visit,out){
     await language.click();assert.equal(await language.getAttribute('aria-pressed'),'false');
     await language.click();assert.equal(await language.getAttribute('aria-pressed'),'true');
     assert.equal(await fr.locator('[data-action="toggle-view"]').count(),0);
+    await fr.locator('.slb-library-entry-meta').first().waitFor();
+    assert.match(await fr.locator('.slb-library-entry-meta').first().textContent(),/UID \d+/);
+    assert.ok(await fr.locator('.slb-library-dialogue').count()>0);
     const more=fr.locator('[data-action="more-tools"]').first();
     assert.ok(await more.evaluate(node=>!!node.closest('.slb-library-detail-head,.slb-library-memory-record-heading,.slb-library-diary-heading')));
     await more.click();

@@ -182,7 +182,7 @@ Your preferred default view is remembered.
 
 <p align="left"><img src="assets/readme/notion-guide/en/library-reader-menu.webp" alt="Entry actions" width="480" /></p>
 
-1. Use the language icon beside search to switch the whole book between originals and saved translations. Untranslated entries show their source without an AI request. **AI translation** translates the body, title and primary/secondary keywords into the shared translation store; activation keys remain unchanged.
+1. Use the language icon beside search to switch the whole book between originals and saved translations. Untranslated entries show their source without an AI request. Original tokens and UID appear below the full entry, and dialogue and italics use the reader skin’s colors. **AI translation** translates the body, title and primary/secondary keywords into the shared translation store; activation keys remain unchanged.
 2. The title’s **ellipsis menu** lets you edit, change activation settings, request AI translation, open the corresponding World Info entry or add a reference image.<br />For many entries at once, use bulk translation in the extension settings!
 3. **Open lorebook editor** takes you directly to the corresponding entry in the SillyTavern World Info editor.
 
@@ -613,7 +613,7 @@ Nexus는 카드파일이나 인물록, Memory는 메모리, 세계관은 백과�
 
 <p align="left"><img src="assets/readme/notion-guide/ko/library-reader-menu.webp" alt="항목의 ... 메뉴 열기" width="480" /></p>
 
-1. 검색창 옆 번역 아이콘으로 책 전체의 원문과 저장 번역을 전환합니다. 번역이 없으면 원문이 표시되며 AI를 호출하지 않습니다. **AI 번역**은 본문·제목·주/보조 키워드를 공용 번역 저장소에 저장하며, 실제 호출 키워드는 변경하지 않습니다.
+1. 검색창 옆 번역 아이콘으로 책 전체의 원문과 저장 번역을 전환합니다. 번역이 없으면 원문이 표시되며 AI를 호출하지 않습니다. 본문 끝에서는 원문 토큰과 UID를 확인할 수 있고, 대사와 기울임은 서재 테마에 맞춰 강조됩니다. **AI 번역**은 본문·제목·주/보조 키워드를 공용 번역 저장소에 저장하며, 실제 호출 키워드는 변경하지 않습니다.
 2. 제목 오른쪽 <b>… 메뉴</b>에서 수정, 발동 설정, AI 번역, 월드 인포 열기, 참고 이미지 추가 등을 할 수 있습니다.<br />여러 로어를 한꺼번에 번역하려면 확장 관리의 일괄 번역 기능을 사용해 주세요!
 3. 로어북 바로가기를 누르면 실리태번 월드 인포 편집기의 해당 로어로 바로 이동합니다.
 

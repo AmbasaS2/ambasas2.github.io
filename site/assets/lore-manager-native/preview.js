@@ -1,7 +1,7 @@
-import {createStandaloneLibrary} from './library-shelf.js?v=reader-controls1';
-import {configureUiLocale} from './ui-language.js?v=reader-controls1';
-import {fixtures} from './fixtures.js?v=reader-controls1';
-import {mountSettings} from './settings-ui.js?v=reader-controls1';
+import {createStandaloneLibrary} from './library-shelf.js?v=reader-typography1';
+import {configureUiLocale} from './ui-language.js?v=reader-typography1';
+import {fixtures} from './fixtures.js?v=reader-typography1';
+import {mountSettings} from './settings-ui.js?v=reader-typography1';
 const params=new URLSearchParams(location.search),panel=params.get('panel')||'shelf',ko=params.get('lang')!=='en',t=(k,en)=>ko?k:en;
 document.documentElement.lang=ko?'ko':'en';configureUiLocale(()=>ko?'ko':'en');
 const data=fixtures(),{books,translations,prepared,types,tags}=data;
@@ -63,7 +63,7 @@ const ok=[t('확인','Confirm'),true];
 function localMarkdown(el,text){
  const blocks=String(text).split(/\n{2,}/);
  for(const block of blocks){let line=block.trim();if(!line)continue;const match=line.match(/^#{1,6}\s+([^\n]+)(?:\n([\s\S]*))?$/);if(match){let h=document.createElement('h4');h.textContent=match[1];el.append(h);line=match[2]||'';if(!line)continue}
-  const p=document.createElement('p');const parts=line.split(/(\*\*[^*\n]+\*\*)/g);for(const part of parts){if(part.startsWith('**')&&part.endsWith('**')){let b=document.createElement('strong');b.textContent=part.slice(2,-2);p.append(b)}else p.append(document.createTextNode(part))}p.style.whiteSpace='pre-wrap';el.append(p)
+  const p=document.createElement('p');const parts=line.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g);for(const part of parts){if(part.startsWith('**')&&part.endsWith('**')){let b=document.createElement('strong');b.textContent=part.slice(2,-2);p.append(b)}else if(part.startsWith('*')&&part.endsWith('*')&&part.length>2){let em=document.createElement('em');em.textContent=part.slice(1,-1);p.append(em)}else p.append(document.createTextNode(part))}p.style.whiteSpace='pre-wrap';el.append(p)
  }
 }
 const entryImages={},covers={};
@@ -451,8 +451,8 @@ function quickGuide(topic){
             "Original / translation"
           ],
           "body": [
-            "검색창 옆 번역 아이콘을 켜면 책 전체의 저장된 번역을, 끄면 원문을 읽습니다. 번역이 없으면 원문이 표시되며 AI를 호출하지 않습니다. 항목 제목 오른쪽 …에서 수정하거나 AI 번역을 요청하세요.",
-            "Use the language icon beside search to show saved translations across the book or switch back to originals. Untranslated entries show their source, without AI calls. Use the ellipsis beside an entry title to edit or request AI translation."
+            "검색창 옆 번역 아이콘을 켜면 책 전체의 저장된 번역을, 끄면 원문을 읽습니다. 번역이 없으면 원문이 표시되며 AI를 호출하지 않습니다. 항목 제목 오른쪽 …에서 수정하거나 AI 번역을 요청하세요. 본문 아래에는 원문 토큰과 UID가 표시됩니다.",
+            "Use the language icon beside search to show saved translations across the book or switch back to originals. Untranslated entries show their source, without AI calls. Use the ellipsis beside an entry title to edit or request AI translation. Original token count and UID appear below the full entry."
           ]
         },
         {
@@ -700,7 +700,7 @@ library=createStandaloneLibrary({
  getLoreTargets:()=>({names:[{value:'Remus Lupin',label:t('리무스 루핀','Remus Lupin')},{value:'Sirius Black',label:t('시리우스 블랙','Sirius Black')}],tags:[{value:'marauders',label:t('마루더즈','Marauders')},{value:'hogwarts',label:t('호그와트','Hogwarts')}]}),
  document,allowAutomaticFocus:()=>!initializing,listBooks:()=>Object.keys(books),linkedBooks:()=>new Set(linkedNames),getCharacterName:()=>t('리무스 루핀','Remus Lupin'),
  loadBook:async book=>books[book]?safeCopy(books[book]):null,loadTranslations:async()=>true,probeTranslationFiles:async()=>null,
- translationFor:libraryTranslation,searchTranslationFor:(book,entry)=>translations[book]?.[entry.uid],renderReadMarkdown:localMarkdown,
+ translationFor:libraryTranslation,searchTranslationFor:(book,entry)=>translations[book]?.[entry.uid],renderReadMarkdown:localMarkdown,getEntryTokenCount:(_book,entry)=>Math.ceil(Array.from(String(entry.content||'')).length/4),
  saveContent:async(book,uid,old,next)=>{const entry=books[book].entries[uid];entry.content=next;translateOriginal(book,entry);return safeCopy(books[book])},
  saveTranslation:async(book,entry,next)=>{translations[book]??={};translations[book][entry.uid]={...(translations[book][entry.uid]||prepared[book]?.[entry.uid]||{}),text:next};if(prefs.sync){books[book].entries[entry.uid].content=next;return safeCopy(books[book])}return null},
  saveTitle:async(book,entry,kind,next)=>{

@@ -1,7 +1,7 @@
 // Fictional Marauders records used by the local preview; no ST user files.
 const rows={
  Nexus:[
- ['Current relationship','현재 관계','Remus, Sirius and James have been close friends since their first year. Peter Parker somehow became the fourth Marauder.','리무스, 시리우스, 제임스는 1학년부터 친한 친구다. 어쩌다 보니 피터 파커가 네 번째 마루더즈가 됐다.','Marauders, friendship, 마루더즈'],
+ ['Current relationship','현재 관계','Remus, Sirius and James have been close friends since their first year. Peter Parker somehow became the fourth Marauder. “We all belong here,” James says. *Remus smiles.*','리무스, 시리우스, 제임스는 1학년부터 친한 친구다. 어쩌다 보니 피터 파커가 네 번째 마루더즈가 됐다. “우린 모두 여기 함께 있는 거야.” 제임스가 말했다. *리무스가 웃었다.*','Marauders, friendship, 마루더즈'],
  ['Remus and the chocolate','리무스와 초콜릿','Remus keeps chocolate in his bag and offers it to friends when they are tired.','리무스는 가방에 초콜릿을 챙겨 다니며 지친 친구들에게 나눠 준다.','Remus, chocolate, 리무스, 초콜릿'],
  ['A promise among friends','친구들의 약속','They promised not to leave anyone behind, even when a prank goes spectacularly wrong.','장난이 크게 잘못되더라도 누구도 혼자 두지 않기로 약속했다.','promise, friend, 약속']
  ],
