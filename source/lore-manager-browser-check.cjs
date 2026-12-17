@@ -70,6 +70,17 @@ async function checkLoreManager(page,visit,out){
     assert.equal(await fr.locator('#slb-library-reader-memory-view').isVisible(),false);
     await menu.click();
    }
+   if(id==='page'){
+    const count=fr.locator('.slb-library-entry-stepper > span');
+    assert.equal(await count.count(),1);
+    assert.equal(await fr.locator('.slb-library-diary-page-number,.slb-library-diary-pager > span').count(),0);
+    assert.equal(await fr.locator('.slb-library-diary-pager > button').count(),4);
+    const before=await count.textContent();
+    await fr.locator('.slb-library-diary-pager [data-action="diary-next"]').click();
+    assert.notEqual(await count.textContent(),before);
+    await fr.locator('.slb-library-entry-stepper [data-action="reader-entry-prev"]').click();
+    assert.equal(await count.textContent(),before);
+   }
    if(id==='reader'){
     const language=fr.locator('[data-action="book-language"]');
     assert.equal(await language.locator('.fa-language').count(),1);
