@@ -599,10 +599,11 @@ fs.mkdirSync(out,{recursive:true});
             try{
               dialog.showModal();
               const outer=getComputedStyle(dialog),inner=getComputedStyle(dialog.querySelector('.popup-content'));
-              return {outer:outer.backgroundColor,inner:[inner.backgroundColor,inner.backgroundImage,inner.borderTopWidth,inner.borderTopLeftRadius,inner.boxShadow]};
+              return {outer:outer.backgroundColor,trim:[outer.backgroundImage,outer.boxShadow],inner:[inner.backgroundColor,inner.backgroundImage,inner.borderTopWidth,inner.borderTopLeftRadius,inner.boxShadow]};
             }finally{dialog.close();dialog.remove();}
           });
           assert.equal(modalSkin.outer,'rgb(248, 245, 237)',slug+' opaque original dialog shell');
+          assert.deepEqual(modalSkin.trim,['none','none'],slug+' single dialog edge');
           assert.deepEqual(modalSkin.inner,['rgba(0, 0, 0, 0)','none','0px','0px','none'],slug+' no nested confirmation card');
         }
         if(name==='Nacre'){
@@ -769,7 +770,7 @@ fs.mkdirSync(out,{recursive:true});
         if(name==='Vitrail'){
           // Compare fields and headings to the approved user-settings finish across every native drawer.
           const readField=el=>{const s=getComputedStyle(el);return {face:s.backgroundColor,radius:[s.borderTopLeftRadius,s.borderTopRightRadius,s.borderBottomRightRadius,s.borderBottomLeftRadius],edge:s.borderTopColor,bottom:s.borderBottomColor,shadow:s.boxShadow,image:s.backgroundImage};};
-          const nativeFieldExpected={face:'rgb(255, 253, 245)',radius:['2px','7px','2px','7px'],edge:'rgba(195, 180, 150, 0.44)',bottom:'rgb(179, 154, 112)',shadow:'none'};
+          const nativeFieldExpected={face:'rgb(255, 253, 245)',radius:['2px','7px','2px','7px'],edge:'rgba(195, 180, 150, 0.44)',bottom:'rgba(195, 180, 150, 0.44)',shadow:'none'};
           const assertField=(skin,label)=>{
             const {image,...paint}=skin;
             assert.deepEqual(paint,nativeFieldExpected,slug+' '+label+' approved glass fields');
@@ -789,7 +790,14 @@ fs.mkdirSync(out,{recursive:true});
               fixture.innerHTML='<select><option>Default</option></select><input class="text_pole" type="search" value="Search"><span class="select2-container"><span class="select2-selection select2-selection--single"><span class="select2-selection__rendered">Model</span></span><span class="select2-selection select2-selection--multiple"><span class="select2-selection__choice">Lorebook</span></span></span>';
               el.append(fixture);
               const field=x=>{const s=getComputedStyle(x);return {face:s.backgroundColor,radius:[s.borderTopLeftRadius,s.borderTopRightRadius,s.borderBottomRightRadius,s.borderBottomLeftRadius],edge:s.borderTopColor,bottom:s.borderBottomColor,shadow:s.boxShadow,image:s.backgroundImage};};
-              try{return [...fixture.querySelectorAll('select,input,.select2-selection')].map(field)}finally{fixture.remove();}
+              try{
+                const select=fixture.querySelector('select');
+                if(getComputedStyle(select).appearance==='base-select'){
+                  const picker=getComputedStyle(select,'::picker(select)');
+                  if(picker.scrollbarWidth!=='thin'||picker.scrollbarColor==='auto')throw Error('Missing themed picker scrollbar');
+                }
+                return [...fixture.querySelectorAll('select,input,.select2-selection')].map(field);
+              }finally{fixture.remove();}
             });
             for(const [i,skin] of probes.entries()){
               assertField(skin,tab+' native field '+i);
