@@ -70,6 +70,26 @@ async function checkLoreManager(page,visit,out){
     assert.equal(await fr.locator('#slb-library-reader-memory-view').isVisible(),false);
     await menu.click();
    }
+   if(id==='card'){
+    const toc=fr.locator('.slb-library-catalog-toc');
+    await toc.locator('summary').click();
+    const cards=toc.locator('.slb-library-clean-list-row');
+    assert.ok(await cards.count()>0);
+    assert.equal(await fr.locator('[data-action="catalog-jump"]').count(),0);
+    await cards.first().click();
+    if(await toc.evaluate(el=>el.open))await toc.locator('summary').click();
+    assert.equal(await fr.locator('.slb-library-detail').isVisible(),true);
+   }
+   if(['card','world','contents','page'].includes(id)){
+    const borders=await fr.locator('.slb-library-reader-frame :is(.slb-library-catalog-toc,.slb-library-diary-toc,.slb-library-index-layout,.slb-library-index,.slb-library-clean-list)').evaluateAll(els=>els.map(el=>{
+     const s=getComputedStyle(el);return [s.borderTopWidth,s.borderRightWidth,s.borderBottomWidth,s.borderLeftWidth];
+    }));
+    assert.ok(borders.flat().every(w=>w==='0px'),JSON.stringify(borders));
+   }
+   if(id==='world'||id==='contents'){
+    const gap=await fr.locator('.slb-library-reader-inner').evaluate(e=>e.querySelector('.slb-library-detail-head h3').getBoundingClientRect().top-e.querySelector('#slb-library-world-contents').getBoundingClientRect().bottom);
+    assert.ok(gap>=0&&gap<=18,'heading gap '+gap);
+   }
    if(id==='page'){
     const count=fr.locator('.slb-library-entry-stepper > span');
     assert.equal(await count.count(),1);
