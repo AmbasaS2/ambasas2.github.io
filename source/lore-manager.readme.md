@@ -94,7 +94,7 @@ Tap the gear at the upper right of the shelf.
 
 <p align="left"><img src="assets/readme/notion-guide/en/library-settings.webp" alt="Lorebook library settings" width="480" /></p>
 
-- **Tags / categories:** choose Untagged or a saved tag from the shelf dropdown. Use Save or Manage in the book’s tag picker.
+- **Tags / categories:** choose Untagged or a saved tag from the shelf dropdown. Open the ellipsis beside the title for counts, activation modes and tag Save or Manage.
 - **Favorites:** Select the star beside a book title. The shelf star toggles the favorites filter.
 - **Show only books linked to current character:** shows all books if none are linked.
 - **Resume reading:** tap the book and entry title displayed on the shelf to return to the same entry.<br />Your reading position in a long entry is restored too.
@@ -103,7 +103,7 @@ Tap the gear at the upper right of the shelf.
 
 ### ③ Choose a reading format that suits each book (whatever you like!)
 
-Open a book and choose a **reading format**!<br />Try Card file or People for Nexus, Memory for event records, and Encyclopedia for world lore. Change them to suit your taste.
+Open the ellipsis beside the book title and choose a **reading format**!<br />Try Card file or People for Nexus, Memory for event records, and Encyclopedia for world lore. Change them to suit your taste.
 
 #### 🗂️ Card file
 
@@ -122,7 +122,7 @@ A format for reading memories as the story unfolds.<br />
 
 <p align="left"><img src="assets/readme/notion-guide/en/reading-world.webp" alt="Encyclopedia" width="480" /></p>
 
-A wiki-like way to read information about the world, such as places, organizations and history.
+A wiki-like way to read information about the world, such as places, organizations and history. Only the selected entry appears in the reading area.
 
 #### 👥 People
 
@@ -144,7 +144,7 @@ Reading formats and sorting do not change the original lorebook data or injectio
 
 #### Three memory reading modes
 
-Shelf gear → Memory reading view: choose Timeline, Continuous or Page by page.
+Book title ellipsis → Memory reading view: choose Timeline, Continuous or Page by page.
 
 **Timeline (default)**
 
@@ -533,7 +533,7 @@ https://github.com/AmbasaS2/lore-manager
 
 <p align="left"><img src="assets/readme/notion-guide/ko/library-settings.webp" alt="로어북 서재 설정 확대" width="480" /></p>
 
-- <b>태그/분류:</b> 태그 선택 메뉴에서 미분류나 원하는 태그를 고릅니다. 책의 태그 창에서 저장 또는 관리를 사용하세요.
+- <b>태그/분류:</b> 태그 선택 메뉴에서 미분류나 원하는 태그를 고릅니다. 책 제목 옆 …에서 항목 수, 발동 방식별 개수와 태그를 확인하고 저장 또는 관리를 사용하세요.
 - <b>즐겨찾기:</b> 책 제목 옆 별을 눌러 지정합니다. 서가의 별로 즐겨찾기만 보거나 이전 범위로 돌아갈 수 있어요.
 - <b>현재 캐릭터에 연결된 로어북만 보기:</b> 연결된 책이 없다면 전체 표시
 - <b>이어 읽기:</b> 서재에 표시된 책과 항목 제목을 누르면 같은 항목으로 돌아갑니다.<br />긴 항목에서는 읽던 본문 위치도 복원합니다.
@@ -542,7 +542,7 @@ https://github.com/AmbasaS2/lore-manager
 
 ### ③ 책마다 어울리는 읽기 방식 선택하기 (취향대로!)
 
-책을 열고 <b>보기 방식</b> 메뉴에서 골라 주세요!<br />
+책을 열고 제목 옆 …의 <b>보기 방식</b>에서 골라 주세요!<br />
 Nexus는 카드파일이나 인물록, Memory는 메모리, 세계관은 백과사전으로 시작해 보세요. 취향에 맞게 바꿔도 됩니다.
 
 #### 🗂️ 카드파일
@@ -561,7 +561,7 @@ Nexus는 카드파일이나 인물록, Memory는 메모리, 세계관은 백과�
 
 <p align="left"><img src="assets/readme/notion-guide/ko/reading-world.webp" alt="reading-world" width="480" /></p>
 
-장소, 조직, 역사 등 세계관 정보를 위키처럼 읽기 좋은 방식입니다.
+장소, 조직, 역사 등 세계관 정보를 위키처럼 읽기 좋은 방식입니다. 목차에서 고른 로어 하나만 본문에 표시됩니다.
 
 #### 👥 인물록
 
@@ -581,7 +581,7 @@ Nexus는 카드파일이나 인물록, Memory는 메모리, 세계관은 백과�
 
 #### 메모리 보기 방식 세 가지
 
-서가 톱니바퀴 → 메모리 보기 방식에서 타임라인, 연속 기록장, 페이지 넘김을 고르세요.
+책 제목 옆 … → 메모리 보기 방식에서 타임라인, 연속 기록장, 페이지 넘김을 고르세요.
 
 <b>타임라인 (기본)</b>
 

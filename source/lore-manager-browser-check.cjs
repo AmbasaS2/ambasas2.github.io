@@ -57,6 +57,18 @@ async function checkLoreManager(page,visit,out){
     assert.equal(await fr.locator('.slb-library-order-select').isVisible(),true);
     await toc.click();
     assert.equal(await fr.locator('[data-action="reader-entry-next"]').isVisible(),true);
+    await toc.click();
+    const entries=fr.locator('.slb-library-index-item');
+    await entries.nth(1).click();
+    assert.equal(await fr.locator('.slb-library-index-paper > *').count(),1);
+    assert.equal(await fr.locator('.slb-library-detail-world').getAttribute('data-uid'),await entries.nth(1).getAttribute('data-uid'));
+    await toc.click();
+    const menu=fr.locator('.slb-library-book-meta summary');
+    await menu.click();
+    assert.equal(await fr.locator('#slb-library-book-type').isVisible(),true);
+    assert.equal(await fr.locator('.slb-library-book-counts').isVisible(),true);
+    assert.equal(await fr.locator('#slb-library-reader-memory-view').isVisible(),false);
+    await menu.click();
    }
    if(id==='reader'){
     const language=fr.locator('[data-action="book-language"]');
@@ -116,7 +128,7 @@ async function checkLoreManager(page,visit,out){
  const get=async id=>{await showTheme(page,id);const iframe=page.locator('iframe[data-lm-preview="'+id+'"]');await iframe.scrollIntoViewIfNeeded();const fr=iframe.contentFrame();await fr.locator('html[data-ready="true"]').waitFor({state:'attached'});return fr};
  const quick=await get('quick');await quick.locator('#lm-extension-toggle').click();await quick.locator('#lm-open').click();await quick.locator('[data-action="select-book"][data-book="Nexus"]').waitFor();await quick.locator('[data-action="select-book"][data-book="Nexus"]').click();await quick.locator('.slb-library-reader-frame').waitFor();
  const shelf=await get('shelf');await shelf.locator('[data-action="settings"]').click();await shelf.locator('#slb-library-theme-mode').selectOption('blackberry');await shelf.locator('#slb-library-overlay[data-library-theme="blackberry"]').waitFor();await shelf.locator('[data-action="settings"]').click();
- await shelf.locator('[data-action="select-book"][data-book="Memory"]').click();await shelf.locator('.slb-library-memory-record').first().waitFor();await shelf.locator('#slb-library-reader-memory-view').selectOption('page');await shelf.locator('[data-action="diary-next"]').first().click();await shelf.locator('[data-action="minimize"]').click();await shelf.locator('[data-action="restore"]').click();await shelf.locator('.slb-library-shell').waitFor();
+ await shelf.locator('[data-action="select-book"][data-book="Memory"]').click();await shelf.locator('.slb-library-memory-record').first().waitFor();await shelf.locator('.slb-library-book-meta summary').click();await shelf.locator('#slb-library-reader-memory-view').selectOption('page');if(await shelf.locator('.slb-library-book-tag-picker').isVisible())await shelf.locator('.slb-library-book-meta summary').click();await shelf.locator('[data-action="diary-next"]').first().click();await shelf.locator('[data-action="minimize"]').click();await shelf.locator('[data-action="restore"]').click();await shelf.locator('.slb-library-shell').waitFor();
  const search=await get('search');const searchField=search.locator('#slb-library-shelf-search');
  await searchField.fill('초콜릿');assert.equal(await search.locator('[data-action="global-result"]').count(),0);
  // A newly initialized guide preview must not steal keyboard focus from an active search.
