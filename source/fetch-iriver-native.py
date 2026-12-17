@@ -6,7 +6,7 @@ import concurrent.futures, json, pathlib, urllib.request, urllib.parse, time, re
 out=pathlib.Path("public/assets/iriver-native")
 out.mkdir(parents=True, exist_ok=True)
 ST="https://raw.githubusercontent.com/SillyTavern/SillyTavern/4ed13724115cd156200cf0ea9249828c5c0ed21f/"
-IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/e28fc55a5f717a8ec9d67e28afa725a230b644ef/"
+IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/20e49ad66076c778ae62e2eec0478f58c18c49f0/"
 TABS="https://raw.githubusercontent.com/AmbasaS2/SillyTavern-ChatCompletionTabs/840158d3c9955718c1e9c0428fba07a7f6df397a/"
 def download(url):
     for n in range(3):
@@ -79,7 +79,7 @@ def check_nacre_buttons(css):
         icons.add(data)
     assert len(icons) == 3, "Expected distinct fan, blossom and butterfly"
 
-for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","d3dcbc53eb11473b7a08377f15b15651b6b6c6bc","Nacre","🦋 Nacre 나비자개 흑자개"),("Vitrail","vitrail-theme","c906eef5c9805b6b800e252f18bd8640995502e9","Vitrail-Blur","💠 Vitrail 유리정원 아이리스 Blur"),("Vitrail","vitrail-theme","c906eef5c9805b6b800e252f18bd8640995502e9","Vitrail-Clear","💠 Vitrail 유리정원 아이리스 Clear")]:
+for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","b1facc1e71d0d3f8892ccc13068237367875c038","Nacre","🦋 Nacre 나비자개 흑자개"),("Vitrail","vitrail-theme","3b18bc1949900f600e909d731b32e335b5c245fb","Vitrail-Blur","💠 Vitrail 유리정원 아이리스 Blur"),("Vitrail","vitrail-theme","3b18bc1949900f600e909d731b32e335b5c245fb","Vitrail-Clear","💠 Vitrail 유리정원 아이리스 Clear")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+file_name+".json")
     j=json.loads(data)
     assert j["name"] == expected_name and name+" v1.0" in j["custom_css"]
@@ -136,10 +136,10 @@ for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","d3dcb
 
 # The light inlays and winter garden share the preview host with the originals.
 for slug, revision, files in [
-    ("nacre-theme","d3dcbc53eb11473b7a08377f15b15651b6b6c6bc",{
+    ("nacre-theme","b1facc1e71d0d3f8892ccc13068237367875c038",{
         "Nacre-Pearl":"🦋 Nacre 나비자개 백자개",
         "Nacre-Silver":"🦋 Nacre 나비자개 은백"}),
-    ("vitrail-theme","c906eef5c9805b6b800e252f18bd8640995502e9",{
+    ("vitrail-theme","3b18bc1949900f600e909d731b32e335b5c245fb",{
         "Vitrail-Dark-Blur":"💠 Vitrail 유리정원 히아신스 Blur",
         "Vitrail-Dark-Clear":"💠 Vitrail 유리정원 히아신스 Clear"})]:
     for key, label in files.items():
