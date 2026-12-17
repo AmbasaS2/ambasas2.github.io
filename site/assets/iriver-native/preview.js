@@ -114,7 +114,7 @@ window.iriverSelect=async(palette,variant,device)=>{
  s.palette=palette;s.variant=variant;s.device=device||s.device;
  const p=palettes[palette][variant];const h=document.documentElement;for(const [k,v] of Object.entries(colors))h.style.setProperty('--'+v,p[k]);
  document.body.dataset.previewDark=String(palettes[palette].mode==='dark');
- const n=++seq,link=document.getElementById('native-theme'),href='themes/'+palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.css?v=20261217-drawers';
+ const n=++seq,link=document.getElementById('native-theme'),href='themes/'+palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.css?v=20261217-lcd';
  root.dataset.ready='false';root.dataset.palette=palette;root.dataset.variant=variant;
  if(link.getAttribute('href')!==href){
   await new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=reject;link.setAttribute('href',href)});

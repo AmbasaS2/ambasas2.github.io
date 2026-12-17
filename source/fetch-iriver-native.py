@@ -6,7 +6,7 @@ import concurrent.futures, json, pathlib, urllib.request, urllib.parse, time, re
 out=pathlib.Path("public/assets/iriver-native")
 out.mkdir(parents=True, exist_ok=True)
 ST="https://raw.githubusercontent.com/SillyTavern/SillyTavern/4ed13724115cd156200cf0ea9249828c5c0ed21f/"
-IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/f8831fc393c33af188782408652c1b7cb0115ffb/"
+IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/d7203e0adcabbadaac6c0cb45d19c7e999b2fa55/"
 TABS="https://raw.githubusercontent.com/AmbasaS2/SillyTavern-ChatCompletionTabs/840158d3c9955718c1e9c0428fba07a7f6df397a/"
 def download(url):
     for n in range(3):
@@ -49,6 +49,7 @@ def theme(item):
     filename="iRiver_"+key+"_"+variant+".json"
     css=j["custom_css"]
     assert "::picker(select)" in css and "--iriver-highlight" in css
+    assert "--iriver-status" in css and ".toast-progress { display: none; }" in css
     icon, separator, label = j["name"].partition(" iRiver ")
     assert icon and separator and " " not in icon
     assert label == key.replace("_", " ")+(" Default" if variant=="Default_Dialogue" else " Highlighter")
