@@ -13,7 +13,7 @@ export function loreManagerGuide($,l){
   const wide=['quick','window','settings','translation','bulk','integrated','bulk-edit','tokens','backup','restore','export','reset'].includes(id);
   const title=t(k,en).replace(/^(?:🗂️|📕|🌍|👥|🍎|🌙|📖|🕰️)\s*/u,'');
   const height=id==='quick'?290:wide&&id!=='window'?540:640;
-  return '<section class="lm-guide-example" id="'+(anchor||'lm-'+id)+'"><h4 class="suite-feature-heading"><span aria-hidden="true">'+icons[id]+'</span><span>'+esc(title)+'</span></h4><p class="suite-guide-hint">'+esc(t(hk,he)).replace(/\n/g,'<br>')+'</p><iframe title="'+esc(title)+'" data-lm-preview="'+id+'" src="../assets/lore-manager-native/preview.html?v=reader-pager1&amp;lang='+l+'&amp;panel='+id+'" loading="lazy" class="lm-guide-frame '+(wide?'lm-wide':'lm-reader-frame')+(id==='blackberry'?' lm-narrow':'')+'" style="height:'+height+'px" referrerpolicy="no-referrer"></iframe></section>';
+  return '<section class="lm-guide-example" id="'+(anchor||'lm-'+id)+'"><h4 class="suite-feature-heading"><span aria-hidden="true">'+icons[id]+'</span><span>'+esc(title)+'</span></h4><p class="suite-guide-hint">'+esc(t(hk,he)).replace(/\n/g,'<br>')+'</p><iframe title="'+esc(title)+'" data-lm-preview="'+id+'" src="../assets/lore-manager-native/preview.html?v=reader-ebook1&amp;lang='+l+'&amp;panel='+id+'" loading="lazy" class="lm-guide-frame '+(wide?'lm-wide':'lm-reader-frame')+(id==='blackberry'?' lm-narrow':'')+'" style="height:'+height+'px" referrerpolicy="no-referrer"></iframe></section>';
  };
  const paragraphs=s=>(Array.isArray(s)?s:String(s).split(/(?<=[.!?])\s+(?=[\p{L}\p{N}])/u)).map(x=>'<p>'+esc(x)+'</p>').join('');
  const notes=(...items)=>'<aside class="callout suite-guide-notes">'+items.map(([a,b,c,d])=>'<div class="suite-note-group"><strong>'+esc(t(a,b))+'</strong>'+paragraphs(t(c,d))+'</div>').join('')+'</aside>';
@@ -43,7 +43,7 @@ export function loreManagerGuide($,l){
  frame('card','🗂️ 카드파일','🗂️ Card file','Nexus의 관계나 설정 카드를 선택해 보세요.','Choose a relationship or rule card in Nexus.')+
  frame('timeline','📕 메모리 · 타임라인','📕 Memory: timeline','날짜와 제목을 훑어보고 전문 읽기와 전문 접기를 눌러 보세요.','Scan dates and titles, then expand and collapse the full record.')+
  frame('world','🌍 백과사전','🌍 Encyclopedia','목차를 펼쳐 호그와트의 장소를 선택하거나 좌우 화살표로 이동하세요. 선택한 로어 하나만 본문에 표시됩니다.','Expand contents to choose a Hogwarts location, or use the arrows. Only the selected entry appears in the reading area.')+
- frame('people','👥 인물록','👥 People','인물 이름을 눌러 프로필을 읽어 보세요.','Select a character to read their profile.')+
+ frame('people','👥 인물록','👥 People','인물을 선택한 뒤, 위의 인물 목록을 펼쳐 다른 프로필을 선택해 보세요.','Select a character, then expand the list above to choose another profile.')+
  options('📖 보기 방식은 책마다 바꿀 수 있어요','📖 Choose a format for each book',[
  ['카드파일','Card file','Nexus처럼 관계와 설정을 짧은 카드로 읽기 좋아요.','Useful for concise relationships and facts in Nexus.'],
  ['메모리','Memory','완료 사건을 타임라인, 연속 기록장, 페이지 넘김으로 읽습니다.','Read completed scenes as a timeline, continuous stream or pages.'],

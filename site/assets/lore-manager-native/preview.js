@@ -1,4 +1,4 @@
-import {createStandaloneLibrary} from './library-shelf.js?v=reader-pager1';
+import {createStandaloneLibrary} from './library-shelf.js?v=reader-ebook1';
 import {configureUiLocale} from './ui-language.js?v=reader-pager1';
 import {fixtures} from './fixtures.js?v=reader-pager1';
 import {mountSettings} from './settings-ui.js?v=reader-pager1';

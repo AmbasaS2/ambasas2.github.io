@@ -81,6 +81,39 @@ async function checkLoreManager(page,visit,out){
     await fr.locator('.slb-library-entry-stepper [data-action="reader-entry-prev"]').click();
     assert.equal(await count.textContent(),before);
    }
+   if(['people','world','contents','page','card'].includes(id)){
+    if(id==='people'){
+     await fr.locator('[data-action="entry"]').first().click();
+     assert.equal(await fr.locator('[data-action="people-back"],.slb-library-person-back').count(),0);
+     const toc=fr.locator('[data-action="people-toc-toggle"]');
+     await toc.click();
+     assert.equal(await fr.locator('#slb-library-people-contents').isVisible(),true);
+     await toc.click();
+     await fr.locator('[data-action="settings"]').click();
+     await fr.locator('#slb-library-theme-mode').selectOption('ebook');
+     await fr.locator('#slb-library-overlay[data-library-theme="ebook"]').waitFor();
+     if(await fr.locator('#slb-library-theme-mode').isVisible())await fr.locator('[data-action="settings"]').click();
+     const padding=await fr.locator('.slb-library-reader-frame').evaluate(el=>[getComputedStyle(el).padding,getComputedStyle(el.querySelector('.slb-library-ebook-paper')).padding,getComputedStyle(el.querySelector('.slb-library-reader-inner')).padding]);
+     assert.deepEqual(padding,['0px','0px','4px 6px']);
+    }
+    const stepper=fr.locator('.slb-library-entry-stepper');
+    await stepper.waitFor();
+    const overlay=fr.locator('#slb-library-overlay');
+    const previous=await overlay.evaluate(el=>el.style.getPropertyValue('--slb-font-scale'));
+    try{
+     for(const scale of [.9,1.25]){
+      await overlay.evaluate((el,n)=>el.style.setProperty('--slb-font-scale',String(n)),scale);
+      const sizes=await stepper.evaluate(el=>{
+       const font=n=>parseFloat(getComputedStyle(n).fontSize);
+       const label=el.parentElement.querySelector('.slb-library-toc-label,.slb-library-catalog-toc summary');
+       return {count:font(el.querySelector('span')),label:label?font(label):null,arrows:[...el.querySelectorAll('button')].map(b=>[font(b.querySelector('i')),getComputedStyle(b).borderTopWidth])};
+      });
+      assert.ok(Math.abs(sizes.count-11*scale)<.05,JSON.stringify(sizes));
+      if(sizes.label!==null)assert.ok(Math.abs(sizes.label-sizes.count)<.05,JSON.stringify(sizes));
+      assert.ok(sizes.arrows.every(([size,border])=>Math.abs(size-11*scale*.85)<.05&&border==='0px'),JSON.stringify(sizes));
+     }
+    }finally{await overlay.evaluate((el,value)=>el.style.setProperty('--slb-font-scale',value),previous);}
+   }
    if(id==='reader'){
     const language=fr.locator('[data-action="book-language"]');
     assert.equal(await language.locator('.fa-language').count(),1);
