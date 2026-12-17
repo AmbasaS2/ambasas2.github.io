@@ -1,4 +1,4 @@
-import {uiHtml} from './ui-language.js';
+import {uiHtml} from './ui-language.js?v=reader-controls1';
 // Native settings markup, extracted from the pinned upstream createAIBar and createQuickTranslationOptions.
 export const settingsMarkup=()=>`
         <div class="inline-drawer">

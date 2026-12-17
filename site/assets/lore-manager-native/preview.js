@@ -1,7 +1,7 @@
-import {createStandaloneLibrary} from './library-shelf.js?v=reader153';
-import {configureUiLocale} from './ui-language.js';
-import {fixtures} from './fixtures.js';
-import {mountSettings} from './settings-ui.js?v=backup1';
+import {createStandaloneLibrary} from './library-shelf.js?v=reader-controls1';
+import {configureUiLocale} from './ui-language.js?v=reader-controls1';
+import {fixtures} from './fixtures.js?v=reader-controls1';
+import {mountSettings} from './settings-ui.js?v=reader-controls1';
 const params=new URLSearchParams(location.search),panel=params.get('panel')||'shelf',ko=params.get('lang')!=='en',t=(k,en)=>ko?k:en;
 document.documentElement.lang=ko?'ko':'en';configureUiLocale(()=>ko?'ko':'en');
 const data=fixtures(),{books,translations,prepared,types,tags}=data;
@@ -97,7 +97,13 @@ function imageSave(map,key,file){if(map[key])URL.revokeObjectURL(map[key]);if(fi
 const safeCopy=v=>structuredClone(v);
 const translate=(book,entry)=>{const r=prepared[book]?.[entry.uid];if(!r)throw Error(t('저장된 번역을 찾을 수 없습니다.','No prepared translation is available.'));translations[book]??={};translations[book][entry.uid]=safeCopy(r);return translations[book][entry.uid]};
 function translateOriginal(book,entry){if(prefs.retranslate)translate(book,entry)}
-function libraryTranslation(book,entry){const x=translations[book]?.[entry.uid];if(!x)return null;return x}
+function libraryTranslation(book,entry){
+ const x=translations[book]?.[entry.uid];if(!x)return null;
+ const sample=prepared[book]?.[entry.uid];
+ const sources=sample?.keywordSources;
+ return {...x,key:sources&&JSON.stringify(entry.key)!==JSON.stringify(sources.key)?'':x.key,
+  keysecondary:sources&&JSON.stringify(entry.keysecondary)!==JSON.stringify(sources.keysecondary)?'':x.keysecondary};
+}
 async function reviseDraft({text,start,end,kind,stillCurrent,onStart}){
  const selected=end>start?text.slice(start,end):text;
  const request=await dialog(t('AI 수정','AI editing'),'<label>'+t('수정 지시','Editing instruction')+'<textarea class="text_pole" name="instruction" placeholder="'+e(t('문장을 간결하게 다듬어 줘','Make the text more concise'))+'"></textarea></label>',[cancel,[t('미리보기','Preview'),true]]);
@@ -320,16 +326,16 @@ function quickGuide(topic){
     {
       "key": "recall",
       "nav": [
-        "주입 방식",
-        "Recall mode"
+        "발동 설정",
+        "Activation settings"
       ],
       "heading": [
-        "서재에서 주입 방식만 바로 바꾸기",
-        "Change injection mode directly in the library"
+        "서재에서 발동 설정 바꾸기",
+        "Change activation settings directly in the library"
       ],
       "lead": [
-        "엔트리 제목 옆의 기존 파랑, 초록 또는 사슬 아이콘을 누르면 네 가지 선택지가 열립니다.",
-        "Select the blue, green or chain icon beside an entry to open the four choices."
+        "제목 옆 아이콘으로 주입 방식을 바꾸거나, 더보기 → 발동 설정에서 발동 조건·그룹·주기·적용 대상을 수정하세요.",
+        "Change the mode using the title icon, or open More → Activation settings to edit activation, groups, timing and scope."
       ],
       "steps": [
         {
@@ -362,8 +368,8 @@ function quickGuide(topic){
             "Source preservation"
           ],
           "body": [
-            "본문, 번역, 키워드, 순서 등 다른 데이터는 변경하지 않습니다. 기본 편집기에서도 같은 주입 방식을 확인할 수 있습니다.",
-            "The body, translation, keys and order stay unchanged. The native editor sees the same saved mode."
+            "아이콘으로 주입 방식만 바꾸면 키워드와 순서는 그대로입니다. 발동 설정 창에서는 수정한 설정만 저장하며, 저장된 키워드 번역은 읽기용입니다.",
+            "The title icon only changes the recall mode. The activation settings dialog saves only edited settings; stored keyword translations are read-only."
           ]
         }
       ],
@@ -438,6 +444,17 @@ function quickGuide(topic){
         "Choose languages and a connection, then translate the entries you need."
       ],
       "steps": [
+        {
+          "icon": "language",
+          "label": [
+            "원문 / 번역 보기",
+            "Original / translation"
+          ],
+          "body": [
+            "검색창 옆 번역 아이콘을 켜면 책 전체의 저장된 번역을, 끄면 원문을 읽습니다. 번역이 없으면 원문이 표시되며 AI를 호출하지 않습니다. 항목 제목 오른쪽 …에서 수정하거나 AI 번역을 요청하세요.",
+            "Use the language icon beside search to show saved translations across the book or switch back to originals. Untranslated entries show their source, without AI calls. Use the ellipsis beside an entry title to edit or request AI translation."
+          ]
+        },
         {
           "icon": "language",
           "label": [
@@ -670,6 +687,17 @@ library=createStandaloneLibrary({
   entry.disable=mode==='disabled';
   return safeCopy(books[book]);
  },
+ saveLoreSettings:async(book,original,patch)=>{
+  const entry=books[book].entries[original.uid];
+  if(!entry||JSON.stringify(entry)!==JSON.stringify(original))throw Error(t('다른 화면에서 변경되었습니다.','Entry changed in another view.'));
+  const next={...patch};if(Object.hasOwn(next,'mode')){
+   entry.constant=next.mode==='constant';entry.vectorized=next.mode==='vectorized';entry.disable=next.mode==='disabled';delete next.mode;
+  }
+  if(Object.hasOwn(next,'useProbability'))next.probability=next.useProbability?(next.probability??entry.probability??100):null;
+  if(Object.hasOwn(next,'position'))next.role=next.position===4?(next.role??entry.role??0):null;
+  Object.assign(entry,safeCopy(next));return safeCopy(books[book]);
+ },
+ getLoreTargets:()=>({names:[{value:'Remus Lupin',label:t('리무스 루핀','Remus Lupin')},{value:'Sirius Black',label:t('시리우스 블랙','Sirius Black')}],tags:[{value:'marauders',label:t('마루더즈','Marauders')},{value:'hogwarts',label:t('호그와트','Hogwarts')}]}),
  document,allowAutomaticFocus:()=>!initializing,listBooks:()=>Object.keys(books),linkedBooks:()=>new Set(linkedNames),getCharacterName:()=>t('리무스 루핀','Remus Lupin'),
  loadBook:async book=>books[book]?safeCopy(books[book]):null,loadTranslations:async()=>true,probeTranslationFiles:async()=>null,
  translationFor:libraryTranslation,searchTranslationFor:(book,entry)=>translations[book]?.[entry.uid],renderReadMarkdown:localMarkdown,

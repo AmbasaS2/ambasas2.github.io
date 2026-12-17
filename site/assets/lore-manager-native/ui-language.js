@@ -1,8 +1,8 @@
 // Automatic UI language selection, following SillyTavern (no new saved setting).
 // Only call these helpers on extension-authored display strings, never lorebook content.
-import { SETTINGS_UI } from './ui-language-settings.js';
-import { LIBRARY_UI } from './ui-language-library.js';
-import { EDITOR_UI } from './ui-language-editor.js';
+import { SETTINGS_UI } from './ui-language-settings.js?v=reader-controls1';
+import { LIBRARY_UI } from './ui-language-library.js?v=reader-controls1';
+import { EDITOR_UI } from './ui-language-editor.js?v=reader-controls1';
 const EXTRA_UI = Object.freeze({
   "최근 원문 교체 백업": ["Latest source replacement backup", "直近の原文置換バックアップ", "最近的原文替换备份", "最近的原文取代備份", "Última copia del original reemplazado"],
   "항목 원문 복원": ["Restore entry source", "項目の原文を復元", "恢复条目原文", "還原條目原文", "Restaurar el original de la entrada"],

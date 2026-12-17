@@ -44,6 +44,43 @@ async function checkLoreManager(page,visit,out){
    }else if(['bulk-edit','tokens'].includes(id))await fr.locator('#lm-editor #world_popup').waitFor();
    else if(settingsIds.has(id))await fr.locator('#slb-ai-tools').waitFor();
    else await fr.locator('#slb-library-overlay .slb-library-shell').waitFor();
+   if(id==='reader'){
+    const language=fr.locator('[data-action="book-language"]');
+    assert.equal(await language.locator('.fa-language').count(),1);
+    assert.equal(await language.getAttribute('aria-pressed'),'true');
+    await language.click();assert.equal(await language.getAttribute('aria-pressed'),'false');
+    await language.click();assert.equal(await language.getAttribute('aria-pressed'),'true');
+    assert.equal(await fr.locator('[data-action="toggle-view"]').count(),0);
+    const more=fr.locator('[data-action="more-tools"]').first();
+    assert.ok(await more.evaluate(node=>!!node.closest('.slb-library-detail-head,.slb-library-memory-record-heading,.slb-library-diary-heading')));
+    await more.click();
+    const open=fr.locator('[data-action="lore-settings"]');
+    assert.equal(await open.textContent(),lang==='ko'?'발동 설정':'Activation settings');
+    await open.click();
+    const dialog=fr.locator('.slb-library-lore-dialog');
+    await dialog.waitFor();
+    assert.equal(await dialog.locator('.slb-library-lore-translation').count(),2);
+    assert.ok((await dialog.boundingBox()).width<=430);
+    const tabs=dialog.getByRole('tab');
+    assert.equal(await dialog.locator('.slb-library-lore-tabs button').count(),3);
+    await dialog.locator('.slb-library-lore-help-button').click();
+    const help=fr.locator('.slb-library-lore-help-dialog');
+    assert.equal(await help.locator('.slb-library-lore-help-section').count(),3);
+    await help.locator('.slb-library-cover-dismiss').click();
+    assert.equal(await help.count(),0);
+    await dialog.locator('[data-lore-field="position"]').selectOption('1');
+    await tabs.nth(1).click();
+    await dialog.locator('[data-lore-field="group"]').fill('demo group');
+    await tabs.nth(2).click();
+    await dialog.locator('[data-lore-field="trigger-continue"]').check();
+    await dialog.locator('.slb-library-cover-save').click();
+    await dialog.waitFor({state:'detached'});
+    await more.click();await open.click();
+    await dialog.waitFor();await tabs.nth(1).click();
+    assert.equal(await dialog.locator('[data-lore-field="group"]').inputValue(),'demo group');
+    await dialog.locator('[data-action="cover-cancel"]').last().click();
+    await dialog.waitFor({state:'detached'});
+   }
   }
  }
  await visit('ko/lore-manager.html');
