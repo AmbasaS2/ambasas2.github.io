@@ -95,6 +95,7 @@ async function checkLoreManager(page,visit,out){
     await dialog.locator('.slb-library-lore-help-button').click();
     const help=fr.locator('.slb-library-lore-help-dialog');
     assert.equal(await help.locator('.slb-library-lore-help-section').count(),3);
+    assert.equal(await help.locator('dt > i.fa-solid').count(),28);
     assert.equal(await help.locator('dt').count(),28);
     assert.equal(await fr.locator('.slb-library-breadcrumb').count(),0);
     assert.equal(await fr.locator('.slb-library-reader-book-tags .slb-library-book-meta').count(),1);
