@@ -697,7 +697,7 @@ library=createStandaloneLibrary({
   if(Object.hasOwn(next,'position'))next.role=next.position===4?(next.role??entry.role??0):null;
   Object.assign(entry,safeCopy(next));return safeCopy(books[book]);
  },
- getLoreTargets:()=>({names:[{value:'Remus Lupin',label:t('리무스 루핀','Remus Lupin')},{value:'Sirius Black',label:t('시리우스 블랙','Sirius Black')}],tags:[{value:'marauders',label:t('마루더즈','Marauders')},{value:'hogwarts',label:t('호그와트','Hogwarts')}]}),
+ getLoreTargets:()=>({modern:true,personas:[{value:'example.png',label:t('내 페르소나','My persona')}],names:[{value:'Remus Lupin',label:t('리무스 루핀','Remus Lupin')},{value:'Sirius Black',label:t('시리우스 블랙','Sirius Black')}],tags:[{value:'marauders',label:t('마루더즈','Marauders')},{value:'hogwarts',label:t('호그와트','Hogwarts')}]}),
  document,allowAutomaticFocus:()=>!initializing,listBooks:()=>Object.keys(books),linkedBooks:()=>new Set(linkedNames),getCharacterName:()=>t('리무스 루핀','Remus Lupin'),
  loadBook:async book=>books[book]?safeCopy(books[book]):null,loadTranslations:async()=>true,probeTranslationFiles:async()=>null,
  translationFor:libraryTranslation,searchTranslationFor:(book,entry)=>translations[book]?.[entry.uid],renderReadMarkdown:localMarkdown,getEntryTokenCount:(_book,entry)=>Math.ceil(Array.from(String(entry.content||'')).length/4),
