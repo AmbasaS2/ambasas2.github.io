@@ -44,6 +44,20 @@ async function checkLoreManager(page,visit,out){
    }else if(['bulk-edit','tokens'].includes(id))await fr.locator('#lm-editor #world_popup').waitFor();
    else if(settingsIds.has(id))await fr.locator('#slb-ai-tools').waitFor();
    else await fr.locator('#slb-library-overlay .slb-library-shell').waitFor();
+   if(id==='world'||id==='contents'){
+    const toc=fr.locator('[data-action="world-toc-toggle"]');
+    assert.equal(await toc.getAttribute('aria-expanded'),'false');
+    const search=fr.locator('#slb-library-search');
+    assert.equal(await search.isVisible(),true);
+    const original=await search.boundingBox();
+    await search.focus();
+    const focused=await search.boundingBox();
+    assert.ok(Math.abs(original.x-focused.x)<=1&&Math.abs(original.y-focused.y)<=1);
+    await toc.click();
+    assert.equal(await fr.locator('.slb-library-order-select').isVisible(),true);
+    await toc.click();
+    assert.equal(await fr.locator('[data-action="reader-entry-next"]').isVisible(),true);
+   }
    if(id==='reader'){
     const language=fr.locator('[data-action="book-language"]');
     assert.equal(await language.locator('.fa-language').count(),1);

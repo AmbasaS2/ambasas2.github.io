@@ -138,7 +138,7 @@ Reading formats and sorting do not change the original lorebook data or injectio
 
 - Display 5 / 10 / 20 entries at a time. Tap the page number to jump.
 - Order↑/↓ sorts by the actual Order value; Title↑/↓ sorts by title.
-- In Memory, Encyclopedia and People, use the arrow next to Contents to collapse the list.<br />The body stays in place!
+- Reading contents start collapsed. Select Contents to open the list, page size and sorting. Use the left and right arrows to move between entries.<br />The body stays in place!
 
 </details>
 
@@ -576,7 +576,7 @@ Nexus는 카드파일이나 인물록, Memory는 메모리, 세계관은 백과�
 
 - 5/10/20개씩 표시. 페이지 번호를 눌러 이동
 - Order↑/↓는 실제 순서값, 제목↑/↓는 제목 기준 정렬
-- 메모리, 백과사전, 인물록에서는 목차 제목의 화살표로 목차를 접을 수 있습니다.<br />본문은 그대로 유지!
+- 읽기 화면의 목차는 기본적으로 접혀 있습니다. 목차 제목을 눌러 펼치면 목록·표시 개수·정렬을 사용할 수 있습니다. 좌우 화살표로 로어를 이동합니다.<br />본문은 그대로 유지!
 </details>
 
 #### 메모리 보기 방식 세 가지
@@ -604,7 +604,7 @@ Nexus는 카드파일이나 인물록, Memory는 메모리, 세계관은 백과�
 <details>
 <summary>💡 메모리 보기 조작법</summary>
 
-타임라인과 연속 기록장은 목차 옆 표시 개수와 정렬을 사용하며 5/10/20개씩 더 볼 수 있습니다.<br />타임라인에서 <b>전문 읽기</b>를 누르면 그 자리에서 본문 전문이 펼쳐집니다.<br /><b>전문 접기</b>를 누르면 다시 미리보기로 돌아옵니다.<br />선택한 기본 보기를 기억합니다.
+타임라인과 연속 기록장은 목차를 펼쳐 표시 개수와 정렬을 사용하며 5/10/20개씩 더 볼 수 있습니다.<br />타임라인에서 <b>전문 읽기</b>를 누르면 그 자리에서 본문 전문이 펼쳐집니다.<br /><b>전문 접기</b>를 누르면 다시 미리보기로 돌아옵니다.<br />선택한 기본 보기를 기억합니다.
 </details>
 
 #### 원문과 번역문 읽기/수정하기

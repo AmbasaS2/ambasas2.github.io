@@ -1,7 +1,7 @@
-import {createStandaloneLibrary} from './library-shelf.js?v=reader-help2';
-import {configureUiLocale} from './ui-language.js?v=reader-help2';
-import {fixtures} from './fixtures.js?v=reader-help2';
-import {mountSettings} from './settings-ui.js?v=reader-help2';
+import {createStandaloneLibrary} from './library-shelf.js?v=reader-compact1';
+import {configureUiLocale} from './ui-language.js?v=reader-compact1';
+import {fixtures} from './fixtures.js?v=reader-compact1';
+import {mountSettings} from './settings-ui.js?v=reader-compact1';
 const params=new URLSearchParams(location.search),panel=params.get('panel')||'shelf',ko=params.get('lang')!=='en',t=(k,en)=>ko?k:en;
 document.documentElement.lang=ko?'ko':'en';configureUiLocale(()=>ko?'ko':'en');
 const data=fixtures(),{books,translations,prepared,types,tags}=data;
@@ -242,8 +242,8 @@ function quickGuide(topic){
             "Reading styles"
           ],
           "body": [
-            "카드파일은 설정, 메모리는 사건, 백과사전은 세계관, 인물록은 NPC 기록에 잘 어울립니다.",
-            "Card files suit settings, Memory suits events, Encyclopedia suits lore, and People suits NPC records."
+            "카드파일은 설정, 메모리는 사건, 백과사전은 세계관, 인물록은 NPC 기록에 잘 어울립니다. 로어를 읽을 때 목차는 기본적으로 접혀 있고, 펼치면 목록·표시 개수·정렬을 사용할 수 있습니다. 좌우 화살표는 이전·다음 로어를 엽니다.",
+            "Card files suit settings, Memory suits events, Encyclopedia suits lore, and People suits NPC records. In reading views, contents start collapsed; expand them for the list, page size and sorting. The left and right arrows open the previous or next entry."
           ]
         },
         {
