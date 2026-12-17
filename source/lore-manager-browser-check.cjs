@@ -69,6 +69,18 @@ async function checkLoreManager(page,visit,out){
     await dialog.locator('.slb-library-lore-help-button').click();
     const help=fr.locator('.slb-library-lore-help-dialog');
     assert.equal(await help.locator('.slb-library-lore-help-section').count(),3);
+    assert.equal(await help.locator('dt').count(),28);
+    assert.equal(await fr.locator('.slb-library-breadcrumb').count(),0);
+    assert.equal(await fr.locator('.slb-library-reader-book-tags .slb-library-book-meta').count(),1);
+    const scrollbar=loc=>loc.evaluate(el=>getComputedStyle(el).scrollbarColor);
+    const palette=await scrollbar(fr.locator('.slb-library-screen-scroll'));
+    assert.equal(await scrollbar(dialog.locator('.slb-library-lore-scroll')),palette);
+    assert.equal(await scrollbar(help.locator('.slb-library-lore-help-scroll')),palette);
+    await help.locator('[role="tab"]').nth(1).click();
+    assert.equal(await help.locator('.slb-library-lore-help-section:visible dt').count(),7);
+    assert.match(await help.locator('.slb-library-lore-help-section:visible').textContent(),/200%/);
+    await help.locator('[role="tab"]').nth(2).click();
+    assert.equal(await help.locator('.slb-library-lore-help-section:visible dt').count(),4);
     await help.locator('.slb-library-cover-dismiss').click();
     assert.equal(await help.count(),0);
     await dialog.locator('[data-lore-field="position"]').selectOption('1');
