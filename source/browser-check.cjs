@@ -1,4 +1,4 @@
-const paletteIcons={"Plum_Milk":"🥛","Blueberry_Cheesecake":"🫐","Fig_Campagne":"🥖","Finder_Blue":"📁","Fog_Gray":"🌫️","Pistachio_Cherry":"🍒","Redbean_Cream":"🍨","Light":"☀️","Dark":"🌙","Riddle_Diary":"📓","Gryffindor_Dark":"🦁","Slytherin_Dark":"🐍","Ravenclaw_Dark":"🦅","Hufflepuff_Dark":"🦡"};
+const paletteIcons={"Plum_Milk":"🥛","Blueberry_Cheesecake":"🫐","Fig_Campagne":"🥖","Finder_Blue":"📁","Fog_Gray":"🌫️","Pistachio_Cherry":"🍒","Redbean_Cream":"🍨","Light":"🎧","Dark":"🎧","Riddle_Diary":"📓","Gryffindor_Dark":"🦁","Slytherin_Dark":"🐍","Ravenclaw_Dark":"🦅","Hufflepuff_Dark":"🦡"};
 const decorNames={
   "Nacre": "🦋 Nacre 나비자개 흑자개",
   "Nacre-Pearl": "🦋 Nacre 나비자개 백자개",
@@ -1019,7 +1019,7 @@ fs.mkdirSync(out,{recursive:true});
           assert.equal(bot,palette==='Light'?'rgb(255, 255, 255)':'rgb(32, 32, 32)',palette+' character bubble');
           assert.equal(user,palette==='Light'?'rgb(233, 233, 233)':'rgb(51, 51, 51)',palette+' user bubble');
         }
-        assert.ok(state.themeCSS.endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.css?v=20261217-tabs'));
+        assert.ok(state.themeCSS.endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.css?v=20261217-headphones'));
         const filename='iRiver_'+palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.json';
         const jsonLink=page.locator('#ir-json-download');
         assert.equal(await jsonLink.getAttribute('download'),paletteIcons[palette]+' '+filename);

@@ -6,7 +6,7 @@ import concurrent.futures, json, pathlib, urllib.request, urllib.parse, time, re
 out=pathlib.Path("public/assets/iriver-native")
 out.mkdir(parents=True, exist_ok=True)
 ST="https://raw.githubusercontent.com/SillyTavern/SillyTavern/4ed13724115cd156200cf0ea9249828c5c0ed21f/"
-IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/20e49ad66076c778ae62e2eec0478f58c18c49f0/"
+IR="https://raw.githubusercontent.com/AmbasaS2/iriver-theme/b98bddb057296fe0e3c043b163b410a6a7c1af64/"
 TABS="https://raw.githubusercontent.com/AmbasaS2/SillyTavern-ChatCompletionTabs/840158d3c9955718c1e9c0428fba07a7f6df397a/"
 def download(url):
     for n in range(3):
@@ -64,7 +64,8 @@ def theme(item):
 with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
     result=list(pool.map(theme,[(key,mode,v) for key,mode in palettes for v in ("Default_Dialogue","Highlighter")]))
 icons = dict(result)
-assert len(icons) == len(set(icons.values())) == 14 and all(icons[k] == v for k,v in result)
+assert icons["Light"] == icons["Dark"] == "🎧"
+assert len(icons) == 14 and len(set(icons.values())) == 13 and all(icons[k] == v for k,v in result)
 save("palette-icons.js", ("window.iRiverIcons="+json.dumps(icons,ensure_ascii=False)+";").encode())
 print("Native preview assets: "+str(len(files)+1)+" ST files, "+str(len(result))+" original iRiver stylesheets.")
 
