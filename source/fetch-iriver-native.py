@@ -69,7 +69,7 @@ def check_nacre_buttons(css):
         icons.add(data)
     assert len(icons) == 3, "Expected distinct fan, blossom and butterfly"
 
-for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","a0a8ac7d78dc310c9b2fd32a7f188f602d5ad3f0","Nacre","🦋 Nacre_나비 자개"),("Vitrail","vitrail-theme","3c4f2783a73a6a614f69c9e0939a8ac3f7a28e6e","Vitrail-Blur","💠 Vitrail_유리 정원 Blur"),("Vitrail","vitrail-theme","3c4f2783a73a6a614f69c9e0939a8ac3f7a28e6e","Vitrail-Clear","💠 Vitrail_유리 정원 Clear")]:
+for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","1294f58048103e3425eaf0359d2643f7301f92ca","Nacre","🦋 Nacre_나비 자개"),("Vitrail","vitrail-theme","ef62a5f5e538f01660476feacab420521fd7e44b","Vitrail-Blur","💠 Vitrail_유리 정원 Blur"),("Vitrail","vitrail-theme","ef62a5f5e538f01660476feacab420521fd7e44b","Vitrail-Clear","💠 Vitrail_유리 정원 Clear")]:
     data=download("https://raw.githubusercontent.com/AmbasaS2/"+slug+"/"+revision+"/"+file_name+".json")
     j=json.loads(data)
     assert j["name"] == expected_name and name+" v1.0" in j["custom_css"]
@@ -83,7 +83,7 @@ for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","a0a8a
     assert "#user-settings-block #customCSS { white-space: pre !important;" in css, "Missing CSS editor layout guard"
     composer = css.rsplit("/* v1.0 — selected A finish: final sculpted composer objects.", 1)
     assert len(composer) == 2, "Missing final composer section"
-    assert "padding:3px 8px 8px !important;" in composer[1], "Native composer spacing missing"
+    assert "padding:3px 8px 8px;" in composer[1], "Native composer spacing missing"
     assert f"flex-basis:calc(100% - var(--{name.lower()}-send-control-size) - 5px)" not in composer[1], "Unexpected composer width override"
     assert all("--composer-object-"+role+":" in composer[1] for role in ("menu","extensions","send"))
     assert "--composer-surround:" in composer[1], "Missing surrounding ornamental art"
@@ -106,7 +106,7 @@ for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","a0a8a
         assert "background:"+command_face+";" in enabled_prompt, "Enabled prompts must use the existing pearl command finish"
         assert "border-block-end-color:#b39a7033" in enabled_prompt, "Enabled prompt seam must remain subdued"
         compact_wi = css.split("#WorldInfo #WIMultiSelector + .range-block .inline-drawer-header {", 1)[1].split("}", 1)[0]
-        assert "background: transparent !important;" in compact_wi and "border: 0 !important;" in compact_wi, "Compact lorebook activation heading must remain undecorated"
+        assert "background: transparent;" in compact_wi and "border: 0;" in compact_wi, "Compact lorebook activation heading must remain undecorated"
         assert css.count("#WIMultiSelector + .range-block .inline-drawer-header, .mes_text *") == 1, "The single shared floral-heading rule must exclude compact lorebook headings"
         assert "background-color:var(--glass-field) !important;" in css and "--glass-field:#fffdf5;" in css, "Missing common native glass field"
         assert "#rm_api_block > .wide100p > .flex-container > h3," in css and "#WorldInfo > .flex-container > h3," in css, "Missing native panel title structure"
@@ -114,7 +114,7 @@ for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","a0a8a
         assert "#WorldInfo .select2-selection--single,\n#WorldInfo .select2-selection--multiple {\n    border-radius: var(--vitrail-radius)" not in css, "Obsolete lorebook capsule style"
         assert "background:#e8dfed !important;" not in css, "Unexpected solid lilac command face"
         parameter_row = css.split("body #left-nav-panel #range_block_openai > .range-block {", 1)[1].split("}", 1)[0]
-        assert "background:transparent !important;" in parameter_row and "border-radius:0 !important;" in parameter_row, "Parameter rows must remain open, not colored cards"
+        assert "background:transparent;" in parameter_row and "border-radius:0;" in parameter_row, "Parameter rows must remain open, not colored cards"
         assert "#range_block_openai > .range-block:has(> .toggle-description)" not in css, "Obsolete toggle callout override"
         assert "/* Text commands are glass tabs; icon-only commands retain their bare glyph." not in css, "Competing user-settings button skin"
         assert "/* Icon-only controls do not sit inside glossy rectangular keycaps." not in css, "Competing transparent action-button skin"
@@ -126,10 +126,10 @@ for name,slug,revision,file_name,expected_name in [("Nacre","nacre-theme","a0a8a
 
 # The light inlays and winter garden share the preview host with the originals.
 for slug, revision, files in [
-    ("nacre-theme","a0a8ac7d78dc310c9b2fd32a7f188f602d5ad3f0",{
+    ("nacre-theme","1294f58048103e3425eaf0359d2643f7301f92ca",{
         "Nacre-Pearl":"🦋 Nacre_나비 자개 Light · 백자개",
         "Nacre-Silver":"🦋 Nacre_나비 자개 Light · 은백"}),
-    ("vitrail-theme","3c4f2783a73a6a614f69c9e0939a8ac3f7a28e6e",{
+    ("vitrail-theme","ef62a5f5e538f01660476feacab420521fd7e44b",{
         "Vitrail-Dark-Blur":"💠 Vitrail_유리 정원 Dark Blur",
         "Vitrail-Dark-Clear":"💠 Vitrail_유리 정원 Dark Clear"})]:
     for key, label in files.items():
