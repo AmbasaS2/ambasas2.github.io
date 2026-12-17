@@ -1,5 +1,5 @@
-import {createStandaloneLibrary} from './library-shelf.js?v=reader-flat1';
-import {configureUiLocale} from './ui-language.js?v=reader-pager1';
+import {createStandaloneLibrary} from './library-shelf.js?v=reader-cards1';
+import {configureUiLocale} from './ui-language.js?v=reader-cards1';
 import {fixtures} from './fixtures.js?v=reader-pager1';
 import {mountSettings} from './settings-ui.js?v=reader-pager1';
 const params=new URLSearchParams(location.search),panel=params.get('panel')||'shelf',ko=params.get('lang')!=='en',t=(k,en)=>ko?k:en;
@@ -36,7 +36,7 @@ if(panel==='linked'){
   }
  }catch{}
 }
-const prefs={theme:['mac','blackberry','ebook','antique'].includes(panel)?panel:'mac',rows:3,launcher:44,fontScale:100,linked:true,favorites:[],tagOrder:[...new Set(Object.values(tags).flat())],memory:['continuous','page'].includes(panel)?panel:'timeline',size:{},position:{},pageSize:5,order:'normal',recent:null,auto:false,sync:false,retranslate:false};
+const prefs={theme:['mac','blackberry','ebook','antique'].includes(panel)?panel:'mac',rows:3,launcher:44,fontScale:100,linked:true,favoritesEnabled:true,favorites:[],tagOrder:[...new Set(Object.values(tags).flat())],memory:['continuous','page'].includes(panel)?panel:'timeline',size:{},position:{},pageSize:5,order:'normal',recent:null,auto:false,sync:false,retranslate:false};
 const workspace=document.querySelector('#lm-workspace'),menu=document.querySelector('#lm-menu'),toast=document.querySelector('#lm-toast');
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastTimer;
@@ -728,7 +728,7 @@ library=createStandaloneLibrary({
  getTheme:()=>prefs.theme,setTheme:async v=>prefs.theme=v,getLauncherSize:()=>prefs.launcher,setLauncherSize:async v=>prefs.launcher=v,getFontScale:()=>prefs.fontScale,setFontScale:async v=>prefs.fontScale=v,
  getWindowSize:n=>prefs.size[n]||{width:Math.min(prefs.theme==='blackberry'?350:460,innerWidth-16),height:Math.min(640,innerHeight-16)},setWindowSize:(v,n)=>prefs.size[n]=v,getWindowPosition:n=>prefs.position[n]||null,setWindowPosition:(v,n)=>prefs.position[n]=v,
  getShelfRows:()=>prefs.rows,setShelfRows:async v=>prefs.rows=v,getListPageSize:()=>prefs.pageSize,setListPageSize:async v=>prefs.pageSize=v,getListOrder:()=>prefs.order,setListOrder:async v=>prefs.order=v,
- getMemoryView:()=>prefs.memory,setMemoryView:async v=>prefs.memory=v,getLinkedOnly:()=>prefs.linked,setLinkedOnly:async v=>prefs.linked=v,getFavorites:()=>prefs.favorites,setFavorites:async v=>prefs.favorites=[...v],
+ getMemoryView:()=>prefs.memory,setMemoryView:async v=>prefs.memory=v,getLinkedOnly:()=>prefs.linked,setLinkedOnly:async v=>prefs.linked=v,getFavoritesEnabled:()=>prefs.favoritesEnabled,setFavoritesEnabled:async v=>prefs.favoritesEnabled=v,getFavorites:()=>prefs.favorites,setFavorites:async v=>prefs.favorites=[...v],
  getRecent:()=>prefs.recent,setRecent:v=>prefs.recent=v,getResumeScope:()=>panel+'-'+(ko?'ko':'en'),notify
 });
 menu.innerHTML='<button type="button" class="menu_button lm-menu-action" id="lm-open"><i class="fa-solid fa-otter" aria-hidden="true"></i><span>'+t('로어북 매니저','Lorebook Manager')+'</span></button>';

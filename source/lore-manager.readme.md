@@ -95,7 +95,7 @@ Tap the gear at the upper right of the shelf.
 <p align="left"><img src="assets/readme/notion-guide/en/library-settings.webp" alt="Lorebook library settings" width="480" /></p>
 
 - **Tags / categories:** choose Untagged or a saved tag from the shelf dropdown. Open the ellipsis beside the title for counts, activation modes and tag Save or Manage.
-- **Favorites:** Select the star beside a book title. The shelf star toggles the favorites filter.
+- **Favorites:** Select the star to the left of a book title. The shelf star toggles the favorites filter. Disable or restore favorites in the gear settings without losing saved favorites.
 - **Show only books linked to current character:** shows all books if none are linked.
 - **Resume reading:** tap the book and entry title displayed on the shelf to return to the same entry.<br />Your reading position in a long entry is restored too.
 
@@ -103,7 +103,7 @@ Tap the gear at the upper right of the shelf.
 
 ### ③ Choose a reading format that suits each book (whatever you like!)
 
-Open the ellipsis beside the book title and choose a **reading format**!<br />Try Card file or People for Nexus, Memory for event records, and Encyclopedia for world lore. Change them to suit your taste.
+Open the ellipsis beside the book title and choose a **classification**!<br />Try Card file or People for Nexus, Memory for event records, and Encyclopedia for world lore. Change them to suit your taste.
 
 #### 🗂️ Card file
 
@@ -138,7 +138,7 @@ Reading formats and sorting do not change the original lorebook data or injectio
 
 - Display 5 / 10 / 20 entries at a time. Tap the page number to jump.
 - Order↑/↓ sorts by the actual Order value; Title↑/↓ sorts by title.
-- Reading contents start collapsed. Select Contents to open the list, page size and sorting. Use the left and right arrows to move between entries.<br />The body stays in place!
+- Card file keeps its card list open and shows only the selected entry. Other reading contents start collapsed. Select Contents to open the list, page size and sorting. Use the left and right arrows to move between entries.<br />The body stays in place!
 
 </details>
 
@@ -182,7 +182,7 @@ Your preferred default view is remembered.
 
 <p align="left"><img src="assets/readme/notion-guide/en/library-reader-menu.webp" alt="Entry actions" width="480" /></p>
 
-1. Use the language icon beside search to switch the whole book between originals and saved translations. Untranslated entries show their source without an AI request. Original tokens and UID appear below the full entry, and dialogue and italics use the reader skin’s colors. **AI translation** translates the body, title and primary/secondary keywords into the shared translation store; activation keys remain unchanged.
+1. Use the language icon to the left of Minimize to switch the whole book between originals and saved translations. Untranslated entries show their source without an AI request. Original tokens and UID appear below the full entry, and dialogue and italics use the reader skin’s colors. **AI translation** translates the body, title and primary/secondary keywords into the shared translation store; activation keys remain unchanged.
 2. The title’s **ellipsis menu** lets you edit, change activation settings, request AI translation, open the corresponding World Info entry or add a reference image. The question mark beside Activation settings opens the field-by-field guide.<br />For many entries at once, use bulk translation in the extension settings!
 3. **Open lorebook editor** takes you directly to the corresponding entry in the SillyTavern World Info editor.
 
@@ -534,7 +534,7 @@ https://github.com/AmbasaS2/lore-manager
 <p align="left"><img src="assets/readme/notion-guide/ko/library-settings.webp" alt="로어북 서재 설정 확대" width="480" /></p>
 
 - <b>태그/분류:</b> 태그 선택 메뉴에서 미분류나 원하는 태그를 고릅니다. 책 제목 옆 …에서 항목 수, 발동 방식별 개수와 태그를 확인하고 저장 또는 관리를 사용하세요.
-- <b>즐겨찾기:</b> 책 제목 옆 별을 눌러 지정합니다. 서가의 별로 즐겨찾기만 보거나 이전 범위로 돌아갈 수 있어요.
+- <b>즐겨찾기:</b> 책 제목 왼쪽의 별을 눌러 지정합니다. 톱니바퀴에서 즐겨찾기 사용을 끄거나 다시 켤 수 있습니다. 서가의 별로 즐겨찾기만 보거나 이전 범위로 돌아갈 수 있어요.
 - <b>현재 캐릭터에 연결된 로어북만 보기:</b> 연결된 책이 없다면 전체 표시
 - <b>이어 읽기:</b> 서재에 표시된 책과 항목 제목을 누르면 같은 항목으로 돌아갑니다.<br />긴 항목에서는 읽던 본문 위치도 복원합니다.
 
@@ -542,7 +542,7 @@ https://github.com/AmbasaS2/lore-manager
 
 ### ③ 책마다 어울리는 읽기 방식 선택하기 (취향대로!)
 
-책을 열고 제목 옆 …의 <b>보기 방식</b>에서 골라 주세요!<br />
+책을 열고 제목 옆 …의 <b>분류 방식</b>에서 골라 주세요!<br />
 Nexus는 카드파일이나 인물록, Memory는 메모리, 세계관은 백과사전으로 시작해 보세요. 취향에 맞게 바꿔도 됩니다.
 
 #### 🗂️ 카드파일
@@ -576,7 +576,7 @@ Nexus는 카드파일이나 인물록, Memory는 메모리, 세계관은 백과�
 
 - 5/10/20개씩 표시. 페이지 번호를 눌러 이동
 - Order↑/↓는 실제 순서값, 제목↑/↓는 제목 기준 정렬
-- 읽기 화면의 목차는 기본적으로 접혀 있습니다. 목차 제목을 눌러 펼치면 목록·표시 개수·정렬을 사용할 수 있습니다. 좌우 화살표로 로어를 이동합니다.<br />본문은 그대로 유지!
+- 카드파일은 카드 목록이 항상 펼쳐져 있으며 선택한 카드 하나의 본문만 표시됩니다. 다른 읽기 화면의 목차는 기본적으로 접혀 있습니다. 목차 제목을 눌러 펼치면 목록·표시 개수·정렬을 사용할 수 있습니다. 좌우 화살표로 로어를 이동합니다.<br />본문은 그대로 유지!
 </details>
 
 #### 메모리 보기 방식 세 가지
@@ -613,7 +613,7 @@ Nexus는 카드파일이나 인물록, Memory는 메모리, 세계관은 백과�
 
 <p align="left"><img src="assets/readme/notion-guide/ko/library-reader-menu.webp" alt="항목의 ... 메뉴 열기" width="480" /></p>
 
-1. 검색창 옆 번역 아이콘으로 책 전체의 원문과 저장 번역을 전환합니다. 번역이 없으면 원문이 표시되며 AI를 호출하지 않습니다. 본문 끝에서는 원문 토큰과 UID를 확인할 수 있고, 대사와 기울임은 서재 테마에 맞춰 강조됩니다. **AI 번역**은 본문·제목·주/보조 키워드를 공용 번역 저장소에 저장하며, 실제 호출 키워드는 변경하지 않습니다.
+1. 최소화 버튼 왼쪽 번역 아이콘으로 책 전체의 원문과 저장 번역을 전환합니다. 번역이 없으면 원문이 표시되며 AI를 호출하지 않습니다. 본문 끝에서는 원문 토큰과 UID를 확인할 수 있고, 대사와 기울임은 서재 테마에 맞춰 강조됩니다. **AI 번역**은 본문·제목·주/보조 키워드를 공용 번역 저장소에 저장하며, 실제 호출 키워드는 변경하지 않습니다.
 2. 제목 오른쪽 <b>… 메뉴</b>에서 수정, 발동 설정, AI 번역, 월드 인포 열기, 참고 이미지 추가 등을 할 수 있습니다. 발동 설정 제목 옆 ?로 각 항목의 사용 설명을 확인하세요.<br />여러 로어를 한꺼번에 번역하려면 확장 관리의 일괄 번역 기능을 사용해 주세요!
 3. 로어북 바로가기를 누르면 실리태번 월드 인포 편집기의 해당 로어로 바로 이동합니다.
 

@@ -1,6 +1,6 @@
 Native reader, styles, UI dictionaries and launcher artwork from AmbasaS2/lore-manager (AGPL-3.0).
-Reader, reader stylesheet and changed language dictionaries synchronized to 0e66c181808cc5706513df09e7b1a8a093c9832a.
-https://github.com/AmbasaS2/lore-manager/tree/0e66c181808cc5706513df09e7b1a8a093c9832a
+Reader, reader stylesheet and changed language dictionaries synchronized to 025ce49b3d25a074db01c1108d631f0fcc054cc7.
+https://github.com/AmbasaS2/lore-manager/tree/025ce49b3d25a074db01c1108d631f0fcc054cc7
 Other native modules remain at 8251e3cf51eae71456f7d94df28fe6699199907d.
 Preview adapter replaces server services with isolated in-memory fixtures. See LICENSE.
 Preview-only adaptation: suppress automatic focus during passive iframe initialization; explicit user interactions retain native focus behavior. Asset query strings invalidate stale preview caches.

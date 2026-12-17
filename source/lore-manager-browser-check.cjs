@@ -71,14 +71,18 @@ async function checkLoreManager(page,visit,out){
     await menu.click();
    }
    if(id==='card'){
-    const toc=fr.locator('.slb-library-catalog-toc');
-    await toc.locator('summary').click();
-    const cards=toc.locator('.slb-library-clean-list-row');
-    assert.ok(await cards.count()>0);
-    assert.equal(await fr.locator('[data-action="catalog-jump"]').count(),0);
+    const cards=fr.locator('#slb-library-catalog-contents [data-action="entry"]');
+    const n=await cards.count();
+    assert.ok(n>0);
+    assert.equal(await cards.first().isVisible(),true);
+    assert.equal(await fr.locator('.slb-library-detail').count(),0);
     await cards.first().click();
-    if(await toc.evaluate(el=>el.open))await toc.locator('summary').click();
-    assert.equal(await fr.locator('.slb-library-detail').isVisible(),true);
+    assert.equal(await cards.count(),n);
+    assert.equal(await fr.locator('.slb-library-detail').count(),1);
+    assert.equal(await cards.first().getAttribute('aria-current'),'true');
+    await fr.locator('[data-action="catalog-back"]').click();
+    assert.equal(await fr.locator('.slb-library-detail').count(),0);
+    await cards.first().click();
    }
    if(['card','world','contents','page'].includes(id)){
     const borders=await fr.locator('.slb-library-reader-frame :is(.slb-library-catalog-toc,.slb-library-diary-toc,.slb-library-index-layout,.slb-library-index,.slb-library-clean-list)').evaluateAll(els=>els.map(el=>{
