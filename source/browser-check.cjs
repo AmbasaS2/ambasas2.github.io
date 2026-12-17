@@ -1019,7 +1019,7 @@ fs.mkdirSync(out,{recursive:true});
           assert.equal(bot,palette==='Light'?'rgb(255, 255, 255)':'rgb(32, 32, 32)',palette+' character bubble');
           assert.equal(user,palette==='Light'?'rgb(233, 233, 233)':'rgb(51, 51, 51)',palette+' user bubble');
         }
-        assert.ok(state.themeCSS.endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.css?v=20261217-ir-menus'));
+        assert.ok(state.themeCSS.endsWith(palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.css?v=20261217-drawers'));
         const filename='iRiver_'+palette+'_'+(variant==='default'?'Default_Dialogue':'Highlighter')+'.json';
         const jsonLink=page.locator('#ir-json-download');
         assert.equal(await jsonLink.getAttribute('download'),paletteIcons[palette]+' '+filename);
