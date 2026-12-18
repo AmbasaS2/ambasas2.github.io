@@ -8,7 +8,7 @@
   return Math.min(150,Math.max(80,Math.round(Number(raw)/10)*10));
  };
  let current=100,prepared=false,width=window.innerWidth,raf=0;
- const readingRoots='.article-head,article.doc,.toc,.doc-end,.intro,.home-section,.ir-gallery';
+ const readingRoots='main,.sidebar,.toc';
  const preview='iframe,[data-kong-preview],[data-folio-preview],[data-map-preview],[data-phrase-preview],[data-memory-preview],[data-stlo-preview],[data-wii-preview],[data-sloth-library],[data-sloth-metrics],[data-flow-status],.sl-scenario,[data-showcase],[data-complete],[data-demo],[data-settings],.settings-preview,.demo,#iriver-preview,.ir-layout';
  const semantic='h1,h2,h3,h4,h5,h6,p,li,dt,dd,summary,figcaption,caption,th,td,blockquote,pre,legend';
  const directText=el=>Array.from(el.childNodes).some(n=>n.nodeType===3&&n.textContent.trim());
