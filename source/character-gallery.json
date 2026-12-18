@@ -171,6 +171,21 @@
           "file": "fred-weasley-01.webp",
           "width": 1122,
           "height": 1402
+        },
+        {
+          "file": "weasley-twins-01.webp",
+          "width": 1402,
+          "height": 1122
+        },
+        {
+          "file": "weasley-twins-02.webp",
+          "width": 1402,
+          "height": 1122
+        },
+        {
+          "file": "weasley-twins-childhood.webp",
+          "width": 1448,
+          "height": 1086
         }
       ],
       "cover": {
@@ -188,6 +203,21 @@
           "file": "george-weasley-01.webp",
           "width": 1122,
           "height": 1402
+        },
+        {
+          "file": "weasley-twins-01.webp",
+          "width": 1402,
+          "height": 1122
+        },
+        {
+          "file": "weasley-twins-02.webp",
+          "width": 1402,
+          "height": 1122
+        },
+        {
+          "file": "weasley-twins-childhood.webp",
+          "width": 1448,
+          "height": 1086
         }
       ],
       "cover": {
