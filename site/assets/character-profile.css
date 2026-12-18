@@ -88,7 +88,7 @@
 .character-greeting-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 .character-greeting-tab{
  color:var(--muted);background:transparent;border:1px solid var(--line);
- padding:7px 11px;min-height:36px;border-radius:6px;font:inherit;font-size:13px;
+ padding:7px 11px;min-height:36px;border-radius:6px;font:inherit;font-size:calc(13px * var(--guide-text-scale,1));
  cursor:pointer;min-width:0;max-width:100%;overflow-wrap:anywhere
 }
 .character-greeting-tab[aria-selected=true]{background:var(--soft);border-color:var(--studio-rule);color:var(--text);font-weight:600}
