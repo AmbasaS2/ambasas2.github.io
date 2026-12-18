@@ -83,6 +83,17 @@ async function checkProfileContent(context,base){
  const page=await context.newPage();
  try{
   for(const lang of ['ko','en']){
+   const index=await page.request.get(base+lang+'/search.json');
+   assert.equal(index.status(),200);
+   const search=await index.json();
+   for(const e of characterEntries.filter(e=>!e.release)){
+    await page.goto(base+lang+'/'+e.slug+'.html',{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('.character-intro,.character-download,.character-greetings,.character-info').count(),0,'Unreleased character exposes images only');
+    const item=search.find(x=>x.slug===e.slug);
+    assert.ok(item,'Unreleased page is still searchable by name');
+    assert.equal(item.description,'','Unreleased profile must not leak in search');
+    assert.equal(item.text,[e.en||e.ko,e.en,e.ko,'Harry Potter AU'].filter(Boolean).join(' '),'Unreleased card text must not leak in search');
+   }
    for(const e of characterEntries.filter(e=>e.release)){
     await page.goto(base+lang+'/'+e.slug+'.html',{waitUntil:'domcontentloaded'});
     const speech=page.locator('.character-dialogue');
@@ -100,6 +111,12 @@ async function checkProfileContent(context,base){
      assert.ok(await page.locator('.character-thought').evaluate(el=>['rgb(229, 208, 168)','rgb(121, 95, 53)'].includes(getComputedStyle(el).color)),'champagne thought color');
     }
    }
+  }
+  const published=new Set(characterEntries.map(e=>e.release).filter(Boolean));
+  for(const name of ['Tom_Riddle','Bellatrix_Black','Remus_Lupin','Cedric_Diggory','Draco_Malfoy','Denebola_Malfoy']){
+   if(published.has(name))continue;
+   const removed=await page.request.get(base+'assets/characters/harry-potter/packs/'+name+'.zip');
+   assert.equal(removed.status(),404,'Withdrawn ZIP must not be publicly downloadable: '+name);
   }
   await page.goto(base+'en/character-cedric-diggory.html',{waitUntil:'domcontentloaded'});
   await page.locator('#main').evaluate((el,html)=>el.innerHTML=html,markup);
