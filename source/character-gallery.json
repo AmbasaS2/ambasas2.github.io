@@ -68,6 +68,11 @@
           "file": "remus-lupin-03.webp",
           "width": 1086,
           "height": 1448
+        },
+        {
+          "file": "remus-lupin-04.webp",
+          "width": 1086,
+          "height": 1448
         }
       ],
       "cover": {
@@ -321,6 +326,11 @@
           "file": "weasley-twins-02.webp",
           "width": 1402,
           "height": 1122
+        },
+        {
+          "file": "weasley-twins-childhood.webp",
+          "width": 1448,
+          "height": 1086
         }
       ],
       "cover": {
