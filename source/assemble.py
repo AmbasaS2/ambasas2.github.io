@@ -84,6 +84,8 @@ for image_dir in sorted((root / "persona").glob("*/images")):
     with zipfile.ZipFile(pack / f"{pack.name}-persona-pack.zip", "w", compression=zipfile.ZIP_STORED) as archive:
         for image in images:
             archive.write(image, image.name)
+from character_packages import build_character_packages
+build_character_packages(root)
 class Links(HTMLParser):
     def __init__(self, page):
         super().__init__()
