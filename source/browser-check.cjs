@@ -47,20 +47,25 @@ fs.mkdirSync(out,{recursive:true});
       assert.ok(art.overflow<=2,theme+' site chrome overflow '+art.overflow);
     };
     const checkStudioShell=async(target,mode)=>{
-      const state=await target.evaluate(()=>{
+      const state=await target.evaluate(async()=>{
         const style=el=>getComputedStyle(el);
         const root=document.documentElement,card=document.querySelector('.project-card');
-        return {mode:root.dataset.theme,skin:root.dataset.pageSkin,bg:style(document.body).backgroundColor,wallpaper:style(document.body).backgroundImage,main:style(document.querySelector('.layout > main')).backgroundImage,card:card?style(card).backgroundImage:'none',icons:[...document.querySelectorAll('.nav-icon .studio-icon')].some(el=>style(el).display!=='none'),overflow:root.scrollWidth-innerWidth};
+        const intro=document.querySelector('.intro'),ornament=intro?getComputedStyle(intro,'::after').backgroundImage:'none';
+        if(intro){const url=ornament.match(/url\(["']?([^"')]+)["']?\)/)?.[1];if(!url)throw Error('Missing studio ornament');const im=new Image();im.src=url;await im.decode();}
+        return {mode:root.dataset.theme,skin:root.dataset.pageSkin,bg:style(document.body).backgroundColor,wallpaper:style(document.body).backgroundImage,main:style(document.querySelector('.layout > main')).backgroundImage,card:card?style(card).backgroundImage:'none',icons:[...document.querySelectorAll('.nav-icon .studio-icon')].some(el=>style(el).display!=='none'),tones:[...new Set([...document.querySelectorAll('.project-grid .studio-icon')].map(el=>style(el).color))],ornament,homeNames:[...document.querySelectorAll('.character-grid-home .character-tile-name')].map(el=>el.textContent),overflow:root.scrollWidth-innerWidth};
       });
       assert.equal(state.skin,'site');assert.equal(state.mode,mode);
       assert.equal(state.bg,mode==='dark'?'rgb(27, 27, 25)':'rgb(247, 246, 242)');
       assert.equal(state.wallpaper,'none');assert.equal(state.main,'none');assert.equal(state.card,'none');
-      assert.ok(state.icons,'Neutral outline navigation icons');assert.ok(state.overflow<=2,JSON.stringify(state));
+      assert.ok(state.icons,'Outline navigation icons');assert.ok(state.overflow<=2,JSON.stringify(state));
+      if(state.homeNames.length){assert.equal(state.tones.length,3,'Three subdued accent tones');assert.match(state.ornament,/nacre-emblem\.svg/);assert.deepEqual(state.homeNames,['Tom Riddle','Bellatrix Black','Draco Malfoy','Denebola Malfoy']);}
     };
     const checkCharacterGallery=async(target,language)=>{
       await target.goto(base+language+'/characters.html',{waitUntil:'domcontentloaded'});
       const tiles=target.locator('.character-grid .character-tile');
       assert.equal(await tiles.count(),12);
+      assert.deepEqual(await tiles.locator('.character-tile-name').allTextContents(),['Tom Riddle','Bellatrix Black','Remus Lupin','Regulus Black','Sirius Black','Cedric Diggory','Fred Weasley','George Weasley','Draco Malfoy','Denebola Malfoy','Marauders','Weasley Twins']);
+      assert.match(await tiles.locator('.character-tile-name').first().evaluate(e=>getComputedStyle(e).fontFamily),/Georgia/);
       const hrefs=await tiles.evaluateAll(nodes=>nodes.map(e=>e.getAttribute('href')));
       assert.equal(hrefs[hrefs.indexOf('character-draco-malfoy.html')+1],'character-denebola-malfoy.html');
       assert.equal(await target.locator('.collection-link').getAttribute('href'),'character-malfoys.html');
@@ -68,7 +73,8 @@ fs.mkdirSync(out,{recursive:true});
       await target.waitForFunction(()=>[...document.querySelectorAll('.character-grid img')].every(im=>im.complete&&im.naturalWidth>0));
       assert.ok(await target.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2));
       await target.locator('.character-tile[href="character-denebola-malfoy.html"]').click();
-      assert.equal(await target.locator('h1').textContent(),language==='ko'?'디네볼라 말포이':'Denebola Malfoy');
+      assert.equal(await target.locator('h1').textContent(),'Denebola Malfoy');
+      assert.match(await target.title(),/^Denebola Malfoy/);
       const imgs=target.locator('.character-image img');
       assert.equal(await imgs.count(),8);
       assert.equal(await target.locator('.character-image a.image-download[download]').count(),8);

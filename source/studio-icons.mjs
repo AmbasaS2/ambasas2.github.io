@@ -14,7 +14,12 @@ const glyphs={
  'nacre-theme':'<path d="M12 12c-3-7-10-7-10 0s7 7 10 0c3-7 10-7 10 0s-7 7-10 0Z"/>',
  'vitrail-theme':'<path d="m12 2 10 10-10 10L2 12 12 2Zm0 0v20M2 12h20"/>'
 };
+const tones={
+ 'konggomul-talk':'gold',map:'sage','phrase-desk':'blue',folio:'gold',
+ 'sloth-guide':'gold','memory-books':'gold','lorebook-ordering':'blue','worldinfo-info':'sage','lore-manager':'sage',
+ characters:'gold','iriver-theme':'blue','nacre-theme':'gold','vitrail-theme':'sage'
+};
 export function studioIcon(slug,legacy=''){
  const g=glyphs[slug]||'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8m-4-4v8"/>';
- return '<span class="legacy-icon" aria-hidden="true">'+legacy+'</span><svg class="studio-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+g+'</svg>';
+ return '<span class="legacy-icon" aria-hidden="true">'+legacy+'</span><svg class="studio-icon" data-tone="'+(tones[slug]||'gold')+'" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+g+'</svg>';
 }
