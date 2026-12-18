@@ -175,6 +175,8 @@ for(const l of ['ko','en']){
  for(const d of docs){const r=render(d,l);if(d.group==='theme')r.toc.unshift({id:'palette-gallery',name:d.decorative?T(l,'테마 미리보기','Theme preview'):T(l,'색상 선택','Choose a palette'),level:'h2'});fs.writeFileSync(path.join(folder,url(d.slug,l)),shell({l,d,main:article(d,l,r),toc:r.toc}));search.push({slug:d.slug,title:title(d,l),description:desc(d,l),icon:d.icon,headings:r.toc,text:r.searchText});pages.push({slug:d.slug,lang:l,htmlChars:r.body.length,toc:r.toc.length});}
  fs.writeFileSync(path.join(folder,url(characterSeries.slug,l)),shell({l,d:characterSeries,main:characterIndex(l),wide:true}));
  search.push(characterSearch(characterSeries,l));
+ const activeCharacterPages=new Set(characterEntries.map(d=>url(d.slug,l)));
+ for(const file of fs.readdirSync(folder)){if(/^character-[a-z0-9-]+\.html$/.test(file)&&!activeCharacterPages.has(file))fs.unlinkSync(path.join(folder,file));}
  for(const d of characterEntries){fs.writeFileSync(path.join(folder,url(d.slug,l)),shell({l,d,main:characterPage(d,l),wide:true}));search.push(characterSearch(d,l));}
  fs.writeFileSync(path.join(folder,'search.json'),JSON.stringify(search));
 }

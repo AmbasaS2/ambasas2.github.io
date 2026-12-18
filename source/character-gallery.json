@@ -51,6 +51,11 @@
           "file": "bellatrix-black-03.webp",
           "width": 1086,
           "height": 1448
+        },
+        {
+          "file": "bellatrix-black-04.webp",
+          "width": 1122,
+          "height": 1402
         }
       ],
       "cover": {
@@ -102,9 +107,14 @@
           "height": 1402
         },
         {
-          "file": "regulus-black-02.webp",
+          "file": "regulus-black-03.webp",
           "width": 1122,
           "height": 1402
+        },
+        {
+          "file": "regulus-black-04.webp",
+          "width": 1086,
+          "height": 1448
         }
       ],
       "cover": {
@@ -124,11 +134,6 @@
           "height": 1402
         },
         {
-          "file": "sirius-black-02.webp",
-          "width": 1402,
-          "height": 1122
-        },
-        {
           "file": "sirius-black-03.webp",
           "width": 1122,
           "height": 1402
@@ -137,6 +142,11 @@
           "file": "sirius-black-04.webp",
           "width": 1122,
           "height": 1402
+        },
+        {
+          "file": "sirius-black-02.webp",
+          "width": 1402,
+          "height": 1122
         }
       ],
       "cover": {
@@ -316,33 +326,6 @@
       ],
       "cover": {
         "file": "malfoys-06-thumb.webp",
-        "width": 480,
-        "height": 600
-      }
-    },
-    {
-      "slug": "character-marauders",
-      "ko": "마루더즈",
-      "en": "Marauders",
-      "images": [
-        {
-          "file": "marauders-01.webp",
-          "width": 1122,
-          "height": 1402
-        },
-        {
-          "file": "marauders-02.webp",
-          "width": 1122,
-          "height": 1402
-        },
-        {
-          "file": "marauders-03.webp",
-          "width": 1122,
-          "height": 1402
-        }
-      ],
-      "cover": {
-        "file": "marauders-01-thumb.webp",
         "width": 480,
         "height": 600
       }
