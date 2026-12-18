@@ -32,16 +32,37 @@ export function characterHome(l){
 export function characterIndex(l){
  return '<header class="character-heading"><h1>Harry Potter AU</h1></header><div class="character-grid">'+data.characters.map(e=>tile(e,l)).join('')+'</div>'+(data.collections.length?'<section class="character-collections"><div class="section-heading"><h2>'+t(l,'컬렉션','Collections')+'</h2></div>'+data.collections.map(e=>'<a class="collection-link" href="'+link(e)+'">'+imageHtml(e.cover,title(e,l))+'<span>'+esc(title(e,l))+' <span class="chevron">›</span></span></a>').join('')+'</section>':'');
 }
+// Release fields are optional until a character is ready. Display only supplied text.
+const cleanText=value=>typeof value==='string'&&value.trim()?value:'';
+function greetingItems(e,l){
+ const raw=e.greetings?.[l];
+ return (Array.isArray(raw)?raw:[raw]).map(item=>typeof item==='string'?{text:cleanText(item),title:''}:{text:cleanText(item?.text),title:cleanText(item?.title)}).filter(item=>item.text);
+}
+function greetingSection(e,l){
+ const items=greetingItems(e,l);
+ if(!items.length)return '';
+ const label=t(l,'그리팅','Greetings');
+ const titles=items.map((item,i)=>item.title||t(l,'그리팅 '+(i+1),'Greeting '+(i+1)));
+ const tabs=items.length>1?'<div class="character-greeting-tabs" role="tablist" aria-label="'+label+'">'+titles.map((name,i)=>'<button class="character-greeting-tab" type="button" id="greeting-tab-'+i+'" role="tab" aria-selected="'+(i===0)+'" aria-controls="greeting-panel-'+i+'" tabindex="'+(i===0?0:-1)+'" data-greeting-tab="'+i+'">'+esc(name)+'</button>').join('')+'</div>':'';
+ const panels=items.map((item,i)=>'<div class="character-greeting-panel" id="greeting-panel-'+i+'"'+(items.length>1?' role="tabpanel" aria-labelledby="greeting-tab-'+i+'" tabindex="0"':'')+(i?' hidden':'')+'>'+(items.length===1&&item.title?'<h3>'+esc(item.title)+'</h3>':'')+'<div class="character-copy">'+esc(item.text)+'</div></div>').join('');
+ return '<section class="character-profile-section character-greetings" data-character-greetings><h2>'+label+'</h2>'+tabs+panels+'</section>';
+}
 function futureContent(e,l){
- // Optional release fields; do not emit empty panels or download buttons.
- const description=e.description?.[l],sheet=e.sheet?.[l],greetings=e.greetings?.[l],download=e.cardFile;
- const details=(label,content)=>content?'<details class="character-text"><summary>'+label+'</summary><div>'+esc(content)+'</div></details>':'';
- return (description?'<p class="character-description">'+esc(description)+'</p>':'')+(download&&/^[a-z0-9._/-]+\.(png|json|zip)$/i.test(download)&&!download.includes('..')?'<a class="primary character-download" href="../'+esc(download)+'" download>'+t(l,'캐릭터 카드 다운로드','Download character card')+'</a>':'')+details(t(l,'캐릭터 시트','Character sheet'),sheet)+details(t(l,'그리팅','Greeting'),greetings);
+ const description=cleanText(e.description?.[l]),sheet=cleanText(e.sheet?.[l]),download=e.cardFile;
+ const info=description||sheet?'<section class="character-profile-section character-info"><h2>'+t(l,'캐릭터 정보','Character information')+'</h2>'+(description?'<p class="character-description">'+esc(description)+'</p>':'')+(sheet?'<div class="character-copy">'+esc(sheet)+'</div>':'')+'</section>':'';
+ const card=download&&/^[a-z0-9._/-]+\.(png|json|zip)$/i.test(download)&&!download.includes('..')?'<a class="primary character-download" href="../'+esc(download)+'" download>'+studioActionIcon('download')+' '+t(l,'캐릭터 카드 다운로드','Download character card')+'</a>':'';
+ return card+info+greetingSection(e,l);
+}
+function characterGallery(e,l){
+ const count=e.images.length, label=t(l,'캐릭터 이미지','Character images');
+ const imgs=e.images.map((a,i)=>'<figure class="character-image" data-gallery-slide="'+i+'"><a class="image-link" href="'+esc(asset(a.file))+'">'+imageHtml(a,title(e,l)+' '+(i+1),i===0?'eager':'lazy')+'</a><figcaption>'+(count>1?'<span class="character-image-count">'+(i+1)+' / '+count+'</span>':'')+'<a class="image-download" href="'+esc(asset(a.file))+'" download>'+studioActionIcon('download')+' '+t(l,'원본 다운로드','Download original')+'</a></figcaption></figure>').join('');
+ const arrows=count>1?'<div class="character-gallery-arrows"><button type="button" class="character-gallery-arrow" data-gallery-prev aria-label="'+t(l,'이전 이미지','Previous image')+'" disabled>'+studioActionIcon('previous')+'</button><button type="button" class="character-gallery-arrow" data-gallery-next aria-label="'+t(l,'다음 이미지','Next image')+'">'+studioActionIcon('next')+'</button></div>':'';
+ const a=e.images[0];
+ return '<div class="character-gallery" data-character-gallery data-active-index="0" role="region" aria-label="'+label+'" style="--gallery-ratio:'+Number(a.width)+' / '+Number(a.height)+'"><div class="character-gallery-window"><div class="character-images" data-gallery-track'+(count>1?' tabindex="0"':'')+'>'+imgs+'</div>'+arrows+'</div>'+(count>1?'<span class="character-gallery-live" aria-live="polite" aria-atomic="true" data-gallery-live>1 / '+count+'</span>':'')+'</div>';
 }
 export function characterPage(e,l){
  const members=e.members?.length?'<div class="collection-members">'+e.members.map(slug=>tile(bySlug.get(slug),l)).join('')+'</div>':'';
- const imgs=e.images.map((a,i)=>'<figure class="character-image"><a class="image-link" href="'+esc(asset(a.file))+'">'+imageHtml(a,title(e,l)+' '+(i+1),i<2?'eager':'lazy')+'</a><figcaption><a class="image-download" href="'+esc(asset(a.file))+'" download>'+t(l,'다운로드','Download')+' '+studioActionIcon('download','↓')+'</a></figcaption></figure>').join('');
  const collection=data.collections.filter(c=>c.members?.includes(e.slug)).map(c=>'<a class="related-collection" href="'+link(c)+'">'+esc(title(c,l))+' '+studioActionIcon('external')+'</a>').join('');
- return '<header class="character-heading"><a class="breadcrumb" href="'+link(characterSeries)+'">← Harry Potter AU</a><h1>'+esc(title(e,l))+'</h1>'+collection+'</header>'+futureContent(e,l)+members+'<div class="character-images">'+imgs+'</div>';
+ return '<a class="character-back breadcrumb" href="'+link(characterSeries)+'">'+studioActionIcon('back')+' Harry Potter AU</a><div class="character-profile"><header class="character-heading"><h1>'+esc(title(e,l))+'</h1>'+collection+'</header>'+characterGallery(e,l)+'<div class="character-profile-content">'+futureContent(e,l)+members+'</div></div>';
 }
-export function characterSearch(e,l){return {slug:e.slug,title:title(e,l),description:e.description?.[l]||'',icon:'',headings:[],text:[title(e,l),e.en,e.ko,'Harry Potter AU',e.description?.[l],e.sheet?.[l],e.greetings?.[l]].filter(Boolean).join(' ')}}
+export function characterSearch(e,l){return {slug:e.slug,title:title(e,l),description:e.description?.[l]||'',icon:'',headings:[],text:[title(e,l),e.en,e.ko,'Harry Potter AU',e.description?.[l],e.sheet?.[l],...greetingItems(e,l).flatMap(item=>[item.title,item.text])].filter(Boolean).join(' ')}}

@@ -10,7 +10,7 @@ const glyphs={
  'lorebook-ordering':['f24e','scale-balanced'],
  'worldinfo-info':['f0ac','globe'],
  'lore-manager':['f518','book-open'],
- characters:['f0c0','users'],
+ characters:['f6e8','hat-wizard'],
  persona:['f302','images'],
  'iriver-theme':['f025','headphones'],
  'nacre-theme':['f3a5','gem'],
@@ -25,7 +25,7 @@ export function studioIcon(slug){
  const [glyph,name]=glyphs[slug]||['f059','circle-question'];
  return '<span class="studio-icon" data-tone="'+(tones[slug]||'gold')+'" data-fa-icon="'+name+'" aria-hidden="true">&#x'+glyph+';</span>';
 }
-const actions={external:'f08e',next:'f105',download:'f019',back:'f060',forward:'f061',up:'f062'};
+const actions={external:'f08e',previous:'f104',next:'f105',download:'f019',back:'f060',forward:'f061',up:'f062'};
 export function studioActionIcon(name){
  return '<span class="studio-control-icon" aria-hidden="true">&#x'+actions[name]+';</span>';
 }
