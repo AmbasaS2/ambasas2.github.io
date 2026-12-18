@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="A little ivory ghost holding a magic wand">
+  <defs>
+    <radialGradient id="porcelain" cx="34%" cy="22%" r="88%">
+      <stop offset="0" stop-color="#fffef8"/>
+      <stop offset=".62" stop-color="#f5efe2"/>
+      <stop offset="1" stop-color="#d9cfc0"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="18%" y1="0" x2="85%" y2="100%">
+      <stop stop-color="#c4b9a8"/>
+      <stop offset="1" stop-color="#958775"/>
+    </linearGradient>
+    <linearGradient id="wand" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#c29c72"/>
+      <stop offset=".44" stop-color="#85654b"/>
+      <stop offset="1" stop-color="#624b3b"/>
+    </linearGradient>
+    <radialGradient id="blush">
+      <stop stop-color="#d9988d" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#eeb8ac" stop-opacity=".12"/>
+    </radialGradient>
+    <linearGradient id="star" x2=".9" y2="1">
+      <stop stop-color="#fff1c3"/>
+      <stop offset=".6" stop-color="#e2bf78"/>
+      <stop offset="1" stop-color="#bb9253"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="51" cy="110" rx="31" ry="4.5" fill="#8e775c" opacity=".12"/>
+  <!-- A small hand-raised wand, with its handle tucked behind the ghost. -->
+  <path d="M76 76L101 33" fill="none" stroke="#67513d" stroke-width="5.6" stroke-linecap="round"/>
+  <path d="M76 76L101 33" fill="none" stroke="url(#wand)" stroke-width="3.9" stroke-linecap="round"/>
+  <path d="M79 69L98 36" fill="none" stroke="#e3c5a2" stroke-width=".9" stroke-linecap="round" opacity=".75"/>
+  <!-- A soft porcelain silhouette with little arms and a scalloped hem. -->
+  <path d="M21 64C22 56 23 48 23 39C23 19 35 9 51 9C69 9 81 22 81 42L82 58Q88 55 93 53C98 52 101 56 99 60Q95 67 83 72L84 84Q85 96 88 101C90 107 82 110 76 106Q68 101 63 107C59 113 53 113 48 107Q43 101 37 107C31 113 25 108 24 102Q23 97 19 100C12 103 8 98 12 92Q19 80 20 73Q12 74 9 69C6 64 11 60 15 62Z"
+        fill="url(#porcelain)" stroke="url(#edge)" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M31 32Q34 19 46 17" fill="none" stroke="#fffefa" stroke-width="3.3" stroke-linecap="round" opacity=".86"/>
+  <path d="M82 61Q87 62 90 59" fill="none" stroke="#b9ab96" stroke-width="1.25" stroke-linecap="round" opacity=".7"/>
+  <ellipse cx="35" cy="57" rx="7" ry="4.4" fill="url(#blush)"/>
+  <ellipse cx="68" cy="57" rx="7" ry="4.4" fill="url(#blush)"/>
+  <ellipse cx="41" cy="46.5" rx="3.1" ry="4" fill="#4a4137"/>
+  <ellipse cx="62" cy="46.5" rx="3.1" ry="4" fill="#4a4137"/>
+  <path d="M40.3 44.7h.2M61.3 44.7h.2" stroke="#fff8e7" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M47 55.5Q51.5 61 56 55.5" fill="none" stroke="#5f5040" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- A tiny warm-gold spell spark, readable even at icon size. -->
+  <path d="M103 12Q104 23 115 25Q104 27 103 38Q101 27 90 25Q101 23 103 12Z"
+        fill="url(#star)" stroke="#b69760" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M85 16V8M81 12H89" stroke="#c4a46a" stroke-width="1.9" stroke-linecap="round"/>
+</svg>

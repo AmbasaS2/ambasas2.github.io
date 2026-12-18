@@ -170,8 +170,8 @@
 }
 :root[data-page-skin=site] .layout > main > .intro::after{
  content:"";position:absolute;pointer-events:none;right:12px;top:50%;width:84px;height:84px;
- transform:translateY(-57%) rotate(-7deg);background:url("site-art/nacre-emblem.svg") center / contain no-repeat;
- filter:saturate(.32);opacity:var(--studio-ornament-opacity)
+ transform:translateY(-57%);background:url("site-art/anon-ghost.svg") center / contain no-repeat;
+ filter:none;opacity:1
 }
 :root[data-page-skin=site] body[data-lang=en] .layout > main > .intro h1{
  font-family:var(--studio-serif);font-weight:500;letter-spacing:-.035em
