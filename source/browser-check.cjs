@@ -51,13 +51,24 @@ fs.mkdirSync(out,{recursive:true});
         const style=el=>getComputedStyle(el);
         const root=document.documentElement,card=document.querySelector('.project-card');
         const intro=document.querySelector('.intro'),ornament=intro?getComputedStyle(intro,'::after').backgroundImage:'none';
+        const iconNodes=[...document.querySelectorAll('.nav-icon .studio-icon,.project-grid .studio-icon')];
+        await document.fonts.load('900 19px StudioFA',iconNodes.map(el=>el.textContent).join(''));
+        const fontLoaded=[...document.fonts].some(f=>f.family==='StudioFA'&&f.status==='loaded');
+        const glyphs=iconNodes.map(el=>({name:el.dataset.faIcon,font:style(el).fontFamily,code:el.textContent.codePointAt(0),hidden:el.getAttribute('aria-hidden')}));
+        const toolbar=['#menu','#search-open','.top-tools .lang','#guide-font-toggle','#theme'].map(sel=>{const p=getComputedStyle(document.querySelector(sel),'::before');return {font:p.fontFamily,content:p.content};});
         if(intro){const url=ornament.match(/url\(["']?([^"')]+)["']?\)/)?.[1];if(!url)throw Error('Missing studio ornament');const im=new Image();im.src=url;await im.decode();}
-        return {mode:root.dataset.theme,skin:root.dataset.pageSkin,bg:style(document.body).backgroundColor,wallpaper:style(document.body).backgroundImage,main:style(document.querySelector('.layout > main')).backgroundImage,card:card?style(card).backgroundImage:'none',icons:[...document.querySelectorAll('.nav-icon .studio-icon')].some(el=>style(el).display!=='none'),tones:[...new Set([...document.querySelectorAll('.project-grid .studio-icon')].map(el=>style(el).color))],ornament,homeNames:[...document.querySelectorAll('.character-grid-home .character-tile-name')].map(el=>el.textContent),overflow:root.scrollWidth-innerWidth};
+        return {fontLoaded,glyphs,toolbar,mode:root.dataset.theme,skin:root.dataset.pageSkin,bg:style(document.body).backgroundColor,wallpaper:style(document.body).backgroundImage,main:style(document.querySelector('.layout > main')).backgroundImage,card:card?style(card).backgroundImage:'none',icons:[...document.querySelectorAll('.nav-icon .studio-icon')].some(el=>style(el).display!=='none'),tones:[...new Set([...document.querySelectorAll('.project-grid .studio-icon')].map(el=>style(el).color))],ornament,homeNames:[...document.querySelectorAll('.character-grid-home .character-tile-name')].map(el=>el.textContent),overflow:root.scrollWidth-innerWidth};
       });
       assert.equal(state.skin,'site');assert.equal(state.mode,mode);
       assert.equal(state.bg,mode==='dark'?'rgb(27, 27, 25)':'rgb(247, 246, 242)');
       assert.equal(state.wallpaper,'none');assert.equal(state.main,'none');assert.equal(state.card,'none');
-      assert.ok(state.icons,'Outline navigation icons');assert.ok(state.overflow<=2,JSON.stringify(state));
+      assert.ok(state.icons,'Studio navigation icons');assert.ok(state.overflow<=2,JSON.stringify(state));
+      assert.ok(state.fontLoaded,'Existing Font Awesome webfont loaded');
+      assert.ok(state.glyphs.every(g=>g.font==='StudioFA'&&g.code>=0xf000&&g.hidden==='true'),'Font Awesome project and navigation glyphs');
+      assert.ok(state.toolbar.every(g=>g.font==='StudioFA'&&g.content!=='none'),'Font Awesome toolbar glyphs');
+      assert.ok(state.toolbar.at(-1).content.includes(mode==='dark'?'\uf185':'\uf186'),'Theme toggle uses sun/moon according to destination');
+      const expected=['comments','map','language','folder-open','diagram-project','book','scale-balanced','globe','book-open','headphones','gem','seedling','users','images'];
+      assert.deepEqual(state.glyphs.slice(0,14).map(g=>g.name),expected);
       if(state.homeNames.length){assert.equal(state.tones.length,3,'Three subdued accent tones');assert.match(state.ornament,/nacre-emblem\.svg/);assert.deepEqual(state.homeNames,['Tom Riddle','Bellatrix Black','Draco Malfoy','Denebola Malfoy']);}
     };
     const checkCharacterGallery=async(target,language)=>{
