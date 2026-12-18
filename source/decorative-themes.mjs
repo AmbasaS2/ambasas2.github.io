@@ -15,7 +15,7 @@ const downloadNames={
   "Vitrail-Dark-Blur": "💠 Vitrail 유리정원 히아신스 Blur",
   "Vitrail-Dark-Clear": "💠 Vitrail 유리정원 히아신스 Clear"
 };
-const version='20261217-native-tabs';
+const version='20261218-nav';
 function editions(d,l){
  const options=d.repo==='nacre-theme'?[
   ['Nacre',t(l,'흑자개','Black Pearl'),t(l,'검은 옻칠 위에 오색 자개로 나비와 매화, 파도를 새겼어요.','Iridescent butterflies, plum blossoms and waves stand out against black lacquer.')],
