@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 async function checkCharacterProfile(page){
  const gallery=page.locator('[data-character-gallery]'),track=page.locator('[data-gallery-track]'),prev=page.locator('[data-gallery-prev]'),next=page.locator('[data-gallery-next]');
- const width=page.viewportSize().width,mobile=width<=760;
+ const width=page.viewportSize().width,mobile=width<=920;
  const geom=await page.evaluate(()=>{
   const g=document.querySelector('.character-gallery').getBoundingClientRect(),h=document.querySelector('.character-profile>.character-heading').getBoundingClientRect();
   return {g:{x:g.x,y:g.y,r:g.right,w:g.width},h:{x:h.x,y:h.y,b:h.bottom},font:getComputedStyle(document.querySelector('.character-heading h1')).fontFamily,overflow:document.documentElement.scrollWidth-innerWidth}
@@ -13,8 +13,26 @@ async function checkCharacterProfile(page){
  const thumbs=page.locator('[data-gallery-thumb]'),count=await page.locator('[data-gallery-slide]').count();
  assert.equal(await thumbs.count(),count,'one thumbnail per image');
  assert.equal(await thumbs.first().getAttribute('aria-pressed'),'true');
- assert.ok(await thumbs.first().evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('[data-gallery-track]').getBoundingClientRect().bottom-1),'thumbnails below the large image');
  assert.ok(await thumbs.evaluateAll(xs=>xs.every(el=>el.querySelector('img').getAttribute('src').includes('/previews/'))),'use optimized preview images');
+ if(!mobile){
+  assert.equal(await gallery.getAttribute('data-gallery-layout'),'stacked');
+  assert.equal(await prev.isVisible(),false,'desktop navigation arrows hidden');
+  assert.equal(await thumbs.first().isVisible(),false,'desktop thumbnails hidden');
+  assert.equal(await track.getAttribute('tabindex'),null,'desktop normal link keyboard navigation');
+  const frames=await page.locator('[data-gallery-slide] .image-link').evaluateAll(els=>els.map(el=>({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom,left:el.getBoundingClientRect().left,width:el.clientWidth,height:el.clientHeight,w:Number(el.firstElementChild.getAttribute('width')),h:Number(el.firstElementChild.getAttribute('height'))})));
+  for(let i=0;i<frames.length;i++){
+   const f=frames[i];assert.ok(Math.abs(f.height-f.width*f.h/f.w)<3,'desktop photo keeps natural aspect ratio');
+   if(i>0){assert.ok(f.top>frames[i-1].bottom,'desktop photos stack vertically');assert.ok(Math.abs(f.left-frames[0].left)<1,'same gallery column')}
+  }
+  // All stacked images remain zoomable and individually downloadable, including the final photo.
+  await page.locator('[data-gallery-slide] .image-link').last().click();
+  await page.waitForFunction(()=>document.querySelector('#zoom-dialog').open&&document.querySelector('#zoom-image').naturalWidth>0);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.character-image a.image-download[download]').count(),count);
+  return;
+ }
+ assert.equal(await gallery.getAttribute('data-gallery-layout'),'carousel');
+ assert.ok(await thumbs.first().evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('[data-gallery-track]').getBoundingClientRect().bottom-1),'thumbnails below the large image');
 
  const waitIndex=async i=>page.waitForFunction(i=>{
   const t=document.querySelector('[data-gallery-track]');
@@ -28,7 +46,7 @@ async function checkCharacterProfile(page){
  const link=page.locator('[data-gallery-slide="1"] .image-link');
  await link.scrollIntoViewIfNeeded();
  const box=await link.boundingBox(),x=box.x+box.width*.32,y=Math.max(68,Math.min(page.viewportSize().height-68,box.y+box.height*.38));
- if(mobile){
+ if(await page.evaluate(()=>navigator.maxTouchPoints>0)){
   const session=await page.context().newCDPSession(page);
   try{
    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
@@ -69,6 +87,7 @@ async function checkProfileContent(context,base){
     await page.goto(base+lang+'/'+e.slug+'.html',{waitUntil:'domcontentloaded'});
     const speech=page.locator('.character-dialogue');
     assert.ok(await speech.count()>0,'Published greeting speech is highlighted');
+    assert.ok(await page.locator('.character-greeting-panel .character-copy').evaluate(el=>{const s=getComputedStyle(el);return parseFloat(s.fontSize)>=16&&parseFloat(s.lineHeight)/parseFloat(s.fontSize)>=1.9}),'roomy reading typography');
     assert.ok(await speech.first().evaluate(el=>{const m=getComputedStyle(el).backgroundColor.match(/rgba\(.*?, ([\d.]+)\)$/);return m&&Number(m[1])>0&&Number(m[1])<=.12}),'dialogue highlight remains subtle');
     assert.equal(await page.locator('.character-download').getAttribute('href'),'../'+e.cardFile);
     const zip=await page.request.get(new URL('../'+e.cardFile,page.url()).href);

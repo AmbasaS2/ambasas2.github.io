@@ -5,9 +5,9 @@
 }
 .character-back:hover{color:var(--studio-gold)}
 .character-profile{
- display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+ display:grid;grid-template-columns:minmax(0,.67fr) minmax(0,1.33fr);
  grid-template-rows:auto 1fr;grid-template-areas:"gallery heading" "gallery content";
- column-gap:clamp(24px,3.1vw,44px);align-items:start;min-width:0
+ column-gap:clamp(24px,3.1vw,40px);align-items:start;min-width:0
 }
 .character-profile>.character-heading{
  grid-area:heading;margin:0 0 21px;padding:4px 0 19px;
@@ -92,15 +92,15 @@
  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
  clip-path:inset(50%);white-space:nowrap;border:0
 }
-.character-intro{margin:0 0 20px;min-width:0}
+.character-intro{margin:0 0 25px;min-width:0}
 .character-meta{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--studio-gold);letter-spacing:.015em;overflow-wrap:anywhere}
-.character-description{color:var(--text);line-height:1.75;overflow-wrap:anywhere}
+.character-description{color:var(--text);line-height:1.85;font-size:16px;overflow-wrap:anywhere}
 .character-description p{margin:0}
 .character-profile-section{margin:0 0 26px;min-width:0}
 .character-profile-section h2,.character-info summary{
  margin:0 0 11px;font-size:19px;line-height:1.4;font-weight:650;letter-spacing:-.02em
 }
-.character-profile-section .character-copy{overflow-wrap:anywhere;line-height:1.85;font-size:15px;min-width:0}
+.character-profile-section .character-copy{overflow-wrap:anywhere;line-height:1.85;font-size:16px;min-width:0}
 .character-copy p{margin:0 0 1.1em}
 .character-copy p:last-child{margin-bottom:0}
 .character-copy h3,.character-copy h4{font-size:1.07em;margin:1.6em 0 .5em;line-height:1.45;color:var(--studio-gold);font-weight:650}
@@ -168,3 +168,52 @@
 .character-greeting-panel em{font-style:italic;font-synthesis:style}
 .character-greeting-panel .character-thought{font-style:italic;color:var(--thought-ink)}
 .character-greeting-panel .character-dateline{font-style:italic;color:var(--muted)}
+
+/* Editorial reading layout: generous text measure, soft paper, no extra borders. */
+.character-greetings>h2{
+ display:flex;align-items:center;gap:13px;margin-bottom:15px
+}
+.character-greetings>h2::after{
+ content:"";width:42px;height:1px;background:var(--studio-rule);opacity:.7
+}
+.character-greetings .character-greeting-panel{
+ background:color-mix(in srgb,var(--surface) 95%,var(--studio-gold));
+ padding:clamp(23px,2.4vw,32px);border-radius:10px
+}
+.character-greeting-panel .character-copy{
+ font-size:16.5px;line-height:1.96;letter-spacing:.002em;
+ word-break:keep-all;overflow-wrap:anywhere
+}
+.character-greeting-panel .character-copy p{margin-bottom:1.28em}
+.character-greeting-panel .character-copy p:last-child{margin-bottom:0}
+.character-greeting-panel p:has(>.character-dateline){
+ padding-bottom:1em;margin-bottom:1.35em;border-bottom:1px solid color-mix(in srgb,var(--studio-rule) 42%,transparent)
+}
+.character-greeting-panel .character-dateline{font-size:.92em;letter-spacing:.025em}
+.character-greeting-panel .character-copy em.character-thought{font-weight:400}
+.character-release-download{margin-bottom:32px}
+.character-sheet-callout{line-height:1.88}
+@media(min-width:921px){
+ /* Keep native image aspect ratios and download/zoom controls. One column of photographs. */
+ .character-profile .character-images,
+ .character-profile .character-images:has(>figure:only-child){
+  display:grid;grid-template-columns:minmax(0,1fr);gap:16px;
+  overflow:visible;scroll-snap-type:none;overscroll-behavior:auto;
+  border-radius:0;align-items:start
+ }
+ .character-profile .character-image{width:100%;scroll-snap-align:none}
+ .character-profile .character-image .image-link{
+  aspect-ratio:auto;height:auto;border-radius:8px
+ }
+ .character-profile .character-image .image-link img{height:auto;object-fit:contain}
+ .character-profile .character-image figcaption{min-height:37px;padding:7px 1px 2px}
+ .character-gallery-arrows,.character-gallery-thumbnails,.character-gallery-live{display:none}
+}
+@media(max-width:920px){
+ .character-greetings .character-greeting-panel{padding:21px 18px;border-radius:10px}
+ .character-greeting-panel .character-copy{font-size:16px;line-height:1.93}
+ .character-release-download{margin-bottom:28px}
+}
+@media(max-width:380px){
+ .character-greetings .character-greeting-panel{padding:19px 15px}
+}
