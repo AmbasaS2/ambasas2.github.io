@@ -1,0 +1,66 @@
+const assert=require('node:assert/strict');
+async function checkCharacterProfile(page){
+ const gallery=page.locator('[data-character-gallery]'),track=page.locator('[data-gallery-track]'),prev=page.locator('[data-gallery-prev]'),next=page.locator('[data-gallery-next]');
+ const width=page.viewportSize().width,mobile=width<=760;
+ const geom=await page.evaluate(()=>{
+  const g=document.querySelector('.character-gallery').getBoundingClientRect(),h=document.querySelector('.character-profile>.character-heading').getBoundingClientRect();
+  return {g:{x:g.x,y:g.y,r:g.right,w:g.width},h:{x:h.x,y:h.y,b:h.bottom},font:getComputedStyle(document.querySelector('.character-heading h1')).fontFamily,overflow:document.documentElement.scrollWidth-innerWidth}
+ });
+ assert.match(geom.font,/Georgia/);
+ assert.ok(mobile?geom.h.b<=geom.g.y+1:geom.g.r<=geom.h.x+1,'responsive profile placement');
+ assert.ok(geom.overflow<=3,'profile fits viewport');
+ assert.equal(await gallery.getAttribute('data-active-index'),'0');
+ const waitIndex=async i=>page.waitForFunction(i=>{
+  const t=document.querySelector('[data-gallery-track]');
+  return document.querySelector('[data-character-gallery]').dataset.activeIndex===String(i)&&Math.abs(t.scrollLeft-i*t.clientWidth)<2;
+ },i);
+ assert.equal(await prev.isDisabled(),true);
+ await next.click();await waitIndex(1);
+ assert.equal(await prev.isDisabled(),false);
+ // Native touch swipe on mobile and mouse drag on desktop, preserving click-to-zoom.
+ const link=page.locator('[data-gallery-slide="1"] .image-link');
+ await link.scrollIntoViewIfNeeded();
+ const box=await link.boundingBox(),x=box.x+box.width*.32,y=Math.max(68,Math.min(page.viewportSize().height-68,box.y+box.height*.38));
+ if(mobile){
+  const session=await page.context().newCDPSession(page);
+  try{
+   await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+   for(let i=1;i<=10;i++){
+    await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+box.width*.51*i/10,y}]});
+    await page.waitForTimeout(17);
+   }
+   await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  }finally{await session.detach()}
+ }else{
+  await page.mouse.move(x,y);await page.mouse.down();
+  await page.mouse.move(x+box.width*.51,y,{steps:12});await page.mouse.up();
+ }
+ await waitIndex(0);
+ assert.equal(await page.locator('#zoom-dialog').evaluate(e=>e.open),false,'swiping must not open zoom');
+ await track.focus();await track.press('End');await waitIndex((await page.locator('[data-gallery-slide]').count())-1);
+ assert.equal(await next.isDisabled(),true);
+ await track.press('Home');await waitIndex(0);
+ assert.equal(await prev.isDisabled(),true);
+}
+async function checkProfileContent(context,base){
+ // Synthetic content only inside this test page: no unfinished descriptions or greetings are published.
+ const {characterPage,characterEntries}=await import('./character-gallery.mjs');
+ const entry=characterEntries.find(e=>e.slug==='character-cedric-diggory');
+ const fixture={...entry,description:{en:'Profile information for regression testing.'},sheet:{en:'Character sheet <tag>.'},greetings:{en:[{title:'First scene',text:'First greeting\nSecond line.'},{title:'Alternate scene',text:'Alternate greeting.'}]}};
+ const markup=characterPage(fixture,'en');
+ const page=await context.newPage();
+ try{
+  await page.goto(base+'en/character-cedric-diggory.html',{waitUntil:'domcontentloaded'});
+  await page.locator('#main').evaluate((el,html)=>el.innerHTML=html,markup);
+  await page.addScriptTag({url:base+'assets/character-profile.js'});
+  assert.equal(await page.locator('.character-info .character-description').innerText(),fixture.description.en);
+  assert.equal(await page.locator('.character-info .character-copy').innerText(),fixture.sheet.en);
+  assert.equal(await page.locator('.character-info .character-copy tag').count(),0,'uploaded text must be escaped');
+  const tabs=page.locator('.character-greeting-tab'),panels=page.locator('.character-greeting-panel');
+  assert.equal(await tabs.count(),2);assert.equal(await panels.nth(0).isVisible(),true);assert.equal(await panels.nth(1).isVisible(),false);
+  await tabs.nth(1).click();assert.equal(await panels.nth(0).isVisible(),false);assert.equal(await panels.nth(1).innerText(),'Alternate greeting.');
+  await tabs.nth(1).press('ArrowLeft');assert.equal(await panels.nth(0).isVisible(),true);
+  assert.equal(await tabs.nth(0).getAttribute('aria-selected'),'true');
+ }finally{await page.close()}
+}
+module.exports={checkCharacterProfile,checkProfileContent};
