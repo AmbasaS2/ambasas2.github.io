@@ -17,6 +17,10 @@
 /* Scale each editorial element from its own unscaled computed size. This
    retains the original hierarchy and avoids multiplying inherited text sizes. */
 html[data-guide-font-scale]:not([data-guide-font-scale="100"]) [data-guide-text]{font-size:calc(var(--guide-text-base)*var(--guide-text-scale))!important;overflow-wrap:anywhere}
+/* Keep sidebar labels readable inside the existing navigation column at every scale. */
+.sidebar :is(.nav-link,.nav-home)>span:last-child{min-width:0;overflow-wrap:anywhere}
+.sidebar :is(.nav-icon,.nav-home-art){flex-shrink:0}
+.sidebar :is(.nav-label,.nav-github){overflow-wrap:anywhere}
 @media(max-width:760px){
  .guide-font-key{min-width:33px;padding:6px 7px;font-size:14px}
  .guide-font-panel{position:fixed;right:12px;top:calc(var(--bar) + 8px)}
