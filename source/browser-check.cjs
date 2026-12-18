@@ -93,10 +93,13 @@ fs.mkdirSync(out,{recursive:true});
     const checkCharacterGallery=async(target,language)=>{
       await target.goto(base+language+'/characters.html',{waitUntil:'domcontentloaded'});
       const tiles=target.locator('.character-grid .character-tile');
-      assert.equal(await tiles.count(),12);
-      assert.deepEqual(await tiles.locator('.character-tile-name').allTextContents(),['Tom Riddle','Bellatrix Black','Remus Lupin','Regulus Black','Sirius Black','Cedric Diggory','Fred Weasley','George Weasley','Draco Malfoy','Denebola Malfoy (TS)','Marauders','Weasley Twins']);
+      assert.equal(await tiles.count(),11);
+      assert.deepEqual(await tiles.locator('.character-tile-name').allTextContents(),['Tom Riddle','Bellatrix Black','Remus Lupin','Regulus Black','Sirius Black','Cedric Diggory','Fred Weasley','George Weasley','Draco Malfoy','Denebola Malfoy (TS)','Weasley Twins']);
       assert.match(await tiles.locator('.character-tile-name').first().evaluate(e=>getComputedStyle(e).fontFamily),/Georgia/);
       const hrefs=await tiles.evaluateAll(nodes=>nodes.map(e=>e.getAttribute('href')));
+      assert.ok(!hrefs.includes('character-marauders.html'));
+      assert.equal((await target.request.get(base+language+'/character-marauders.html')).status(),404);
+      assert.ok(!(await (await target.request.get(base+language+'/search.json')).json()).some(e=>e.slug==='character-marauders'));
       assert.equal(hrefs[hrefs.indexOf('character-draco-malfoy.html')+1],'character-denebola-malfoy.html');
       assert.equal(await target.locator('.character-collections,.collection-link').count(),0);
       assert.match(await target.locator('.character-tile[href="character-cedric-diggory.html"] img').getAttribute('src'),/cedric-diggory-02-thumb\.webp$/);
@@ -131,7 +134,7 @@ fs.mkdirSync(out,{recursive:true});
       const cedricImages=target.locator('.character-image img');
       assert.deepEqual(await cedricImages.evaluateAll(nodes=>nodes.map(e=>e.getAttribute('src').split('/').pop())),["cedric-diggory-02.webp","cedric-diggory-03.webp","cedric-diggory-01.webp"]);
       assert.equal(await target.locator('.character-image a.image-download[download]').count(),3);
-      for(const [slug,files] of [["character-tom-riddle",["tom-riddle-02.webp","tom-riddle-03.webp","tom-riddle-01.webp"]],["character-remus-lupin",["remus-lupin-01.webp","remus-lupin-02.webp","remus-lupin-03.webp","remus-lupin-04.webp"]],["character-weasley-twins",["weasley-twins-01.webp","weasley-twins-02.webp","weasley-twins-childhood.webp"]],["character-sirius-black",["sirius-black-01.webp","sirius-black-02.webp","sirius-black-03.webp","sirius-black-04.webp"]],["character-fred-weasley",["fred-weasley-01.webp","weasley-twins-01.webp","weasley-twins-02.webp","weasley-twins-childhood.webp"]],["character-george-weasley",["george-weasley-01.webp","weasley-twins-01.webp","weasley-twins-02.webp","weasley-twins-childhood.webp"]]]){
+      for(const [slug,files] of [["character-tom-riddle",["tom-riddle-02.webp","tom-riddle-03.webp","tom-riddle-01.webp"]],["character-remus-lupin",["remus-lupin-01.webp","remus-lupin-02.webp","remus-lupin-03.webp","remus-lupin-04.webp"]],["character-weasley-twins",["weasley-twins-01.webp","weasley-twins-02.webp","weasley-twins-childhood.webp"]],["character-sirius-black",["sirius-black-01.webp","sirius-black-03.webp","sirius-black-04.webp","sirius-black-02.webp"]],["character-bellatrix-black",["bellatrix-black-01.webp","bellatrix-black-02.webp","bellatrix-black-03.webp","bellatrix-black-04.webp"]],["character-regulus-black",["regulus-black-01.webp","regulus-black-03.webp","regulus-black-04.webp"]],["character-fred-weasley",["fred-weasley-01.webp","weasley-twins-01.webp","weasley-twins-02.webp","weasley-twins-childhood.webp"]],["character-george-weasley",["george-weasley-01.webp","weasley-twins-01.webp","weasley-twins-02.webp","weasley-twins-childhood.webp"]]]){
         await target.goto(base+language+'/'+slug+'.html',{waitUntil:'domcontentloaded'});
         assert.deepEqual(await target.locator('.character-image img').evaluateAll(nodes=>nodes.map(e=>e.getAttribute('src').split('/').pop())),files);
         assert.equal(await target.locator('.character-image a.image-download[download]').count(),files.length);
