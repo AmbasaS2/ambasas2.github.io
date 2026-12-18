@@ -1,6 +1,7 @@
 (()=>{
  'use strict';
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const stacked=window.matchMedia('(min-width: 921px)');
  for(const gallery of document.querySelectorAll('[data-character-gallery]')){
   const track=gallery.querySelector('[data-gallery-track]'),slides=[...track.querySelectorAll('[data-gallery-slide]')];
   if(slides.length<2)continue;
@@ -23,16 +24,18 @@
    const message=(index+1)+' / '+slides.length;if(live.textContent!==message)live.textContent=message;
   }
   function go(index,instant=false){
+   if(stacked.matches)return;
    goal=clamp(index);
    if(instant||reduced.matches){track.scrollLeft=goal*track.clientWidth;sync(goal);goal=null;return}
    track.scrollTo({left:goal*track.clientWidth,behavior:'smooth'});
   }
   function moveBy(delta){go((goal??active)+delta)}
   track.addEventListener('scroll',()=>{
+   if(stacked.matches)return;
    sync();clearTimeout(settle);
    settle=setTimeout(()=>{goal=null;sync()},140);
   },{passive:true});
-  track.addEventListener('scrollend',()=>{goal=null;sync()});
+  track.addEventListener('scrollend',()=>{if(stacked.matches)return;goal=null;sync()});
   prev.addEventListener('click',()=>moveBy(-1));next.addEventListener('click',()=>moveBy(1));
   thumbs.forEach((thumb,i)=>{
    thumb.addEventListener('click',()=>go(i));
@@ -44,14 +47,14 @@
    });
   });
   track.addEventListener('keydown',event=>{
-   if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)||event.altKey||event.ctrlKey||event.metaKey)return;
+   if(stacked.matches||event.target!==track||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)||event.altKey||event.ctrlKey||event.metaKey)return;
    event.preventDefault();
    if(event.key==='Home')go(0);else if(event.key==='End')go(last);else moveBy(event.key==='ArrowLeft'?-1:1);
   });
   track.addEventListener('dragstart',event=>event.preventDefault());
   track.addEventListener('pointerdown',event=>{
    suppressClick=false;
-   if(event.pointerType!=='mouse'||event.button!==0||!event.target.closest('.image-link'))return;
+   if(stacked.matches||event.pointerType!=='mouse'||event.button!==0||!event.target.closest('.image-link'))return;
    drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:track.scrollLeft,index:current(),started:false};
   });
   window.addEventListener('pointermove',event=>{
@@ -80,9 +83,20 @@
   // Re-align an existing selection when the layout switches between desktop and mobile.
   new ResizeObserver(()=>{
    if(track.clientWidth===width)return;
-   width=track.clientWidth;go(goal??active,true);
+   width=track.clientWidth;if(!stacked.matches)go(goal??active,true);
   }).observe(track);
-  sync();
+  // Stacked desktop galleries are normal image links, never carousel drag targets.
+  function applyLayout(){
+   gallery.dataset.galleryLayout=stacked.matches?'stacked':'carousel';
+   if(stacked.matches){
+    clearTimeout(settle);goal=null;drag=null;suppressClick=false;
+    track.classList.remove('is-dragging');track.removeAttribute('tabindex');track.scrollLeft=0;
+   }else{
+    track.tabIndex=0;go(active,true);
+   }
+  }
+  stacked.addEventListener('change',applyLayout);
+  sync();applyLayout();
  }
  for(const section of document.querySelectorAll('[data-character-greetings]')){
   const tabs=[...section.querySelectorAll('[data-greeting-tab]')],panels=[...section.querySelectorAll('.character-greeting-panel')];
