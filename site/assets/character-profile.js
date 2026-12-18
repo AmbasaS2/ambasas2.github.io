@@ -5,11 +5,20 @@
   const track=gallery.querySelector('[data-gallery-track]'),slides=[...track.querySelectorAll('[data-gallery-slide]')];
   if(slides.length<2)continue;
   const prev=gallery.querySelector('[data-gallery-prev]'),next=gallery.querySelector('[data-gallery-next]'),live=gallery.querySelector('[data-gallery-live]');
+  const strip=gallery.querySelector('[data-gallery-thumbnails]'),thumbs=[...gallery.querySelectorAll('[data-gallery-thumb]')];
   const last=slides.length-1,clamp=n=>Math.max(0,Math.min(last,n));
   let active=0,goal=null,drag=null,suppressClick=false,width=track.clientWidth,settle;
   const current=()=>clamp(Math.round(track.scrollLeft/Math.max(1,track.clientWidth)));
+  function revealThumb(index){
+   if(!strip||!thumbs[index])return;
+   const frame=strip.getBoundingClientRect(),item=thumbs[index].getBoundingClientRect();
+   if(item.left<frame.left+3)strip.scrollLeft+=item.left-frame.left-3;
+   else if(item.right>frame.right-3)strip.scrollLeft+=item.right-frame.right+3;
+  }
   function sync(index=current()){
    active=index;gallery.dataset.activeIndex=String(index);
+   thumbs.forEach((thumb,i)=>{const pressed=String(i===index);if(thumb.getAttribute('aria-pressed')!==pressed)thumb.setAttribute('aria-pressed',pressed)});
+   revealThumb(index);
    prev.disabled=index===0;next.disabled=index===last;
    const message=(index+1)+' / '+slides.length;if(live.textContent!==message)live.textContent=message;
   }
@@ -25,6 +34,15 @@
   },{passive:true});
   track.addEventListener('scrollend',()=>{goal=null;sync()});
   prev.addEventListener('click',()=>moveBy(-1));next.addEventListener('click',()=>moveBy(1));
+  thumbs.forEach((thumb,i)=>{
+   thumb.addEventListener('click',()=>go(i));
+   thumb.addEventListener('keydown',event=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)||event.altKey||event.ctrlKey||event.metaKey)return;
+    event.preventDefault();
+    const index=event.key==='Home'?0:event.key==='End'?last:clamp(i+(event.key==='ArrowLeft'?-1:1));
+    go(index);thumbs[index].focus({preventScroll:true});revealThumb(index);
+   });
+  });
   track.addEventListener('keydown',event=>{
    if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)||event.altKey||event.ctrlKey||event.metaKey)return;
    event.preventDefault();
