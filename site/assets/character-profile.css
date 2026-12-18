@@ -155,15 +155,16 @@
 
 /* Greeting prose is a reading preview, not a change to the imported card. */
 .character-greeting-panel{
- --dialogue-highlight:#e9debb;--dialogue-ink:#352f22;--thought-ink:#68567e
+ --dialogue-highlight:rgba(169,132,57,.10);--dialogue-ink:var(--text);--thought-ink:#795f35
 }
 :root[data-theme=dark] .character-greeting-panel{
- --dialogue-highlight:#594b2b;--dialogue-ink:#f8ebc9;--thought-ink:#cdbbe4
+ --dialogue-highlight:rgba(215,182,123,.12);--dialogue-ink:var(--text);--thought-ink:#e5d0a8
 }
 .character-greeting-panel .character-dialogue{
  background:var(--dialogue-highlight);color:var(--dialogue-ink);
- border-radius:3px;padding:.08em .14em;
+ border-radius:3px;padding:.04em .12em;
  -webkit-box-decoration-break:clone;box-decoration-break:clone
 }
+.character-greeting-panel em{font-style:italic;font-synthesis:style}
 .character-greeting-panel .character-thought{font-style:italic;color:var(--thought-ink)}
 .character-greeting-panel .character-dateline{font-style:italic;color:var(--muted)}

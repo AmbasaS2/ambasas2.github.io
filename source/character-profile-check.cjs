@@ -69,7 +69,7 @@ async function checkProfileContent(context,base){
     await page.goto(base+lang+'/'+e.slug+'.html',{waitUntil:'domcontentloaded'});
     const speech=page.locator('.character-dialogue');
     assert.ok(await speech.count()>0,'Published greeting speech is highlighted');
-    assert.ok(await speech.first().evaluate(el=>getComputedStyle(el).backgroundColor!=='rgba(0, 0, 0, 0)'));
+    assert.ok(await speech.first().evaluate(el=>{const m=getComputedStyle(el).backgroundColor.match(/rgba\(.*?, ([\d.]+)\)$/);return m&&Number(m[1])>0&&Number(m[1])<=.12}),'dialogue highlight remains subtle');
     assert.equal(await page.locator('.character-download').getAttribute('href'),'../'+e.cardFile);
     const zip=await page.request.get(new URL('../'+e.cardFile,page.url()).href);
     assert.equal(zip.status(),200);assert.equal((await zip.body()).subarray(0,2).toString(),'PK');
@@ -77,6 +77,8 @@ async function checkProfileContent(context,base){
      assert.equal(await page.locator('.character-dateline').count(),1);
      assert.equal(await page.locator('.character-thought').count(),1);
      assert.equal(await page.locator('.character-thought').evaluate(el=>getComputedStyle(el).fontStyle),'italic');
+     assert.equal(await page.locator('.character-thought').evaluate(el=>getComputedStyle(el).fontSynthesisStyle),'auto','allow italic synthesis for Korean fonts');
+     assert.ok(await page.locator('.character-thought').evaluate(el=>['rgb(229, 208, 168)','rgb(121, 95, 53)'].includes(getComputedStyle(el).color)),'champagne thought color');
     }
    }
   }
