@@ -10,12 +10,19 @@ async function checkCharacterProfile(page){
  assert.ok(mobile?geom.h.b<=geom.g.y+1:geom.g.r<=geom.h.x+1,'responsive profile placement');
  assert.ok(geom.overflow<=3,'profile fits viewport');
  assert.equal(await gallery.getAttribute('data-active-index'),'0');
+ const thumbs=page.locator('[data-gallery-thumb]'),count=await page.locator('[data-gallery-slide]').count();
+ assert.equal(await thumbs.count(),count,'one thumbnail per image');
+ assert.equal(await thumbs.first().getAttribute('aria-pressed'),'true');
+ assert.ok(await thumbs.first().evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('[data-gallery-track]').getBoundingClientRect().bottom-1),'thumbnails below the large image');
+ assert.ok(await thumbs.evaluateAll(xs=>xs.every(el=>el.querySelector('img').getAttribute('src').includes('/previews/'))),'use optimized preview images');
+
  const waitIndex=async i=>page.waitForFunction(i=>{
   const t=document.querySelector('[data-gallery-track]');
   return document.querySelector('[data-character-gallery]').dataset.activeIndex===String(i)&&Math.abs(t.scrollLeft-i*t.clientWidth)<2;
  },i);
  assert.equal(await prev.isDisabled(),true);
  await next.click();await waitIndex(1);
+ assert.equal(await thumbs.nth(1).getAttribute('aria-pressed'),'true');
  assert.equal(await prev.isDisabled(),false);
  // Native touch swipe on mobile and mouse drag on desktop, preserving click-to-zoom.
  const link=page.locator('[data-gallery-slide="1"] .image-link');
@@ -36,10 +43,17 @@ async function checkCharacterProfile(page){
   await page.mouse.move(x+box.width*.51,y,{steps:12});await page.mouse.up();
  }
  await waitIndex(0);
+ assert.equal(await thumbs.first().getAttribute('aria-pressed'),'true');
  assert.equal(await page.locator('#zoom-dialog').evaluate(e=>e.open),false,'swiping must not open zoom');
  await track.focus();await track.press('End');await waitIndex((await page.locator('[data-gallery-slide]').count())-1);
  assert.equal(await next.isDisabled(),true);
- await track.press('Home');await waitIndex(0);
+ assert.equal(await thumbs.last().getAttribute('aria-pressed'),'true');
+ await thumbs.first().click();await waitIndex(0);
+ await thumbs.last().click();await waitIndex(count-1);
+ assert.equal(await thumbs.last().getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('[data-gallery-thumb][aria-pressed=true]').count(),1);
+ await thumbs.last().press('Home');await waitIndex(0);
+
  assert.equal(await prev.isDisabled(),true);
 }
 async function checkProfileContent(context,base){

@@ -57,8 +57,13 @@ function characterGallery(e,l){
  const count=e.images.length, label=t(l,'캐릭터 이미지','Character images');
  const imgs=e.images.map((a,i)=>'<figure class="character-image" data-gallery-slide="'+i+'"><a class="image-link" href="'+esc(asset(a.file))+'">'+imageHtml(a,title(e,l)+' '+(i+1),i===0?'eager':'lazy')+'</a><figcaption>'+(count>1?'<span class="character-image-count">'+(i+1)+' / '+count+'</span>':'')+'<a class="image-download" href="'+esc(asset(a.file))+'" download>'+studioActionIcon('download')+' '+t(l,'원본 다운로드','Download original')+'</a></figcaption></figure>').join('');
  const arrows=count>1?'<div class="character-gallery-arrows"><button type="button" class="character-gallery-arrow" data-gallery-prev aria-label="'+t(l,'이전 이미지','Previous image')+'" disabled>'+studioActionIcon('previous')+'</button><button type="button" class="character-gallery-arrow" data-gallery-next aria-label="'+t(l,'다음 이미지','Next image')+'">'+studioActionIcon('next')+'</button></div>':'';
+ const thumbs=count>1?'<div class="character-gallery-thumbnails" data-gallery-thumbnails role="group" aria-label="'+t(l,'이미지 선택','Choose image')+'">'+e.images.map((a,i)=>{
+  // Lightweight previews for current images; future additions still work before a preview is generated.
+  const preview=fs.existsSync(path.join(root,'site',assetDir,'previews',a.file))?'previews/'+a.file:a.file;
+  return '<button type="button" class="character-gallery-thumb" data-gallery-thumb="'+i+'" aria-label="'+t(l,(i+1)+'번 이미지 보기','View image '+(i+1))+'" aria-pressed="'+(i===0)+'"><img src="'+esc(asset(preview))+'" alt="" loading="lazy" decoding="async" width="'+Number(a.width)+'" height="'+Number(a.height)+'"></button>';
+ }).join('')+'</div>':'';
  const a=e.images[0];
- return '<div class="character-gallery" data-character-gallery data-active-index="0" role="region" aria-label="'+label+'" style="--gallery-ratio:'+Number(a.width)+' / '+Number(a.height)+'"><div class="character-gallery-window"><div class="character-images" data-gallery-track'+(count>1?' tabindex="0"':'')+'>'+imgs+'</div>'+arrows+'</div>'+(count>1?'<span class="character-gallery-live" aria-live="polite" aria-atomic="true" data-gallery-live>1 / '+count+'</span>':'')+'</div>';
+ return '<div class="character-gallery" data-character-gallery data-active-index="0" role="region" aria-label="'+label+'" style="--gallery-ratio:'+Number(a.width)+' / '+Number(a.height)+'"><div class="character-gallery-window"><div class="character-images" data-gallery-track'+(count>1?' tabindex="0"':'')+'>'+imgs+'</div>'+arrows+'</div>'+thumbs+(count>1?'<span class="character-gallery-live" aria-live="polite" aria-atomic="true" data-gallery-live>1 / '+count+'</span>':'')+'</div>';
 }
 export function characterPage(e,l){
  const members=e.members?.length?'<div class="collection-members">'+e.members.map(slug=>tile(bySlug.get(slug),l)).join('')+'</div>':'';
