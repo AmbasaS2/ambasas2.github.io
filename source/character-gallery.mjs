@@ -51,7 +51,19 @@ export function characterIndex(l){
 }
 // Release fields are optional until a character is ready. Display only supplied text.
 const cleanText=value=>typeof value==='string'&&value.trim()?value:'';
-const formatCopy=(value,sheet=false)=>sanitizeHtml(marked.parse(esc(sheet?value.replace(/^## /gm,'### '):value)),{allowedTags:['p','h3','h4','h5','ul','ol','li','strong','em','blockquote','br','hr','code'],allowedAttributes:{},disallowedTagsMode:'escape'});
+const proseTags=['p','h3','h4','h5','ul','ol','li','strong','em','blockquote','br','hr','code'];
+const formatCopy=(value,sheet=false)=>sanitizeHtml(marked.parse(esc(sheet?value.replace(/^## /gm,'### '):value)),{allowedTags:proseTags,allowedAttributes:{},disallowedTagsMode:'escape'});
+// Source cards are never rewritten for presentation. Double-quoted speech is
+// highlighted, standalone italic thoughts are tinted, and the date stays quiet.
+function formatGreeting(value){
+ let html=marked.parse(esc(value));
+ html=html.replace(/<p><em>([^\n]*?)<\/em><\/p>/g,(whole,body,offset)=>{
+  const date=offset===0&&/\b\d{4}\b|\d{4}년/.test(body);
+  return '<p><em class="'+(date?'character-dateline':'character-thought')+'">'+body+'</em></p>';
+ });
+ html=html.replace(/&quot;(?:(?!&quot;)[^\n])*?&quot;|“[^”\n]+”/g,dialogue=>'<mark class="character-dialogue">'+dialogue+'</mark>');
+ return sanitizeHtml(html,{allowedTags:[...proseTags,'mark'],allowedAttributes:{em:['class'],mark:['class']},allowedClasses:{em:['character-dateline','character-thought'],mark:['character-dialogue']},disallowedTagsMode:'escape'});
+}
 
 function greetingItems(e,l){
  const raw=e.greetings?.[l];
@@ -63,7 +75,7 @@ function greetingSection(e,l){
  const label=t(l,'그리팅','Greetings');
  const titles=items.map((item,i)=>item.title||t(l,'그리팅 '+(i+1),'Greeting '+(i+1)));
  const tabs=items.length>1?'<div class="character-greeting-tabs" role="tablist" aria-label="'+label+'">'+titles.map((name,i)=>'<button class="character-greeting-tab" type="button" id="greeting-tab-'+i+'" role="tab" aria-selected="'+(i===0)+'" aria-controls="greeting-panel-'+i+'" tabindex="'+(i===0?0:-1)+'" data-greeting-tab="'+i+'">'+esc(name)+'</button>').join('')+'</div>':'';
- const panels=items.map((item,i)=>'<div class="character-greeting-panel" id="greeting-panel-'+i+'"'+(items.length>1?' role="tabpanel" aria-labelledby="greeting-tab-'+i+'" tabindex="0"':'')+(i?' hidden':'')+'>'+(items.length===1&&item.title?'<h3>'+esc(item.title)+'</h3>':'')+'<div class="character-copy">'+formatCopy(item.text)+'</div></div>').join('');
+ const panels=items.map((item,i)=>'<div class="character-greeting-panel" id="greeting-panel-'+i+'"'+(items.length>1?' role="tabpanel" aria-labelledby="greeting-tab-'+i+'" tabindex="0"':'')+(i?' hidden':'')+'>'+(items.length===1&&item.title?'<h3>'+esc(item.title)+'</h3>':'')+'<div class="character-copy">'+formatGreeting(item.text)+'</div></div>').join('');
  return '<section class="character-profile-section character-greetings" data-character-greetings><h2>'+label+'</h2>'+tabs+panels+'</section>';
 }
 function futureContent(e,l){

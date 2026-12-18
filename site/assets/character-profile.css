@@ -152,3 +152,18 @@
 @media(prefers-reduced-motion:reduce){
  .character-gallery-arrow,.character-gallery-thumb{transition:none}
 }
+
+/* Greeting prose is a reading preview, not a change to the imported card. */
+.character-greeting-panel{
+ --dialogue-highlight:#e9debb;--dialogue-ink:#352f22;--thought-ink:#68567e
+}
+:root[data-theme=dark] .character-greeting-panel{
+ --dialogue-highlight:#594b2b;--dialogue-ink:#f8ebc9;--thought-ink:#cdbbe4
+}
+.character-greeting-panel .character-dialogue{
+ background:var(--dialogue-highlight);color:var(--dialogue-ink);
+ border-radius:3px;padding:.08em .14em;
+ -webkit-box-decoration-break:clone;box-decoration-break:clone
+}
+.character-greeting-panel .character-thought{font-style:italic;color:var(--thought-ink)}
+.character-greeting-panel .character-dateline{font-style:italic;color:var(--muted)}

@@ -64,6 +64,22 @@ async function checkProfileContent(context,base){
  const markup=characterPage(fixture,'en');
  const page=await context.newPage();
  try{
+  for(const lang of ['ko','en']){
+   for(const e of characterEntries.filter(e=>e.release)){
+    await page.goto(base+lang+'/'+e.slug+'.html',{waitUntil:'domcontentloaded'});
+    const speech=page.locator('.character-dialogue');
+    assert.ok(await speech.count()>0,'Published greeting speech is highlighted');
+    assert.ok(await speech.first().evaluate(el=>getComputedStyle(el).backgroundColor!=='rgba(0, 0, 0, 0)'));
+    assert.equal(await page.locator('.character-download').getAttribute('href'),'../'+e.cardFile);
+    const zip=await page.request.get(new URL('../'+e.cardFile,page.url()).href);
+    assert.equal(zip.status(),200);assert.equal((await zip.body()).subarray(0,2).toString(),'PK');
+    if(e.release==='Tom_Riddle'){
+     assert.equal(await page.locator('.character-dateline').count(),1);
+     assert.equal(await page.locator('.character-thought').count(),1);
+     assert.equal(await page.locator('.character-thought').evaluate(el=>getComputedStyle(el).fontStyle),'italic');
+    }
+   }
+  }
   await page.goto(base+'en/character-cedric-diggory.html',{waitUntil:'domcontentloaded'});
   await page.locator('#main').evaluate((el,html)=>el.innerHTML=html,markup);
   await page.addScriptTag({url:base+'assets/character-profile.js'});
