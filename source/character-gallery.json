@@ -1,0 +1,431 @@
+{
+  "series": {
+    "slug": "characters",
+    "ko": "Harry Potter AU",
+    "en": "Harry Potter AU"
+  },
+  "characters": [
+    {
+      "slug": "character-tom-riddle",
+      "ko": "톰 리들",
+      "en": "Tom Riddle",
+      "images": [
+        {
+          "file": "tom-riddle-01.webp",
+          "width": 1086,
+          "height": 1448
+        }
+      ],
+      "cover": {
+        "file": "tom-riddle-01-thumb.webp",
+        "width": 480,
+        "height": 640
+      }
+    },
+    {
+      "slug": "character-bellatrix-black",
+      "ko": "벨라트릭스 블랙",
+      "en": "Bellatrix Black",
+      "images": [
+        {
+          "file": "bellatrix-black-01.webp",
+          "width": 1086,
+          "height": 1448
+        },
+        {
+          "file": "bellatrix-black-02.webp",
+          "width": 667,
+          "height": 889
+        },
+        {
+          "file": "bellatrix-black-03.webp",
+          "width": 1086,
+          "height": 1448
+        }
+      ],
+      "cover": {
+        "file": "bellatrix-black-01-thumb.webp",
+        "width": 480,
+        "height": 640
+      }
+    },
+    {
+      "slug": "character-remus-lupin",
+      "ko": "리무스 루핀",
+      "en": "Remus Lupin",
+      "images": [
+        {
+          "file": "remus-lupin-01.webp",
+          "width": 1086,
+          "height": 1448
+        },
+        {
+          "file": "remus-lupin-02.webp",
+          "width": 1297,
+          "height": 1213
+        },
+        {
+          "file": "remus-lupin-03.webp",
+          "width": 1086,
+          "height": 1448
+        }
+      ],
+      "cover": {
+        "file": "remus-lupin-01-thumb.webp",
+        "width": 480,
+        "height": 640
+      }
+    },
+    {
+      "slug": "character-regulus-black",
+      "ko": "레귤러스 블랙",
+      "en": "Regulus Black",
+      "images": [
+        {
+          "file": "regulus-black-01.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "regulus-black-02.webp",
+          "width": 1122,
+          "height": 1402
+        }
+      ],
+      "cover": {
+        "file": "regulus-black-01-thumb.webp",
+        "width": 480,
+        "height": 600
+      }
+    },
+    {
+      "slug": "character-sirius-black",
+      "ko": "시리우스 블랙",
+      "en": "Sirius Black",
+      "images": [
+        {
+          "file": "sirius-black-01.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "sirius-black-02.webp",
+          "width": 1402,
+          "height": 1122
+        }
+      ],
+      "cover": {
+        "file": "sirius-black-01-thumb.webp",
+        "width": 480,
+        "height": 600
+      }
+    },
+    {
+      "slug": "character-cedric-diggory",
+      "ko": "세드릭 디고리",
+      "en": "Cedric Diggory",
+      "images": [
+        {
+          "file": "cedric-diggory-01.webp",
+          "width": 1086,
+          "height": 1448
+        }
+      ],
+      "cover": {
+        "file": "cedric-diggory-01-thumb.webp",
+        "width": 480,
+        "height": 640
+      }
+    },
+    {
+      "slug": "character-fred-weasley",
+      "ko": "프레드 위즐리",
+      "en": "Fred Weasley",
+      "images": [
+        {
+          "file": "fred-weasley-01.webp",
+          "width": 1122,
+          "height": 1402
+        }
+      ],
+      "cover": {
+        "file": "fred-weasley-01-thumb.webp",
+        "width": 480,
+        "height": 600
+      }
+    },
+    {
+      "slug": "character-george-weasley",
+      "ko": "조지 위즐리",
+      "en": "George Weasley",
+      "images": [
+        {
+          "file": "george-weasley-01.webp",
+          "width": 1122,
+          "height": 1402
+        }
+      ],
+      "cover": {
+        "file": "george-weasley-01-thumb.webp",
+        "width": 480,
+        "height": 600
+      }
+    },
+    {
+      "slug": "character-draco-malfoy",
+      "ko": "드레이코 말포이",
+      "en": "Draco Malfoy",
+      "images": [
+        {
+          "file": "malfoys-04.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "malfoys-01.webp",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "file": "malfoys-02.webp",
+          "width": 1199,
+          "height": 1312
+        },
+        {
+          "file": "malfoys-03.webp",
+          "width": 1086,
+          "height": 1448
+        },
+        {
+          "file": "malfoys-05.webp",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "file": "malfoys-14.webp",
+          "width": 1118,
+          "height": 1407
+        },
+        {
+          "file": "draco-malfoy-01.webp",
+          "width": 1402,
+          "height": 1122
+        },
+        {
+          "file": "draco-malfoy-02.webp",
+          "width": 1023,
+          "height": 1537
+        },
+        {
+          "file": "draco-malfoy-03.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "malfoys-11.webp",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "file": "malfoys-12.webp",
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "cover": {
+        "file": "malfoys-04-thumb.webp",
+        "width": 480,
+        "height": 600
+      }
+    },
+    {
+      "slug": "character-denebola-malfoy",
+      "ko": "디네볼라 말포이",
+      "en": "Denebola Malfoy",
+      "images": [
+        {
+          "file": "malfoys-06.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "malfoys-07.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "malfoys-08.webp",
+          "width": 1312,
+          "height": 1199
+        },
+        {
+          "file": "malfoys-09.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "malfoys-10.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "malfoys-13.webp",
+          "width": 1086,
+          "height": 1448
+        },
+        {
+          "file": "malfoys-11.webp",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "file": "malfoys-12.webp",
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "cover": {
+        "file": "malfoys-06-thumb.webp",
+        "width": 480,
+        "height": 600
+      }
+    },
+    {
+      "slug": "character-marauders",
+      "ko": "마루더즈",
+      "en": "Marauders",
+      "images": [
+        {
+          "file": "marauders-01.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "marauders-02.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "marauders-03.webp",
+          "width": 1122,
+          "height": 1402
+        }
+      ],
+      "cover": {
+        "file": "marauders-01-thumb.webp",
+        "width": 480,
+        "height": 600
+      }
+    },
+    {
+      "slug": "character-weasley-twins",
+      "ko": "위즐리 쌍둥이",
+      "en": "Weasley Twins",
+      "images": [
+        {
+          "file": "weasley-twins-01.webp",
+          "width": 1402,
+          "height": 1122
+        },
+        {
+          "file": "weasley-twins-02.webp",
+          "width": 1402,
+          "height": 1122
+        }
+      ],
+      "cover": {
+        "file": "weasley-twins-01-thumb.webp",
+        "width": 480,
+        "height": 384
+      }
+    }
+  ],
+  "collections": [
+    {
+      "slug": "character-malfoys",
+      "ko": "MALFOYs",
+      "en": "MALFOYs",
+      "images": [
+        {
+          "file": "malfoys-01.webp",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "file": "malfoys-02.webp",
+          "width": 1199,
+          "height": 1312
+        },
+        {
+          "file": "malfoys-03.webp",
+          "width": 1086,
+          "height": 1448
+        },
+        {
+          "file": "malfoys-04.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "malfoys-05.webp",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "file": "malfoys-06.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "malfoys-07.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "malfoys-08.webp",
+          "width": 1312,
+          "height": 1199
+        },
+        {
+          "file": "malfoys-09.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "malfoys-10.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "malfoys-11.webp",
+          "width": 1024,
+          "height": 1536
+        },
+        {
+          "file": "malfoys-12.webp",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "file": "malfoys-13.webp",
+          "width": 1086,
+          "height": 1448
+        },
+        {
+          "file": "malfoys-14.webp",
+          "width": 1118,
+          "height": 1407
+        }
+      ],
+      "cover": {
+        "file": "malfoys-12-thumb.webp",
+        "width": 480,
+        "height": 320
+      },
+      "members": [
+        "character-draco-malfoy",
+        "character-denebola-malfoy"
+      ]
+    }
+  ]
+}
