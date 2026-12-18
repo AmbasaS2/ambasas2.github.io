@@ -10,8 +10,9 @@ function updateTheme(){
  theme.dataset.nextTheme=dark?'light':'dark';
 }
 function saveMode(){
- root.dataset.siteTheme=root.dataset.theme;
- try{localStorage.setItem('ambasa-theme',root.dataset.theme)}catch{}
+ const characterScope=root.dataset.themeScope==='characters';
+ if(!characterScope)root.dataset.siteTheme=root.dataset.theme;
+ try{localStorage.setItem(characterScope?'ambasa-character-theme':'ambasa-theme',root.dataset.theme)}catch{}
  updateTheme();
 }
 theme.addEventListener('click',()=>{

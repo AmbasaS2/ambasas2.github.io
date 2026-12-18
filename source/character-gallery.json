@@ -11,6 +11,11 @@
       "en": "Tom Riddle",
       "images": [
         {
+          "file": "tom-riddle-04.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
           "file": "tom-riddle-02.webp",
           "width": 1122,
           "height": 1402
@@ -27,7 +32,7 @@
         }
       ],
       "cover": {
-        "file": "tom-riddle-02-thumb.webp",
+        "file": "tom-riddle-04-thumb.webp",
         "width": 480,
         "height": 600
       },
@@ -38,6 +43,11 @@
       "ko": "벨라트릭스 블랙",
       "en": "Bellatrix Black",
       "images": [
+        {
+          "file": "bellatrix-black-05.webp",
+          "width": 1086,
+          "height": 1448
+        },
         {
           "file": "bellatrix-black-01.webp",
           "width": 1086,
@@ -60,16 +70,27 @@
         }
       ],
       "cover": {
-        "file": "bellatrix-black-01-thumb.webp",
+        "file": "bellatrix-black-05-thumb.webp",
         "width": 480,
         "height": 640
-      }
+      },
+      "release": "Bellatrix_Black"
     },
     {
       "slug": "character-remus-lupin",
       "ko": "리무스 루핀",
       "en": "Remus Lupin",
       "images": [
+        {
+          "file": "remus-lupin-04.webp",
+          "width": 1086,
+          "height": 1448
+        },
+        {
+          "file": "remus-lupin-05.webp",
+          "width": 1086,
+          "height": 1448
+        },
         {
           "file": "remus-lupin-01.webp",
           "width": 1086,
@@ -84,15 +105,10 @@
           "file": "remus-lupin-03.webp",
           "width": 1086,
           "height": 1448
-        },
-        {
-          "file": "remus-lupin-04.webp",
-          "width": 1086,
-          "height": 1448
         }
       ],
       "cover": {
-        "file": "remus-lupin-01-thumb.webp",
+        "file": "remus-lupin-04-thumb.webp",
         "width": 480,
         "height": 640
       },
@@ -163,6 +179,11 @@
       "en": "Cedric Diggory",
       "images": [
         {
+          "file": "cedric-diggory-04.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
           "file": "cedric-diggory-02.webp",
           "width": 1122,
           "height": 1402
@@ -179,7 +200,7 @@
         }
       ],
       "cover": {
-        "file": "cedric-diggory-02-thumb.webp",
+        "file": "cedric-diggory-04-thumb.webp",
         "width": 480,
         "height": 600
       },
