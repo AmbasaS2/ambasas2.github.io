@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {studioActionIcon} from './studio-icons.mjs';
+import {marked} from 'marked';
+import sanitizeHtml from 'sanitize-html';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const assetDir='assets/characters/harry-potter';
@@ -13,7 +15,22 @@ const t=(l,k,e)=>l==='ko'?k:e;
 const title=d=>d.en||d.ko;
 const link=d=>d.slug+'.html';
 const asset=f=>'../'+assetDir+'/'+f;
-const entries=[...data.characters,...data.collections];
+// Released cards retain their untouched original JSON for downloads; the Korean
+// screen text is independent, so language switching never changes the imported card.
+const section=(s,heading)=>s.split(new RegExp('^## '+heading+'\\s*$','m'))[1]?.split(/^## /m)[0].trim()||'';
+function prepareRelease(e){
+ if(!e.release)return e;
+ if(!/^[A-Za-z0-9_]+$/.test(e.release))throw Error('Invalid card release '+e.release);
+ const read=dir=>JSON.parse(fs.readFileSync(path.join(root,'source',dir,e.release+'.json'),'utf8'));
+ const card=read('character-cards').data,ko=read('character-translations');
+ const sheet=card.description||'',enGreetings=[card.first_mes,...(card.alternate_greetings||[])].filter(x=>typeof x==='string'&&x.trim());
+ if(!sheet||!ko.sheet||ko.greetings.length!==enGreetings.length||ko.greetings.some(x=>!x.trim()))throw Error('Incomplete localized card '+e.release);
+ const coreEn=section(sheet,'CHARACTER CORE'),coreKo=section(ko.sheet,'캐릭터 핵심');
+ const identityEn=section(sheet,'IDENTITY'),identityKo=section(ko.sheet,'신원');
+ const meta=(identity,label)=>identity.split('\n').find(line=>line.startsWith('- '+label+':'))?.slice(label.length+3).trim().split(' | ').map(x=>x.replace(/^(?:Year|House|학년|기숙사):\s*/, '')).join(' · ')||'';
+ return {...e,cardFile:assetDir+'/packs/'+e.release+'.zip',description:{en:coreEn,ko:coreKo},sheet:{en:sheet,ko:ko.sheet},greetings:{en:enGreetings,ko:ko.greetings},releaseMeta:{en:meta(identityEn,'Age'),ko:meta(identityKo,'나이')}};
+}
+const entries=[...data.characters,...data.collections].map(prepareRelease);
 const bySlug=new Map(entries.map(e=>[e.slug,e]));
 const imageHtml=(a,alt,loading='lazy')=>'<img src="'+esc(asset(a.file))+'" width="'+Number(a.width)+'" height="'+Number(a.height)+'" alt="'+esc(alt)+'" loading="'+loading+'" decoding="async">';
 for(const e of entries){
@@ -34,6 +51,8 @@ export function characterIndex(l){
 }
 // Release fields are optional until a character is ready. Display only supplied text.
 const cleanText=value=>typeof value==='string'&&value.trim()?value:'';
+const formatCopy=(value,sheet=false)=>sanitizeHtml(marked.parse(esc(sheet?value.replace(/^## /gm,'### '):value)),{allowedTags:['p','h3','h4','h5','ul','ol','li','strong','em','blockquote','br','hr','code'],allowedAttributes:{},disallowedTagsMode:'escape'});
+
 function greetingItems(e,l){
  const raw=e.greetings?.[l];
  return (Array.isArray(raw)?raw:[raw]).map(item=>typeof item==='string'?{text:cleanText(item),title:''}:{text:cleanText(item?.text),title:cleanText(item?.title)}).filter(item=>item.text);
@@ -44,14 +63,16 @@ function greetingSection(e,l){
  const label=t(l,'그리팅','Greetings');
  const titles=items.map((item,i)=>item.title||t(l,'그리팅 '+(i+1),'Greeting '+(i+1)));
  const tabs=items.length>1?'<div class="character-greeting-tabs" role="tablist" aria-label="'+label+'">'+titles.map((name,i)=>'<button class="character-greeting-tab" type="button" id="greeting-tab-'+i+'" role="tab" aria-selected="'+(i===0)+'" aria-controls="greeting-panel-'+i+'" tabindex="'+(i===0?0:-1)+'" data-greeting-tab="'+i+'">'+esc(name)+'</button>').join('')+'</div>':'';
- const panels=items.map((item,i)=>'<div class="character-greeting-panel" id="greeting-panel-'+i+'"'+(items.length>1?' role="tabpanel" aria-labelledby="greeting-tab-'+i+'" tabindex="0"':'')+(i?' hidden':'')+'>'+(items.length===1&&item.title?'<h3>'+esc(item.title)+'</h3>':'')+'<div class="character-copy">'+esc(item.text)+'</div></div>').join('');
+ const panels=items.map((item,i)=>'<div class="character-greeting-panel" id="greeting-panel-'+i+'"'+(items.length>1?' role="tabpanel" aria-labelledby="greeting-tab-'+i+'" tabindex="0"':'')+(i?' hidden':'')+'>'+(items.length===1&&item.title?'<h3>'+esc(item.title)+'</h3>':'')+'<div class="character-copy">'+formatCopy(item.text)+'</div></div>').join('');
  return '<section class="character-profile-section character-greetings" data-character-greetings><h2>'+label+'</h2>'+tabs+panels+'</section>';
 }
 function futureContent(e,l){
  const description=cleanText(e.description?.[l]),sheet=cleanText(e.sheet?.[l]),download=e.cardFile;
- const info=description||sheet?'<section class="character-profile-section character-info"><h2>'+t(l,'캐릭터 정보','Character information')+'</h2>'+(description?'<p class="character-description">'+esc(description)+'</p>':'')+(sheet?'<div class="character-copy">'+esc(sheet)+'</div>':'')+'</section>':'';
- const card=download&&/^[a-z0-9._/-]+\.(png|json|zip)$/i.test(download)&&!download.includes('..')?'<a class="primary character-download" href="../'+esc(download)+'" download>'+studioActionIcon('download')+' '+t(l,'캐릭터 카드 다운로드','Download character card')+'</a>':'';
- return card+info+greetingSection(e,l);
+ const meta=cleanText(e.releaseMeta?.[l]);
+ const intro=description||meta?'<section class="character-intro">'+(meta?'<p class="character-meta">'+esc(meta)+'</p>':'')+(description?'<div class="character-description">'+formatCopy(description)+'</div>':'')+'</section>':'';
+ const card=download&&/^[a-z0-9._/-]+\.(png|json|zip)$/i.test(download)&&!download.includes('..')?'<div class="character-release-download"><a class="primary character-download" href="../'+esc(download)+'" download>'+studioActionIcon('download')+' '+t(l,'캐릭터 ZIP 다운로드','Download character ZIP')+'</a><small>'+t(l,'영문 JSON · 원본 이미지 '+e.images.length+'장','English JSON · '+e.images.length+' original images')+'</small></div>':'';
+ const info=sheet?'<details class="character-profile-section character-info"><summary><span>'+t(l,'캐릭터 시트','Character sheet')+'</span>'+studioActionIcon('next')+'</summary><div class="character-sheet-callout character-copy">'+formatCopy(sheet,true)+'</div></details>':'';
+ return intro+card+greetingSection(e,l)+info;
 }
 function characterGallery(e,l){
  const count=e.images.length, label=t(l,'캐릭터 이미지','Character images');

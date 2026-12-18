@@ -30,7 +30,8 @@
         "file": "tom-riddle-02-thumb.webp",
         "width": 480,
         "height": 600
-      }
+      },
+      "release": "Tom_Riddle"
     },
     {
       "slug": "character-bellatrix-black",
@@ -94,7 +95,8 @@
         "file": "remus-lupin-01-thumb.webp",
         "width": 480,
         "height": 640
-      }
+      },
+      "release": "Remus_Lupin"
     },
     {
       "slug": "character-regulus-black",
@@ -180,7 +182,8 @@
         "file": "cedric-diggory-02-thumb.webp",
         "width": 480,
         "height": 600
-      }
+      },
+      "release": "Cedric_Diggory"
     },
     {
       "slug": "character-fred-weasley",
@@ -281,7 +284,8 @@
         "file": "malfoys-05-thumb.webp",
         "width": 400,
         "height": 600
-      }
+      },
+      "release": "Draco_Malfoy"
     },
     {
       "slug": "character-denebola-malfoy",
@@ -328,7 +332,8 @@
         "file": "malfoys-06-thumb.webp",
         "width": 480,
         "height": 600
-      }
+      },
+      "release": "Denebola_Malfoy"
     },
     {
       "slug": "character-weasley-twins",

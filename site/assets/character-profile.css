@@ -92,19 +92,32 @@
  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
  clip-path:inset(50%);white-space:nowrap;border:0
 }
-.character-profile-section{margin:0 0 23px;min-width:0}
-.character-profile-section h2{
- margin:0 0 12px;font-size:19px;line-height:1.4;font-weight:650;letter-spacing:-.02em
+.character-intro{margin:0 0 20px;min-width:0}
+.character-meta{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--studio-gold);letter-spacing:.015em;overflow-wrap:anywhere}
+.character-description{color:var(--text);line-height:1.75;overflow-wrap:anywhere}
+.character-description p{margin:0}
+.character-profile-section{margin:0 0 26px;min-width:0}
+.character-profile-section h2,.character-info summary{
+ margin:0 0 11px;font-size:19px;line-height:1.4;font-weight:650;letter-spacing:-.02em
 }
-.character-profile-section .character-description,
-.character-profile-section .character-copy{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}
-.character-profile-section .character-description{margin:0 0 12px}
-.character-info .character-copy{padding:0}
-.character-greetings .character-greeting-panel{
- background:var(--paper);border:1px solid var(--line);
- border-inline-start:3px solid var(--studio-rule);border-radius:7px;padding:17px 19px;
+.character-profile-section .character-copy{overflow-wrap:anywhere;line-height:1.85;font-size:15px;min-width:0}
+.character-copy p{margin:0 0 1.1em}
+.character-copy p:last-child{margin-bottom:0}
+.character-copy h3,.character-copy h4{font-size:1.07em;margin:1.6em 0 .5em;line-height:1.45;color:var(--studio-gold);font-weight:650}
+.character-copy h3:first-child,.character-copy h4:first-child{margin-top:0}
+.character-copy ul,.character-copy ol{margin:.35em 0 1.1em;padding-inline-start:1.4em}
+.character-copy li{margin:.4em 0}
+.character-copy li p{margin:0}
+.character-copy em{font-style:italic}
+.character-greetings .character-greeting-panel,.character-sheet-callout{
+ background:var(--surface);border:0;box-shadow:none;border-radius:12px;padding:clamp(16px,2.5vw,26px);
  min-width:0
 }
+.character-info summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:6px 0}
+.character-info summary::-webkit-details-marker{display:none}
+.character-info summary svg,.character-info summary i{color:var(--studio-gold);transition:transform .18s}
+.character-info[open] summary svg,.character-info[open] summary i{transform:rotate(90deg)}
+.character-info summary:focus-visible{outline:2px solid var(--studio-gold);outline-offset:4px;border-radius:4px}
 .character-greeting-panel[hidden]{display:none!important}
 .character-greeting-panel h3{font-size:15px;margin:0 0 12px;overflow-wrap:anywhere}
 .character-greeting-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
@@ -114,7 +127,9 @@
  cursor:pointer;min-width:0;max-width:100%;overflow-wrap:anywhere
 }
 .character-greeting-tab[aria-selected=true]{background:var(--soft);border-color:var(--studio-rule);color:var(--text);font-weight:600}
-.character-profile .character-download{margin:0 0 21px;max-width:100%;white-space:normal}
+.character-release-download{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;margin:0 0 30px}
+.character-profile .character-download{margin:0;max-width:100%;white-space:normal;text-decoration:none!important;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px}
+.character-release-download small{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
 @media(max-width:920px){
  .character-back{margin-bottom:17px}
  .character-profile{
@@ -124,11 +139,15 @@
  .character-profile>.character-heading{margin:0 0 17px;padding:0 0 15px}
  :root[data-page-skin=site] .character-profile>.character-heading h1{font-size:clamp(31px,7vw,42px)}
  .character-gallery{width:min(100%,520px);justify-self:center}
- .character-profile-content{margin-top:14px;width:100%}
+ .character-profile-content{margin-top:23px;width:100%}
+ .character-release-download{flex-direction:column;align-items:stretch;margin-bottom:26px;gap:8px}
+ .character-release-download .character-download{width:100%;box-sizing:border-box}
+ .character-release-download small{text-align:center}
+ .character-greetings .character-greeting-panel,.character-sheet-callout{padding:17px 16px;border-radius:10px}
 }
 @media(max-width:380px){
  .character-gallery-arrow{width:38px;height:38px}
- .character-greetings .character-greeting-panel{padding:13px 12px}
+ .character-greetings .character-greeting-panel,.character-sheet-callout{padding:15px 13px}
 }
 @media(prefers-reduced-motion:reduce){
  .character-gallery-arrow,.character-gallery-thumb{transition:none}
