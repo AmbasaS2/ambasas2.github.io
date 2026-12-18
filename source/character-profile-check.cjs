@@ -61,6 +61,12 @@ async function checkProfileContent(context,base){
   await tabs.nth(1).click();assert.equal(await panels.nth(0).isVisible(),false);assert.equal(await panels.nth(1).innerText(),'Alternate greeting.');
   await tabs.nth(1).press('ArrowLeft');assert.equal(await panels.nth(0).isVisible(),true);
   assert.equal(await tabs.nth(0).getAttribute('aria-selected'),'true');
+  const targets=[page.locator('.character-info h2'),page.locator('.character-greeting-panel .character-copy').first(),tabs.first()];
+  const size=locator=>locator.evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+  const baseline=await Promise.all(targets.map(size)),toggle=page.locator('#guide-font-toggle');
+  await toggle.click();await page.locator('#guide-font-range').press('End');
+  for(let i=0;i<targets.length;i++)assert.ok(Math.abs(await size(targets[i])-baseline[i]*1.5)<.1,'profile information and greeting tab text scales');
+  await page.locator('#guide-font-reset').click();await page.keyboard.press('Escape');
  }finally{await page.close()}
 }
 module.exports={checkCharacterProfile,checkProfileContent};
