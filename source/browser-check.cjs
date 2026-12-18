@@ -88,26 +88,28 @@ fs.mkdirSync(out,{recursive:true});
       assert.ok(state.toolbar.at(-1).content.includes(mode==='dark'?'\uf185':'\uf186'),'Theme toggle uses sun/moon according to destination');
       const expected=['comments','map','language','folder-open','diagram-project','book','scale-balanced','globe','book-open','headphones','gem','seedling','users','images'];
       assert.deepEqual(state.glyphs.slice(0,14).map(g=>g.name),expected);
-      if(state.homeNames.length){assert.equal(state.tones.length,3,'Three subdued accent tones');assert.match(state.ornament,/nacre-emblem\.svg/);assert.deepEqual(state.homeNames,['Tom Riddle','Bellatrix Black','Draco Malfoy','Denebola Malfoy']);}
+      if(state.homeNames.length){assert.equal(state.tones.length,3,'Three subdued accent tones');assert.match(state.ornament,/nacre-emblem\.svg/);assert.deepEqual(state.homeNames,['Tom Riddle','Bellatrix Black','Draco Malfoy','Denebola Malfoy (TS)']);}
     };
     const checkCharacterGallery=async(target,language)=>{
       await target.goto(base+language+'/characters.html',{waitUntil:'domcontentloaded'});
       const tiles=target.locator('.character-grid .character-tile');
       assert.equal(await tiles.count(),12);
-      assert.deepEqual(await tiles.locator('.character-tile-name').allTextContents(),['Tom Riddle','Bellatrix Black','Remus Lupin','Regulus Black','Sirius Black','Cedric Diggory','Fred Weasley','George Weasley','Draco Malfoy','Denebola Malfoy','Marauders','Weasley Twins']);
+      assert.deepEqual(await tiles.locator('.character-tile-name').allTextContents(),['Tom Riddle','Bellatrix Black','Remus Lupin','Regulus Black','Sirius Black','Cedric Diggory','Fred Weasley','George Weasley','Draco Malfoy','Denebola Malfoy (TS)','Marauders','Weasley Twins']);
       assert.match(await tiles.locator('.character-tile-name').first().evaluate(e=>getComputedStyle(e).fontFamily),/Georgia/);
       const hrefs=await tiles.evaluateAll(nodes=>nodes.map(e=>e.getAttribute('href')));
       assert.equal(hrefs[hrefs.indexOf('character-draco-malfoy.html')+1],'character-denebola-malfoy.html');
-      assert.equal(await target.locator('.collection-link').getAttribute('href'),'character-malfoys.html');
+      assert.equal(await target.locator('.character-collections,.collection-link').count(),0);
       await tiles.locator('img').evaluateAll(nodes=>nodes.forEach(im=>im.loading='eager'));
       await target.waitForFunction(()=>[...document.querySelectorAll('.character-grid img')].every(im=>im.complete&&im.naturalWidth>0));
       assert.ok(await target.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2));
       await target.locator('.character-tile[href="character-denebola-malfoy.html"]').click();
-      assert.equal(await target.locator('h1').textContent(),'Denebola Malfoy');
-      assert.match(await target.title(),/^Denebola Malfoy/);
+      assert.equal(await target.locator('h1').textContent(),'Denebola Malfoy (TS)');
+      assert.match(await target.title(),/^Denebola Malfoy \(TS\)/);
       const imgs=target.locator('.character-image img');
-      assert.equal(await imgs.count(),8);
-      assert.equal(await target.locator('.character-image a.image-download[download]').count(),8);
+      assert.equal(await imgs.count(),7);
+      assert.equal(await target.locator('.related-collection').count(),0);
+      assert.deepEqual(await imgs.evaluateAll(nodes=>nodes.map(e=>e.getAttribute('src').split('/').pop())),['malfoys-06.webp','malfoys-07.webp','malfoys-08.webp','malfoys-09.webp','malfoys-10.webp','malfoys-11.webp','malfoys-12.webp']);
+      assert.equal(await target.locator('.character-image a.image-download[download]').count(),7);
       await target.locator('.character-image .image-link').first().click();
       await target.waitForFunction(()=>document.querySelector('#zoom-dialog').open&&document.querySelector('#zoom-image').naturalWidth>0);
       await target.keyboard.press('Escape');

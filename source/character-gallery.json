@@ -240,8 +240,8 @@
     },
     {
       "slug": "character-denebola-malfoy",
-      "ko": "디네볼라 말포이",
-      "en": "Denebola Malfoy",
+      "ko": "디네볼라 말포이 (TS)",
+      "en": "Denebola Malfoy (TS)",
       "images": [
         {
           "file": "malfoys-06.webp",
@@ -267,11 +267,6 @@
           "file": "malfoys-10.webp",
           "width": 1122,
           "height": 1402
-        },
-        {
-          "file": "malfoys-13.webp",
-          "width": 1086,
-          "height": 1448
         },
         {
           "file": "malfoys-11.webp",
@@ -340,92 +335,5 @@
       }
     }
   ],
-  "collections": [
-    {
-      "slug": "character-malfoys",
-      "ko": "MALFOYs",
-      "en": "MALFOYs",
-      "images": [
-        {
-          "file": "malfoys-01.webp",
-          "width": 1536,
-          "height": 1024
-        },
-        {
-          "file": "malfoys-02.webp",
-          "width": 1199,
-          "height": 1312
-        },
-        {
-          "file": "malfoys-03.webp",
-          "width": 1086,
-          "height": 1448
-        },
-        {
-          "file": "malfoys-04.webp",
-          "width": 1122,
-          "height": 1402
-        },
-        {
-          "file": "malfoys-05.webp",
-          "width": 1024,
-          "height": 1536
-        },
-        {
-          "file": "malfoys-06.webp",
-          "width": 1122,
-          "height": 1402
-        },
-        {
-          "file": "malfoys-07.webp",
-          "width": 1122,
-          "height": 1402
-        },
-        {
-          "file": "malfoys-08.webp",
-          "width": 1312,
-          "height": 1199
-        },
-        {
-          "file": "malfoys-09.webp",
-          "width": 1122,
-          "height": 1402
-        },
-        {
-          "file": "malfoys-10.webp",
-          "width": 1122,
-          "height": 1402
-        },
-        {
-          "file": "malfoys-11.webp",
-          "width": 1024,
-          "height": 1536
-        },
-        {
-          "file": "malfoys-12.webp",
-          "width": 1536,
-          "height": 1024
-        },
-        {
-          "file": "malfoys-13.webp",
-          "width": 1086,
-          "height": 1448
-        },
-        {
-          "file": "malfoys-14.webp",
-          "width": 1118,
-          "height": 1407
-        }
-      ],
-      "cover": {
-        "file": "malfoys-12-thumb.webp",
-        "width": 480,
-        "height": 320
-      },
-      "members": [
-        "character-draco-malfoy",
-        "character-denebola-malfoy"
-      ]
-    }
-  ]
+  "collections": []
 }
