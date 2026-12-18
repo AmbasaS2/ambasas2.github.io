@@ -134,3 +134,95 @@
  .character-images{grid-template-columns:1fr;gap:12px}
  .character-image figcaption{min-height:40px}
 }
+
+/* Quiet editorial accents: small inlays rather than a full-page decorative skin. */
+:root[data-page-skin=site][data-theme=light]{
+ --studio-gold:#8b734b;--studio-sage:#657963;--studio-blue:#637b92;
+ --studio-rule:#c6b89c;--studio-icon-tint:12%;--studio-card-tint:3%;--studio-ornament-opacity:.78;
+}
+:root[data-page-skin=site][data-theme=dark]{
+ --studio-gold:#c6ae80;--studio-sage:#a0b49c;--studio-blue:#a0b6cb;
+ --studio-rule:#73664e;--studio-icon-tint:13%;--studio-card-tint:3.5%;--studio-ornament-opacity:.82;
+}
+:root[data-page-skin=site]{
+ --studio-serif:Georgia,"Times New Roman",serif;
+ --studio-item:var(--studio-gold);
+}
+:root[data-page-skin=site] :is(.project-card,.nav-link,.project-icon,.suite-icon):has(.studio-icon[data-tone=sage]){--studio-item:var(--studio-sage)}
+:root[data-page-skin=site] :is(.project-card,.nav-link,.project-icon,.suite-icon):has(.studio-icon[data-tone=blue]){--studio-item:var(--studio-blue)}
+:root[data-page-skin=site] .studio-icon[data-tone=gold]{color:var(--studio-gold)}
+:root[data-page-skin=site] .studio-icon[data-tone=sage]{color:var(--studio-sage)}
+:root[data-page-skin=site] .studio-icon[data-tone=blue]{color:var(--studio-blue)}
+:root[data-page-skin=site] body > .top{border-bottom-color:color-mix(in srgb,var(--studio-rule) 58%,var(--line))}
+:root[data-page-skin=site] body > .top .brand small{color:var(--studio-gold)}
+:root[data-page-skin=site] body > .top :is(.top-tools > .soft-key,.guide-font-key,.menu-btn,.tools > .btn):hover{color:var(--studio-gold)}
+:root[data-page-skin=site] .layout > .sidebar .nav-home:is(.active,:hover),
+:root[data-page-skin=site] .layout > .sidebar .nav-link.active{
+ background:color-mix(in srgb,var(--studio-item) 12%,var(--bg));color:var(--text)
+}
+:root[data-page-skin=site] .layout > .sidebar .nav-home-art{color:var(--studio-gold)}
+:root[data-page-skin=site] .layout > main > .intro{
+ position:relative;padding-inline-end:104px;border-bottom-color:var(--studio-rule)
+}
+:root[data-page-skin=site] .layout > main > .intro::after{
+ content:"";position:absolute;pointer-events:none;right:12px;top:50%;width:84px;height:84px;
+ transform:translateY(-57%) rotate(-7deg);background:url("site-art/nacre-emblem.svg") center / contain no-repeat;
+ filter:saturate(.32);opacity:var(--studio-ornament-opacity)
+}
+:root[data-page-skin=site] body[data-lang=en] .layout > main > .intro h1{
+ font-family:var(--studio-serif);font-weight:500;letter-spacing:-.035em
+}
+:root[data-page-skin=site] .layout > main > .home-section > .section-heading::after{
+ content:"";height:1px;width:45px;flex:none;margin-inline-start:3px;
+ background:var(--studio-rule);opacity:.85
+}
+:root[data-page-skin=site] .layout > main > .home-section > .section-heading:has(.section-more)::after{
+ order:0
+}
+:root[data-page-skin=site] .section-heading .section-more{order:1;color:var(--studio-gold)}
+:root[data-page-skin=site] body[data-lang=en] .section-heading h2{
+ font-family:var(--studio-serif);font-size:23px;font-weight:500;letter-spacing:-.02em
+}
+:root[data-page-skin=site] .layout > main .project-grid > .project-card{
+ background-color:color-mix(in srgb,var(--studio-item) var(--studio-card-tint),var(--paper));
+ border-color:color-mix(in srgb,var(--studio-item) 16%,var(--line))
+}
+:root[data-page-skin=site] .layout > main :is(.project-card .project-icon,.article-head .project-icon,.suite-icon){
+ border-radius:8px;background:color-mix(in srgb,var(--studio-item) var(--studio-icon-tint),var(--paper));
+ width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center
+}
+:root[data-page-skin=site] .suite-icon .studio-icon{width:27px;height:27px}
+:root[data-page-skin=site] .article-title .studio-icon{width:27px;height:27px}
+:root[data-page-skin=site] .layout > main .suite-banner{
+ background-color:color-mix(in srgb,var(--studio-gold) 8%,var(--paper));
+ border-color:color-mix(in srgb,var(--studio-gold) 32%,var(--line))
+}
+:root[data-page-skin=site] .layout > main .theme-banner{
+ border-color:color-mix(in srgb,var(--studio-gold) 14%,var(--line))
+}
+:root[data-page-skin=site] .layout > main :is(.project-grid > .project-card,.suite-banner,.theme-banner):hover{
+ background-color:color-mix(in srgb,var(--studio-item) 9%,var(--paper));
+ border-color:color-mix(in srgb,var(--studio-item) 52%,var(--line))
+}
+:root[data-page-skin=site] .layout > main :is(.project-card,.suite-banner) .chevron{color:var(--studio-item)}
+:root[data-page-skin=site] .workflow-mini span{border-color:color-mix(in srgb,var(--studio-gold) 35%,var(--line))}
+:root[data-page-skin=site] .character-heading{border-bottom-color:var(--studio-rule)}
+:root[data-page-skin=site] .character-heading h1{
+ font-family:var(--studio-serif);font-weight:500;letter-spacing:-.025em;
+ font-size:clamp(30px,3.6vw,42px)
+}
+:root[data-page-skin=site] .character-tile-name{
+ font-family:var(--studio-serif);font-size:17px;font-weight:500;letter-spacing:-.012em;line-height:1.37
+}
+:root[data-page-skin=site] .character-tile:hover img{outline-color:var(--studio-gold)}
+:root[data-page-skin=site] .series-link span,
+:root[data-page-skin=site] .related-collection{color:var(--studio-gold)}
+@media(max-width:760px){
+ :root[data-page-skin=site] .layout > main > .intro{padding-inline-end:63px}
+ :root[data-page-skin=site] .layout > main > .intro::after{right:2px;width:54px;height:54px}
+ :root[data-page-skin=site] .layout > main > .home-section > .section-heading::after{width:28px}
+ :root[data-page-skin=site] .layout > main :is(.project-card .project-icon,.suite-icon){width:34px;height:34px;flex-basis:34px}
+ :root[data-page-skin=site] .project-card .studio-icon{width:21px;height:21px}
+ :root[data-page-skin=site] .suite-icon .studio-icon{width:23px;height:23px}
+ :root[data-page-skin=site] .character-tile-name{font-size:16px}
+}

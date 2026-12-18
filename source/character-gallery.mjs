@@ -8,7 +8,8 @@ const assetDir='assets/characters/harry-potter';
 const data=JSON.parse(fs.readFileSync(path.join(root,'source/character-gallery.json'),'utf8'));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=(l,k,e)=>l==='ko'?k:e;
-const title=(d,l)=>d[l]||d.en;
+// Names remain in English in both locales; retain Korean aliases for search.
+const title=d=>d.en||d.ko;
 const link=d=>d.slug+'.html';
 const asset=f=>'../'+assetDir+'/'+f;
 const entries=[...data.characters,...data.collections];
