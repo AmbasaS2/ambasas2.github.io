@@ -11,15 +11,25 @@
       "en": "Tom Riddle",
       "images": [
         {
+          "file": "tom-riddle-02.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "tom-riddle-03.webp",
+          "width": 1086,
+          "height": 1448
+        },
+        {
           "file": "tom-riddle-01.webp",
           "width": 1086,
           "height": 1448
         }
       ],
       "cover": {
-        "file": "tom-riddle-01-thumb.webp",
+        "file": "tom-riddle-02-thumb.webp",
         "width": 480,
-        "height": 640
+        "height": 600
       }
     },
     {
