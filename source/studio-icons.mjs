@@ -1,5 +1,5 @@
 // Font Awesome Free 6.5.2 Solid (Fonticons, Inc.; SIL OFL 1.1).
-// Reuse the site's existing native-preview font; do not affect themed guides.
+// Reuse the site's existing native-preview font on every site page, not inside preview frames.
 const glyphs={
  'konggomul-talk':['f086','comments'],
  map:['f279','map'],
@@ -21,11 +21,11 @@ const tones={
  'sloth-guide':'gold','memory-books':'gold','lorebook-ordering':'blue','worldinfo-info':'sage','lore-manager':'sage',
  characters:'gold',persona:'gold','iriver-theme':'blue','nacre-theme':'gold','vitrail-theme':'sage'
 };
-export function studioIcon(slug,legacy=''){
+export function studioIcon(slug){
  const [glyph,name]=glyphs[slug]||['f059','circle-question'];
- return '<span class="legacy-icon" aria-hidden="true">'+legacy+'</span><span class="studio-icon" data-tone="'+(tones[slug]||'gold')+'" data-fa-icon="'+name+'" aria-hidden="true">&#x'+glyph+';</span>';
+ return '<span class="studio-icon" data-tone="'+(tones[slug]||'gold')+'" data-fa-icon="'+name+'" aria-hidden="true">&#x'+glyph+';</span>';
 }
 const actions={external:'f08e',next:'f105',download:'f019',back:'f060',forward:'f061',up:'f062'};
-export function studioActionIcon(name,legacy){
- return '<span class="legacy-control-icon" aria-hidden="true">'+legacy+'</span><span class="studio-control-icon" aria-hidden="true">&#x'+actions[name]+';</span>';
+export function studioActionIcon(name){
+ return '<span class="studio-control-icon" aria-hidden="true">&#x'+actions[name]+';</span>';
 }

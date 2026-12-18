@@ -1,9 +1,8 @@
-/* Neutral editorial shell. The three intentional theme guide skins and native previews remain unchanged. */
+/* Neutral editorial shell; common navigation and action icons are shared by all page skins. Native preview frames retain their original styling. */
 @font-face{
  font-family:StudioFA;src:url("iriver-native/webfonts/fa-solid-900.woff2") format("woff2");
  font-style:normal;font-weight:900;font-display:block
 }
-.studio-icon,.studio-control-icon{display:none}
 :root[data-page-skin=site][data-theme=light]{
  color-scheme:light;--bg:#f7f6f2;--paper:#fffefa;--surface:#efede7;--deep:#e8e5df;--text:#302e2b;--muted:#68655f;--accent:#6c695f;--accent-strong:#393831;--on-accent:#fffefa;--line:#dad7ce;--soft:#eae7df;--blue:#e6eaf0;--green:#e6ece4;--yellow:#f0eadb;--purple:#ebe8ed;--shadow:0 2px 8px #2a251a0a
 }
@@ -35,22 +34,22 @@
 :root[data-page-skin=site] .layout > .sidebar .nav-link.active{border:1px solid transparent;padding:7px}
 :root[data-page-skin=site] .layout > .sidebar .nav-home{min-height:38px;padding:8px;border-radius:6px;gap:10px;background:none;font-weight:650}
 :root[data-page-skin=site] .layout > .sidebar .nav-home:is(.active,:hover){background:var(--soft)}
-:root[data-page-skin=site] .nav-home-art{
+:root[data-page-skin] .nav-home-art{
  flex:0 0 20px;width:20px;height:16px;background:none;border:0;
  display:grid;place-items:center;line-height:1
 }
-:root[data-page-skin=site] :is(.legacy-icon,.legacy-control-icon){display:none}
-:root[data-page-skin=site] :is(.studio-icon,.studio-control-icon){
+:root[data-page-skin] :is(.legacy-icon,.legacy-control-icon){display:none}
+:root[data-page-skin] :is(.studio-icon,.studio-control-icon){
  font-family:StudioFA!important;font-style:normal;font-weight:900;line-height:1;
  text-align:center;letter-spacing:0;font-variant:normal
 }
-:root[data-page-skin=site] .studio-icon{
+:root[data-page-skin] .studio-icon{
  display:grid;place-items:center;flex:none;width:24px;height:24px;font-size:19px;color:var(--muted)
 }
-:root[data-page-skin=site] .studio-control-icon{display:inline-block;font-size:.85em;vertical-align:.06em}
-:root[data-page-skin=site] .nav-icon .studio-icon{width:16px;height:16px;font-size:13px;margin:auto}
-:root[data-page-skin=site] .suite-icon .studio-icon,
-:root[data-page-skin=site] .article-title .studio-icon{font-size:22px;width:27px;height:27px}
+:root[data-page-skin] .studio-control-icon{display:inline-block;font-size:.85em;vertical-align:.06em}
+:root[data-page-skin] .nav-icon .studio-icon{width:16px;height:16px;font-size:13px;margin:auto}
+:root[data-page-skin] .suite-icon .studio-icon,
+:root[data-page-skin] .article-title .studio-icon{font-size:22px;width:27px;height:27px}
 :root[data-page-skin=site] .layout > main > :is(.article-head,.intro){background:none;border-bottom:1px solid var(--line);padding:12px 0 24px;margin-bottom:27px}
 :root[data-page-skin=site] .layout > main > .intro h1{font-weight:700;letter-spacing:-.045em;font-size:clamp(28px,3.5vw,40px)}
 :root[data-page-skin=site] .intro p{margin:9px 0 0;font-size:14px}
@@ -232,8 +231,8 @@
  :root[data-page-skin=site] .character-tile-name{font-size:16px}
 }
 
-/* Shared site controls: one icon font, not the theme preview controls. */
-:root[data-page-skin=site] :is(
+/* Shared site controls for every skin; target only the website shell, never native preview controls. */
+:root[data-page-skin] :is(
  .nav-home-art,.chevron,.workflow-mini b,
  body > .top #menu,body > .top #search-open,body > .top .lang,body > .top #lang,
  body > .top #guide-font-toggle,body > .top #theme,
@@ -242,41 +241,42 @@
 )::before{
  font-family:StudioFA!important;font-style:normal;font-weight:900;font-size:14px;line-height:1;font-variant:normal;letter-spacing:0;flex:none;
  display:inline-block;width:auto;height:auto;border:0;background:none;box-shadow:none;
- transform:none;filter:none;margin:0;position:static;color:inherit
+ transform:none;filter:none!important;margin:0;position:static;color:inherit
 }
-:root[data-page-skin=site] .nav-home-art::before{content:"\f015";content:"\f015" / "";font-size:13px!important}
-:root[data-page-skin=site] body > .top #menu::before{content:"\f0c9" / ""}
-:root[data-page-skin=site] body > .top #search-open::before{content:"\f002" / ""}
-:root[data-page-skin=site] body > .top :is(.lang,#lang)::before{content:"\f1ab" / ""}
-:root[data-page-skin=site] body > .top #guide-font-toggle::before{content:"\f034" / ""}
-:root[data-page-skin=site] body > .top #theme::before{content:"\f186" / ""}
-:root[data-page-skin=site][data-theme=dark] body > .top #theme::before{content:"\f185" / ""}
-:root[data-page-skin=site] body > .top #guide-font-toggle{font-size:0;gap:0;min-width:36px}
-:root[data-page-skin=site] .chevron{font-size:0!important;display:inline-grid;place-items:center;min-width:12px}
-:root[data-page-skin=site] .chevron::before{content:"\f105";content:"\f105" / "";font-size:14px!important}
-:root[data-page-skin=site] .workflow-mini b{font-size:0;display:inline-grid;place-items:center}
-:root[data-page-skin=site] .workflow-mini b::before{content:"\f061";content:"\f061" / "";font-size:9px!important}
-:root[data-page-skin=site] :is(.search-dialog .dialog-head button,.zoom-toolbar form button,.viewer-actions #close)::before{content:"\f00d" / ""}
-:root[data-page-skin=site] .zoom-toolbar #zoom-minus::before{content:"\f068" / ""}
-:root[data-page-skin=site] .zoom-toolbar #zoom-plus::before{content:"\2b" / ""}
-:root[data-page-skin=site] .viewer-actions #prev::before{content:"\f053" / ""}
-:root[data-page-skin=site] .viewer-actions #next::before{content:"\f054" / ""}
-:root[data-page-skin=site] :is(.search-dialog .dialog-head button,.zoom-toolbar #zoom-minus,.zoom-toolbar #zoom-plus,.zoom-toolbar form button,.viewer-actions #prev,.viewer-actions #next,.viewer-actions #close){font-size:0}
-:root[data-page-skin=site] .series-link .studio-control-icon{font-size:13px;font-family:StudioFA!important}
-:root[data-page-skin=site] .inline-link .studio-control-icon,
-:root[data-page-skin=site] .section-more .studio-control-icon{color:var(--studio-gold)}
+:root[data-page-skin] .nav-home-art::before{content:"\f015";content:"\f015" / "";font-size:13px!important}
+:root[data-page-skin] body > .top #menu::before{content:"\f0c9";content:"\f0c9" / ""}
+:root[data-page-skin] body > .top #search-open::before{content:"\f002";content:"\f002" / ""}
+:root[data-page-skin] body > .top :is(.lang,#lang)::before{content:"\f1ab";content:"\f1ab" / ""}
+:root[data-page-skin] body > .top #guide-font-toggle::before{content:"\f034";content:"\f034" / ""}
+:root[data-page-skin] body > .top #theme::before{content:"\f186";content:"\f186" / ""}
+:root[data-page-skin][data-theme=dark] body > .top #theme::before{content:"\f185";content:"\f185" / ""}
+:root[data-page-skin] body > .top #guide-font-toggle{font-size:0;gap:0;min-width:36px}
+:root:is([data-page-skin=nacre],[data-page-skin=vitrail]) body > .top :is(#menu,#search-open,.lang,#guide-font-toggle,#theme)::before{font-size:19px}
+:root[data-page-skin] .chevron{font-size:0!important;display:inline-grid;place-items:center;min-width:12px}
+:root[data-page-skin] .chevron::before{content:"\f105";content:"\f105" / "";font-size:14px!important}
+:root[data-page-skin] .workflow-mini b{font-size:0;display:inline-grid;place-items:center}
+:root[data-page-skin] .workflow-mini b::before{content:"\f061";content:"\f061" / "";font-size:9px!important}
+:root[data-page-skin] :is(.search-dialog .dialog-head button,.zoom-toolbar form button,.viewer-actions #close)::before{content:"\f00d";content:"\f00d" / ""}
+:root[data-page-skin] .zoom-toolbar #zoom-minus::before{content:"\f068";content:"\f068" / ""}
+:root[data-page-skin] .zoom-toolbar #zoom-plus::before{content:"\2b";content:"\2b" / ""}
+:root[data-page-skin] .viewer-actions #prev::before{content:"\f053";content:"\f053" / ""}
+:root[data-page-skin] .viewer-actions #next::before{content:"\f054";content:"\f054" / ""}
+:root[data-page-skin] :is(.search-dialog .dialog-head button,.zoom-toolbar #zoom-minus,.zoom-toolbar #zoom-plus,.zoom-toolbar form button,.viewer-actions #prev,.viewer-actions #next,.viewer-actions #close){font-size:0}
+:root[data-page-skin] .series-link .studio-control-icon{font-size:13px;font-family:StudioFA!important}
+:root[data-page-skin] .inline-link .studio-control-icon,
+:root[data-page-skin] .section-more .studio-control-icon{color:var(--studio-gold)}
 @media(max-width:760px){
- :root[data-page-skin=site] .project-card .chevron{display:none}
- :root[data-page-skin=site] body > .top #guide-font-toggle{min-width:28px}
- :root[data-page-skin=site] body > .top :is(#menu,#search-open,.lang,#lang,#theme)::before{font-size:12px!important}
+ :root[data-page-skin] .project-card .chevron{display:none}
+ :root[data-page-skin] body > .top #guide-font-toggle{min-width:28px}
+ :root[data-page-skin] body > .top :is(#menu,#search-open,.lang,#lang,#theme)::before{font-size:12px!important}
 }
 @media(max-width:480px){
- :root[data-page-skin=site] body > .top #menu,
- :root[data-page-skin=site] body > .top #search-open{font-size:0;gap:0;min-width:30px}
- :root[data-page-skin=site] body > .top #search-open span{font-size:0}
+ :root[data-page-skin] body > .top #menu,
+ :root[data-page-skin] body > .top #search-open{font-size:0;gap:0;min-width:30px}
+ :root[data-page-skin] body > .top #search-open span{font-size:0}
 }
 @media(max-width:350px){
- :root[data-page-skin=site] body > .top .brand>span:last-child{display:block;white-space:nowrap}
- :root[data-page-skin=site] body > .top #theme{font-size:0;min-width:30px;gap:0}
- :root[data-page-skin=site] body > .top :is(.lang,#lang){gap:3px}
+ :root[data-page-skin] body > .top .brand>span:last-child{display:block;white-space:nowrap}
+ :root[data-page-skin] body > .top #theme{font-size:0;min-width:30px;gap:0}
+ :root[data-page-skin] body > .top :is(.lang,#lang){gap:3px}
 }

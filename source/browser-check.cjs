@@ -23,7 +23,25 @@ fs.mkdirSync(out,{recursive:true});
     const page=await context.newPage();
     page.on('pageerror',e=>errors.push(e.message));
     const visit=async(p)=>{let r=await page.goto(base+p,{waitUntil:'domcontentloaded',timeout:30000});assert.equal(r.status(),200,p);await page.locator('main').waitFor();};
+    // Navigation must not fall back to legacy emoji or decorative controls when a detail page changes skin.
+    const checkSharedIcons=async(target)=>{
+      const state=await target.evaluate(async()=>{
+        const icons=[...document.querySelectorAll('.nav-icon .studio-icon,.article-title .studio-icon')];
+        const controls=['.nav-home-art','#menu','#search-open','a.lang','#guide-font-toggle','#theme'];
+        await document.fonts.load('900 19px StudioFA','\uf015\uf002'+icons.map(x=>x.textContent).join(''));
+        const iconStates=icons.map(e=>({name:e.dataset.faIcon,font:getComputedStyle(e).fontFamily,display:getComputedStyle(e).display,code:e.textContent.codePointAt(0)}));
+        const controlStates=controls.map(sel=>{const e=document.querySelector(sel),p=getComputedStyle(e,'::before');return {sel,font:p.fontFamily,display:p.display,content:p.content,background:p.backgroundImage}});
+        return {skin:document.documentElement.dataset.pageSkin,mode:document.documentElement.dataset.theme,icons:iconStates,controls:controlStates,legacy:document.querySelectorAll('.legacy-icon,.legacy-control-icon').length,fontLoaded:[...document.fonts].some(f=>f.family==='StudioFA'&&f.status==='loaded'),homeArt:getComputedStyle(document.querySelector('.nav-home-art')).backgroundImage};
+      });
+      assert.equal(state.icons.length>=14,true,'All common sidebar icons: '+target.url());
+      assert.ok(state.fontLoaded&&state.legacy===0,JSON.stringify(state));
+      assert.ok(state.icons.every(i=>i.font==='StudioFA'&&i.display!=='none'&&i.code>=0xf000),JSON.stringify(state));
+      assert.ok(state.controls.every(i=>i.font==='StudioFA'&&i.display!=='none'&&i.background==='none'&&i.content!=='none'&&i.content!=='normal'),JSON.stringify(state));
+      assert.equal(state.homeArt,'none');
+      assert.ok(state.controls.at(-1).content.includes(state.mode==='dark'?'\uf185':'\uf186'),JSON.stringify(state));
+    };
     const checkSiteArtwork=async(target,theme)=>{
+      await checkSharedIcons(target);
       const art=await target.evaluate(async theme=>{
         const body=getComputedStyle(document.body),header=getComputedStyle(document.querySelector('body > .top'));
         const urls=css=>[...css.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(m=>m[1]);
@@ -41,12 +59,13 @@ fs.mkdirSync(out,{recursive:true});
       assert.ok(art.wallpaper.length===1&&art.wallpaper[0].includes(theme+'-wallpaper'+(art.portrait?'-mobile':'')),theme+' original responsive artwork');
       assert.ok(art.decoded.every(i=>i.w>0&&i.h>0),theme+' actual artwork decoded');
       assert.ok(art.main.includes(theme+'-corner-tl')&&art.main.includes(theme+'-corner-br'),theme+' reading frame original artwork');
-      assert.ok(art.tools.every(t=>t.image.length===1&&t.width>=27&&t.visible&&t.border==='0px'&&t.background==='rgba(0, 0, 0, 0)'),theme+' unboxed ornamental toolbar');
-      assert.ok(art.homeArt.length===1&&art.homeArt[0].includes(theme==='Nacre-Pearl'?'Nacre-Pearl-home':theme==='nacre'?'nacre-emblem':'vitrail-tools')&&!art.homeText.includes('⌂'),theme+' ornamental home link');
+      assert.ok(art.tools.every(t=>t.image.length===0&&t.visible&&t.border==='0px'&&t.background==='rgba(0, 0, 0, 0)'),theme+' unboxed Font Awesome toolbar');
+      assert.equal(art.homeArt.length,0,theme+' Font Awesome home link');
       if(art.cardArt){assert.ok(art.cardArt.includes(theme+'-corner-tl')&&art.cardArt.includes(theme+'-corner-br')&&art.cardArt.includes('linear-gradient'),theme+' illustrated card material');assert.equal(art.cardIconBorder,'0px',theme+' no nested icon frame');}
       assert.ok(art.overflow<=2,theme+' site chrome overflow '+art.overflow);
     };
     const checkStudioShell=async(target,mode)=>{
+      await checkSharedIcons(target);
       const state=await target.evaluate(async()=>{
         const style=el=>getComputedStyle(el);
         const root=document.documentElement,card=document.querySelector('.project-card');
@@ -126,21 +145,22 @@ fs.mkdirSync(out,{recursive:true});
     await page.reload({waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('html').getAttribute('data-theme'),'dark','Stored studio dark survives reload');
     const checkGuideTools=async key=>{
-      const family=key==='Nacre'?'nacre-':key.startsWith('Vitrail-Dark')?'Vitrail-Dark-':key.startsWith('Vitrail')?'vitrail-':key+'-';
-      const art=await page.evaluate(()=>['.brand-icon','#menu','#search-open','a.lang','#guide-font-toggle','#theme'].map((s,i)=>getComputedStyle(document.querySelector(s),i?'::before':null).backgroundImage));
+      await checkSharedIcons(page);
       const dark=key==='Nacre'||key.startsWith('Vitrail-Dark');
-      const next=key.startsWith('Nacre')?(dark?'Nacre-Pearl-home':'nacre-blossom'):(dark?'vitrail-tools':'Vitrail-Dark-tools');
-      assert.ok(art.pop().includes('/site-art/'+next));
       assert.equal(await page.locator('#theme').getAttribute('data-next-theme'),dark?'light':'dark');
-      assert.ok(art.every((src,i)=>src.includes('/site-art/'+(i===2&&key.startsWith('Nacre')?'nacre-lens.svg':family))),key+' matching controls '+JSON.stringify(art));
       assert.ok(await page.locator('#search-open span').isVisible());
       if(key.startsWith('Nacre'))assert.ok(await page.locator('.brand-icon').isHidden());
+      else {
+        const family=key.startsWith('Vitrail-Dark')?'Vitrail-Dark-':'vitrail-';
+        assert.ok((await page.locator('.brand-icon').evaluate(e=>getComputedStyle(e).backgroundImage)).includes('/site-art/'+family),key+' original brand artwork');
+      }
     };
     const checkGuideStart=async (lang,siteMode)=>{
       const dark=siteMode==='dark';
       for(const [slug,key] of [['nacre',dark?'Nacre':'Nacre-Pearl'],['vitrail',dark?'Vitrail-Dark-Blur':'Vitrail-Blur'],['iriver',dark?'Ravenclaw_Dark':'Plum_Milk']]){
         await visit(lang+'/'+slug+'-theme.html');
         assert.equal(await page.locator('html').getAttribute('data-theme'),siteMode);
+        await checkSharedIcons(page);
         const frame=page.frameLocator('#iriver-native-frame');
         if(slug==='iriver'){
           await frame.locator('#preview-root[data-ready=true][data-palette="'+key+'"]').waitFor();
@@ -1158,10 +1178,11 @@ fs.mkdirSync(out,{recursive:true});
     m.on('pageerror',e=>errors.push(e.message));
     const overflow=[];
     for(const lang of ['ko','en']){
-      for(const slug of ['index',...slugs]){
+      for(const slug of ['index',...slugs,'nacre-theme','vitrail-theme','characters','character-denebola-malfoy']){
         const p=lang+'/'+slug+'.html';
         let r=await m.goto(base+p,{waitUntil:'domcontentloaded'});
         assert.equal(r.status(),200,p);
+        await checkSharedIcons(m);
         const n=await m.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
         if(n>2)overflow.push(p+': '+n+'px');
       }
