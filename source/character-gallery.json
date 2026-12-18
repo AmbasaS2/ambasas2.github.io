@@ -126,15 +126,25 @@
       "en": "Cedric Diggory",
       "images": [
         {
+          "file": "cedric-diggory-02.webp",
+          "width": 1122,
+          "height": 1402
+        },
+        {
+          "file": "cedric-diggory-03.webp",
+          "width": 1086,
+          "height": 1448
+        },
+        {
           "file": "cedric-diggory-01.webp",
           "width": 1086,
           "height": 1448
         }
       ],
       "cover": {
-        "file": "cedric-diggory-01-thumb.webp",
+        "file": "cedric-diggory-02-thumb.webp",
         "width": 480,
-        "height": 640
+        "height": 600
       }
     },
     {
