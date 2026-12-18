@@ -88,7 +88,7 @@ fs.mkdirSync(out,{recursive:true});
       assert.ok(state.toolbar.at(-1).content.includes(mode==='dark'?'\uf185':'\uf186'),'Theme toggle uses sun/moon according to destination');
       const expected=['comments','map','language','folder-open','diagram-project','book','scale-balanced','globe','book-open','headphones','gem','seedling','hat-wizard','images'];
       assert.deepEqual(state.glyphs.slice(0,14).map(g=>g.name),expected);
-      if(state.homeNames.length){assert.equal(state.tones.length,3,'Three subdued accent tones');assert.match(state.ornament,/anon-ghost\.svg/);assert.deepEqual(state.homeNames,['Tom Riddle','Bellatrix Black','Draco Malfoy','Denebola Malfoy (TS)']);}
+      if(state.homeNames.length){assert.equal(state.tones.length,3,'Three subdued accent tones');assert.match(state.ornament,mode==="dark"?/anon-ghost-emoji-dark\.svg/:/anon-ghost-emoji\.svg/);assert.deepEqual(state.homeNames,['Tom Riddle','Bellatrix Black','Draco Malfoy','Denebola Malfoy (TS)']);}
     };
     const checkCharacterGallery=async(target,language)=>{
       await target.goto(base+language+'/characters.html',{waitUntil:'domcontentloaded'});
