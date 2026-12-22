@@ -1,0 +1,23 @@
+
+/* Shared documentation rhythm for the two remaining native previews. */
+.doc .lm-guide-example,.doc .wi-doc-example{margin:24px 0 30px;min-width:0;container-type:inline-size}
+.doc .suite-guide-section{margin:38px 0 48px;min-width:0}
+.doc .suite-guide-section>h3{font-size:21px;line-height:1.4;margin:0 0 15px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--text)}
+.doc .suite-feature-heading{display:flex;align-items:baseline;gap:8px;font-size:18px;line-height:1.5;color:var(--text);margin:0 0 7px;word-break:keep-all;overflow-wrap:anywhere}
+.doc .suite-feature-heading>span:first-child{flex:none}
+.doc .suite-guide-hint{font-size:15px;line-height:1.7;margin:0 0 12px;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+.doc .suite-guide-notes{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;gap:12px;padding:15px 17px;margin:12px 0 22px}
+.doc .suite-note-group{min-width:0;overflow-wrap:anywhere}
+.doc .suite-note-group>strong{display:block;font-size:16px;line-height:1.55;margin:0 0 7px;color:var(--text)}
+.doc .suite-note-group+.suite-note-group{border-top:1px solid var(--line);padding-top:12px}
+.doc .suite-guide-notes p{font-size:15px;line-height:1.75;margin:0 0 7px;word-break:keep-all;overflow-wrap:anywhere;color:var(--text)}
+.doc .suite-guide-notes p:last-child{margin-bottom:0}
+.doc .suite-option{display:grid;grid-template-columns:minmax(105px,27%) minmax(0,1fr);gap:12px;padding:8px 0;align-items:start}
+.doc .suite-option+.suite-option{border-top:1px solid var(--line)}
+.doc .suite-option>strong{font-size:15px;line-height:1.6;color:var(--accent-strong);overflow-wrap:anywhere;word-break:keep-all}
+.doc .suite-option>div{min-width:0}
+.doc .lm-guide-frame{display:block;width:100%;max-width:100%;margin:0 auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.doc .lm-guide-frame.lm-reader-frame{max-width:490px}
+.doc .lm-guide-frame.lm-narrow{max-width:380px}
+.doc .lm-guide-frame.lm-wide{max-width:700px}
+@media(max-width:650px){.doc .suite-guide-section>h3{font-size:19px;padding:10px 12px}.doc .suite-feature-heading{font-size:17px}.doc .suite-guide-notes{padding:13px 12px}.doc .suite-option{display:block}.doc .suite-option>strong{display:block;margin-bottom:4px}}

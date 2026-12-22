@@ -1,0 +1,127 @@
+/* One responsive home-card layout for iRiver, Nacre and Vitrail. */
+.theme-index-card{display:grid;grid-template-columns:minmax(0,clamp(108px,34%,224px)) minmax(0,1fr);align-items:center;gap:18px;padding:18px;margin-top:12px;min-height:144px;box-sizing:border-box}
+.theme-index-card>div:last-child{min-width:0}
+.theme-index-card .theme-card-preview{width:100%;min-width:0;height:110px;display:flex;gap:8px;align-items:stretch}
+.theme-card-preview .mini-device{flex:1 1 0;width:auto;min-width:0;min-height:0;height:100%;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
+.theme-card-preview .mini-screen{height:auto;flex:1 1 0;min-height:0;overflow:hidden}
+.theme-card-preview .mini-keys{flex:none;white-space:nowrap}
+.theme-card-preview .decorative-mini-device{border-color:#a7906d;border-radius:13px;box-shadow:inset 0 0 0 1px #bba18166}
+.decorative-mini-device.dark{background:radial-gradient(ellipse at 10% 5%,#9c86a444,transparent 48%),linear-gradient(135deg,#151418,#29232f,#131518);color:#eee6df}
+.decorative-mini-device.light{background:linear-gradient(140deg,#f8ecd5,#e8d6ea 48%,#dce8e7 74%,#f5e2bd);color:#493b4b}
+.decorative-mini-device .mini-theme-name{font-size:10px;line-height:1.3}
+.decorative-mini-device .mini-screen{position:relative;padding:6px 6px 6px 30px;border-color:#a7906d}
+.decorative-mini-device.dark .mini-screen{background:#211b26}
+.decorative-mini-device.light .mini-screen{background:#fff9ef}
+.decorative-mini-device .mini-portrait{position:absolute;top:6px;left:5px;width:20px;height:25px;display:grid;place-items:center;font-size:13px;border:1px solid #a7906d;border-radius:5px}
+.decorative-mini-device.dark .mini-screen i{background:#b8a1c4}
+.decorative-mini-device.dark .mini-screen i:nth-of-type(2){background:#91b6b5}
+.decorative-mini-device.light .mini-screen i{background:#c9addc}
+.decorative-mini-device.light .mini-screen i:nth-of-type(2){background:#a8c8d9}
+.decorative-mini-device .mini-composer{display:flex;align-items:center;gap:4px;flex:none;margin-top:5px;font-size:9px;line-height:12px}
+.decorative-mini-device .mini-composer>i{height:10px;flex:1;min-width:0;border:1px solid #a7906d;border-radius:3px;background:#ffffff18}
+.decorative-mini-device.dark .mini-composer>span{color:#e5c8e8}
+.decorative-mini-device.light .mini-composer>span{color:#9573ac}
+.decorative-gallery .ir-workbench,.decorative-gallery .ir-device{max-width:100%}
+@media(max-width:760px){.theme-index-card{gap:12px;padding:12px;min-height:128px}.theme-index-card .theme-card-preview{height:96px;gap:5px}.theme-card-preview .mini-device{padding:5px;border-radius:9px}.theme-card-preview .mini-keys{font-size:7px}.decorative-mini-device .mini-screen{padding-left:25px}.decorative-mini-device .mini-portrait{width:16px;height:21px;font-size:11px}.decorative-mini-device .mini-composer{gap:2px}}
+@media(max-width:390px){.theme-index-card{grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:10px}.theme-card-preview .mini-device{padding:4px}.theme-card-preview .mini-screen{padding:3px}.decorative-mini-device .mini-screen{padding-left:22px}.decorative-mini-device .mini-portrait{left:3px;top:4px}}
+
+.decorative-gallery .ir-selected{align-items:center;flex-wrap:wrap;gap:8px}
+.decorative-gallery .vitrail-preview-title,.decor-choices{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+.decorative-gallery .vitrail-preview-title strong{overflow-wrap:anywhere}
+.decorative-gallery .vitrail-preview-mode{font-size:11px;color:var(--muted)}
+.decorative-gallery .ir-toolbar{justify-content:flex-start;align-items:center}
+.decorative-gallery .ir-toolbar [data-decor-close]{margin-inline-start:auto}
+.decor-choices button{min-height:32px}
+.decor-choices button[aria-pressed=true]{box-shadow:inset 0 -2px currentColor}
+.decor-files{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-block:10px}
+.decor-files strong{min-width:7em}
+.decor-files .primary{margin:0}
+@media(max-width:480px){.decor-files strong{min-width:5.6em}.decor-choices{gap:5px}.decor-choices .ir-toggle button{padding:7px 8px}}
+
+.decor-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin-bottom:12px}
+.decorative-gallery .decor-heading h2{margin:0}
+.decor-choices:empty{display:none}
+/* The mode control shows the destination finish. */
+:root[data-guide-art^="Nacre-"] body > .top #theme{--tool-art:url("site-art/nacre-blossom.webp")}
+:root[data-guide-art="Nacre-Silver"]{
+ --site-header:#efefef;--surface:#f5f5f5;--soft:#e7e8eb;--accent-strong:#535462;--site-border:#a4a4aa;
+ --site-wallpaper:url("site-art/Nacre-Silver-wallpaper.webp");
+ --site-wallpaper-mobile:url("site-art/Nacre-Silver-wallpaper-mobile.webp");
+ --site-corner-tl:url("site-art/Nacre-Silver-corner-tl.svg");
+ --site-corner-br:url("site-art/Nacre-Silver-corner-br.svg");
+ --site-divider:url("site-art/Nacre-Silver-divider.svg");
+ --site-rim:url("site-art/Nacre-Silver-rim.svg");
+ --site-emblem:url("site-art/Nacre-Silver-emblem.webp");
+ --site-home-art:url("site-art/Nacre-Silver-home.webp");
+ --site-key-menu:url("site-art/Nacre-Silver-menu.webp");
+ --site-key-search:url("site-art/nacre-lens.svg");
+ --site-key-language:url("site-art/Nacre-Silver-language.webp");
+ --site-key-font:url("site-art/Nacre-Silver-font.webp");
+}
+:root[data-page-skin=vitrail] body > .top #theme{
+ --tool-art:url("site-art/Vitrail-Dark-tools.webp");--tool-size:400% 400%;--tool-position:0% 33.333333%;
+}
+:root[data-guide-art^="Vitrail-Dark"]{
+ --site-reading:rgba(30,30,42,.9);--site-side:rgba(36,35,48,.9);--site-header:#22212e;
+ --bg:#181822;--paper:#262532;--surface:#302e3c;--soft:#403c50;--line:#766c7a;--site-border:#948795;
+ --text:#f0eaf0;--muted:#c8c1ce;--accent-strong:#e4d3ac;
+ --site-emblem:url("site-art/Vitrail-Dark-tools.webp");--site-material:none;
+ --site-home-art:var(--site-emblem);--site-home-size:400% 400%;--site-home-pos:0% 66.666667%;
+ --site-rim:url("site-art/Vitrail-Dark-rim.svg");
+ --site-key-menu:var(--site-emblem);--site-key-language:var(--site-emblem);
+ --site-key-font:var(--site-emblem);--site-key-search:var(--site-emblem);
+ --site-key-size:400% 400%;--site-search-pos:33.333333% 0%;
+ --site-language-pos:100% 0%;--site-font-pos:66.666667% 0%;--site-menu-pos:0% 0%;
+}
+:root[data-guide-art^="Vitrail-Dark"] body > .top .brand-icon{
+ background-size:400% 400%;background-position:33.333333% 33.333333%;
+}
+:root[data-guide-art="Vitrail-Dark-Blur"]{
+ --site-wallpaper:url("site-art/Vitrail-Dark-Clear-wallpaper.webp?v=20261216-glass");
+ --site-wallpaper-mobile:url("site-art/Vitrail-Dark-Clear-wallpaper-mobile.webp?v=20261216-glass");
+ --site-corner-tl:url("site-art/Vitrail-Dark-Blur-corner-tl.webp");
+ --site-corner-br:url("site-art/Vitrail-Dark-Blur-corner-br.webp");
+ --site-divider:url("site-art/Vitrail-Dark-Blur-divider.webp");
+}
+:root[data-guide-art="Vitrail-Dark-Clear"]{
+ --site-wallpaper:url("site-art/Vitrail-Dark-Clear-wallpaper.webp?v=20261216-glass");
+ --site-wallpaper-mobile:url("site-art/Vitrail-Dark-Clear-wallpaper-mobile.webp?v=20261216-glass");
+ --site-corner-tl:url("site-art/Vitrail-Dark-Clear-corner-tl.webp");
+ --site-corner-br:url("site-art/Vitrail-Dark-Clear-corner-br.webp");
+ --site-divider:url("site-art/Vitrail-Dark-Clear-divider.webp");
+}
+:root[data-guide-art="Vitrail-Clear"]{
+ --site-wallpaper:url("site-art/Vitrail-Clear-wallpaper.webp");
+ --site-wallpaper-mobile:url("site-art/Vitrail-Clear-wallpaper-mobile.svg");
+}
+.decor-choices .decor-editions[hidden]{display:none!important}
+:root[data-guide-art="Nacre"] body > .top #theme{--tool-art:url("site-art/Nacre-Pearl-home.webp")}
+:root[data-guide-art^="Vitrail-Dark"] body > .top #theme{--tool-art:url("site-art/vitrail-tools.webp")}
+
+/* Shared literary typography, scoped to the two decorative theme guides.
+   Reuse the RIDI/Sandoll webfont already shipped with character profiles. */
+@font-face{
+ font-family:RIDIBatang;src:url("fonts/RIDIBatang.woff2") format("woff2");
+ font-style:normal;font-weight:400;font-display:swap
+}
+body:is([data-page="nacre-theme"],[data-page="vitrail-theme"]){
+ --decor-editorial-serif:Georgia,"Times New Roman",serif;
+ font-family:var(--decor-editorial-serif)!important;
+ font-synthesis:weight style
+}
+body[data-lang=ko]:is([data-page="nacre-theme"],[data-page="vitrail-theme"]){
+ --decor-editorial-serif:RIDIBatang,"Noto Serif KR",Batang,serif
+}
+/* Native control defaults otherwise keep PyeojinGothic even when body is serif.
+   Do not select StudioFA icons, pseudo-elements or any other guide page. */
+body:is([data-page="nacre-theme"],[data-page="vitrail-theme"])
+ :is(button,input,select,textarea,kbd,.brand strong):not(:where(.studio-icon,.studio-control-icon)){
+ font-family:var(--decor-editorial-serif)!important
+}
+body:is([data-page="nacre-theme"],[data-page="vitrail-theme"]) #main .article-title>div{min-width:0}
+body:is([data-page="nacre-theme"],[data-page="vitrail-theme"]) #main :is(.article-title h1,.doc h2,.decor-heading h2){
+ font-weight:400;line-height:1.4
+}
+body:is([data-page="nacre-theme"],[data-page="vitrail-theme"]) #main :is(.article-title p,article.doc>section>#design~p){
+ font-size:16px;line-height:1.75
+}

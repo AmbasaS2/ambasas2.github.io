@@ -1,0 +1,319 @@
+/* RIDIBatang is the official RIDI/Sandoll reading typeface, repackaged as WOFF2.
+   SIL OFL 1.1: fonts/RIDIBatang-OFL.txt. Only character prose requests this font. */
+@font-face{
+ font-family:RIDIBatang;src:url("fonts/RIDIBatang.woff2") format("woff2");
+ font-style:normal;font-weight:400;font-display:swap
+}
+/* Original editorial character profile; assets and text remain independently editable. */
+.character-back{
+ display:inline-flex;align-items:center;gap:8px;margin:2px 0 23px;
+ color:var(--muted);font-size:13px;text-decoration:none!important;overflow-wrap:anywhere
+}
+.character-back:hover{color:var(--studio-gold)}
+.character-profile{
+ display:grid;grid-template-columns:minmax(0,.67fr) minmax(0,1.33fr);
+ grid-template-rows:auto 1fr;grid-template-areas:"gallery heading" "gallery content";
+ column-gap:clamp(24px,3.1vw,40px);align-items:start;min-width:0
+}
+.character-profile>.character-heading{
+ grid-area:heading;margin:0 0 21px;padding:4px 0 19px;
+ border-bottom:1px solid var(--studio-rule);min-width:0
+}
+:root[data-page-skin=site] .character-profile>.character-heading h1{
+ font-family:var(--studio-serif);font-size:clamp(35px,4vw,52px);
+ font-weight:500;line-height:1.1;letter-spacing:-.032em;margin:0;
+ overflow-wrap:anywhere
+}
+.character-profile-content{grid-area:content;min-width:0}
+.character-gallery{grid-area:gallery;min-width:0;max-width:100%;align-self:start}
+.character-gallery-window{position:relative;min-width:0}
+.character-profile .character-images,
+.character-profile .character-images:has(>figure:only-child){
+ display:flex;align-items:stretch;justify-content:flex-start;gap:0;
+ overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;
+ overscroll-behavior-x:contain;max-width:100%;min-width:0;border-radius:10px 10px 0 0
+}
+.character-profile .character-images::-webkit-scrollbar{display:none}
+.character-profile .character-images.is-dragging{scroll-snap-type:none;cursor:grabbing}
+.character-profile .character-images:focus-visible{outline:2px solid var(--studio-gold);outline-offset:3px}
+.character-profile .character-image{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.character-profile .character-image .image-link{
+ display:block;aspect-ratio:var(--gallery-ratio,3/4);box-sizing:border-box;
+ width:100%;min-width:0;max-width:100%;margin:0;
+ overflow:hidden;background:var(--deep);border:1px solid var(--line);border-radius:10px;
+ user-select:none;-webkit-user-drag:none
+}
+.character-profile .character-image .image-link img{
+ display:block;width:100%;height:100%;max-width:100%;object-fit:contain;
+ border:0;border-radius:0;box-shadow:none;user-select:none;-webkit-user-drag:none
+}
+.character-profile .character-images.is-dragging .image-link{cursor:grabbing}
+.character-profile .character-image figcaption{
+ min-height:46px;box-sizing:border-box;display:flex;align-items:center;
+ justify-content:space-between;gap:8px;padding:10px 1px;color:var(--muted);text-align:left;font-size:13px;flex-wrap:wrap
+}
+.character-profile .character-image .image-download{
+ margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--muted);
+ font-size:13px;padding:4px 0;min-width:0;overflow-wrap:anywhere;text-decoration:none!important
+}
+.character-profile .character-image .image-download:hover{color:var(--studio-gold);text-decoration:underline!important}
+.character-image-count{font-variant-numeric:tabular-nums}
+.character-gallery-thumbnails{
+ display:flex;align-items:flex-start;gap:7px;max-width:100%;min-width:0;
+ overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+ scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+ padding:3px 3px 8px;margin:0 -1px;box-sizing:border-box
+}
+.character-gallery-thumb{
+ display:block;flex:0 0 62px;width:62px;aspect-ratio:4/5;
+ padding:2px;border:2px solid transparent;background:transparent;
+ border-radius:7px;box-sizing:border-box;cursor:pointer;opacity:.76;
+ transition:opacity .15s,border-color .15s,background .15s;overflow:hidden
+}
+.character-gallery-thumb img{
+ display:block;width:100%;height:100%;object-fit:contain;background:var(--deep);
+ border-radius:4px;user-select:none;-webkit-user-drag:none
+}
+.character-gallery-thumb:hover,.character-gallery-thumb:focus-visible{opacity:1}
+.character-gallery-thumb[aria-pressed=true]{
+ opacity:1;border-color:var(--studio-gold);background:var(--paper)
+}
+.character-gallery-thumb:focus-visible{outline:2px solid var(--studio-gold);outline-offset:-1px}
+
+.character-gallery-arrows{
+ position:absolute;inset:0 0 auto;aspect-ratio:var(--gallery-ratio,3/4);pointer-events:none;
+ display:flex;align-items:center;justify-content:space-between;padding:9px;box-sizing:border-box
+}
+.character-gallery-arrow{
+ pointer-events:auto;display:grid;place-items:center;border:1px solid #ffffff4d;
+ width:42px;height:42px;border-radius:50%;background:#161715b3;color:#fff;
+ font-size:20px;cursor:pointer;box-shadow:0 2px 8px #0003;transition:background .15s,opacity .15s
+}
+.character-gallery-arrow:hover:not(:disabled){background:#161715ef}
+.character-gallery-arrow:disabled{opacity:.28;cursor:default}
+.character-gallery-arrow:focus-visible,.character-greeting-tab:focus-visible{
+ outline:2px solid var(--studio-gold);outline-offset:3px
+}
+.character-gallery-live{
+ position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+ clip-path:inset(50%);white-space:nowrap;border:0
+}
+/* Character profiles use the site palette with a quiet, distinct reading surface.
+   Keep theme variables scoped: the extension manuals and archive are unaffected. */
+.character-profile{
+ --character-page:var(--bg);--character-prose:var(--paper);
+ --character-section:color-mix(in srgb,var(--paper) 98%,var(--studio-gold));
+ --character-heading-ink:#79613f;--character-soft-rule:color-mix(in srgb,var(--studio-rule) 50%,transparent);
+ --dialogue-highlight:rgba(169,132,57,.27);--thought-ink:#795f35;
+}
+:root[data-theme=dark] .character-profile{
+ --character-heading-ink:#d6c39e;--dialogue-highlight:rgba(215,182,123,.25);--thought-ink:#e5d0a8;
+}
+.character-meta{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 0;font-size:13px;font-weight:600;color:var(--character-heading-ink);letter-spacing:.005em;overflow-wrap:anywhere}
+.character-profile-keywords{display:flex;flex-wrap:wrap;gap:5px;color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 12px;min-width:0}
+.character-description{color:var(--text);line-height:1.8;font-size:16px;overflow-wrap:anywhere}
+.character-description p{margin:0}
+.character-release-download{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 22px}
+.character-profile .character-download{margin:0;max-width:100%;white-space:normal;text-decoration:none!important;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px}
+.character-release-download small{display:flex;flex-wrap:wrap;gap:5px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.character-profile-section{margin:0 0 26px;min-width:0}
+.character-copy{min-width:0;overflow-wrap:anywhere;word-break:keep-all;color:var(--text)}
+/* Keep natural word spacing in both languages; leave headings and controls untouched. */
+.character-profile .character-copy :is(p,li,blockquote,dd){text-align:left;text-align-last:auto}
+.character-profile .character-copy p:has(>.character-dateline){text-align:start}
+.character-copy p{margin:0 0 1em}
+.character-copy p:last-child{margin-bottom:0}
+.character-copy ul,.character-copy ol{margin:.35em 0 1em;padding-inline-start:1.25em}
+.character-copy li{margin:.55em 0;padding-inline-start:.14em}
+.character-copy li::marker{color:var(--character-heading-ink)}
+.character-copy li p{margin:0}
+.character-copy strong{font-weight:650}
+.character-copy em{font-style:italic;font-synthesis:style}
+
+/* Prose: a single, borderless book page. Dates recede; dialogue and thoughts
+   remain legible in both palettes without overpowering the story. */
+.character-greeting-panel[hidden],.character-profile-panel[hidden]{display:none!important}
+.character-greetings .character-greeting-panel{
+ background:var(--character-prose);border:0;box-shadow:none;border-radius:9px;
+ padding:clamp(19px,2.6vw,31px);min-width:0
+}
+.character-greeting-panel .character-copy{
+ max-width:70ch;margin-inline:auto;font-size:17px;line-height:1.8;letter-spacing:.002em
+}
+.character-greeting-panel .character-copy p{margin-bottom:1.06em}
+.character-greeting-panel .character-copy p:last-child{margin-bottom:0}
+.character-greeting-panel .character-copy :is(h3,h4,h5){font-size:1.06em;line-height:1.45;color:var(--character-heading-ink);margin:1.4em 0 .65em}
+.character-greeting-panel .character-dialogue{
+ /* A marker stroke behind the lower 70% of each wrapped text fragment. */
+ background:linear-gradient(to bottom,transparent 30%,var(--dialogue-highlight) 30%);
+ color:inherit;border-radius:2px;padding:.025em .07em;
+ -webkit-box-decoration-break:clone;box-decoration-break:clone
+}
+.character-greeting-panel .character-copy em:not(.character-dateline){color:var(--thought-ink);font-style:italic;font-weight:400}
+.character-greeting-panel .character-dialogue em{color:inherit!important}
+.character-greeting-panel .character-dateline{font-style:italic;color:var(--muted);font-size:.87em;letter-spacing:.015em}
+.character-greeting-panel p:has(>.character-dateline){padding-bottom:.85em;margin-bottom:1.2em;border-bottom:1px solid var(--character-soft-rule)}
+.character-scene-title{font-size:16px;line-height:1.45;margin:0 0 14px;color:var(--character-heading-ink)}
+
+ /* The main tabs remain available while reading long profiles; their bar
+    is intentionally flat, distinct from the numbered scene selection buttons. */
+.character-profile-tabs{
+ position:sticky;top:var(--bar);z-index:11;background:var(--character-page);
+ display:flex;gap:22px;align-items:stretch;border-bottom:1px solid var(--character-soft-rule);
+ margin:0 0 17px;padding-top:2px
+}
+.character-profile-tab{
+ background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;
+ color:var(--muted);padding:11px 3px 12px;min-height:45px;min-width:0;
+ font:inherit;font-size:calc(16px * var(--guide-text-scale,1));cursor:pointer;line-height:1.35;
+ text-align:center;overflow-wrap:anywhere
+}
+.character-profile-tab[aria-selected=true]{color:var(--character-heading-ink);border-color:var(--studio-gold);font-weight:700}
+.character-profile-tab:focus-visible{outline:2px solid var(--studio-gold);outline-offset:2px;border-radius:4px}
+/* Numbered, full-width scene choices keep long titles readable on any screen. */
+.character-greeting-tabs{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:0 0 16px}
+.character-greeting-tab{
+ display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:10px;
+ width:100%;box-sizing:border-box;text-align:left;color:var(--text);background:var(--character-prose);
+ border:1px solid var(--character-soft-rule);border-inline-start:3px solid transparent;
+ padding:11px 14px;min-height:46px;border-radius:7px;font:inherit;
+ font-size:calc(16px * var(--guide-text-scale,1));line-height:1.45;font-weight:500;
+ cursor:pointer;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:keep-all
+}
+.character-scene-number{font-size:.9em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.character-scene-tab-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;min-width:0}
+.character-scene-tab-title .character-scene-label{min-width:0;overflow-wrap:anywhere}
+.character-greeting-tab[aria-selected=true]{
+ background:color-mix(in srgb,var(--studio-gold) 9%,var(--character-prose));
+ border-color:var(--character-soft-rule);border-inline-start-color:var(--studio-gold);
+ color:var(--character-heading-ink);font-weight:650
+}
+.character-greeting-tab[aria-selected=true] .character-scene-number{color:inherit}
+.character-greeting-tab:not([aria-selected=true]):hover{background:var(--surface);border-color:var(--studio-rule)}
+
+/* Dossier: a compact jump list, true label/value rows, and separate reading
+   sections. Heading hierarchy is based on the source, including both twins. */
+.character-sheet-toc{margin:0 0 14px;padding:9px 14px;background:var(--character-section);border-radius:8px;color:var(--text)}
+.character-sheet-toc summary{
+ list-style:none;display:flex;align-items:center;gap:8px;min-height:34px;
+ cursor:pointer;color:var(--character-heading-ink);font-size:14px;font-weight:650;padding:4px 0
+}
+.character-sheet-toc summary::-webkit-details-marker{display:none}
+.character-sheet-toc-label{flex:1;min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+.character-sheet-toc summary .studio-control-icon:last-child{transform:rotate(90deg)}
+.character-sheet-toc[open] summary .studio-control-icon:last-child{transform:rotate(-90deg)}
+.character-sheet-toc summary:focus:not(:focus-visible),.character-sheet-toc a:focus:not(:focus-visible){outline:none}
+.character-sheet-toc summary:focus-visible,.character-sheet-toc a:focus-visible{outline:1px solid var(--studio-gold);outline-offset:2px;border-radius:4px}
+.character-sheet-toc ul{
+ list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:2px 16px;margin:4px 0 1px;padding:7px 0 0;border-top:1px solid var(--character-soft-rule)
+}
+.character-sheet-toc li{font-size:14px;line-height:1.4;min-width:0;margin:0;padding:0}
+.character-sheet-toc a{display:flex;align-items:center;gap:6px;min-height:32px;padding:6px 0;color:var(--text);text-decoration:none}
+.character-sheet-toc a .studio-control-icon{color:var(--character-heading-ink);flex:none;font-size:.75em}
+.character-sheet-toc a:hover{color:var(--character-heading-ink);text-decoration:underline;text-underline-offset:3px}
+.character-sheet-toc li.character-sheet-toc-major{grid-column:1 / -1;margin-top:6px;border-top:1px solid var(--character-soft-rule);padding-top:4px}
+.character-sheet-toc-major > a{color:var(--character-heading-ink);font-weight:700}
+.character-sheet-toc-child + li:not(.character-sheet-toc-child,.character-sheet-toc-major){grid-column-start:1}
+@media(max-width:380px){
+ .character-sheet-toc{padding-inline:12px}
+ .character-sheet-toc ul{column-gap:10px}
+}
+.character-sheet-section,.character-sheet-chapter{scroll-margin-top:calc(54px * var(--guide-text-scale,1));min-width:0}
+.character-sheet-section{
+ background:var(--character-section);border:0;box-shadow:none;border-radius:8px;
+ padding:20px clamp(17px,2.2vw,26px);margin:0 0 12px;
+ font-size:16px;line-height:1.75
+}
+.character-sheet-section > :is(h2,h3){
+ color:var(--character-heading-ink);font-size:19px;line-height:1.4;font-weight:700;
+ margin:0 0 13px;letter-spacing:-.012em
+}
+.character-sheet-section > :is(h4,h5){font-size:17px;line-height:1.45;color:var(--character-heading-ink);margin:1.3em 0 .6em}
+.character-sheet-section :is(ul,ol):last-child{margin-bottom:0}
+.character-sheet-section li > strong:first-child{color:var(--character-heading-ink)}
+.character-sheet-core{background:var(--character-prose)}
+.character-sheet-chapter{padding:21px 3px 10px;margin:10px 0 12px;border-bottom:1px solid var(--character-soft-rule)}
+.character-sheet-chapter h2{font-size:24px;line-height:1.3;margin:0;font-weight:700;color:var(--text);letter-spacing:-.02em}
+.character-sheet-chapter .character-copy{font-size:16px;line-height:1.75;margin-top:12px}
+.character-identity{display:grid;margin:0}
+.character-identity-row{display:grid;grid-template-columns:minmax(5em,.28fr) minmax(0,1fr);gap:8px 16px;padding:8px 0;border-bottom:1px solid var(--character-soft-rule);align-items:baseline;min-width:0}
+.character-identity-row:last-child{border:0;padding-bottom:0}
+.character-identity-row:first-child{padding-top:0}
+.character-identity dt{color:var(--character-heading-ink);font-size:14px;font-weight:650;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.character-identity dd{font-size:16px;margin:0;line-height:1.65;min-width:0}
+.character-identity dd p{margin:0}
+@media(min-width:921px){
+ /* Keep native image aspect ratios and download/zoom controls. One column of photographs. */
+ .character-profile .character-images,
+ .character-profile .character-images:has(>figure:only-child){
+  display:grid;grid-template-columns:minmax(0,1fr);gap:16px;
+  overflow:visible;scroll-snap-type:none;overscroll-behavior:auto;
+  border-radius:0;align-items:start
+ }
+ .character-profile .character-image{width:100%;scroll-snap-align:none}
+ .character-profile .character-image .image-link{
+  aspect-ratio:auto;height:auto;border-radius:8px
+ }
+ .character-profile .character-image .image-link img{height:auto;object-fit:contain}
+ .character-profile .character-image figcaption{min-height:37px;padding:7px 1px 2px}
+ .character-gallery-arrows,.character-gallery-thumbnails,.character-gallery-live{display:none}
+}
+@media(max-width:920px){
+ .character-back{margin-bottom:17px}
+ .character-profile{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;
+  grid-template-areas:"heading" "gallery" "content";column-gap:0;row-gap:0
+ }
+ .character-profile>.character-heading{margin:0 0 17px;padding:0 0 15px}
+ :root[data-page-skin=site] .character-profile>.character-heading h1{font-size:clamp(31px,7vw,42px)}
+ .character-gallery{width:min(100%,520px);justify-self:center}
+ .character-profile-content{margin-top:23px;width:100%}
+ .character-release-download{flex-direction:column;align-items:stretch;margin-bottom:26px;gap:8px}
+ .character-release-download .character-download{width:100%;box-sizing:border-box}
+ .character-release-download small{justify-content:center;text-align:center}
+}
+@media(max-width:380px){
+ .character-gallery-arrow{width:38px;height:38px}
+}
+
+@media(max-width:920px){
+ .character-profile-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+ .character-profile-tab{padding:10px 3px;min-height:46px}
+ .character-greetings .character-greeting-panel{padding:20px 15px;border-radius:8px}
+ .character-greeting-panel .character-copy{font-size:17px;line-height:1.8}
+ .character-sheet-section{padding:17px 15px;margin-bottom:10px}
+ .character-sheet-section > :is(h2,h3){font-size:19px;margin-bottom:11px}
+ .character-identity-row{grid-template-columns:minmax(4.3em,.3fr) minmax(0,1fr);gap:9px}
+ .character-release-download{margin-bottom:19px}
+}
+@media(max-width:380px){
+ .character-greetings .character-greeting-panel,.character-sheet-section{padding-inline:12px}
+ .character-greeting-tab{padding-inline:9px}
+ .character-profile-tabs{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .character-gallery-arrow,.character-gallery-thumb{transition:none}
+}
+
+
+/* The site chrome, controls and metadata keep the original sans. The reading
+   surfaces alone use a literary serif, independently of theme and device. */
+.character-profile :is(.character-copy,.character-sheet-chapter h2,.character-scene-title){
+ font-family:var(--studio-serif,Georgia,"Times New Roman",serif);
+ font-synthesis:weight style
+}
+:root:lang(ko) .character-profile :is(.character-copy,.character-sheet-chapter h2,.character-scene-title){
+ font-family:RIDIBatang,"Noto Serif KR",Batang,serif
+}
+/* The global sans-serif button rule is !important; override it only for scene selectors. */
+.character-profile .character-greeting-tab{font-family:var(--studio-serif,Georgia,"Times New Roman",serif)!important;font-synthesis:weight style}
+:root:lang(ko) .character-profile .character-greeting-tab{font-family:RIDIBatang,"Noto Serif KR",Batang,serif!important}
+.character-profile .character-identity dt{font-family:PyeojinGothic,system-ui,sans-serif}
+.character-profile .character-sheet-section{font-size:17px;line-height:1.78}
+.character-profile .character-sheet-section > :is(h2,h3){font-size:20px;line-height:1.45}
+.character-profile .character-identity dd{font-size:16.5px;line-height:1.7}
+.character-greeting-tab .character-scene-keyword,.character-scene-title .character-scene-keyword{
+ font-size:.86em;font-weight:400
+}
+.character-scene-title{display:flex;flex-wrap:wrap;align-items:center;gap:6px}

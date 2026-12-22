@@ -1,0 +1,5 @@
+Native reader, styles, UI dictionaries and launcher artwork adapted from Lorebook Manager (Sloth) by AmbasaS2 (AGPL-3.0).
+https://github.com/AmbasaS2/sloth-lore-manager
+Original project: https://github.com/foreverharibo-boop/lore-manager
+Preview adapter replaces server services with isolated in-memory fixtures. See LICENSE.
+Preview-only adaptation: suppress automatic focus during passive iframe initialization; explicit user interactions retain native focus behavior. Asset query strings invalidate stale preview caches.

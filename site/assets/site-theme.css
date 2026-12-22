@@ -1,0 +1,457 @@
+/* Nacre / Vitrail: original published theme art, adapted to a reading website.
+   Copyright © 2026 AmbasaS2. AGPL-3.0. Individual assets are cacheable files,
+   with responsive artwork chosen by CSS. No JS rendering, blur or animation. */
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#19161e;
+  --paper:#211d27;
+  --surface:#28232d;
+  --deep:#332b38;
+  --text:#e9e2d7;
+  --muted:#b9aebf;
+  --accent:#c2b1d3;
+  --accent-strong:#e4cbe9;
+  --line:#78654f;
+  --soft:#3b3043;
+  --blue:#29363b;
+  --green:#30392f;
+  --yellow:#42372c;
+  --purple:#3b3043;
+  --shadow:0 6px 20px #0002;
+  --on-accent:#211d27;
+  --site-metal:#b29a76;
+  --site-active:#d0b9d8;
+  --site-wallpaper:url("site-art/nacre-wallpaper.webp");
+  --site-wallpaper-mobile:url("site-art/nacre-wallpaper-mobile.webp");
+  --site-emblem:url("site-art/nacre-emblem.svg");
+  --site-rim:url("site-art/nacre-rim.svg");
+  --site-corner-tl:url("site-art/nacre-corner-tl.webp");
+  --site-corner-br:url("site-art/nacre-corner-br.webp");
+  --site-divider:url("site-art/nacre-divider.webp");
+  --site-material:url("site-art/nacre-material.svg");
+  --site-reading:rgba(29,25,34,.93);
+  --site-side:rgba(33,29,39,.92);
+  --site-header:#201b26;
+  --site-inlay:#bc9d7166;
+  --site-border:#987c58;
+  --site-key-search:url("site-art/nacre-lens.svg");
+  --site-key-language:url("site-art/nacre-language.svg");
+  --site-key-font:url("site-art/nacre-font.webp");
+  --site-key-menu:url("site-art/nacre-menu.svg");
+  --site-key-theme:url("site-art/vitrail-emblem.svg");
+  --site-home-art:url("site-art/nacre-emblem.svg");
+  --site-home-size:contain;
+  --site-home-pos:center;
+  --site-card-face:linear-gradient(115deg,rgba(51,42,58,.96),rgba(29,26,35,.91) 55%,rgba(39,32,45,.92));
+  --site-card-alt:linear-gradient(115deg,rgba(38,48,47,.88),rgba(29,26,35,.95) 62%,rgba(44,35,49,.91));
+  --site-card-suite:linear-gradient(110deg,rgba(61,43,66,.96),rgba(42,35,48,.95) 55%,rgba(48,44,38,.94));
+  --site-card-line:#a58b657f;
+  --site-card-inlay:#c4a9823b;
+  --site-search-pos:center;
+  --site-language-pos:center;
+  --site-font-pos:center;
+  --site-menu-pos:center;
+  --site-key-size:contain;
+}
+:root{
+  color-scheme:light;
+  --bg:#f4efe6;
+  --paper:#fffdf7;
+  --surface:#f8f4eb;
+  --deep:#eae6da;
+  --text:#3d3234;
+  --muted:#6b606d;
+  --accent:#705378;
+  --accent-strong:#64466f;
+  --line:#b6a182;
+  --soft:#eee4ef;
+  --blue:#e4ebef;
+  --green:#e8ebdc;
+  --yellow:#f3e7cb;
+  --purple:#e8ddec;
+  --shadow:0 6px 20px #493b4b0c;
+  --on-accent:#fffdf7;
+  --site-metal:#97764f;
+  --site-active:#705378;
+  --site-wallpaper:url("site-art/vitrail-wallpaper.webp");
+  --site-wallpaper-mobile:url("site-art/vitrail-wallpaper-mobile.svg");
+  --site-emblem:url("site-art/vitrail-emblem.svg");
+  --site-rim:url("site-art/vitrail-rim.svg");
+  --site-corner-tl:url("site-art/vitrail-corner-tl.webp");
+  --site-corner-br:url("site-art/vitrail-corner-br.webp");
+  --site-divider:url("site-art/vitrail-divider.webp");
+  --site-material:url("site-art/vitrail-material.webp");
+  --site-reading:rgba(255,253,247,.93);
+  --site-side:rgba(250,246,237,.93);
+  --site-header:#f8f1e6;
+  --site-inlay:#a88b6288;
+  --site-border:#ad936e;
+  --site-key-search:url("site-art/vitrail-tools.webp");
+  --site-key-language:url("site-art/vitrail-tools.webp");
+  --site-key-font:url("site-art/vitrail-tools.webp");
+  --site-key-menu:url("site-art/vitrail-tools.webp");
+  --site-key-theme:url("site-art/nacre-emblem.svg");
+  --site-home-art:url("site-art/vitrail-tools.webp");
+  --site-home-size:400% 400%;
+  --site-home-pos:0% 66.666667%;
+  --site-card-face:linear-gradient(110deg,rgba(235,224,241,.86),rgba(255,253,246,.92) 52%,rgba(244,238,220,.87));
+  --site-card-alt:linear-gradient(110deg,rgba(226,234,217,.84),rgba(255,253,247,.94) 56%,rgba(239,229,243,.84));
+  --site-card-suite:linear-gradient(110deg,rgba(224,208,234,.9),rgba(253,249,235,.95) 58%,rgba(222,231,208,.89));
+  --site-card-line:#ac8e67a6;
+  --site-card-inlay:#fffdf5a8;
+  --site-search-pos:33.333333% 0%;
+  --site-language-pos:100% 0%;
+  --site-font-pos:66.666667% 0%;
+  --site-menu-pos:0% 0%;
+  --site-key-size:400% 400%;
+}
+
+/* The shared light site and light Nacre guides use the same inlay controls. */
+:root[data-page-skin=site][data-theme=light],
+:root[data-guide-art^="Nacre-"]{
+  --bg:#efedea;--paper:#fffefc;--surface:#f6f4f1;--deep:#e6e2e2;
+  --text:#423b39;--muted:#675e5b;--accent:#806877;--accent-strong:#715a61;
+  --line:#c1bab4;--soft:#ece6e5;--blue:#e5eaec;--green:#e4ede9;
+  --yellow:#f3ede2;--purple:#ede6ee;--on-accent:#fffefc;
+  --site-metal:#8e7e79;--site-active:#715a61;--site-border:#ad9e92;--site-inlay:#b9adb138;
+  --site-wallpaper:url("site-art/Nacre-Pearl-wallpaper.webp");
+  --site-wallpaper-mobile:url("site-art/Nacre-Pearl-wallpaper-mobile.webp");
+  --site-corner-tl:url("site-art/Nacre-Pearl-corner-tl.svg");
+  --site-corner-br:url("site-art/Nacre-Pearl-corner-br.svg");
+  --site-divider:url("site-art/Nacre-Pearl-divider.svg");
+  --site-rim:url("site-art/Nacre-Pearl-rim.svg");--site-material:none;
+  --site-reading:rgba(252,251,249,.89);--site-side:rgba(248,247,245,.92);--site-header:#f5f3ef;
+  --site-emblem:url("site-art/Nacre-Pearl-emblem.webp");
+  --site-home-art:url("site-art/Nacre-Pearl-home.webp");
+  --site-key-search:url("site-art/nacre-lens.svg");
+  --site-key-language:url("site-art/Nacre-Pearl-language.webp");
+  --site-key-font:url("site-art/Nacre-Pearl-font.webp");
+  --site-key-menu:url("site-art/Nacre-Pearl-menu.webp");
+  --site-home-size:contain;--site-key-size:contain;--site-home-pos:center;
+  --site-search-pos:center;--site-language-pos:center;--site-font-pos:center;--site-menu-pos:center;
+  --site-card-face:linear-gradient(115deg,#ede7e9e0,#fffefbf2 53%,#e5edeae3);
+  --site-card-alt:linear-gradient(115deg,#e6edebe0,#fffefcf2 54%,#eee8efe3);
+  --site-card-suite:linear-gradient(110deg,#e9e3ece8,#fcfaf8f2 56%,#e2ebe8e3);
+  --site-card-line:#95848a85;--site-card-inlay:#ffffffbd;
+}
+
+:root{--bar:82px}
+body{
+  background-color:var(--bg);
+  background-image:var(--site-wallpaper);
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+body > .top{
+  background:var(--site-rim) center bottom / 168px 3px repeat-x,
+    var(--site-material) center / 240px 120px repeat,
+    var(--site-header);
+  border-bottom:1px solid var(--site-border);
+  box-shadow:0 3px 12px #0002;
+}
+body > .top .top-inner{height:var(--bar);gap:12px}
+body > .top .brand{color:var(--text);gap:10px;text-decoration:none}
+body > .top .brand-icon{
+  background:var(--site-emblem) center / contain no-repeat;
+  border:0;border-radius:0;box-shadow:none;
+  width:53px;height:53px;flex:0 0 53px;
+}
+body > .top .brand-icon img{opacity:0}
+:root:is([data-page-skin=site],[data-page-skin=nacre]) body > .top .brand-icon{display:none}
+body > .top #search-open span{display:inline}
+body > .top .brand strong{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:600;letter-spacing:.015em}
+body > .top .brand small{font-size:10px;letter-spacing:.12em}
+body > .top .top-tools{gap:12px;align-items:center}
+body > .top :is(.top-tools > .soft-key,.guide-font-key,.menu-btn,.tools > .btn){
+  --tool-art:var(--site-key-menu);
+  --tool-position:var(--site-menu-pos);
+  --tool-size:var(--site-key-size);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  background:transparent;border:0;box-shadow:none;border-radius:3px;
+  color:var(--text);gap:1px;min-width:50px;min-height:54px;
+  padding:2px 4px;font-size:11px;font-weight:600;line-height:1.2;
+  letter-spacing:0;white-space:nowrap;text-decoration:none;
+}
+body > .top :is(.top-tools > .soft-key,.guide-font-key,.menu-btn,.tools > .btn)::before{
+  content:"";display:block;flex:none;width:33px;height:33px;
+  background-image:var(--tool-art);background-position:var(--tool-position);
+  background-size:var(--tool-size);background-repeat:no-repeat;
+}
+body > .top :is(.top-tools > .soft-key,.guide-font-key,.menu-btn,.tools > .btn):hover{
+  background:transparent;color:var(--accent-strong);
+}
+body > .top :is(.top-tools > .soft-key,.guide-font-key,.menu-btn,.tools > .btn):hover::before,
+body > .top .guide-font-key[aria-expanded=true]::before{filter:brightness(1.13)}
+body > .top #search-open{--tool-art:var(--site-key-search);--tool-position:var(--site-search-pos)}
+body > .top :is(.lang,#lang){--tool-art:var(--site-key-language);--tool-position:var(--site-language-pos)}
+body > .top #guide-font-toggle{--tool-art:var(--site-key-font);--tool-position:var(--site-font-pos)}
+body > .top #theme{--tool-art:var(--site-key-theme);--tool-position:center;--tool-size:contain}
+body > .top #theme[data-next-theme=light]{--tool-art:url("site-art/Nacre-Pearl-emblem.webp")}
+body > .top #theme[data-next-theme=dark]{--tool-art:url("site-art/nacre-emblem.svg")}
+body > .top #theme[data-next-theme=dark]::before{filter:brightness(.64) contrast(1.15)}
+body > .top #theme[data-next-theme=light]::before{filter:brightness(1.12)}
+body > .top #menu{display:none}
+body > .top #search-open kbd{display:none}
+body > .top .guide-font-panel{
+  border:1px solid var(--site-border);border-radius:8px 16px 8px 16px;
+  background-color:var(--paper);
+}
+.layout > main{
+  background-color:var(--site-reading);
+  background-image:var(--site-corner-tl),var(--site-corner-br);
+  background-size:70px auto,70px auto;
+  background-position:left 5px top 5px,right 5px bottom 5px;
+  background-repeat:no-repeat;
+  border:1px solid var(--site-border);
+  border-radius:12px 28px 12px 28px;
+  box-shadow:inset 0 0 0 3px var(--site-inlay),0 8px 24px #0002;
+  padding:22px 23px 28px;
+}
+.layout > :is(.sidebar,.toc){
+  background-color:var(--site-side);
+  background-image:var(--site-corner-tl),var(--site-corner-br);
+  background-repeat:no-repeat;background-size:38px auto,38px auto;
+  background-position:left 4px top 4px,right 4px bottom 4px;
+  border:1px solid var(--site-border);
+  border-radius:8px 18px 8px 18px;
+  box-shadow:inset 0 0 0 2px var(--site-inlay),0 6px 16px #0002;
+  padding:20px 11px 18px;
+}
+.layout > .sidebar .nav-label{
+  color:var(--accent-strong);font-size:11px;font-weight:700;
+  background:var(--site-divider) left bottom / 90px 8px no-repeat;
+  padding-bottom:10px;margin-bottom:3px;
+}
+.layout > .sidebar .nav-link.active{
+  border-radius:3px 10px 3px 10px;
+  border:1px solid var(--site-card-line);
+  box-shadow:none;
+  padding:8px 9px;
+}
+.layout > .sidebar .nav-home{
+  position:relative;min-height:47px;padding:6px 9px 12px;gap:9px;
+  font-size:14px;font-weight:700;border:0;border-radius:0;
+  background:var(--site-divider) center bottom / 112px 9px no-repeat;
+  box-shadow:none;
+}
+.layout > .sidebar .nav-home.active,
+.layout > .sidebar .nav-home:hover{
+  color:var(--accent-strong);
+  background:var(--site-divider) center bottom / 112px 9px no-repeat,
+    linear-gradient(90deg,var(--soft),transparent 94%);
+  text-decoration:none;
+}
+.nav-home-art{
+  display:block;flex:0 0 28px;width:28px;height:28px;
+  background-image:var(--site-home-art);
+  background-size:var(--site-home-size);
+  background-position:var(--site-home-pos);
+  background-repeat:no-repeat;
+}
+.layout > .sidebar :is(.nav-link,.nav-home):hover{color:var(--accent-strong)}
+.layout > .toc summary{color:var(--accent-strong)}
+.layout > .toc nav a.current{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.layout > main > :is(.article-head,.intro){
+  background-image:var(--site-divider);
+  background-size:min(65%,260px) 16px;
+  background-repeat:no-repeat;
+  background-position:center bottom 4px;
+  border-bottom:0;
+  padding-bottom:30px;
+}
+.layout > main > .intro{
+  background-color:transparent;border:0;border-radius:0;box-shadow:none;
+  padding-inline:8px;padding-top:12px;
+}
+.layout > main > .intro h1,
+.layout > main > .article-head h1{letter-spacing:-.035em}
+.layout > main > .home-section > .section-heading{
+  padding-bottom:13px;
+  background:var(--site-divider) left bottom / 170px 11px no-repeat;
+}
+.layout > main :is(.article-head .project-icon,.project-card .project-icon){
+  border:0;border-radius:0;box-shadow:none;
+  background:transparent;
+}
+.layout > main :is(.project-card,.suite-banner,.theme-banner){
+  --card-face:var(--site-card-face);
+  border:1px solid var(--site-card-line);
+  border-radius:5px 18px 5px 18px;
+  background:var(--site-corner-tl) left 3px top 3px / 23px auto no-repeat,
+    var(--site-corner-br) right 3px bottom 3px / 30px auto no-repeat,
+    var(--card-face);
+  box-shadow:inset 0 1px var(--site-card-inlay),0 3px 9px #0000000b;
+}
+.layout > main .project-grid > .project-card:nth-child(even){--card-face:var(--site-card-alt)}
+.layout > main .suite-banner{--card-face:var(--site-card-suite)}
+.layout > main .theme-banner{--card-face:var(--site-card-alt)}
+.layout > main :is(.project-card,.suite-banner,.theme-banner):hover{
+  border-color:var(--site-border);color:var(--accent-strong);
+  box-shadow:inset 0 1px var(--site-card-inlay),0 4px 12px #00000012;
+  transform:none;
+}
+.layout > main .project-card .chevron,
+.layout > main .suite-banner .chevron{color:var(--accent-strong);margin-right:4px}
+.layout > main > .article-head .action-row :is(.primary,.soft-key),
+.layout > main > .ir-gallery .ir-downloads :is(.primary,.soft-key),
+body > main > .heading .actions .primary{
+  border:1px solid var(--site-border);border-radius:4px 12px 4px 12px;
+  box-shadow:inset 0 0 0 1px var(--site-inlay);
+}
+.layout > main > article.doc > :is(h2,h3){
+  border-bottom:0;
+  padding-bottom:13px;
+  background:var(--site-divider) left bottom / 190px 10px no-repeat;
+}
+.layout > main > article.doc > :is(.callout,.guide-toggle,.editorial-detail),
+.layout > main > article.doc > .guide-section > :is(.callout,.guide-toggle){
+  border-color:var(--site-card-line);border-radius:5px 18px 5px 18px;
+  box-shadow:inset 0 1px var(--site-card-inlay);
+}
+.layout > main > article.doc > .callout,
+.layout > main > article.doc > .guide-section > .callout{
+  background-image:var(--site-corner-tl),var(--site-corner-br);
+  background-position:left 3px top 3px,right 3px bottom 3px;
+  background-size:26px auto,30px auto;
+  background-repeat:no-repeat;
+  padding:20px 22px;
+}
+.layout > main > article.doc > .callout:not([class*="_bg"]),
+.layout > main > article.doc > .guide-section > .callout:not([class*="_bg"]){
+  background-image:var(--site-corner-tl),var(--site-corner-br),var(--site-card-face);
+  background-position:left 3px top 3px,right 3px bottom 3px,center;
+  background-size:26px auto,30px auto,100% 100%;
+  background-repeat:no-repeat;
+}
+.layout > main > article.doc .callout .callout{
+  box-shadow:none;border-color:var(--site-card-line);
+}
+.layout > main > .doc-end{border-top-color:var(--site-border)}
+body > footer{
+  background-color:var(--site-side);
+  border-top:1px solid var(--site-border);
+}
+body > main:has(> .heading + .gallery){
+  background-color:var(--site-reading);border-inline:1px solid var(--site-border);
+}
+body > .top .bar{min-height:var(--bar);padding-block:8px}
+body > .top .bar .brand{
+  display:grid;grid-template-columns:45px auto;align-items:center;column-gap:10px;
+  font-family:Georgia,"Times New Roman",serif;font-size:21px;
+}
+body > .top .bar .brand::before{
+  content:"";display:block;width:45px;height:45px;grid-row:span 2;
+  background:var(--site-emblem) center/contain no-repeat;
+}
+body > .top .bar .brand small{grid-column:2}
+@media(max-width:1000px){
+  .layout > .toc{padding:14px 15px}
+}
+@media(max-width:760px){
+  :root{--bar:69px}
+  body{background-image:var(--site-wallpaper-mobile);background-position:center;background-size:cover}
+  body > .top .top-inner{gap:5px;padding-inline:8px}
+  body > .top .top-tools{gap:3px}
+  body > .top .brand{gap:5px;min-width:0}
+  body > .top .brand-icon{width:36px;height:36px;flex-basis:36px}
+  body > .top .brand strong{font-size:17px}
+  body > .top .brand small{font-size:8px;letter-spacing:.04em}
+  body > .top :is(.top-tools > .soft-key,.guide-font-key,.menu-btn,.tools > .btn){
+    min-width:34px;min-height:49px;font-size:10px;padding:2px 3px;gap:2px;
+  }
+  body > .top :is(.top-tools > .soft-key,.guide-font-key,.menu-btn,.tools > .btn)::before{width:28px;height:28px}
+  body > .top #menu{display:flex}
+  .layout{padding-inline:8px}
+  .layout > main{
+    padding:15px 9px 20px;
+    background-size:40px auto,40px auto;
+    border-radius:8px 16px 8px 16px;
+  }
+  .layout > .sidebar{background-color:var(--paper);padding:17px 12px;border-radius:0 16px 16px 0}
+  .layout > .toc{padding:11px 14px;background-size:28px auto,28px auto}
+  .layout > main :is(.project-card,.suite-banner,.theme-banner){
+    background-size:17px auto,22px auto,100% 100%;
+  }
+  .layout > main > article.doc > .callout,
+  .layout > main > article.doc > .guide-section > .callout{padding:16px 14px}
+}
+@media(max-width:345px){
+  body > .top .top-inner{gap:3px;padding-inline:5px}
+  body > .top .top-tools{gap:1px}
+  body > .top .brand-icon{width:32px;height:32px;flex-basis:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  body > .top :is(.top-tools > .soft-key,.guide-font-key,.menu-btn){transition:none}
+}
+
+/* The iRiver guide retains its own original, unillustrated MP3-player palette.
+   This never overrides the independent theme-preview iframe. */
+:root[data-page-skin=iriver]{
+  --bg:#f1edf6;--paper:#fffdfa;--surface:#f9f7f0;--deep:#eae5f2;
+  --text:#34353f;--muted:#666880;--accent:#7871b5;--accent-strong:#60579c;
+  --line:#ccc6e4;--soft:#eae6f5;--blue:#e8e9f7;--green:#e7efe8;
+  --yellow:#f7ecd9;--purple:#eae2f4;--on-accent:#fffdfa;
+  --site-metal:var(--line);--site-active:var(--accent);--site-border:var(--line);
+  --site-wallpaper:none;--site-wallpaper-mobile:none;
+  --site-reading:var(--paper);--site-side:var(--surface);
+  --site-header:var(--surface);--site-rim:none;--site-material:none;
+  --site-corner-tl:none;--site-corner-br:none;--site-divider:none;
+  --site-inlay:transparent;--site-card-line:var(--line);--site-card-inlay:transparent;
+  --site-card-face:var(--paper);--site-card-alt:var(--paper);--site-card-suite:var(--soft);
+  --site-home-art:url("ambasa-icon-v2.svg");--site-home-size:contain;--site-home-pos:center;
+  --site-key-menu:none;--site-key-search:none;--site-key-language:none;
+  --site-key-font:none;--site-key-theme:none;--site-emblem:none;
+}
+:root[data-page-skin=iriver][data-theme=dark]{
+  --bg:#101c2e;--paper:#18263c;--surface:#142239;--deep:#1f3048;
+  --text:#dce0e2;--muted:#aeb9ca;--accent:#d3a976;--accent-strong:#e7bc87;
+  --line:#715337;--soft:#332c32;--blue:#203852;--green:#263c3e;
+  --yellow:#3b342e;--purple:#302c46;--on-accent:#142239;
+}
+:root[data-page-skin=iriver] body > .top .brand-icon img{opacity:1}
+:root[data-page-skin=iriver] body > .top .brand strong{font-family:inherit;letter-spacing:-.04em}
+:root[data-page-skin=iriver] body > .top :is(.top-tools > .soft-key,.guide-font-key,.menu-btn){
+  border:1px solid var(--line);border-radius:9px;background:var(--surface);
+  min-height:35px;min-width:35px;display:inline-flex;flex-direction:row;
+  padding:7px 9px;font-size:12px;
+}
+:root[data-page-skin=iriver] body > .top :is(.top-tools > .soft-key,.guide-font-key,.menu-btn)::before{display:none}
+:root[data-page-skin=iriver] body > .top #menu{display:none}
+:root[data-page-skin=iriver] body > .top #search-open span{display:inline}
+:root[data-page-skin=iriver] .layout > main{
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+  padding:0;
+}
+:root[data-page-skin=iriver] .layout > :is(.sidebar,.toc){
+  border-radius:10px;box-shadow:none;background:var(--surface);border-color:var(--line);
+}
+:root[data-page-skin=iriver] .layout > main > .article-head{
+  border-bottom:1px solid var(--line);background:none;padding-bottom:22px;
+}
+:root[data-page-skin=iriver] .layout > .sidebar .nav-home{border-radius:9px;padding-bottom:6px;background:transparent}
+:root[data-page-skin=iriver] .layout > .sidebar .nav-home.active,
+:root[data-page-skin=iriver] .layout > .sidebar .nav-home:hover{background:var(--soft)}
+@media(max-width:760px){
+  :root[data-page-skin=iriver] body > .top .top-tools{gap:3px}
+  :root[data-page-skin=iriver] body > .top :is(.top-tools > .soft-key,.guide-font-key,.menu-btn){min-width:28px;padding:5px 6px}
+  :root[data-page-skin=iriver] body > .top #menu{display:inline-flex}
+  :root[data-page-skin=iriver] .layout > .sidebar{background:var(--paper)}
+}
+.preview-help-dialog{width:min(36rem,calc(100vw - 28px));max-width:calc(100vw - 28px);max-height:88dvh;box-sizing:border-box;padding:14px;color:var(--text);background:var(--paper);border:1px solid var(--line);border-radius:8px;font:inherit;overflow-wrap:anywhere;overflow:auto}
+.preview-help-dialog button,.preview-help{color:inherit;font:inherit;cursor:pointer;background:transparent;border:0}
+.preview-help-dialog .ag-preview-close{display:block;margin:12px 0 0 auto;border:1px solid var(--line);padding:.3em .85em;border-radius:5px}
+.preview-help{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;gap:4px;min-width:1.8em;min-height:1.8em;padding:2px 4px}
+.preview-help>span{display:inline-grid;place-items:center;line-height:1;width:1em;height:1em}
+.preview-help>span>svg{display:block}
+.preview-help:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.folio-settings-callout-heading .preview-help,.kg-settings-heading .preview-help{margin-inline-start:auto}
+.ag-preview-settings-heading{display:flex;align-items:center;gap:6px;min-width:0}
+.ag-preview-settings-heading .preview-help{margin-inline-start:auto}
+:is(.sc-field,.kg-field)>.ag-preview-settings-heading{width:100%;gap:4px}
+:is(.sc-field,.kg-field)>.ag-preview-settings-heading>.preview-help{flex:0 0 auto;width:1.8em;height:1.8em;padding:0}
+
+
+.kg-settings-heading:has(.preview-help){display:flex;align-items:center;gap:6px;min-width:0}
+.mg-toolbar>.preview-help{align-self:center}

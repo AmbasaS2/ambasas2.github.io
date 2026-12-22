@@ -1,0 +1,30 @@
+/* iRiver theme workbench. Source colors are set on the isolated preview only.
+   UI layout follows iRiver's 6px chrome, soft keys and message-header styling. */
+.ir-gallery{margin:0 0 28px}.ir-layout{display:grid;grid-template-columns:minmax(155px,208px) minmax(0,1fr);gap:14px;align-items:start}.ir-picker,.ir-workbench{min-width:0}.ir-picker{padding:11px;background:var(--paper);border:1px solid var(--line);border-radius:13px}.ir-picker .filter-row{gap:4px;margin-bottom:9px}.ir-picker .filter{flex:1;padding:5px 6px;font-size:11px;min-width:0;white-space:nowrap}.ir-palette-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.ir-palette-grid .ir-swatch{display:block;padding:6px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-align:left;border-radius:8px;cursor:pointer;min-width:0}.ir-swatch[hidden]{display:none!important}.ir-swatch[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--soft)}.ir-swatch-colors{height:25px;border-radius:5px;display:flex;overflow:hidden;border:1px solid var(--line);margin-bottom:5px}.ir-swatch-colors i{flex:1}.ir-swatch-colors i:first-child{flex:1.7}.ir-swatch strong{font-size:10px;line-height:1.25;display:block;overflow-wrap:anywhere;word-break:keep-all}.ir-workbench{padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:13px}.ir-selected{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 9px}.ir-selected strong{font-size:16px;font-weight:800}.ir-selected>span{font-size:11px;color:var(--muted);flex-shrink:0}.ir-toolbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px}.ir-toggle{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;max-width:100%}.ir-toggle button{background:var(--surface);color:var(--text);font-size:11px;font-weight:600;border:0;padding:6px 9px;cursor:pointer;white-space:nowrap}.ir-toggle button+button{border-left:1px solid var(--line)}.ir-toggle button[aria-pressed=true]{background:var(--soft);color:var(--accent-strong);font-weight:700}
+.ir-device{padding:7px;background:var(--bg);border:1px solid var(--line);border-radius:11px;min-width:0;overflow:hidden;display:flex;justify-content:center}
+#iriver-native-frame{display:block;border:0;border-radius:7px;width:100%;height:650px;min-width:0;overflow:hidden;background:transparent}
+.ir-device.mobile #iriver-native-frame{max-width:375px}
+.ir-device.desktop #iriver-native-frame{max-width:100%;height:650px}
+.ir-toolbar .ir-close-tab{background:var(--surface);color:var(--text);border:1px solid var(--line);padding:6px 9px;font-weight:600;font-size:11px;border-radius:7px;cursor:pointer}
+.ir-downloads{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}.ir-downloads>a{font-size:11px}.ir-preview-note{font-size:11px;color:var(--muted);line-height:1.5;margin:9px 0 0}.ir-guide-install .step-list{padding-top:1px}
+@media(max-width:1100px){.ir-layout{grid-template-columns:1fr}.ir-palette-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.ir-swatch strong{font-size:11px}.ir-swatch-colors{height:20px}}
+@media(max-width:760px){.ir-gallery{margin-bottom:20px}.ir-picker,.ir-workbench{padding:9px;border-radius:10px}.ir-layout{gap:9px}.ir-palette-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.ir-palette-grid .ir-swatch{padding:5px}.ir-swatch strong{font-size:10px}.ir-swatch-colors{height:18px;margin-bottom:3px}.ir-picker .filter-row{margin-bottom:7px}.ir-selected strong{font-size:14px}.ir-toolbar{gap:5px}.ir-toggle button,.ir-toolbar .ir-close-tab{font-size:10px;padding:6px}.ir-device{padding:4px;border-radius:8px}#iriver-native-frame,.ir-device.desktop #iriver-native-frame{height:600px}.ir-downloads>a{flex:1;text-align:center;justify-content:center;white-space:normal}.ir-downloads .primary{flex:1.25}}
+
+/* A real 1100 × 720 desktop viewport: compact enough for readable guides,
+   still above the native 1001px desktop breakpoint. */
+.ir-layout:has(.ir-device.desktop){grid-template-columns:minmax(0,1fr)}
+.ir-layout:has(.ir-device.desktop) .ir-palette-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1100px){.ir-layout:has(.ir-device.desktop) .ir-palette-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.ir-layout:has(.ir-device.desktop) .ir-palette-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ir-viewport{display:flex;justify-content:center;min-width:0;width:100%}
+.ir-device.desktop{display:block}
+.ir-device.desktop .ir-viewport{position:relative;display:block;overflow:hidden;height:var(--ir-frame-height,0px)}
+.ir-device.desktop #iriver-native-frame{position:absolute;left:0;top:0;width:1100px;min-width:1100px;max-width:none;height:720px;max-height:none;transform-origin:top left;transform:scale(var(--ir-frame-scale,1));border-radius:0}
+.ir-device.desktop.actual-size .ir-viewport{height:min(72vh,720px);overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y}
+.ir-device.desktop.actual-size #iriver-native-frame{position:relative;display:block;transform:none}
+.ir-toolbar .ir-zoom-toggle[hidden]{display:none!important}
+
+/* Keep device and chat controls together on iRiver and Nacre. */
+.ir-toolbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;max-width:100%;margin-inline-start:auto}
+.decorative-gallery .ir-toolbar .ir-toolbar-actions [data-decor-close]{margin-inline-start:0}
+@media(max-width:760px){.ir-toolbar-actions{gap:5px}}

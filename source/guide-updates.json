@@ -1,0 +1,116 @@
+{
+  "folio": [
+    {
+      "version": "1.9.1",
+      "date": "2026-12-22",
+      "notes": [
+        [
+          "전체 채팅 검색 결과를 페이지당 5개씩 표시하며 하단 페이지 버튼으로 이동할 수 있도록 수정했습니다. 페이지 이동 시 추가 검색 요청은 발생하지 않습니다.",
+          "All-chat search now shows five results per page with page controls below the results. Paging makes no additional search request."
+        ],
+        [
+          "전체 채팅 검색을 별도 설정 없이 사용할 수 있도록 변경했습니다. 실리태번 1.20 이상에서 검색창의 인물 아이콘을 누르면 채팅 검색으로 전환됩니다.",
+          "All-chat search no longer requires a separate setting. On SillyTavern 1.20+, click the person icon inside the character search field to switch modes."
+        ]
+      ]
+    },
+    {
+      "version": "1.9.1",
+      "date": "2026-12-21",
+      "notes": [
+        [
+          "전체 채팅 원문 검색을 추가했습니다. 실리태번 1.20 이상에서 인물 아이콘으로 검색 모드를 전환합니다. 검색 버튼 또는 Enter로 실행하며 최대 50개 결과를 표시합니다.",
+          "Added all-chat original-text search on SillyTavern 1.20+. Click the person icon to switch modes. Submit with Search or Enter; up to 50 results are shown."
+        ],
+        [
+          "페르소나 연결 상태 동기화를 개선했습니다. 기본 페르소나 변경 시에만 목록을 갱신합니다.",
+          "Improved persona lock synchronization. The shelf refreshes only when the default persona changes."
+        ]
+      ]
+    }
+  ],
+  "phrase-desk": [
+    {
+      "version": "1.6.64",
+      "date": "2026-12-21",
+      "notes": [
+        [
+          "실리태번 1.20 이상에서 입력 교정 후 선택한 문장을 공식 전송 기능으로 보냅니다. 기존 사용법은 그대로입니다.",
+          "On SillyTavern 1.20+, the chosen input correction is sent through the native send API. Usage is unchanged."
+        ]
+      ]
+    }
+  ],
+  "konggomul-talk": [
+    {
+      "version": "5.6.24",
+      "date": "2026-12-14",
+      "notes": [
+        [
+          "확장 설정을 펼쳤을 때 사용 안내가 설정 내부에 표시되도록 배치를 수정했습니다.",
+          "Adjusted help placement so it stays inside the expanded extension settings."
+        ]
+      ]
+    }
+  ],
+  "map": [
+    {
+      "version": "3.2.34",
+      "date": "2026-12-14",
+      "notes": [
+        [
+          "확장 설정을 펼쳤을 때 사용 안내가 설정 내부에 표시되도록 배치를 수정했습니다.",
+          "Adjusted help placement so it stays inside the expanded extension settings."
+        ]
+      ]
+    }
+  ],
+  "memory-books": [
+    {
+      "version": "9.5.0-ambasa.104",
+      "date": "2026-12-20",
+      "notes": [
+        [
+          "기억 수집 후 마지막 N개 메시지를 하이드에서 제외하는 설정이 제대로 유지되도록 수정했습니다.",
+          "Fixed preservation of the configured last N messages excluded from hiding after memory collection."
+        ]
+      ]
+    }
+  ],
+  "lorebook-ordering": [
+    {
+      "version": "2.2.4-ambasa.42",
+      "date": "2026-12-19",
+      "notes": [
+        [
+          "Jev 기본 균형 프리셋에 검증된 v4 B안 문구를 적용했습니다.",
+          "Applied the verified v4 B wording to the built-in Balanced Jev preset."
+        ]
+      ]
+    }
+  ],
+  "worldinfo-info": [
+    {
+      "version": "1.7.1-ambasa.47",
+      "date": "2026-12-20",
+      "notes": [
+        [
+          "확장 설정 제목을 공식 영문 이름으로 정리하고 디버그 로그 버튼을 맨 아래로 이동했습니다.",
+          "Restored the official English settings title and moved Debug logs to the bottom."
+        ]
+      ]
+    }
+  ],
+  "lore-manager": [
+    {
+      "version": "1.4.85-ambasa.153",
+      "date": "2026-12-17",
+      "notes": [
+        [
+          "편집기와 독립 서재에서 실리태번 기본 World Info의 적용 대상 규칙을 유지하도록 수정했습니다.",
+          "Preserved native SillyTavern World Info target rules in the editor and library."
+        ]
+      ]
+    }
+  ]
+}
