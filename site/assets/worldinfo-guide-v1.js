@@ -199,7 +199,15 @@ function mount(root){
  let suppress=false,hold=null,drag=null;
  const dismiss=()=>{
   if(!s.closeOutside||!['list','settings'].includes(s.screen))return false;
-  s.screen='closed';draw();return true;
+  s.screen='closed';
+  // Keep the clicked chat control in the DOM so a composer submit or input
+  // focus can complete normally after the list is dismissed.
+  if(root.querySelector('.wi-chat')){
+   (root.querySelector('.sl-rp-inserted')||root.querySelector('.stwii--list-panel'))?.remove();
+   root.querySelector('.stwii--config-panel')?.remove();
+   root.querySelector('[data-wi="book"]')?.setAttribute('aria-expanded','false');
+  }else draw();
+  return true;
  };
  const activate=()=>{activePreview={root,dismiss}};
  const settings=()=>{s.screen='settings';activate();draw()};

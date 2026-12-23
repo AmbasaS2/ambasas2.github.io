@@ -60,6 +60,11 @@ async function check(page,visit,out){
  await chat.locator('[data-wi-field="input"]').fill('도서관으로 가자.');
  await chat.locator('.wi-composer button').click();
  assert.equal(await book(chat).getAttribute('data-stwii--badge-count'),'6');
+ await book(chat).click();
+ await chat.locator('[data-wi-field="input"]').fill('다음 메시지');
+ await chat.locator('.wi-composer button').click();
+ assert.match(await chat.locator('.wi-messages').innerText(),/다음 메시지/);
+ assert.equal(await chat.locator('.stwii--list-panel').count(),0);
  const dock=panel('docked');assert.ok(await dock.locator('.stwii--list-docked .stwii--dock-header .stwii--token-total').isVisible());
  await book(dock).click();assert.equal(await dock.locator('.stwii--list-docked').count(),0);
  await book(dock).click();assert.ok(await dock.locator('.stwii--list-docked').isVisible());
