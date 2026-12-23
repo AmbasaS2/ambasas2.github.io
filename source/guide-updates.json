@@ -31,6 +31,16 @@
   ],
   "phrase-desk": [
     {
+      "version": "1.6.67",
+      "date": "2026-12-23",
+      "notes": [
+        [
+          "Chat Kit에서 검증된 단일 번역 구간의 원문과 번역문을 직접 수정하는 로컬 연동을 추가했습니다. 기존 Aa 메뉴와 번역 방식은 그대로입니다.",
+          "Added a local integration for validated manual edits of a single aligned bilingual unit in Chat Kit. Existing Aa and translation behavior remain unchanged."
+        ]
+      ]
+    },
+    {
       "version": "1.6.64",
       "date": "2026-12-21",
       "notes": [
@@ -109,6 +119,18 @@
         [
           "편집기와 독립 서재에서 실리태번 기본 World Info의 적용 대상 규칙을 유지하도록 수정했습니다.",
           "Preserved native SillyTavern World Info target rules in the editor and library."
+        ]
+      ]
+    }
+  ],
+  "chat-kit": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-23",
+      "notes": [
+        [
+          "메시지 우클릭, 모바일 길게 누르기, 선택 문장 수정과 삭제, 하이드 및 연결 설정을 제공하는 첫 버전입니다.",
+          "Initial release with a message context menu, mobile header long press, selection editing, deletion, hide/unhide and connection settings."
         ]
       ]
     }

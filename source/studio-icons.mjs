@@ -5,6 +5,7 @@ const glyphs={
  map:['f279','map'],
  'phrase-desk':['f1ab','language'],
  folio:['f07c','folder-open'],
+ 'chat-kit':['f0ad','wrench'],
  'sloth-guide':['f542','diagram-project'],
  'memory-books':['f02d','book'],
  'lorebook-ordering':['f24e','scale-balanced'],
@@ -17,7 +18,7 @@ const glyphs={
  'vitrail-theme':['f4d8','seedling']
 };
 const tones={
- 'konggomul-talk':'gold',map:'sage','phrase-desk':'blue',folio:'gold',
+ 'konggomul-talk':'gold',map:'sage','phrase-desk':'blue',folio:'gold','chat-kit':'sage',
  'sloth-guide':'gold','memory-books':'gold','lorebook-ordering':'blue','worldinfo-info':'sage','lore-manager':'sage',
  characters:'gold',persona:'gold','iriver-theme':'blue','nacre-theme':'gold','vitrail-theme':'sage'
 };

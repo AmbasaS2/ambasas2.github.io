@@ -155,7 +155,7 @@ fs.mkdirSync(out,{recursive:true});
     };
     await visit('ko/index.html');
     const personaHref='../persona/korean-hippie-perm/index.html';
-    assert.equal(await page.locator('.project-card:not([href="'+personaHref+'"])').count(),8);
+    assert.equal(await page.locator('.project-card:not([href="'+personaHref+'"])').count(),9);
     assert.equal(await page.locator('.project-card[href="'+personaHref+'"]').count(),1);
     assert.equal(await page.locator('.project-card[href="'+personaHref+'"] h3').textContent(),'한국인 히피펌 페르소나');
     assert.match(await page.locator('.nav-link[href="'+personaHref+'"]').innerText(),/한국인 히피펌 페르소나/);
@@ -308,6 +308,19 @@ fs.mkdirSync(out,{recursive:true});
         });
         assert.deepEqual(broken,[],lang+'/'+slug+' broken image');
       }
+    }
+    for(const lang of ['ko','en']){
+      await visit(lang+'/chat-kit.html');
+      const guide=page.locator('[data-ck-guide] .ck-guide');
+      await guide.waitFor();
+      assert.equal(await guide.locator('.ck-guide-nav button').count(),4);
+      await guide.locator('.ck-guide-nav button').nth(2).click();
+      await guide.locator('.ck-guide-body button').click();
+      assert.match(await guide.locator('.ck-guide-example').innerText(),/user/);
+      await guide.locator('.ck-guide-nav button').first().click();
+      const count=await guide.locator('.ck-guide-example button').count();
+      await guide.locator('.ck-guide-actions button').filter({hasText:lang==='ko'?'이 메시지만 삭제':'Delete one'}).click();
+      assert.equal(await guide.locator('.ck-guide-example button').count(),count-1);
     }
     await visit('ko/phrase-desk.html');
     await page.locator('.copy-install').click();
@@ -597,14 +610,14 @@ fs.mkdirSync(out,{recursive:true});
     assert.ok(!(await groupContext.locator('[data-sc-field="groupPreset"]').isChecked()));
     const appearance=kg('appearance');
     await appearance.locator('[data-sc="theme:chocoStrawberry"]').click();
-    await appearance.locator('[data-sc-field="nickname"]').fill('누누최고길다');
-    assert.equal(await appearance.locator('[data-sc-field="nickname"]').inputValue(),'누누최고');
-    assert.match(await appearance.locator('.kg-live-appearance').innerText(),/누누최고/);
+    await appearance.locator('[data-sc-field="nickname"]').fill('별빛하늘길다');
+    assert.equal(await appearance.locator('[data-sc-field="nickname"]').inputValue(),'별빛하늘');
+    assert.match(await appearance.locator('.kg-live-appearance').innerText(),/별빛하늘/);
     await appearance.locator('[data-sc-field="avatar"]').evaluate(el=>{el.value='38';el.dispatchEvent(new Event('input',{bubbles:true}))});
     assert.equal(await appearance.locator('.kg-live-appearance .kg-avatar').evaluate(el=>el.getBoundingClientRect().width),38);
     await appearance.locator('[data-sc="back-settings"]').click();
     assert.equal(await appearance.locator('.kg-frame').getAttribute('data-kt-theme'),'chocoStrawberry');
-    assert.match(await appearance.locator('.kg-messages').innerText(),/누누최고/);
+    assert.match(await appearance.locator('.kg-messages').innerText(),/별빛하늘/);
     const backup=kg('backup');
     await backup.locator('[data-sc-field="scope"]').selectOption('guest');
     await backup.locator('[data-sc="data:import"]').click();
