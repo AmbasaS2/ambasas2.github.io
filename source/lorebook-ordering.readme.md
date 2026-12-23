@@ -194,7 +194,7 @@ Native NanoGPT profiles use the standard API and their own saved key; RP provide
 <details>
 <summary>💡 Does this apply separately to each character?</summary>
 
-In one-to-one chats, Jev can be enabled or disabled for each character.<br />The connection profile, total budget, review scope and advanced settings are shared.<br />In group chats, Jev is configured per book.<br />To keep the regular search method for a particular book, open its Advanced settings in the Budget tab and select Exclude from Jev.
+In one-to-one chats, Jev can be enabled or disabled for each character.<br />A character does not need a character-linked lorebook: if a lorebook is linked only to the current chat, enable Jev for the character and save to make the book eligible for Jev review without a separate book-level opt-in. Lorebooks linked exclusively to other chats with the same character are not recalled.<br />The connection profile, total budget, review scope and advanced settings are shared.<br />In group chats, Jev is configured per book.<br />To keep the regular search method for a particular book, open its Advanced settings in the Budget tab and select Exclude from Jev.
 
 </details>
 
