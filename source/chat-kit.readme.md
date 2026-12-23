@@ -1,50 +1,49 @@
 # Chat Kit
 
-Contextual chat management for SillyTavern 1.20+. Nothing is added to the message input bar.
+Contextual message tools for SillyTavern 1.20+. No permanent composer buttons.
 
 ## Installation
 
-Open **Extensions → Install extension**, enter the URL below, and reload SillyTavern.
+**Extensions → Install extension**:
 
 ```text
 https://github.com/AmbasaS2/chat-kit
 ```
 
-## Quick start
+Reload SillyTavern after installing or updating.
 
-- **Desktop:** right-click an unselected message. **Mobile:** long-press the message header or margin; normal long-press on message text remains available for native text selection.
-- Select a single phrase inside a message to reveal the pencil. When Phrase Desk's selection button is shown, the pencil sits alongside it rather than adding another toolbar.
-- Open **Extensions → Chat Kit** for feature toggles, capture aliases, connection settings and the interactive practice panel.
+## Message menu
 
-## Tools
+Right-click a message on desktop, or long-press the message's header/name or blank margin on mobile. Long-pressing message text remains available for native text selection.
 
-| Tool | Behavior |
+| Action | What it does |
 |---|---|
-| Keep current swipe | Deletes other swipes of that message via native swipe deletion after confirmation. |
-| Delete this message | Deletes only the selected message; a target check prevents stale edits. |
-| Delete through latest | Confirms the number of messages and deletes from latest through the selected message, inclusive. |
-| Hide / unhide | Excludes or restores the selected message in the prompt via SillyTavern’s native hide API. |
-| Jump | Go to the first, middle, latest or a specified message index. |
-| Edit selected text | Replaces only a verified source span. Existing markup must remain intact. |
-| Capture alias | Changes visible message text and author names only. Off by default; resets on chat change or reload. |
-| Refresh | Confirms before reloading the page. |
+| Clean swipes | Keep the active swipe and delete the others after confirmation, when there are multiple swipes. |
+| Hide / unhide | Exclude or restore the selected message in the model prompt. |
+| Jump to chat position | Go to the first, middle, latest or a numbered message. |
+| Capture alias | Open a compact name/replacement editor and apply or remove the display-only alias. |
+| Connection settings | View the current model, preset and connection profile; choose another or adjust sampling. |
+| Refresh | Reload after confirmation. |
+| Delete this message | Delete the selected message after confirmation. |
+| Delete through latest | Delete the selected message and all later messages after confirming the count. |
 
-### Phrase Desk
+Deleting chat messages does not delete separate lorebooks or memory records. Back up important chats.
 
-Chat Kit can read a complete, verified canonical translation record from Phrase Desk and resolve a translated selection to its original unit or sentence. Partial or ambiguous alignments are refused; select a longer phrase or display the original.
+## Edit selected text
 
-The editor changes the original and the active swipe through the usual SillyTavern message events. Phrase Desk 1.6.67 or later enables manual original/translated pair edits for a verified single translation unit. If no bridge is installed or if a paired edit cannot be validated, edit the original and optionally request retranslation. No API request is performed automatically by Chat Kit; using the explicitly selected retranslation option invokes Phrase Desk.
+Select text within a single message and press the pencil. Phrase Desk 1.6.68 or newer places the pencil together with Aa; Chat Kit also works independently. The editor wraps long text and stays inside the visible viewport.
 
-### Connection settings
+For a translated selection, Chat Kit uses exact source-verified translation units where available. A verified single unit can be edited on both sides with Phrase Desk 1.6.67+. Multiple or partial aligned units show the translation for reference while you edit the original. If a previous translation has no reliable alignment, the same compact editor shows the selected text and the original; select the corresponding source range yourself, then edit it. Chat Kit never guesses a translation's source. Keep existing structural markup. Retranslation is an explicit optional request.
 
-Open the **Connection settings** section and press **Load** to populate saved connection profiles, models and available presets. Model changes use the corresponding saved API configuration. Preset changes preserve the previous connection where supported. Applying a connection profile intentionally applies its configuration. Create and apply your own sampling presets. The optional Quick Reply profile variable accepts a global variable name, if a Quick Reply set reads one.
+## Connection and aliases
 
-### Privacy and performance
+Open **Connection settings** from the message menu. The current values are read on opening; saved choices are read only when opening each list. Model changes use saved API information; preset changes preserve the existing connection where supported. Capture aliases change display text only and reset on chat change or reload. They are not a security or redaction boundary. Quick Reply-specific profile settings belong to the Quick Reply set.
 
-Chat Kit uses the local SillyTavern chat, extension settings and existing command interfaces. Nothing is uploaded by Chat Kit. Capture aliases affect the DOM only (including copied visible text while enabled); they are not a security or redaction boundary. Disable alias mode before editing. Chat Kit uses delegated events and a short selection debounce, not continuous chat scanning, polling, or a MutationObserver. It does not rewrite other extensions' toolbar layouts.
+## Settings
 
-The interactive practice panel uses fictional data and cannot change your chat. A standalone demo is in [docs/demo.html](docs/demo.html).
+The extension tab contains only three switches: context menu, mobile long press, and selection edit button. The interactive guide lives on the [website](https://ambasas2.github.io/en/chat-kit.html) and in [docs/demo.html](docs/demo.html). It uses fictional examples and does not alter real chats.
 
+Local data stays local. Chat Kit uses delegated events and on-demand reads, not continuous polling or observers.
 
 # 한국어
 
