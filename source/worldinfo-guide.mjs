@@ -41,12 +41,14 @@ export function worldinfoGuide($,l){
  ex('translation',t('저장 번역문과 독립 서재','Saved translations and independent library'),t('책 버튼 설정에서 원문 보기와 로북매 독립 서재 연동을 바꾼 뒤 같은 항목을 다시 열어 보세요.','Change original text and library linking in book settings, then reopen the same entry.'))+
  note([t('저장 번역문','Saved translations'),t('로어북 매니저 원본, 게으름뱅이 포크와 로어북 번역기에 저장된 번역을 읽습니다. 저장 번역이 확인되기 전에는 원문 제목을 먼저 표시합니다. 새 번역 요청은 하지 않으며 번역이 없거나 원문과 일치하지 않으면 원문을 표시합니다.','Reads saved translations from the original Lorebook Manager, the Sloth fork and Lorebook Translator. Original titles appear until a saved translation is available. No new translation request is made. Missing or stale translations fall back to the original.')],[t('독립 서재','Independent library'),t('호환 로어북 매니저의 독립 서재에서 해당 항목을 엽니다. 서재가 없거나 열기에 실패하면 기본 열람창으로 돌아갑니다. 서재에서는 서재 자체의 번역 표시 설정을 따릅니다.','Opens the entry in the compatible Sloth library. Falls back to the default reader if unavailable. The library follows its own translation setting.')]))+
  sec(t('③ ⚙️ 책 버튼 설정','③ ⚙️ Book-button settings'),
- ex('settings','',t('항목을 켜고 끈 뒤 책 버튼을 눌러 목록을 확인하세요.\n책 버튼을 우클릭하거나 길게 누르면 설정이 다시 열립니다.\n빠른 안내에서 주입 목록과 인사이트를 읽는 방법을 확인하세요.','Toggle settings, then press the book to inspect the list.\nRight-click or hold the book button to reopen settings.\nChoose Quick guide for help reading the injection list and Insights.'))+
+ ex('settings','',t('확장 설정과 책 버튼 메뉴에서 같은 옵션을 사용할 수 있습니다. 날짜와 제목 분리를 켜고 책 버튼을 눌러 목록을 확인하세요.\n책 버튼을 우클릭하거나 길게 누르면 설정이 다시 열립니다.\n빠른 안내에서 주입 목록과 인사이트를 읽는 방법을 확인하세요.','The extension drawer and book menu share the same options. Enable Split date and title, then press the book to inspect the list.\nRight-click or hold the book button to reopen settings.\nChoose Quick guide for help reading the injection list and Insights.'))+
  options(t('⚙️ 설정마다 무엇이 달라지나요?','⚙️ What does each setting change?'),[
  [t('로어북별로 묶기 (기본 켜짐)','Group by lorebook (on)'),t('책별로 제목을 모아 보여 줍니다. 끄면 주입 위치와 순서를 확인하기 편합니다.','Groups titles by book; turn off to inspect injection order.')],
  [t('주입 순서대로 표시 (켜짐)','Show injection order (on)'),t('실제 기록된 주입 순서를 표시합니다.','Shows the recorded insertion order.')],
  [t('대화 메시지 위치 표시 (켜짐)','Show chat positions (on)'),t('대화 메시지와 작가 노트의 위치를 구분합니다.','Distinguishes chat messages and Author’s Note.')],
  [t('주입 로어 토큰 합계 (꺼짐)','Token total (off)'),t('주입 확인 로어의 추정 토큰을 표시합니다.','Displays estimated verified lore tokens.')],
+ [t('날짜와 제목 분리 (꺼짐)','Split date and title (off)'),t('번호와 날짜가 있는 제목을 기본 한 줄로 표시합니다. 켜면 날짜가 제목 위에 표시됩니다. PC와 모바일, 플로팅과 챗탑바에 모두 적용됩니다.','Numbered date titles use one line by default. Enable to put the date above the title in both floating and docked lists, on desktop and mobile.')],
+ [t('바깥을 누르면 닫기 (켜짐)','Close when clicking outside (on)'),t('주입 목록과 설정 메뉴 바깥을 누르면 닫힙니다. 로어 상세 열람창에는 적용되지 않습니다.','Tapping outside closes the injection list and book settings, not the lore detail reader.')],
  [t('원문으로 보기 (꺼짐)','Original text (off)'),t('저장 번역이 있어도 원문을 표시합니다.','Displays originals even when saved translations exist.')],
  [t('로북매 독립 서재 연동 (꺼짐)','Library link (off)'),t('호환 로어북 매니저의 독립 서재에서 해당 항목을 엽니다.','Opens the matching entry in the compatible library.')],
  [t('챗탑바 표시 (꺼짐)','Chat Top Bar (off)'),t('책 버튼을 채팅 상단으로 옮깁니다.','Moves the book button into the chat top bar.')],
@@ -76,5 +78,5 @@ export function worldinfoGuide($,l){
  start.replaceWith('<h2>'+t('📖 사용 설명서','📖 How to use')+'</h2>'+body);
  $('figure').has('img').remove();$('a.image-link').remove();
  $('p').each((_,n)=>{const q=$(n);if(!q.text().trim()&&!q.find('input,button,a,code').length)q.remove()});
- $.root().append('<link rel="stylesheet" href="../assets/worldinfo-guide-v1.css?v=layout5"><link rel="stylesheet" href="../assets/library-guide-layout.css?v=layout4"><script defer src="../assets/worldinfo-guide-v1.js?v=suite11"></script>');
+ $.root().append('<link rel="stylesheet" href="../assets/worldinfo-guide-v1.css?v=date-dismiss1"><link rel="stylesheet" href="../assets/library-guide-layout.css?v=layout4"><script defer src="../assets/worldinfo-guide-v1.js?v=date-dismiss1"></script>');
 }

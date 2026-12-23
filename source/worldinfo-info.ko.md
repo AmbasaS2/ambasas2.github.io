@@ -154,7 +154,7 @@ https://github.com/AmbasaS2/sloth-worldinfo-info
 ## ③ 책 버튼의 설정 메뉴
 
 <callout color="blue_bg">
-🖥️ PC에서는 책 버튼을 <b>우클릭</b>하세요.<br />📱 모바일에서는 <b>길게 누르기</b>를 하면 설정 메뉴가 열립니다.<br />메뉴 바깥을 누르면 닫힙니다.
+🖥️ PC에서는 책 버튼을 <b>우클릭</b>하세요.<br />📱 모바일에서는 <b>길게 누르기</b>를 하면 설정 메뉴가 열립니다.<br />기본적으로 목록이나 메뉴 바깥을 누르면 닫힙니다. 확장 설정이나 책 버튼 메뉴에서 끌 수 있으며 로어 상세 열람창은 영향을 받지 않습니다.
 </callout>
 
 <image source="assets/notion/worldinfo-info-004-sloth-guide-480-45.svg" />
@@ -164,6 +164,8 @@ https://github.com/AmbasaS2/sloth-worldinfo-info
 - [ ] <b>주입 순서대로 표시 (Show in injection order):</b><br />주입 위치와 순서를 기준으로 정렬합니다.<br />끄면 제목순으로 표시합니다.<br />기본값: 켜짐
 - [ ] <b>대화 메시지 위치 표시 (Show chat message positions):</b><br />로어 사이의 대화 메시지 위치를 표시합니다.<br />기본값: 켜짐
 - [ ] <b>주입 로어 토큰 합계 표시 (Show injected lore token total):</b><br />답변 종료 후 목록을 열 때 로어 토큰의 근사값을 계산합니다.<br />기본값: 꺼짐
+- [ ] <b>날짜와 제목 분리 (Split date and title):</b><br />번호와 날짜가 있는 제목을 기본 한 줄로 표시합니다. 켜면 날짜를 제목 위에 표시합니다.<br />기본값: 꺼짐
+- [ ] <b>바깥을 누르면 닫기 (Close when clicking outside):</b><br />플로팅 및 챗탑바 주입 목록과 설정 메뉴에 적용합니다. 로어 상세 열람창에는 적용되지 않습니다.<br />기본값: 켜짐
 - [ ] <b>원문으로 보기 (View original text):</b><br />목록 제목과 기본 열람창의 제목과 본문을 원문으로 표시합니다.<br />기본값: 꺼짐
 - [ ] <b>로북매 독립 서재 연동 (Link Lorebook Library):</b><br />기본 플로팅 대신 호환 로어북 매니저의 독립 서재에서 해당 항목을 엽니다.<br />기본값: 꺼짐
 - [ ] <b>책 버튼을 챗탑바에 표시:</b><br />기존 책 버튼과 주입 확인 배지를 챗탑바로 옮깁니다.<br />메모리북 바로 옆에 표시합니다.<br />메모리북이 없으면 채팅 제목 앞에 표시합니다.<br />챗탑바가 없으면 이 옵션은 나타나지 않습니다.<br />끄면 기존 플로팅 책 버튼과 목록으로 돌아갑니다.<br />호환 STLO의 챗탑바 바로가기는 사라집니다.<br />예산 및 Jev 통계는 STLO의 검색 결과에서 확인합니다.<br />기본값: 꺼짐

@@ -215,5 +215,5 @@ export function slothGuide($,l,known){
   ['#sloth-collect',features.mb,t('수집','Collect')],['#sloth-next-rp',features.st,t('선별·예산','Select and budget')],['#sloth-verify-step',features.wi,t('실제 주입 확인','Verify insertion')],['#sloth-read-step',features.lm,t('열람','Read')]
  ].map(([href,i,label])=>'<a href="'+href+'"><span>'+i+'</span>'+esc(label)+'</a>').join('')+'</div><p>'+t('네 가지를 함께 쓰더라도 처음 한 번 설정하면 평소처럼 RP하면 됩니다. 모든 연동은 선택 사항이에요.','Even with all four, set up once and roleplay normally. Every integration is optional.')+'</p></div>';
  $.root().empty().append(intro+overview+setup+daily+maintenance+metrics+attribution);
- $.root().append('<link rel="stylesheet" href="../assets/library-guide-layout.css?v=layout4"><link rel="stylesheet" href="../assets/worldinfo-guide-v1.css?v=layout5"><link rel="stylesheet" href="../assets/sloth-guide.css?v=suite7"><script defer src="../assets/worldinfo-guide-v1.js?v=suite11"></script>');
+ $.root().append('<link rel="stylesheet" href="../assets/library-guide-layout.css?v=layout4"><link rel="stylesheet" href="../assets/worldinfo-guide-v1.css?v=date-dismiss1"><link rel="stylesheet" href="../assets/sloth-guide.css?v=suite7"><script defer src="../assets/worldinfo-guide-v1.js?v=date-dismiss1"></script>');
 }

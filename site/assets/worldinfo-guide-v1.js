@@ -17,7 +17,7 @@ const why={
 const icons={constant:'🔵',keyword:'🟢',vector:'🔗',sticky:'📌',jev:'🔮',external:'↗',decorator:'@',unknown:'?'};
 const entries=[
  ['core','Nexus','마루더즈의 약속','The Marauders’ pact','constant','constant',[],49,'yes','리무스, 시리우스, 제임스, 피터는 서로의 비밀을 지켜 주기로 약속했다.','Remus, Sirius, James and Peter have sworn to keep each other’s secrets.'],
- ['scene','Memory','도서관에서의 화해','Reconciliation in the library','vector','jev',[],96,'yes','제임스는 도서관에서 리무스에게 사과했다.\n\n시리우스는 빌린 책을 서가에 돌려놓았다.\n\n친구들은 다음 보름달 계획을 함께 세우기로 했다.','James apologized to Remus in the library.\n\nSirius returned a book to the shelf.\n\nThe friends agreed to plan for the next full moon together.'],
+ ['scene','Memory','012 - 2032/04/08 | 도서관에서의 화해','012 - 2032/04/08 | Reconciliation in the library','vector','jev',[],96,'yes','제임스는 도서관에서 리무스에게 사과했다.\n\n시리우스는 빌린 책을 서가에 돌려놓았다.\n\n친구들은 다음 보름달 계획을 함께 세우기로 했다.','James apologized to Remus in the library.\n\nSirius returned a book to the shelf.\n\nThe friends agreed to plan for the next full moon together.'],
  ['james','Characters','제임스 포터','James Potter','keyword','keyword',['James','제임스'],61,'yes','퀴디치와 장난을 좋아하지만 친구들에게는 충실하다. 시리우스와 늘 새로운 장난을 계획한다.','He loves Quidditch and mischief, but is loyal to his friends. He is always planning a new prank with Sirius.'],
  ['library','Hogwarts','금서 구역','Restricted Section','vector','keyword',['library','도서관'],75,'yes','도서관 뒤편의 금서 구역. 허가 없이는 출입할 수 없으며 밤에는 사서의 감시를 피해야 한다.','The Restricted Section lies behind the library. Entry requires permission, and after dark students must evade the librarian.'],
  ['sirius','Characters','시리우스 블랙','Sirius Black','keyword','sticky',[],63,'yes','리무스와 함께 비밀 통로를 찾고 있다. 아직 제임스에게는 말하지 않았다.','He is looking for a secret passage with Remus and has not told James yet.'],
@@ -37,6 +37,8 @@ const settingRows=[
  ['order','≡',t('주입 순서대로 표시','Show in injection order')],
  ['messages','☏',t('대화 메시지 위치 표시','Show chat message positions')],
  ['tokens','▦',t('주입 로어 토큰 합계 표시','Show injected lore token total')],
+ ['splitDateTitle','▤',t('날짜와 제목 분리','Split date and title')],
+ ['closeOutside','↖',t('바깥을 누르면 닫기','Close when clicking outside')],
  ['original','文',t('원문으로 보기','View original text')],
  ['library','▱',t('로북매 독립 서재 연동','Link Lorebook Library')],
  ['top','▣',t('책 버튼을 챗탑바에 표시','Show book in Chat Top Bar')],
@@ -46,13 +48,17 @@ const bookSvg='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2h15a2 2 
 const btn=(id,label,cls='',more='')=>'<button type="button" class="'+cls+'" data-wi="'+e(id)+'" '+more+'>'+e(label)+'</button>';
 const bar=(n)=>'<div class="stwii--insight-bar" aria-hidden="true"><div class="stwii--insight-bar-fill" style="width:'+Math.max(0,Math.min(n,100))+'%"></div></div>';
 const term=(label,help,icon=false)=>'<button type="button" class="stwii--insight-term'+(icon?' stwii--insight-reason-icon':'')+'" data-wi-term="'+e(help)+'" aria-expanded="false">'+e(label)+'</button>';
+let activePreview=null;
+document.addEventListener('click',ev=>{
+ if(activePreview&&!activePreview.root.contains(ev.target))activePreview.dismiss();
+},true);
 function mount(root){
  const preset=root.dataset.wiiPreview;
  const flow=root.dataset.slothRole?window.slothFlow:null,flowRole=root.dataset.slothRole;
  const latest=()=>flow?.get().run;
  const find=id=>flow?(latest()?.activated.find(x=>x.id===id)||latest()?.candidates.find(x=>x.id===id)):entries.find(x=>x.id===id)||entries[2];
  const contextual=!['quick','chat','docked'].includes(preset);
- const s={group:true,order:true,messages:true,tokens:false,original:false,library:false,top:false,drag:false,hasTop:true,libraryAvailable:true,screen:'closed',entry:'james',count:preset==='chat'?0:main.length,extra:preset==='reasons',input:'',messagesList:[],output:'',notice:'',pos:null,prev:'list',log:'',generating:false};
+ const s={group:true,order:true,messages:true,tokens:false,splitDateTitle:false,closeOutside:true,original:false,library:false,top:false,drag:false,hasTop:true,libraryAvailable:true,screen:'closed',entry:'james',count:preset==='chat'?0:main.length,extra:preset==='reasons',input:'',messagesList:[],output:'',notice:'',pos:null,prev:'list',log:'',generating:false};
  if(s.extra)s.count=all.length;
  if(['docked','order','reasons'].includes(preset))s.screen='list';
  if(preset==='docked'){s.top=true;s.tokens=true}
@@ -73,10 +79,14 @@ function mount(root){
  const total=()=>visible().reduce((a,x)=>a+(x.tokens||0),0);
  const token=n=>n==null?t('미계산','Unmeasured'):n.toLocaleString()+' '+t('토큰','tokens');
  const badge=()=>'<button type="button" data-wi="book" class="stwii--trigger'+(s.top?' stwii--trigger-docked':'')+'" data-stwii--badge-count="'+s.count+'" title="'+e(t('책 버튼 (우클릭: 설정)','Book (right-click: settings)'))+'" aria-label="'+e(t('책 버튼','Book button'))+'" aria-haspopup="true" aria-expanded="'+(s.screen==='list'||s.screen==='settings')+'"'+(!s.top&&s.pos?' style="left:'+s.pos.left+'px;bottom:'+s.pos.bottom+'px"':'')+'>'+bookSvg+'</button>';
+ function listTitle(label){
+  const parts=/^(\s*\d+\s*[-–—]\s*\d{4}[-/.]\d{1,2}[-/.]\d{1,2}(?:\s*[-–—~〜]\s*(?:(?:\d{4}[-/.])?\d{1,2}[-/.])?\d{1,2})?)(\s*[|｜]\s*)(\S[\s\S]*)$/u.exec(label);
+  return parts?'<span class="stwii--date-meta">'+e(parts[1])+'</span><span class="stwii--date-separator">'+e(parts[2])+'</span><span class="stwii--date-name">'+e(parts[3])+'</span>':e(label);
+ }
  function item(x,docked){
   let dot=docked&&['keyword','constant'].includes(x.mode)&&x.reason!=='jev';
   let mark=x.reason==='jev'?'🔮':icons[x.mode];
-  return '<button type="button" class="stwii--entry stwii--actionable wii-lore-row" data-wi="entry:'+x.id+'"><span class="stwii--strategy'+(dot?' stwii--dock-dot stwii--dock-dot-'+(x.mode==='keyword'?'normal':'constant'):'')+'">'+mark+'</span><span class="stwii--title">'+e(title(x))+(!s.group&&!docked?' <small class="stwii--title-meta">'+e(x.book)+'</small>':'')+'</span>'+(x.reason==='sticky'?'<span class="stwii--sticky" title="'+t('앞으로 3회 더 고정 활성화','3 more sticky activations')+'">📌 3</span>':'')+'</button>';
+  return '<button type="button" class="stwii--entry stwii--actionable wii-lore-row" data-wi="entry:'+x.id+'" title="'+e(title(x))+'"><span class="stwii--strategy'+(dot?' stwii--dock-dot stwii--dock-dot-'+(x.mode==='keyword'?'normal':'constant'):'')+'">'+mark+'</span><span class="stwii--title">'+listTitle(title(x))+(!s.group&&!docked?' <small class="stwii--title-meta">'+e(x.book)+'</small>':'')+'</span>'+(x.reason==='sticky'?'<span class="stwii--sticky" title="'+t('앞으로 3회 더 고정 활성화','3 more sticky activations')+'">📌 3</span>':'')+'</button>';
  }
  const panelPos=(config=false)=>!s.top&&s.pos?' style="left:min('+s.pos.left+'px,max(8px,calc(100% - '+(config?248:253)+'px)));bottom:min('+(s.pos.bottom+41)+'px,calc(100% - '+(config?355:285)+'px))"':'';
  const tokenFooter=()=>'<div class="stwii--token-total"><span>'+t('주입 로어 토큰 합계','Injected lore token total')+'</span><strong class="stwii--token-total-value">'+(s.generating?t('미계산','Unmeasured'):token(total()))+'</strong></div>';
@@ -98,7 +108,7 @@ function mount(root){
    }
   }else xs.forEach((x,i)=>{if(s.order&&s.messages&&i===2)body+=messageMarker();if(s.order&&s.messages&&i===4)body+=author();body+=item(x,false)});
   if(!xs.length)body='<div class="stwii--entry">'+t('주입 확인 로어가 없습니다.','No verified inserted lore.')+'</div>';
-  return '<div class="stwii--panel stwii--list-panel stwii--isActive'+(docked?' stwii--list-docked':'')+'"'+(docked?'':panelPos())+'>'+(docked?'<div class="stwii--dock-header"><strong>'+t('주입 확인 로어','Verified inserted lore')+' ('+s.count+')</strong>'+(s.tokens?tokenFooter():'')+'</div>':'')+body+(!docked&&s.tokens?tokenFooter():'')+'</div>';
+  return '<div class="stwii--panel stwii--list-panel stwii--isActive'+(docked?' stwii--list-docked':'')+(s.splitDateTitle?' stwii--split-date-title':'')+'"'+(docked?'':panelPos())+'>'+(docked?'<div class="stwii--dock-header"><strong>'+t('주입 확인 로어','Verified inserted lore')+' ('+s.count+')</strong>'+(s.tokens?tokenFooter():'')+'</div>':'')+body+(!docked&&s.tokens?tokenFooter():'')+'</div>';
  }
  function config(){
   return '<div class="stwii--panel stwii--config-panel stwii--isActive"'+panelPos(true)+'><div class="stwii--config-heading">'+t('게으름뱅이 월드인포인포 설정','World Info Info (Sloth) settings')+'</div>'+settingRows.filter(([id])=>!(id==='drag'&&s.top)&&!(id==='top'&&!s.hasTop)).map(([id,icon,name])=>'<label class="stwii--configRow"><i aria-hidden="true">'+icon+'</i><div>'+e(name)+'</div><input type="checkbox" role="switch" data-wi-field="'+id+'"'+(s[id]?' checked':'')+'></label>').join('')+btn('insight','▥ '+t('로어 인사이트 보기','View Lore Insight'),'stwii--insight-button')+previewHelpButton('wi',true,'stwii--insight-button')+btn('debug','🐞 '+t('디버그 로그','Debug logs'),'stwii--insight-button')+'</div>';
@@ -187,7 +197,12 @@ function mount(root){
  root.addEventListener('input',ev=>{if(ev.target.dataset.wiField==='input')s.input=ev.target.value});
  root.addEventListener('change',ev=>{const k=ev.target.dataset.wiField;if(!settingRows.some(x=>x[0]===k))return;s[k]=ev.target.checked;if(k==='top')s.screen='closed';if(flow)flow.setWi({[k]:s[k]},root);draw()});
  let suppress=false,hold=null,drag=null;
- const settings=()=>{s.screen='settings';draw()};
+ const dismiss=()=>{
+  if(!s.closeOutside||!['list','settings'].includes(s.screen))return false;
+  s.screen='closed';draw();return true;
+ };
+ const activate=()=>{activePreview={root,dismiss}};
+ const settings=()=>{s.screen='settings';activate();draw()};
  root.addEventListener('contextmenu',ev=>{if(ev.target.closest('[data-wi="book"]')){ev.preventDefault();clearTimeout(hold);if(!suppress)settings()}});
  root.addEventListener('pointerdown',ev=>{
   const book=ev.target.closest('[data-wi="book"]');
@@ -200,11 +215,14 @@ function mount(root){
   const termButton=ev.target.closest('[data-wi-term]');
   if(termButton){const row=termButton.closest('.stwii--insight-entry-copy'),help=row.querySelector('.stwii--insight-term-help'),isOpen=termButton.getAttribute('aria-expanded')==='true';row.querySelectorAll('[data-wi-term]').forEach(b=>b.setAttribute('aria-expanded','false'));help.hidden=isOpen;if(!isOpen){termButton.setAttribute('aria-expanded','true');help.textContent=termButton.dataset.wiTerm}return}
   const b=ev.target.closest('[data-wi]');
-  if(!b){if(s.screen==='settings'&&!ev.target.closest('.stwii--config-panel')){s.screen='closed';draw()}else if(ev.target.matches('[data-wi-backdrop]')){s.screen='list';draw()}return}
+  if(!b){
+   if(!ev.target.closest('.stwii--config-panel,.stwii--list-panel')&&dismiss())return;
+   if(ev.target.matches('[data-wi-backdrop]')){s.screen='list';draw()}return;
+  }
   let [id,v]=b.dataset.wi.split(':');
-  if(id==='book'){if(suppress){suppress=false;return}if(s.screen==='settings'){s.screen='list'}else s.screen=s.screen==='list'?'closed':'list'}
-  else if(id==='book-open')s.screen='list';
-  else if(id==='settings-open')s.screen='settings';
+  if(id==='book'){activate();if(suppress){suppress=false;return}if(s.screen==='settings'){s.screen='list'}else s.screen=s.screen==='list'?'closed':'list'}
+  else if(id==='book-open'){s.screen='list';activate()}
+  else if(id==='settings-open'){s.screen='settings';activate()}
   else if(id==='entry'){s.entry=v;s.injected=false;s.screen=s.library&&s.libraryAvailable?'library':'reader'}
   else if(id==='injected')s.injected=!s.injected;
   else if(id==='open-library'&&s.libraryAvailable)s.screen='library';

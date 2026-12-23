@@ -597,6 +597,17 @@
   .stwii-report-table th,.stwii-report-table td {padding:5px 4px;}
 }
 
+/* Match the extension's optional date-title presentation. */
+.stwii--list-panel:not(.stwii--split-date-title) .stwii--actionable > .stwii--title:has(> .stwii--date-meta) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stwii--list-panel:not(.stwii--split-date-title) .stwii--title:has(> .stwii--date-meta) > .stwii--title-meta { display: inline; }
+.stwii--list-panel.stwii--split-date-title .stwii--date-meta { display: block; font-size: .8em; line-height: 1.2; opacity: .78; }
+.stwii--list-panel.stwii--split-date-title .stwii--date-separator { display: none; }
+.stwii--list-panel.stwii--split-date-title .stwii--date-name { display: block; }
+
 /* Compact mobile lore list only; the desktop list and other panels retain their layout. */
 @media (max-width: 600px) {
   .stwii--list-panel { line-height: 1.25; padding: .4em; }
@@ -614,8 +625,6 @@
   .stwii--list-panel .stwii--title-meta {
     display: block; font-size: .8em; line-height: 1.2; opacity: .78;
   }
-  .stwii--list-panel .stwii--title-separator { display: none; }
-  .stwii--list-panel .stwii--title-name { display: block; }
 }
 
 
