@@ -11,7 +11,7 @@ const decorNames={
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const slugs = ['konggomul-talk','map','phrase-desk','folio','sloth-guide','memory-books','lorebook-ordering','worldinfo-info','lore-manager','iriver-theme'];
+const slugs = ['konggomul-talk','map','phrase-desk','folio','chat-kit','sloth-guide','memory-books','lorebook-ordering','worldinfo-info','lore-manager','iriver-theme'];
 const base = process.env.SITE_URL || 'https://ambasas2.github.io/';
 const out = 'qa-screenshots';
 fs.mkdirSync(out,{recursive:true});
@@ -86,8 +86,8 @@ fs.mkdirSync(out,{recursive:true});
       assert.ok(state.glyphs.every(g=>g.font==='StudioFA'&&g.code>=0xf000&&g.hidden==='true'),'Font Awesome project and navigation glyphs');
       assert.ok(state.toolbar.every(g=>g.font==='StudioFA'&&g.content!=='none'),'Font Awesome toolbar glyphs');
       assert.ok(state.toolbar.at(-1).content.includes(mode==='dark'?'\uf185':'\uf186'),'Theme toggle uses sun/moon according to destination');
-      const expected=['comments','map','language','folder-open','diagram-project','book','scale-balanced','globe','book-open','headphones','gem','seedling','hat-wizard','images'];
-      assert.deepEqual(state.glyphs.slice(0,14).map(g=>g.name),expected);
+      const expected=['comments','map','language','folder-open','wrench','diagram-project','book','scale-balanced','globe','book-open','headphones','gem','seedling','hat-wizard','images'];
+      assert.deepEqual(state.glyphs.slice(0,expected.length).map(g=>g.name),expected);
       if(state.homeNames.length){assert.equal(state.tones.length,3,'Three subdued accent tones');assert.match(state.ornament,mode==="dark"?/anon-ghost-emoji-dark\.svg/:/anon-ghost-emoji\.svg/);assert.deepEqual(state.homeNames,['Remus Lupin','Sirius Black','Regulus Black','George Weasley']);}
     };
     const checkCharacterGallery=async(target,language)=>{
@@ -289,7 +289,7 @@ fs.mkdirSync(out,{recursive:true});
     for(const lang of ['ko','en']){
       for(const slug of slugs){
         await visit(lang+'/'+slug+'.html');
-        assert.ok((await page.locator('article.doc').innerText()).trim().length>(slug==='iriver-theme'?200:1000),lang+'/'+slug+' empty');
+        assert.ok((await page.locator('article.doc').innerText()).trim().length>(slug==='iriver-theme'||slug==='chat-kit'?200:1000),lang+'/'+slug+' empty');
         assert.equal(await page.locator('.demo-reference').count(),0,lang+'/'+slug+' obsolete image disclosure');
         assert.equal(await page.locator('#zoom-original').count(),0,lang+'/'+slug+' original image button');
         assert.equal(await page.locator('article.doc a').filter({hasText:/^(?:원본 화면 보기|전체 화면 보기|원래 설명 이미지 보기|View original screen|View full screen|View original illustration)$/i}).count(),0,lang+'/'+slug+' duplicate original link');
