@@ -312,6 +312,7 @@ fs.mkdirSync(out,{recursive:true});
     for(const lang of ['ko','en']){
       await visit(lang+'/index.html');
       assert.equal(await page.locator('a[href*="chat-kit"]').count(),0,lang+' private utility link');
+      assert.equal(await page.locator('.home-section a[href*="/sloth-copilot"],.home-section a[href*="/sloth-chat-completion-tabs"]').count(),0,lang+' removed extension listing');
       for(const file of ['chat-kit.html','chat-kit-updates.html']){
         const res=await page.request.get(base+lang+'/'+file);
         assert.equal(res.status(),404,lang+'/'+file+' still published');
