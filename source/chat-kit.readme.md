@@ -31,7 +31,7 @@ Deleting chat messages does not delete separate lorebooks or memory records. Bac
 
 ## Edit selected text
 
-Select text within a single message and press the pencil. Phrase Desk 1.6.68 or newer places the pencil together with Aa; Chat Kit also works independently. The editor wraps long text and stays inside the visible viewport.
+Select text within a single message and press the pencil. Phrase Desk 1.6.68 or newer places the pencil together with Aa; Chat Kit also works independently. The editor wraps long text and centers in the visible viewport. Clearing the original field removes only that selected range, including complete inline emphasis. To delete the entire message, use the message menu.
 
 For a translated selection, Chat Kit uses exact source-verified translation units where available. A verified single unit can be edited on both sides with Phrase Desk 1.6.67+. Multiple or partial aligned units show the translation for reference while you edit the original. If a previous translation has no reliable alignment, the same compact editor shows the selected text and the original; select the corresponding source range yourself, then edit it. Chat Kit never guesses a translation's source. Keep existing structural markup. Retranslation is an explicit optional request.
 
