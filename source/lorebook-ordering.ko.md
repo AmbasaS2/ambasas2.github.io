@@ -234,7 +234,7 @@ Jev 적용 책에서는 파란불도 Jev 총예산에 포함됩니다.<br />Outl
 
 <image source="assets/notion/lorebook-ordering-007-sloth-guide-480-36.svg" />
 
-- Jev 사용 스위치를 켭니다. (모든 1:1 채팅에 공통 적용)
+- Jev 사용 스위치를 켭니다. (모든 1:1 채팅에 공통 적용되며, 적용 범위는 Jev 사용 옆 도움말에서 확인할 수 있습니다.)
 - Jev 연결 설정을 펼치고 연결 방식 선택
 - Jev 주입 설정을 펼치고 전체 주입 예산 (토큰) 지정 → 설정 저장
 

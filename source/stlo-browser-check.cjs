@@ -58,7 +58,16 @@ async function checkSTLO(page,visit,out){
  const f=(q,a)=>q.locator('[data-sf="'+a+'"]');
  const d=(q,a)=>q.locator('details[data-fold="'+a+'"]>summary');
  await b(p('quick'),'open').click();assert.equal(await p('quick').locator('[role=tab]').count(),3);
- await b(p('quick'),'tab:jev').click();assert.match(await p('quick').innerText(),/모든 1:1 채팅에 공통 적용/);
+ await b(p('quick'),'tab:jev').click();
+ const scopeSection=p('quick').locator('.sg-character');
+ const scopeHelp=scopeSection.locator('.sg-info');
+ assert.equal(await scopeSection.locator('strong').innerText(),'Jev 사용');
+ assert.doesNotMatch(await scopeSection.innerText(),/모든 1:1 채팅/);
+ assert.equal(await scopeHelp.locator('div').isVisible(),false);
+ await scopeHelp.locator('summary').click();
+ assert.equal(await scopeHelp.locator('div').isVisible(),true);
+ assert.match(await scopeHelp.innerText(),/모든 1:1 채팅에 적용/);
+ await scopeHelp.locator('summary').click();
  await b(p('quick'),'tab:report').click();assert.match(await p('quick').innerText(),/예산 보고서/);
  // Recommendation previews are opt-in, cancelable, and never activate Jev.
  const quick=p('quick');await b(quick,'tab:budget').click();

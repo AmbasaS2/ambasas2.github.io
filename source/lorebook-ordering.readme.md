@@ -165,7 +165,7 @@ Even without an exact keyword match, Jev can judge whether that promise matters 
 Extensions menu → **Lorebook Budget Management → Jev recall**
 
 
-- Turn on the Jev switch. (Shared across all one-to-one chats)
+- Turn on the Jev switch. (Shared across all one-to-one chats; see the help icon beside Use Jev for its scope.)
 - Open Jev connection settings and select the connection method
 - Open Jev injection settings and set the total injection budget (tokens) → Save Settings
 
@@ -744,7 +744,7 @@ Outlet은 Jev 총예산에서 제외됩니다.<br />
 확장 메뉴 → <b>로어북 예산 관리기 → Jev 호출</b>
 
 
-- Jev 사용 스위치를 켭니다. (모든 1:1 채팅에 공통 적용)
+- Jev 사용 스위치를 켭니다. (모든 1:1 채팅에 공통 적용되며, 적용 범위는 Jev 사용 옆 도움말에서 확인할 수 있습니다.)
 - Jev 연결 설정을 펼치고 연결 방식 선택
 - Jev 주입 설정을 펼치고 전체 주입 예산 (토큰) 지정 → 설정 저장
 

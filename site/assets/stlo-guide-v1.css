@@ -128,6 +128,7 @@
 .sg-book-label{display:none}
 .sg-filter-help{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .sg-filter-help .sg-info[open]{flex-basis:100%}
+.sg-character>.sg-filter-help{flex:1;min-width:0}
 .sg-window .sg-list-head>span:nth-child(3){display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 @container(max-width:470px){
  .sg-book-label{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:2.9em;margin:0 0 4px;line-height:1.35;color:var(--sg-muted);font-size:12px}
