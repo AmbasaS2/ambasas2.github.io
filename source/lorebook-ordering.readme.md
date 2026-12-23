@@ -31,7 +31,7 @@ The Sloth edition uses its own folder and settings. Back up your data and disabl
 Extensions menu to the left of the input box → Lorebook Budget Management → Budget.<br />Raise the priority score of important books, limit books that use too many tokens, and save.
 
 **Want to use Jev too?**<br />
-Jev recall → enable the current character → set the connection method and total injection budget → Save Settings.<br />Leave the remaining options at their defaults and try RP. Budget management also works without Jev.
+Jev recall → enable the shared Jev switch → set the connection method and total injection budget → Save Settings.<br />Leave the remaining options at their defaults and try RP. Budget management also works without Jev.
 
 Select <b>Lorebook Budget Management</b> from the Extensions menu
 
@@ -160,12 +160,12 @@ Even without an exact keyword match, Jev can judge whether that promise matters 
 > [!NOTE]
 > **Choose your Jev connection method**<br />**Connection profile:** select a saved NanoGPT (subscription or pay-as-you-go) or TypeSafe Custom profile.<br />**TypeSafe direct:** enter your Jev API key → Save key → Test direct connection (optional) → Save settings. The key is kept in SillyTavern's secret store. No separate server plugin is required.
 
-#### 1. Enable Jev for the current character
+#### 1. Enable Jev
 
 Extensions menu → **Lorebook Budget Management → Jev recall**
 
 
-- Turn on the Jev switch to the right of the current character's name. (Off by default for new characters)
+- Turn on the Jev switch. (Shared across all one-to-one chats)
 - Open Jev connection settings and select the connection method
 - Open Jev injection settings and set the total injection budget (tokens) → Save Settings
 
@@ -192,9 +192,9 @@ Native NanoGPT profiles use the standard API and their own saved key; RP provide
 </details>
 
 <details>
-<summary>💡 Does this apply separately to each character?</summary>
+<summary>💡 Does this apply to other characters too?</summary>
 
-In one-to-one chats, Jev can be enabled or disabled for each character.<br />A character does not need a character-linked lorebook: if a lorebook is linked only to the current chat, enable Jev for the character and save to make the book eligible for Jev review without a separate book-level opt-in. Lorebooks linked exclusively to other chats with the same character are not recalled.<br />The connection profile, total budget, review scope and advanced settings are shared.<br />In group chats, Jev is configured per book.<br />To keep the regular search method for a particular book, open its Advanced settings in the Budget tab and select Exclude from Jev.
+The Jev switch is shared across all one-to-one chats and characters. Enable and save it once; the setting stays on when switching characters or opening new chats.<br />Only lorebooks active in the current chat are reviewed, including chat-only links. Books linked exclusively to other chats are not recalled; without active books, no Jev API request is made.<br />Any previously enabled character switch becomes the shared ON default. New installations default to OFF. The shared value is persisted on the next Jev settings save.<br />The connection profile, total budget, review scope and advanced settings are shared.<br />In group chats, Jev is configured per book.<br />To keep the regular search method for a particular book, open its Advanced settings in the Budget tab and select Exclude from Jev.
 
 </details>
 
@@ -556,7 +556,7 @@ Copyright © 2026 AmbasaS2<br />Licensed under the GNU Affero General Public Lic
 
 - Jev and per-lorebook trimming require `WORLDINFO_SCAN_DONE`. The fork does not perform final-prompt substring trimming as a fallback on older SillyTavern versions. On older hosts, no unsafe pre-scan budget fallback is used; native activation and budgeting remain in control.
 - STLO 2.x no longer requires the older “evenly” insertion strategy check; the inherited older README and guides may describe earlier behavior. This fork does not enforce that check.
-- Book settings are stored in the lorebook's existing `sloth_lo` data; managed book names, character-specific Jev switches, the shared Jev budget and connection profile ID are stored in extension settings. Settings are applied with the Save button. If a previously configured book unexpectedly opens with default values, load it in the World Info editor first and reopen the settings before saving.
+- Book settings are stored in the lorebook's existing `sloth_lo` data; managed book names, the shared one-to-one Jev switch, the shared Jev budget and connection profile ID are stored in extension settings. Settings are applied with the Save button. If a previously configured book unexpectedly opens with default values, load it in the World Info editor first and reopen the settings before saving.
 - Back up lorebooks before switching. With both extensions active, the original handles ordering.
 
 - Use `/sloth_lo <lorebook name>` to open a book’s settings. The character-linked picker and Show all lorebooks only change the add list, not book connections.
@@ -605,7 +605,7 @@ https://github.com/AmbasaS2/sloth-lorebook-ordering
 중요한 책의 우선 점수를 높이고, 너무 많은 토큰을 쓰는 책에 최대 주입량을 설정한 뒤 저장하세요.
 
 <b>Jev도 쓰고 싶다면?</b><br />
-Jev 호출 → 현재 캐릭터 스위치 켜기 → 연결 방식과 전체 주입 예산 설정 → 설정 저장.<br />
+Jev 호출 → Jev 사용 스위치 켜기 → 연결 방식과 전체 주입 예산 설정 → 설정 저장.<br />
 나머지는 처음엔 기본값 그대로 두고 롤플해 보세요. Jev를 안 써도 예산 관리는 작동합니다.
 
 확장 메뉴에서 <b>로어북 예산 관리기</b>
@@ -739,12 +739,12 @@ Outlet은 Jev 총예산에서 제외됩니다.<br />
 > [!NOTE]
 > <b>Jev 연결 방식 선택하기</b><br /><b>연결 프로필:</b> 저장된 나노GPT(구독·종량제) 또는 TypeSafe Custom 프로필을 선택합니다.<br /><b>TypeSafe 직접 연결:</b> Jev API 키 입력 → 키 저장 → 직접 연결 테스트(선택) → 설정 저장. 키는 실리태번의 키 저장소에 보관되며, 별도 서버 플러그인은 필요하지 않습니다.
 
-#### 1. 현재 캐릭터에서 Jev 켜기
+#### 1. Jev 사용 켜기
 
 확장 메뉴 → <b>로어북 예산 관리기 → Jev 호출</b>
 
 
-- 현재 캐릭터 이름 오른쪽 Jev 스위치를 켭니다. (새 캐릭터는 기본 꺼짐)
+- Jev 사용 스위치를 켭니다. (모든 1:1 채팅에 공통 적용)
 - Jev 연결 설정을 펼치고 연결 방식 선택
 - Jev 주입 설정을 펼치고 전체 주입 예산 (토큰) 지정 → 설정 저장
 
@@ -770,9 +770,9 @@ STLO의 프로필 목록에 주소 유형이 표시되며 연결 주소를 자�
 </details>
 
 <details>
-<summary>💡 캐릭터마다 적용되나요?</summary>
+<summary>💡 다른 캐릭터에게도 적용되나요?</summary>
 
-1:1 채팅은 캐릭터마다 Jev를 켜고 끌 수 있습니다.<br />연결 프로필, 총예산, Jev 검토 범위와 고급 설정은 공통입니다.<br />그룹 채팅은 책별로 사용 여부를 정합니다.<br />특정 책만 기존 방식으로 사용하고 싶다면 예산 관리 탭에서 해당 로어북 행의 세부 설정을 열고 Jev 제외를 선택하세요.
+1:1 채팅의 Jev 사용 스위치는 모든 캐릭터와 채팅에 공통으로 적용됩니다. 한 번 켜고 저장하면 다른 캐릭터나 새 채팅에서도 켜진 상태가 유지됩니다.<br />현재 채팅에서 활성화된 로어북만 검토하며, 채팅방에만 연결된 책도 포함됩니다. 다른 채팅에만 연결된 책은 불러오지 않으며, 활성화된 책이 없으면 Jev를 호출하지 않습니다.<br />이전 캐릭터별 설정 중 하나라도 켜져 있으면 공통 ON으로 전환됩니다. 최초 설치 시에는 꺼짐입니다. 이후 Jev 설정 저장 시 공통 값이 저장됩니다.<br />연결 프로필, 총예산, Jev 검토 범위와 고급 설정은 공통입니다.<br />그룹 채팅은 책별로 사용 여부를 정합니다.<br />특정 책만 기존 방식으로 사용하고 싶다면 예산 관리 탭에서 해당 로어북 행의 세부 설정을 열고 Jev 제외를 선택하세요.
 </details>
 
 #### 2. 기본 설정으로 잘 불러오고 있나요?
@@ -1124,7 +1124,7 @@ Copyright © 2026 AmbasaS2<br />Licensed under the GNU Affero General Public Lic
 
 - Jev와 로어북별 예산 트리밍에는 `WORLDINFO_SCAN_DONE`이 필요합니다. 해당 이벤트가 없는 버전에서는 최종 프롬프트 문자열 제거를 대체 수단으로 사용하지 않습니다. 이벤트가 없는 구버전에는 안전하지 않은 사전 스캔 대체 제한을 적용하지 않고 기존 실리태번 동작을 유지합니다.
 - STLO 2.x부터 이전 버전의 '균등 정렬' 강제 확인은 제거되었습니다. 기존 가이드에는 이전 버전의 동작이 설명되어 있을 수 있습니다.
-- 로어북별 설정은 기존 로어북의 `sloth_lo` 데이터에 저장하고, 캐릭터별 Jev 사용 여부, Jev 전체 주입 예산과 연결 프로필 ID는 확장 설정에 저장합니다. 설정 저장 버튼을 눌러 변경 사항을 반영합니다. 전에 설정한 책이 기본값으로 열린다면 바로 저장하지 말고 월드 정보 편집기에서 책을 불러온 후 다시 확인하세요.
+- 로어북별 설정은 기존 로어북의 `sloth_lo` 데이터에 저장하고, 1:1 공통 Jev 사용 여부, Jev 전체 주입 예산과 연결 프로필 ID는 확장 설정에 저장합니다. 설정 저장 버튼을 눌러 변경 사항을 반영합니다. 전에 설정한 책이 기본값으로 열린다면 바로 저장하지 말고 월드 정보 편집기에서 책을 불러온 후 다시 확인하세요.
 - 전환 전 로어북 파일을 백업하세요. 두 확장이 모두 활성화되면 원작이 주입 순서를 관리합니다.
 
 - `/sloth_lo <로어북 이름>` 명령어도 사용할 수 있습니다. 현재 캐릭터의 연결 책과 해당 캐릭터에서 직접 추가해 저장한 책만 표시합니다. 모든 로어북 보기는 하단 추가 후보만 바꾸며, 연결 책은 잠겨 있습니다. X는 비연동 추가 책의 STLO 설정을 초기화하고 관리 목록에서 제거합니다.

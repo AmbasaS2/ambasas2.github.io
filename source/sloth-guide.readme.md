@@ -55,7 +55,7 @@ Choose one connection method:
 - **TypeSafe direct:** enter the Jev API key, save the key, and optionally test the connection. No separate server plugin is needed.
 - **Connection profile:** select a saved NanoGPT (subscription or pay-as-you-go) or TypeSafe Custom profile. For a NanoGPT subscription-only profile, use `https://nano-gpt.com/api/subscription/v1`. For the standard API, use `https://api.nano-gpt.com/api/v1` and a key that allows balance spending.
 
-**Extensions → Lorebook Ordering → Jev recall → enable for the current character → choose a connection and total injection budget → Save Settings.**
+**Extensions → Lorebook Ordering → Jev recall → enable the shared Jev switch → choose a connection and total injection budget → Save Settings.**
 
 
 Start with all eligible entries, full-text reading and Balanced selection. Change the review scope or reading method only if cost or time becomes a concern. Jev chooses relevant stored lore; your RP model stays unchanged.
@@ -69,7 +69,7 @@ Start with all eligible entries, full-text reading and Balanced selection. Chang
 - Request method: automatic splitting (default 56K estimated tokens). TypeSafe direct also offers Prefer a single request (up to 230K estimated tokens when needed). NanoGPT uses automatic splitting.
 - Partial injection (experimental, default off) may use eligible original excerpts. Full-text budgeting and recursion remain; freed space is not refilled.
 
-Jev's injection budget is not an API input cap. World Info and per-book limits and their explicit exceptions still apply. Jev is optional, configured per character in one-to-one chats and per book in groups. Ordinary failures require retry or cancellation, not an automatic fallback to keyword recall.
+Jev's injection budget is not an API input cap. World Info and per-book limits and their explicit exceptions still apply. Jev is optional; one shared switch applies to all one-to-one chats and persists across character changes. It reviews only the active books in the current chat. Groups still use per-book settings. Ordinary failures require retry or cancellation, not an automatic fallback to keyword recall.
 
 </details>
 
@@ -396,10 +396,10 @@ https://github.com/AmbasaS2/sloth-lore-manager
 - <b>TypeSafe 직접 연결:</b> Jev API 키 입력 → 키 저장 → 직접 연결 테스트(선택). 별도 서버 플러그인은 필요하지 않습니다.
 - <b>연결 프로필:</b> 저장된 나노GPT(구독 또는 종량제)나 TypeSafe Custom 프로필을 선택합니다. 나노GPT 구독 전용 주소는 `https://nano-gpt.com/api/subscription/v1`, 일반 API 주소는 `https://api.nano-gpt.com/api/v1`입니다. 일반 API의 결제는 키와 계정 설정을 따릅니다.
 
-확장 메뉴 → <b>로어북 예산 관리기 → Jev 호출 → 현재 캐릭터 스위치 켜기 → Jev 연결 설정 → Jev 주입 설정에서 전체 예산 지정 → 설정 저장</b>
+확장 메뉴 → <b>로어북 예산 관리기 → Jev 호출 → Jev 사용 스위치 켜기 → Jev 연결 설정 → Jev 주입 설정에서 전체 예산 지정 → 설정 저장</b>
 
 
-처음엔 기본값 그대로 쓰시는 것을 추천합니다. <br />1:1 채팅의 Jev ON/OFF는 캐릭터별, 연결 프로필, 총예산, 고급 설정은 공통입니다. <br />특정 책만 기존 호출 방식으로 쓰고 싶다면 예산 관리 카드에서 <b>Jev 제외</b>를 선택하세요. <br />그룹 채팅은 책별로 설정합니다.
+처음엔 기본값 그대로 쓰시는 것을 추천합니다. <br />Jev ON/OFF는 모든 1:1 채팅에 공통입니다. 캐릭터를 바꿔도 유지되며 현재 채팅의 활성 로어북만 검토합니다. 연결 프로필, 총예산, 고급 설정도 공통입니다. <br />특정 책만 기존 호출 방식으로 쓰고 싶다면 예산 관리 카드에서 <b>Jev 제외</b>를 선택하세요. <br />그룹 채팅은 책별로 설정합니다.
 
 처음엔 전체 항목, 전문 읽기, 균형 성향을 그대로 사용해 보세요.<br />
 비용이나 시간이 부담될 때만 검토 범위나 읽기 방식을 바꾸면 됩니다.

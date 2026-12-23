@@ -373,8 +373,8 @@ export const stloGuideCopy={
         [
           "1:1 채팅",
           "One-to-one chat",
-          "캐릭터별 Jev 스위치로 해당 캐릭터의 모든 채팅에 적용합니다.",
-          "Per-character switch; applies to all chats with that character."
+          "Jev 사용 스위치는 모든 1:1 채팅에 공통입니다. 캐릭터를 변경해도 유지되며 현재 채팅에 활성화된 책만 검토합니다. 채팅방에만 연결된 책도 포함하며, 활성 로어북이 없으면 Jev를 호출하지 않습니다. 이전에 한 캐릭터라도 켜 두었다면 공통 ON으로 적용되고 새 설치는 기본 꺼짐입니다.",
+          "One shared switch for all one-to-one chats. It persists across characters and reviews only books active in the current chat, including chat-only links. Without active books, no Jev API request is made. Any previously enabled character switch becomes shared ON; new installations default to OFF."
         ],
         [
           "그룹 채팅",

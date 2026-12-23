@@ -175,7 +175,7 @@ function mount(root,index){
    '<div class="sg-switch-row"><div><strong>'+t('부분 주입 (실험)','Partial injection (experimental)')+'</strong><small>'+t('이번 답변에 필요한 원문 문단을 골라 주입합니다.','Inject the original paragraphs needed for this reply.')+'</small></div>'+checkJ('partial',t('부분 주입','Partial injection'),true)+'</div>'+
    box(t('읽기 제한','Reading limits'),'<div class="sg-pair">'+field(t('메시지 글자 제한','Message character limit'),input('j:messageLimit',jev.messageLimit,t('메시지 글자 제한','Message character limit'),0,20000))+field(t('로어 글자 제한','Lore character limit'),input('j:loreLimit',jev.loreLimit,t('로어 글자 제한','Lore character limit'),0,20000))+'</div><small>'+t('0은 원문 전체를 읽습니다.','0 reads the full original.')+'</small>')+
    fold('prompts',t('Jev 판정 프롬프트','Jev selection prompt'),promptPanel())+actions(btn('reset-jev',t('기본값 복원','Restore defaults')));
-  return '<div class="sg-character"><div><small>'+t('현재 캐릭터','Current character')+'</small><strong>'+e(charName('remus'))+'</strong><small>'+t('이 캐릭터의 모든 채팅에 적용됩니다.','Applies to all chats with this character.')+'</small></div>'+checkJ('on',t('Jev 사용','Use Jev'),true)+'</div>'+
+  return '<div class="sg-character"><div><strong>'+t('Jev 사용','Use Jev')+'</strong><small>'+t('모든 1:1 채팅에 공통 적용','Shared across all one-to-one chats.')+'</small></div>'+checkJ('on',t('Jev 사용','Use Jev'),true)+'</div>'+
    fold('connection',t('🔗 Jev 연결 설정','🔗 Jev connection settings'),conn,t('공통 설정','Shared settings'))+
    fold('injection',t('☷ Jev 주입 설정','☷ Jev injection settings'),injection,t('공통 설정','Shared settings'))+
    fold('advanced',t('⚙ Jev 고급 설정','⚙ Advanced Jev settings'),advanced)+actions(btn('save',t('설정 저장','Save Settings'),'primary'));
