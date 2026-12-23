@@ -35,8 +35,8 @@
       "date": "2026-12-23",
       "notes": [
         [
-          "Chat Kit 연필 버튼을 Aa와 동시에 표시하는 선택 범위 연동을 추가했습니다.",
-          "Added synchronous placement for Chat Kit’s selection companion alongside Aa."
+          "선택 편집 도구의 연필 버튼을 Aa와 동시에 표시하는 선택 범위 연동을 추가했습니다.",
+          "Added synchronous placement for an optional selection editing companion alongside Aa."
         ]
       ]
     },
@@ -45,8 +45,8 @@
       "date": "2026-12-23",
       "notes": [
         [
-          "Chat Kit에서 검증된 단일 번역 구간의 원문과 번역문을 직접 수정하는 로컬 연동을 추가했습니다. 기존 Aa 메뉴와 번역 방식은 그대로입니다.",
-          "Added a local integration for validated manual edits of a single aligned bilingual unit in Chat Kit. Existing Aa and translation behavior remain unchanged."
+          "선택 편집 도구에서 검증된 단일 번역 구간의 원문과 번역문을 직접 수정하는 로컬 연동을 추가했습니다. 기존 Aa 메뉴와 번역 방식은 그대로입니다.",
+          "Added a local integration for validated manual edits of a single aligned bilingual unit in a selection editing companion. Existing Aa and translation behavior remain unchanged."
         ]
       ]
     },
@@ -129,32 +129,6 @@
         [
           "편집기와 독립 서재에서 실리태번 기본 World Info의 적용 대상 규칙을 유지하도록 수정했습니다.",
           "Preserved native SillyTavern World Info target rules in the editor and library."
-        ]
-      ]
-    }
-  ],
-  "chat-kit": [
-    {
-      "version": "1.0.1",
-      "date": "2026-12-23",
-      "notes": [
-        [
-          "메시지 메뉴와 수정창을 간결하게 정리하고 이름 가리기 및 연결 설정을 메시지 메뉴로 이동했습니다. 자동 원문 대응이 불가능하면 수정창에서 원문 범위를 직접 선택할 수 있습니다.",
-          "Compact contextual menus and editing; capture alias and connection settings now live in the message menu. Select the source range manually when automatic alignment is unavailable."
-        ],
-        [
-          "Aa와 같은 크기 및 테마의 연필 버튼, 화면 가운데 수정창, 간결한 체크박스 배치를 적용했습니다. 원문 칸을 비우면 검증된 선택 범위와 완전한 강조 서식만 삭제합니다.",
-          "Matched the pencil button to Aa, centered the editor, and refined checkbox spacing. Clearing the original removes only the verified range and complete inline emphasis."
-        ]
-      ]
-    },
-    {
-      "version": "1.0.0",
-      "date": "2026-12-23",
-      "notes": [
-        [
-          "메시지 우클릭, 모바일 길게 누르기, 선택 문장 수정과 삭제, 하이드 및 연결 설정을 제공하는 첫 버전입니다.",
-          "Initial release with a message context menu, mobile header long press, selection editing, deletion, hide/unhide and connection settings."
         ]
       ]
     }
