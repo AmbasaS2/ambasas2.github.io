@@ -27,3 +27,35 @@ With Phrase Desk 1.6.68 or later, Aa and the pencil share the same selection lif
 ### Extension settings
 
 The settings are grouped into four sections: menu triggers, chat information, individual menu items and passage editing. Menu and settings text use 90% of the SillyTavern theme font size. Chat History is the last recorded number of chat-history tokens in a Chat Completion prompt.
+
+---
+
+# 한국어
+
+채팅 메시지 관리와 문장 수정에 필요한 도구를 메시지 메뉴와 드래그 버튼에 모은 확장입니다.
+
+## ⚡ 간단 사용 설명
+
+- PC: 메시지 우클릭
+- 모바일: 메시지 이름 또는 빈 여백 더블탭
+- 문장 수정: 본문 드래그 → 연필
+
+## 📖 사용 설명서
+
+### 메시지 메뉴
+
+원문 복사, 스와이프 청소, 채팅 바로가기, 이름 가리기, 연결 설정, 새로고침, 숨기기 및 삭제를 지원합니다. 원한 항목만 확장 설정에서 표시할 수 있습니다. 범위 작업은 마지막 메시지에서도 한 개를 대상으로 실행할 수 있습니다. Phrase Desk의 유효한 번역 데이터가 있으면 번역문 복사도 사용할 수 있습니다.
+
+### 이름 가리기
+
+쉼표로 여러 이름을 지정할 수 있습니다. 겹치는 이름은 긴 이름부터 처리하고 표시할 이름은 유지합니다. 저장된 채팅과 프롬프트는 변경하지 않으며 채팅 전환 또는 새로고침 시 가리기 상태만 해제됩니다.
+
+### 문장 수정
+
+선택 구간의 원문, 대응이 확인된 번역문을 편집합니다. 수정문을 새 스와이프로 저장하는 기능은 스와이프가 가능한 최신 AI 메시지에서 사용할 수 있습니다. AI 수정에는 Chat Completion 연결이 필요합니다.
+
+Phrase Desk 1.6.68 이상을 사용하는 경우 Aa와 연필이 같은 선택 상태에서 표시·해제되며, 별도의 연동 설정 없이 번역문 편집과 재번역을 사용할 수 있습니다. 수동 수정과 복사는 모델 호출이 발생하지 않습니다.
+
+### 확장 설정
+
+메뉴 열기, 채팅 정보 표시, 메뉴 항목 표시, 문장 편집의 네 영역으로 구성됩니다. 메뉴와 설정 글꼴 크기는 SillyTavern의 테마 글꼴 크기의 90%로 표시됩니다. Chat History는 마지막으로 기록된 Chat Completion 프롬프트의 채팅 기록 토큰 수입니다.
