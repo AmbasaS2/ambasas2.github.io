@@ -19,7 +19,7 @@ export function stloGuide($,l){
  const tabSection=(id,title,intro,body)=>'<section class="guide-section sg-tab-section" data-stlo-guide-tab="'+id+'"><h3>'+esc(title)+'</h3><div class="sg-tab-intro">'+intro+'</div>'+body+'</section>';
  const detail=(title,body)=>'<details class="guide-toggle"><summary>'+esc(title)+'</summary><div class="toggle-content">'+body+'</div></details>';
  const p=(a,b)=>paragraphs(t(a,b));
- a.before(ex('quick',t('로어북 예산 관리기 열기','Open Lorebook Budget Management'),'확장 메뉴에서 관리기를 열고 세 탭을 살펴보세요.\n창 위쪽의 물음표를 누르면 현재 탭의 사용법을 볼 수 있습니다.','Open the manager from Extensions and explore the three tabs.\nSelect the question mark at the top for help with the current tab.'));
+ a.before(ex('quick',t('로어북 예산 관리기 열기','Open Lorebook Budget Management'),'확장 메뉴에서 관리기를 열고 세 탭을 살펴보세요.\n창 위쪽의 물음표를 누르면 현재 탭의 사용법을 볼 수 있습니다.\n닫기를 누를 때 저장되지 않은 변경 사항이 있다면 저장 후 닫기, 저장 없이 닫기, 계속 편집 중 선택할 수 있습니다.','Open the manager from Extensions and explore the three tabs.\nSelect the question mark at the top for help with the current tab.\nIf you close with unsaved changes, choose Save and close, Close without saving, or Keep editing.'));
  a.nextUntil(z).remove();
  a.replaceWith('<h2>'+t('📖 사용 설명서','📖 How to use')+'</h2>'+
   tabSection('budget',t('1. ⚖️ 예산 관리','1. ⚖️ Budget'),p('어떤 로어북을 먼저 처리하고 얼마나 넣을지 정하는 탭입니다. Jev 없이도 예산 관리만 사용할 수 있어요.','Start in the Budget tab with total budget, book priorities and maximum injection. Budget management works without Jev.'),

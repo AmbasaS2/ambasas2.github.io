@@ -146,7 +146,15 @@
 
 /* The complete interactive manager mirrors the native 80vh window.
    Focused manual panels stay expanded so explanations remain readable. */
-.sg-window.sg-interactive{display:flex;flex-direction:column;max-height:80vh;max-height:80dvh}
+.sg-window.sg-interactive{position:relative;display:flex;flex-direction:column;max-height:80vh;max-height:80dvh}
+.sg-window.sg-interactive:has(.sg-close-backdrop){min-height:min(220px,80dvh)}
+.sg-close-backdrop{position:absolute;inset:0;z-index:10;background:#0006;display:grid;place-items:center;padding:12px}
+.sg-close-prompt.sg-confirm{display:grid;gap:8px;width:min(420px,100%);max-height:100%;overflow:auto;margin:0;padding:14px;background:var(--sg-bg);box-shadow:0 4px 16px #0003}
+.sg-close-prompt>p{margin:0!important}
+.sg-close-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sg-close-actions>.sg-btn{width:100%;min-height:36px;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.sg-close-actions>.sg-close-keep{grid-column:1/-1;background:transparent;border:0;box-shadow:none;font-size:13px;font-weight:400;color:var(--sg-muted)}
+.sg-close-keep:is(:hover,:focus-visible){text-decoration:underline}
 .sg-window.sg-interactive>.sg-view{min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-block:8px}
 .sg-window.sg-interactive>:is(.sg-title,.sg-tabs,.sg-footer,.sg-confirm,.sg-debug){flex-shrink:0}
 .sg-window.sg-interactive>.sg-title{padding-block:8px 5px}

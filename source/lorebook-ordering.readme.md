@@ -33,6 +33,8 @@ Extensions menu to the left of the input box → Lorebook Budget Management → 
 **Want to use Jev too?**<br />
 Jev recall → enable the shared Jev switch → set the connection method and total injection budget → Save Settings.<br />Leave the remaining options at their defaults and try RP. Budget management also works without Jev.
 
+Close dismisses the window immediately when there are no unsaved changes. Otherwise choose Save and close, Close without saving, or Keep editing. If saving fails, the window stays open.
+
 Select <b>Lorebook Budget Management</b> from the Extensions menu
 
 ## 📖 How to use
@@ -607,6 +609,8 @@ https://github.com/AmbasaS2/sloth-lorebook-ordering
 <b>Jev도 쓰고 싶다면?</b><br />
 Jev 호출 → Jev 사용 스위치 켜기 → 연결 방식과 전체 주입 예산 설정 → 설정 저장.<br />
 나머지는 처음엔 기본값 그대로 두고 롤플해 보세요. Jev를 안 써도 예산 관리는 작동합니다.
+
+닫기를 누르면 변경 사항이 없을 때 바로 닫힙니다. 저장하지 않은 변경 사항이 있다면 저장 후 닫기, 저장 없이 닫기, 계속 편집 중 선택할 수 있습니다. 저장에 실패하면 창은 닫히지 않습니다.
 
 확장 메뉴에서 <b>로어북 예산 관리기</b>
 

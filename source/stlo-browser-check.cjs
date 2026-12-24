@@ -94,6 +94,23 @@ async function checkSTLO(page,visit,out){
  assert.equal(await f(quick,'b:Memory:cap').inputValue(),'6000');assert.equal(await f(quick,'b:World:mode').inputValue(),'none');
  await b(quick,'tab:jev').click();await d(quick,'injection').click();
  assert.equal(await f(quick,'j:budget').inputValue(),'6400');assert.equal(await f(quick,'j:on').isChecked(),false);
+ assert.equal(await b(quick,'close').innerText(),'닫기');
+ await b(quick,'close').click();
+ const closePrompt=quick.locator('.sg-close-prompt');
+ assert.equal(await closePrompt.isVisible(),true);
+ assert.equal(await b(quick,'close-save').innerText(),'저장 후 닫기');
+ assert.equal(await b(quick,'close-confirm').innerText(),'저장 없이 닫기');
+ assert.equal(await b(quick,'close-cancel').innerText(),'계속 편집');
+ const checkCloseLayout=async()=>assert.ok(await closePrompt.evaluate(el=>{
+  const rect=s=>el.querySelector(s).getBoundingClientRect();
+  const a=rect('[data-st="close-save"]'),b=rect('[data-st="close-confirm"]'),c=rect('[data-st="close-cancel"]'),style=getComputedStyle(el.querySelector('[data-st="close-cancel"]'));
+  return Math.abs(a.top-b.top)<=2&&a.right<=b.left+1&&c.top>=Math.max(a.bottom,b.bottom)-1&&c.left<=a.left+2&&c.right>=b.right-2&&c.height>=30&&style.backgroundColor==='rgba(0, 0, 0, 0)'&&parseFloat(style.borderTopWidth)===0;
+ }),'close prompt action layout');
+ await checkCloseLayout();
+ const oldViewport=page.viewportSize();
+ await page.setViewportSize({width:390,height:844});await checkCloseLayout();await page.setViewportSize(oldViewport);
+ await b(quick,'close-cancel').click();assert.equal(await closePrompt.count(),0);assert.equal(await f(quick,'j:budget').inputValue(),'6400');
+ await b(quick,'close').click();await page.keyboard.press('Escape');assert.equal(await closePrompt.count(),0);
  await b(quick,'close').click();await b(quick,'close-confirm').click();await b(quick,'open').click();await b(quick,'tab:budget').click();
  assert.equal(await f(quick,'globalPercent').inputValue(),'25');assert.equal(await f(quick,'globalCap').inputValue(),'0');
  await b(quick,'recommend').click();await f(quick,'withoutSloth').check();await b(quick,'recommend-apply').click();await b(quick,'save').click();
@@ -102,6 +119,12 @@ async function checkSTLO(page,visit,out){
  assert.equal(await f(quick,'globalPercent').inputValue(),'10');
  assert.equal(await f(quick,'globalCap').inputValue(),'10000');
  await b(quick,'tab:jev').click();assert.equal(await f(quick,'j:budget').inputValue(),'3200');
+ await f(quick,'j:budget').fill('3500');
+ await b(quick,'tab:budget').click();await f(quick,'globalCap').fill('9000');
+ await b(quick,'tab:report').click();await b(quick,'close').click();await b(quick,'close-save').click();
+ await b(quick,'open').click();await b(quick,'tab:budget').click();assert.equal(await f(quick,'globalCap').inputValue(),'9000');
+ await b(quick,'tab:jev').click();assert.equal(await f(quick,'j:budget').inputValue(),'3500');
+ await b(quick,'close').click();assert.equal(await closePrompt.count(),0);await b(quick,'open').click();
 
  const cap=p('cap');await f(cap,'b:Memory:mode').selectOption('percent');assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/2,000/);
  await f(cap,'b:Memory:cap').fill('50');assert.match(await cap.locator('[data-conversion=Memory]').innerText(),/4,000/);
