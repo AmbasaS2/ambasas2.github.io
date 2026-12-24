@@ -6,10 +6,22 @@ export function chatKitGuideMarkup(language){
  const ex=(id,title,hint,phraseHint)=>'<section class="ck-guide-example ck-guide-example-'+id+'" id="chat-kit-'+id+'">'+(title?'<h4>'+e(title)+'</h4>':'')+'<p class="ck-guide-hint">'+(phraseHint?sides(hint,phraseHint):e(hint))+'</p><div class="chat-kit-web-panel" data-ck-preview="'+id+'"></div></section>';
  const notes=(...items)=>'<aside class="callout blue_bg ck-guide-notes">'+items.map(([a,b,mode])=>'<div'+(mode==='phrase'?' data-ck-phrase hidden':mode==='alone'?' data-ck-alone':'')+'><strong>'+e(a)+'</strong><p>'+e(b)+'</p></div>').join('')+'</aside>';
  const settingNotes=(...items)=>'<div class="ck-guide-settings-notes">'+items.map(([title,body,phrase])=>'<aside class="callout blue_bg ck-guide-notes"><div><strong>'+e(title)+'</strong><p>'+e(body)+'</p>'+(phrase?'<p data-ck-phrase hidden>'+e(phrase)+'</p>':'')+'</div></aside>').join('')+'</div>';
- const sec=(title,body)=>'<section class="guide-section ck-guide-section"><h3>'+e(title)+'</h3>'+body+'</section>';
- return '<div class="ck-guide-mode"><label><input type="checkbox" data-ck-mode /> '+e(t('Phrase Desk 사용 중','I use Phrase Desk'))+'</label></div>'+
- '<h2>'+t('⚡ 간단 사용 설명','⚡ Quick start')+'</h2>'+
- '<ul><li>'+t('PC: 메시지 우클릭','Desktop: right-click a message')+'</li><li>'+t('모바일: 메시지 이름·빈 여백 더블탭','Mobile: double-tap the message header or blank space')+'</li><li>'+t('문장 수정: 본문 드래그 → 연필','Passage editing: select text → pencil')+'</li></ul>'+
+ const sec=(title,body)=>'<section class="guide-section ck-guide-section suite-chapter"><h3>'+e(title)+'</h3>'+body+'</section>';
+ const install='https://github.com/AmbasaS2/chat-kit';
+ const path=steps=>'<div class="path-steps" aria-label="'+e(steps.join(' → '))+'">'+steps.map((step,i)=>'<span class="path-step">'+e(step)+'</span>'+(i<steps.length-1?'<span class="path-arrow" aria-hidden="true">›</span>':'')).join('')+'</div>';
+ const installation='<aside class="callout blue_bg ck-guide-install"><p class="callout-heading"><strong>'+e(t('Chat Kit 챗킷 설치하기','Install Chat Kit'))+'</strong></p><p><a href="'+install+'">'+e(t('GitHub 다운로드','GitHub download'))+'</a></p><div class="code-wrap"><pre><code class="language-txt">'+install+'</code></pre></div></aside>';
+ const audience='<aside class="callout yellow_bg ck-guide-audience"><h2>'+e(t('이 확장, 누가 쓰면 좋을까? ✍️(◔◡◔)','Who is this extension for? ✍️(◔◡◔)'))+'</h2><ul>'+[
+  t('💬 메시지 복사, 이동, 숨기기, 삭제를 메뉴 하나에서 관리하고 싶은 사람','💬 Anyone who wants to copy, navigate, hide and delete messages from one menu'),
+  t('✍️ 긴 답변에서 필요한 단어나 문장만 골라 수정하고 싶은 사람','✍️ Anyone who wants to edit just a word or passage in a long reply'),
+  t('⚙️ 채팅 화면에서 모델, 프리셋, 연결 설정을 빠르게 확인하고 싶은 사람','⚙️ Anyone who wants quick access to models, presets and connection settings')
+ ].map(item=>'<li>'+e(item)+'</li>').join('')+'</ul></aside>';
+ const compatibility='<div class="ck-guide-mode"><label><input type="checkbox" data-ck-mode /> '+e(t('Phrase Desk 사용 중','I use Phrase Desk'))+'</label><p class="ck-guide-mode-note" data-ck-phrase hidden>'+e(t('프레이즈 데스크 호환 기능을 함께 안내합니다.','Includes guidance on features compatible with Phrase Desk.'))+'</p></div>';
+ const quick='<h2>'+e(t('⚡ 간단 사용 설명','⚡ Quick start'))+'</h2><aside class="callout blue_bg ck-guide-quick">'+
+  path([t('처음 한 번: 확장 관리','Just once: Extension management'),'Chat Kit',t('메뉴 항목 선택','Choose menu items')])+
+  path([t('PC: 메시지','Desktop: Message'),t('우클릭','Right-click'),t('메뉴 선택','Choose an action')])+
+  path([t('모바일: 메시지 이름 또는 빈 여백','Mobile: Message header or blank space'),t('더블탭','Double-tap'),t('메뉴 선택','Choose an action')])+
+  path([t('문장 수정: 본문 드래그','Passage editing: Select text'),t('연필','Pencil'),t('수정 후 저장','Edit and save')])+'</aside>';
+ return installation+audience+compatibility+quick+
  '<h2>'+t('📖 사용 설명서','📖 User guide')+'</h2>'+
  sec(t('1. 메시지 메뉴','1. Message menu'),
   ex('menu','',t('각 메뉴를 눌러 기능을 확인해 보세요.','Select a menu item to explore its function.'))+
@@ -38,7 +50,6 @@ export function chatKitGuide($,l){
  const quick=$('h2,h3').filter((_,n)=>/간단 사용 설명|Quick start/i.test($(n).text().trim())).first();
  const manual=$('h2,h3').filter((_,n)=>/사용 설명서|User guide/i.test($(n).text().trim())).first();
  if(!quick.length||!manual.length)throw Error('Chat Kit guide boundaries missing: '+l);
- let anchor=quick;while(anchor.parent().length&&anchor.parent()[0].type!=='root')anchor=anchor.parent();
- // This draft's markdown contains only the introduction and guide sections.
- anchor.nextAll().remove();anchor.replaceWith(chatKitGuideMarkup(l));
+ // Use the complete guide markup and the shared site article header; never repeat its title.
+ $.root().html(chatKitGuideMarkup(l));
 }

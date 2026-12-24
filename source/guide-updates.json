@@ -132,5 +132,25 @@
         ]
       ]
     }
+  ],
+  "chat-kit": [
+    {
+      "version": "1.0.5",
+      "date": "2026-12-24",
+      "notes": [
+        [
+          "PC 우클릭과 모바일 더블탭 메뉴를 제공하며, 채팅 정보 및 메뉴 항목의 표시 여부를 각각 설정할 수 있습니다.",
+          "The context menu opens with a desktop right-click or mobile double-tap. Configure each chat information field and menu item independently."
+        ],
+        [
+          "문장 수정 및 Phrase Desk 호환 기능을 안내하고, 원문·유효한 번역문 복사를 별도로 지원합니다.",
+          "Supports passage editing and compatible Phrase Desk features, including separate copying of originals and valid translations."
+        ],
+        [
+          "메뉴와 확장 설정 글꼴 크기를 실리태번 테마 글꼴 크기의 90%로 조정했습니다.",
+          "Menu and extension settings text now use 90% of the SillyTavern theme font size."
+        ]
+      ]
+    }
   ]
 }

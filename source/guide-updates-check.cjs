@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const slugs=['konggomul-talk','map','phrase-desk','folio','sloth-guide','memory-books','lorebook-ordering','worldinfo-info','lore-manager'];
+const slugs=['konggomul-talk','map','phrase-desk','folio','chat-kit','sloth-guide','memory-books','lorebook-ordering','worldinfo-info','lore-manager'];
 async function checkGuideUpdates(page,base){
  for(const lang of ['ko','en']){
   for(const slug of slugs){

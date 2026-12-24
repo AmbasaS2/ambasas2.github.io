@@ -74,6 +74,7 @@
 
 .ck-guide-mode{display:grid;gap:4px;padding:12px 14px;margin:8px 0 20px;border:1px solid var(--line);border-radius:10px;background:var(--surface,var(--paper));}
 .ck-guide-mode label{display:flex;align-items:center;gap:8px;font-weight:650;cursor:pointer;}
+.doc .ck-guide-mode-note{margin:0 0 0 24px;color:var(--muted);font-size:.9em;line-height:1.5;overflow-wrap:anywhere;}
 .ck-guide-mode input{accent-color:var(--accent-strong,var(--accent));width:16px;height:16px;margin:0;flex:none;}
 [data-ck-phrase][hidden],[data-ck-alone][hidden]{display:none!important;}
 
