@@ -51,5 +51,6 @@ export function chatKitGuide($,l){
  const manual=$('h2,h3').filter((_,n)=>/사용 설명서|User guide/i.test($(n).text().trim())).first();
  if(!quick.length||!manual.length)throw Error('Chat Kit guide boundaries missing: '+l);
  // Use the complete guide markup and the shared site article header; never repeat its title.
- $.root().html(chatKitGuideMarkup(l));
+ $.root().empty().append(chatKitGuideMarkup(l));
+ if($('aside.ck-guide-install pre').length!==1||$('aside.ck-guide-audience li').length!==3||$('.ck-guide-mode .ck-guide-mode-note[data-ck-phrase]').length!==1||$('.ck-guide-quick .path-steps').length!==4||$('[data-ck-preview]').length!==5)throw Error('Chat Kit guide structure invalid: '+l);
 }
