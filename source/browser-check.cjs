@@ -329,7 +329,13 @@ fs.mkdirSync(out,{recursive:true});
       await ckInstall.locator('.code-copy').click();
       assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'https://github.com/AmbasaS2/chat-kit');
       assert.equal(await page.locator('article.doc > .ck-guide-audience.callout.yellow_bg li').count(),3);
-      assert.equal(await page.locator('article.doc > .ck-guide-quick.callout.blue_bg .path-steps').count(),4);
+      const ckQuick=page.locator('article.doc > .ck-guide-quick.callout.blue_bg');
+      assert.deepEqual(await ckQuick.locator('ul > li').allTextContents(),lang==='ko'?[
+        'PC: 채팅 메시지 우클릭','모바일: 메시지 이름, 날짜 또는 빈 여백 더블탭','문장 수정: 수정할 문장 드래그 → 연필 버튼 → 수정 후 저장','메뉴 설정: 확장 관리 → Chat Kit → 표시할 항목 선택'
+      ]:[
+        'PC: Right-click a chat message','Mobile: Double-tap the message name, timestamp or blank space','Passage editing: Select the passage → Pencil button → Edit and save','Menu settings: Extension management → Chat Kit → Choose items to show'
+      ]);
+      assert.equal(await ckQuick.locator('.path-steps,.path-step').count(),0);
       assert.match(await page.locator('article.doc > h2:has(+ .ck-guide-mode)').innerText(),lang==='ko'?/사용 설명서/:/User guide/);
       const ckMenuInstruction=page.locator('.ck-guide-section > h3 + .ck-guide-menu-instruction');
       assert.equal(await ckMenuInstruction.count(),1);
