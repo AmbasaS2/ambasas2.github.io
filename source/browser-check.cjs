@@ -11,7 +11,7 @@ const decorNames={
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const slugs = ['konggomul-talk','map','phrase-desk','folio','sloth-guide','memory-books','lorebook-ordering','worldinfo-info','lore-manager','iriver-theme'];
+const slugs = ['konggomul-talk','map','phrase-desk','folio','chat-kit','sloth-guide','memory-books','lorebook-ordering','worldinfo-info','lore-manager','iriver-theme'];
 const base = process.env.SITE_URL || 'https://ambasas2.github.io/';
 const out = 'qa-screenshots';
 fs.mkdirSync(out,{recursive:true});
@@ -155,7 +155,7 @@ fs.mkdirSync(out,{recursive:true});
     };
     await visit('ko/index.html');
     const personaHref='../persona/korean-hippie-perm/index.html';
-    assert.equal(await page.locator('.project-card:not([href="'+personaHref+'"])').count(),8);
+    assert.equal(await page.locator('.project-card:not([href="'+personaHref+'"])').count(),9);
     assert.equal(await page.locator('.project-card[href="'+personaHref+'"]').count(),1);
     assert.equal(await page.locator('.project-card[href="'+personaHref+'"] h3').textContent(),'한국인 히피펌 페르소나');
     assert.match(await page.locator('.nav-link[href="'+personaHref+'"]').innerText(),/한국인 히피펌 페르소나/);
@@ -311,15 +311,38 @@ fs.mkdirSync(out,{recursive:true});
     }
     for(const lang of ['ko','en']){
       await visit(lang+'/index.html');
-      assert.equal(await page.locator('a[href*="chat-kit"]').count(),0,lang+' private utility link');
+      assert.equal(await page.locator('.project-card[href="chat-kit.html"]').count(),1,lang+' Chat Kit home card');
       assert.equal(await page.locator('.home-section a[href*="/sloth-copilot"],.home-section a[href*="/sloth-chat-completion-tabs"]').count(),0,lang+' removed extension listing');
-      for(const file of ['chat-kit.html','chat-kit-updates.html']){
+      for(const file of ['chat-kit-updates.html']){
         const res=await page.request.get(base+lang+'/'+file);
         assert.equal(res.status(),404,lang+'/'+file+' still published');
       }
       const search=await page.request.get(base+lang+'/search.json');
       assert.equal(search.status(),200);
-      assert.doesNotMatch(await search.text(),/chat-kit/i,lang+' private utility in search');
+      assert.match(await search.text(),/chat-kit/i,lang+' Chat Kit missing in search');
+      await visit(lang+'/chat-kit.html');
+      const ckMode=page.locator('[data-ck-mode]');
+      const ckMenu=page.locator('[data-ck-preview="menu"]');
+      const ckSettings=page.locator('[data-ck-preview="settings"]');
+      const copyText=lang==='ko'?'원문 복사':'Copy original';
+      const translationText=lang==='ko'?'번역문 복사':'Copy translation';
+      assert.equal(await page.locator('a[href="https://github.com/AmbasaS2/chat-kit"]').count()>=1,true);
+      await page.locator('.copy-install').click();
+      assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'https://github.com/AmbasaS2/chat-kit');
+      assert.equal(await page.locator('[data-ck-preview]').count(),5);
+      assert.equal(await ckSettings.locator('.ck-guide-settings-group').count(),4);
+      assert.equal(await page.locator('.ck-guide-chat').count(),0);
+      assert.equal(await ckMenu.getByRole('button',{name:translationText}).count(),0);
+      await ckMenu.getByRole('button',{name:copyText}).click();
+      assert.match(await ckMenu.locator('.ck-guide-status').innerText(),lang==='ko'?/클립보드에 복사됩니다/:/Copies to the clipboard/);
+      assert.equal(await ckMenu.locator('textarea').count(),0);
+      await ckMode.check();
+      assert.equal(await ckMenu.getByRole('button',{name:translationText}).count(),1);
+      assert.equal(await ckSettings.getByText(translationText,{exact:true}).count()>=1,true);
+      await ckMode.uncheck();
+      assert.equal(await ckMenu.getByRole('button',{name:translationText}).count(),0);
+      const ratio=await ckMenu.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)/parseFloat(getComputedStyle(el.parentElement).fontSize));
+      assert.ok(Math.abs(ratio-.9)<.015,lang+' Chat Kit preview font scale '+ratio);
     }
     await visit('ko/phrase-desk.html');
     await page.locator('.copy-install').click();
