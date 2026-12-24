@@ -11,7 +11,7 @@ function mountGuide(parent,korean=false,kind="menu",withPhrase=false){
   const area=(value='',n=3)=>{const e=make('textarea','ck-guide-input');e.rows=n;e.value=value;return e;};
   const check=(txt,checked,fn)=>{const l=make('label','ck-guide-check'),e=make('input');e.type='checkbox';e.checked=checked;if(fn)e.addEventListener('change',()=>fn(e.checked));l.append(e,make('span','',txt));return {label:l,input:e};};
   const sampleCount=4;
-  const makeSnippet=()=>({source:'He paused. He smiled quietly.',translated:withPhrase?'그는 잠시 멈췄다. 그는 조용히 미소 지었다.':'',swipes:3});
+  const makeSnippet=()=>({source:'He paused. He smiled quietly.',translated:withPhrase?'그는 잠시 멈췄다. 그는 조용히 미소 지었다.':'',swipes:3,pairs:withPhrase?[{source:'He paused.',translation:'그는 잠시 멈췄다.'},{source:'He smiled quietly.',translation:'그는 조용히 미소 지었다.'}]:[]});
   const infoLabels={profile:t('Connection profile','연결 프로필'),model:t('Model','모델'),preset:t('Preset','프리셋'),historyTokens:'Chat History'};
   const itemLabels={undo:t('Undo edit','문장 수정 되돌리기'),copy:t('Copy original','원문 복사'),copyTranslation:t('Copy translation','번역문 복사'),swipes:t('Clean swipes','스와이프 청소'),jump:t('Jump to chat position','채팅 바로가기'),alias:t('Capture alias','이름 가리기'),connection:t('Connection settings','연결 설정'),reload:t('Refresh ST','ST 새로고침'),hide:t('Hide / unhide this message','이 메시지만 숨기기 / 해제'),rangeHide:t('Hide / unhide range','범위 숨기기 / 해제'),remove:t('Delete this message','이 메시지만 삭제'),truncate:t('Delete through latest','최신까지 삭제')};
   const defaults=()=>({contextMenu:true,mobileDoubleTap:true,selectionEdit:true,info:{profile:false,model:true,preset:true,historyTokens:true,labels:true},menu:Object.fromEntries(Object.keys(itemLabels).map(k=>[k,true]))});
@@ -130,16 +130,23 @@ function mountGuide(parent,korean=false,kind="menu",withPhrase=false){
     editor.hidden=true;stage.append(content);if(withPhrase&&msg.translated)stage.append(translated);stage.append(buttons);
     const controls=row('ck-guide-demo-reset');controls.append(button(t('Reset example','초기화'),reset));
     body.append(stage,editor,controls);
+    function uniqueOffset(text,part){
+      if(!part)return -1;const i=text.indexOf(part);return i>=0&&i===text.lastIndexOf(part)?i:-1;
+    }
     function getDraft(){
       const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return null;const range=sel.getRangeAt(0);
-      if(withPhrase&&translated.contains(range.startContainer)&&translated.contains(range.endContainer)&&range.toString()==='그는 조용히 미소 지었다.'&&msg.source.includes('He smiled quietly.')){
-        const start=msg.source.indexOf('He smiled quietly.');return {start,end:start+'He smiled quietly.'.length,source:'He smiled quietly.',paired:true,translation:'그는 조용히 미소 지었다.'};
-      }
-      if(!content.contains(range.startContainer)||!content.contains(range.endContainer))return null;
-      if(range.startContainer!==content.firstChild||range.endContainer!==content.firstChild)return null;
-      const start=range.startOffset,end=range.endOffset,source=msg.source.slice(start,end);if(!source.trim())return null;
-      const paired=source==='He smiled quietly.'&&msg.translated.includes('그는 조용히 미소 지었다.');
-      return {start,end,source,paired,translation:paired?'그는 조용히 미소 지었다.':msg.translated};
+      const isTranslation=withPhrase&&msg.translated&&range.startContainer===translated.firstChild&&range.endContainer===translated.firstChild;
+      const isSource=range.startContainer===content.firstChild&&range.endContainer===content.firstChild;
+      if(!isTranslation&&!isSource)return null;
+      const text=isTranslation?msg.translated:msg.source;
+      const raw=text.slice(range.startOffset,range.endOffset),selectedText=raw.trim();if(!selectedText)return null;
+      const start=range.startOffset+raw.indexOf(selectedText),end=start+selectedText.length;
+      // Only the two known example units (or their paired edits) can be mapped exactly.
+      const pair=msg.pairs.find(p=>uniqueOffset(msg.source,p.source)>=0&&uniqueOffset(msg.translated,p.translation)>=0&&
+        (isTranslation?p.translation===selectedText&&uniqueOffset(text,p.translation)===start:p.source===selectedText&&uniqueOffset(text,p.source)===start));
+      if(pair){const sourceStart=uniqueOffset(msg.source,pair.source);return {start:sourceStart,end:sourceStart+pair.source.length,source:pair.source,paired:true,translation:pair.translation,pair};}
+      if(isTranslation)return {manualTranslation:true,source:msg.source,translation:selectedText,translationStart:start,translationEnd:end,paired:false};
+      return {start,end,source:selectedText,paired:false,translation:msg.translated};
     }
     function showButtons(d){
       buttons.replaceChildren();if(withPhrase){const aa=button('Aa',()=>{
@@ -153,8 +160,26 @@ function mountGuide(parent,korean=false,kind="menu",withPhrase=false){
     editorSelection=onSelection;buttons.addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault();});
     content.addEventListener('mouseup',()=>{clearTimeout(selectionTimer);onSelection();});content.addEventListener('touchend',()=>{clearTimeout(selectionTimer);selectionTimer=setTimeout(onSelection,100);});content.addEventListener('keyup',onSelection);if(withPhrase){translated.addEventListener('mouseup',onSelection);translated.addEventListener('touchend',()=>{clearTimeout(selectionTimer);selectionTimer=setTimeout(onSelection,60);});}
     function closeEditor(){clearTimeout(selectionTimer);editor.hidden=true;draft=null;buttons.replaceChildren();window.getSelection()?.removeAllRanges();}
+    function renderText(){content.textContent=msg.source;translated.textContent=msg.translated;translated.hidden=!msg.translated;}
+    function rememberEdit(){msg.undo={source:msg.source,translated:msg.translated,swipes:msg.swipes};}
+    function openManualTranslation(d){
+      const trans=area(d.translation,3),orig=area(msg.source,4);
+      editor.append(label(t('Translation','번역문'),trans),label(t('Full original (no verified match)','원문 전체 (자동 대응 없음)'),orig));
+      const actions=row();
+      actions.append(button(t('Cancel','취소'),closeEditor),button(t('Save original','원문 저장'),()=>{
+        if(!orig.value.trim()){statusSet(t('Use the message menu to delete the entire message.','메시지 전체 삭제는 메시지 메뉴를 사용하세요.'));return;}
+        rememberEdit();if(msg.source!==orig.value)msg.pairs=[];msg.source=orig.value;renderText();closeEditor();statusSet(t('Saved.','저장했습니다.'));
+      }),button(t('Save translation','번역문 저장'),()=>{
+        rememberEdit();
+        msg.pairs=msg.pairs.filter(p=>{const pos=uniqueOffset(msg.translated,p.translation);return pos>=0&&(pos+p.translation.length<=d.translationStart||pos>=d.translationEnd);});
+        msg.translated=msg.translated.slice(0,d.translationStart)+trans.value+msg.translated.slice(d.translationEnd);
+        renderText();closeEditor();statusSet(t('Saved.','저장했습니다.'));
+      },'primary'));
+      editor.append(actions);
+    }
     function openEditor(d){
       clearTimeout(selectionTimer);editor.hidden=false;editor.replaceChildren(title(t('Edit selected text','문장 수정')));window.getSelection()?.removeAllRanges();buttons.replaceChildren();
+      if(d.manualTranslation){openManualTranslation(d);return;}
       const orig=area(d.source,3),trans=area(d.translation,3);trans.readOnly=!d.paired;
       editor.append(label(t('Original','원문'),orig));if(d.translation)editor.append(label(d.paired?t('Translation','번역문'):t('Translation (reference)','번역문 (참고용)'),trans));
       const fork=check(t('Save edited text as a new swipe','수정문을 새 스와이프로 저장'),false),retranslate=check(t('Retranslate after saving (optional API request)','저장 후 재번역 (선택 시 API 호출)'),false);
@@ -167,7 +192,10 @@ function mountGuide(parent,korean=false,kind="menu",withPhrase=false){
         const next=msg.source.slice(0,d.start)+orig.value+msg.source.slice(d.end);if(!next.trim()){statusSet(t('Use the message menu to delete the entire message.','메시지 전체 삭제는 메시지 메뉴를 사용하세요.'));return;}
         if(fork.input.checked&&orig.value===d.source){statusSet(t('Change the original before creating a new swipe.','수정문을 새 스와이프로 저장하려면 원문을 수정하세요.'));return;}
         if(fork.input.checked&&d.paired&&trans.value!==d.translation){statusSet(t('Save the original as a new swipe first, then edit the translation.','새 스와이프로 원문을 먼저 저장한 뒤 번역문을 수정하세요.'));return;}
-        msg.undo={source:msg.source,translated:msg.translated,swipes:msg.swipes};msg.source=next;if(fork.input.checked){msg.swipes++;msg.translated='';}else if(d.paired){msg.translated=msg.translated.replace(d.translation,trans.value);}content.textContent=msg.source;translated.textContent=msg.translated;translated.hidden=!msg.translated;closeEditor();statusSet(retranslate.input.checked?t('Saved. Retranslation was simulated, not sent.','저장했습니다. 재번역은 체험으로만 처리했습니다.'):t('Saved.','저장했습니다.'));
+        rememberEdit();msg.source=next;
+        if(fork.input.checked){msg.swipes++;msg.translated='';msg.pairs=[];}
+        else if(d.paired){msg.translated=msg.translated.replace(d.translation,trans.value);d.pair.source=orig.value;d.pair.translation=trans.value;if(!orig.value.trim()||!trans.value.trim())msg.pairs=msg.pairs.filter(p=>p!==d.pair);}
+        renderText();closeEditor();statusSet(retranslate.input.checked?t('Saved. Retranslation was simulated, not sent.','저장했습니다. 재번역은 체험으로만 처리했습니다.'):t('Saved.','저장했습니다.'));
       },'primary'));editor.append(actions,note(t('Empty the original field to delete only the selected passage. A real AI edit requires an active Chat Completion connection.','원문을 비우고 저장하면 선택한 부분만 삭제됩니다. AI 수정에는 Chat Completion 연결이 필요합니다.')));
     }
   }

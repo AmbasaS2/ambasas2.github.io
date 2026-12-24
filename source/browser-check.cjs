@@ -415,6 +415,43 @@ fs.mkdirSync(out,{recursive:true});
       await connection.locator('.ck-guide-menu-detail').getByText('Example small model',{exact:true}).click();
       assert.equal(await connection.locator('.ck-guide-menu-detail').count(),0);
       assert.match(await connection.locator('.ck-guide-menu-main').innerText(),/Example small model/);
+      // In Phrase Desk mode both the original and translated text support selection.
+      await ckMode.check();
+      const editPanel=page.locator('[data-ck-preview="edit"]'),editForm=editPanel.locator('.ck-guide-editor');
+      assert.match(await page.locator('#chat-kit-edit .ck-guide-hint [data-ck-phrase]').innerText(),lang==='ko'?/원문 또는 번역문을 드래그/:/original or translation/);
+      const dragExample=async(selector,selected)=>{
+        await editPanel.locator(selector).evaluate((el,selected)=>{
+          const n=el.firstChild,i=n.textContent.indexOf(selected);if(i<0)throw Error('Sample selection not found');
+          const range=document.createRange();range.setStart(n,i);range.setEnd(n,i+selected.length);
+          const sel=getSelection();sel.removeAllRanges();sel.addRange(range);
+          el.dispatchEvent(new MouseEvent('mouseup',{bubbles:true}));
+        },selected);
+        const selectionButtons=editPanel.locator('.ck-guide-select-actions');
+        await selectionButtons.getByRole('button',{name:'Aa',exact:true}).waitFor();
+        assert.equal(await selectionButtons.locator('button').count(),2);
+        await page.waitForTimeout(120);
+        await selectionButtons.locator('button').nth(1).click();
+        await editForm.waitFor();
+      };
+      for(const [selector,selected,original,translation] of [
+        ['.ck-guide-text','He paused.','He paused.','그는 잠시 멈췄다.'],
+        ['.ck-guide-translation','그는 잠시 멈췄다.','He paused.','그는 잠시 멈췄다.'],
+        ['.ck-guide-translation','그는 조용히 미소 지었다.','He smiled quietly.','그는 조용히 미소 지었다.']
+      ]){
+        await dragExample(selector,selected);
+        assert.equal(await editForm.locator('textarea').nth(0).inputValue(),original);
+        assert.equal(await editForm.locator('textarea').nth(1).inputValue(),translation);
+        assert.equal(await editForm.locator('textarea').nth(1).evaluate(el=>el.readOnly),false);
+        await editForm.getByRole('button',{name:lang==='ko'?'취소':'Cancel',exact:true}).click();
+      }
+      await dragExample('.ck-guide-translation','잠시');
+      assert.equal(await editForm.locator('textarea').nth(0).inputValue(),'잠시');
+      assert.equal(await editForm.locator('textarea').nth(1).inputValue(),'He paused. He smiled quietly.');
+      await editForm.locator('textarea').nth(0).fill('잠깐');
+      await editForm.getByRole('button',{name:lang==='ko'?'번역문 저장':'Save translation',exact:true}).click();
+      assert.equal(await editPanel.locator('.ck-guide-text').innerText(),'He paused. He smiled quietly.');
+      assert.equal(await editPanel.locator('.ck-guide-translation').innerText(),'그는 잠깐 멈췄다. 그는 조용히 미소 지었다.');
+      await ckMode.uncheck();
     }
     await visit('ko/phrase-desk.html');
     await page.locator('.copy-install').click();
