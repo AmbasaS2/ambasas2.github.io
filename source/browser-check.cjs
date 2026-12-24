@@ -451,7 +451,7 @@ fs.mkdirSync(out,{recursive:true});
       await editForm.getByRole('button',{name:lang==='ko'?'저장':'Save',exact:true}).click();
       assert.equal(await editPanel.locator('.ck-guide-text').innerText(),'He paused. He laughed softly.');
       assert.equal(await editPanel.locator('.ck-guide-translation').innerText(),'그는 잠시 멈췄다. 그는 나직하게 웃었다.');
-      await editPanel.getByRole('button',{name:lang==='ko'?'초기화':'Reset',exact:true}).click();
+      await editPanel.getByRole('button',{name:lang==='ko'?'초기화':'Reset example',exact:true}).click();
       await dragExample('.ck-guide-translation','잠시');
       assert.equal(await editForm.locator('textarea').nth(0).inputValue(),'He paused. He smiled quietly.');
       assert.equal(await editForm.locator('textarea').nth(1).inputValue(),'잠시');
