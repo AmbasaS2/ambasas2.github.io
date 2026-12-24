@@ -147,8 +147,8 @@
           "Supports passage editing and compatible Phrase Desk features, including separate copying of originals and valid translations."
         ],
         [
-          "메뉴와 확장 설정 글꼴 크기를 실리태번 테마 글꼴 크기의 90%로 조정했습니다.",
-          "Menu and extension settings text now use 90% of the SillyTavern theme font size."
+          "메뉴와 확장 설정 글꼴은 실리태번 테마 글꼴 크기의 90%, 메뉴 상단의 채팅 정보 글꼴은 80%로 조정했습니다.",
+          "Menu and extension settings text use 90% of the SillyTavern theme font size; chat information at the top of the menu uses 80%."
         ]
       ]
     }

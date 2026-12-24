@@ -330,6 +330,10 @@ fs.mkdirSync(out,{recursive:true});
       assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'https://github.com/AmbasaS2/chat-kit');
       assert.equal(await page.locator('article.doc > .ck-guide-audience.callout.yellow_bg li').count(),3);
       assert.equal(await page.locator('article.doc > .ck-guide-quick.callout.blue_bg .path-steps').count(),4);
+      assert.match(await page.locator('article.doc > h2:has(+ .ck-guide-mode)').innerText(),lang==='ko'?/사용 설명서/:/User guide/);
+      const ckMenuInstruction=page.locator('.ck-guide-section > h3 + .ck-guide-menu-instruction');
+      assert.equal(await ckMenuInstruction.count(),1);
+      assert.match(await ckMenuInstruction.innerText(),lang==='ko'?/우클릭.*더블탭/:/right-click.*double-tap/);
       const ckMode=page.locator('[data-ck-mode]');
       const ckModeNote=page.locator('.ck-guide-mode-note');
       assert.equal(await ckModeNote.isVisible(),false);
@@ -357,6 +361,15 @@ fs.mkdirSync(out,{recursive:true});
       assert.equal(await ckMenu.getByRole('button',{name:translationText}).count(),0);
       const ratio=await ckMenu.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)/parseFloat(getComputedStyle(el.parentElement).fontSize));
       assert.ok(Math.abs(ratio-.9)<.015,lang+' Chat Kit preview font scale '+ratio);
+      for(const panel of [ckMenu,ckSettings]){
+        const scales=await panel.evaluate(el=>{
+          const base=parseFloat(getComputedStyle(el.parentElement).fontSize);
+          const info=el.querySelector('.ck-guide-menu-head'),item=el.querySelector('.ck-guide-menu-item');
+          return {info:parseFloat(getComputedStyle(info).fontSize)/base,item:parseFloat(getComputedStyle(item).fontSize)/base};
+        });
+        assert.ok(Math.abs(scales.info-.8)<.015,lang+' chat information font scale '+scales.info);
+        assert.ok(Math.abs(scales.item-.9)<.015,lang+' menu item font scale '+scales.item);
+      }
     }
     await visit('ko/phrase-desk.html');
     await page.locator('.copy-install').click();

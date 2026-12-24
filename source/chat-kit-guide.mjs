@@ -21,9 +21,10 @@ export function chatKitGuideMarkup(language){
   path([t('PC: 메시지','Desktop: Message'),t('우클릭','Right-click'),t('메뉴 선택','Choose an action')])+
   path([t('모바일: 메시지 이름 또는 빈 여백','Mobile: Message header or blank space'),t('더블탭','Double-tap'),t('메뉴 선택','Choose an action')])+
   path([t('문장 수정: 본문 드래그','Passage editing: Select text'),t('연필','Pencil'),t('수정 후 저장','Edit and save')])+'</aside>';
- return installation+audience+compatibility+quick+
- '<h2>'+t('📖 사용 설명서','📖 User guide')+'</h2>'+
+ return installation+audience+quick+
+ '<h2>'+t('📖 사용 설명서','📖 User guide')+'</h2>'+compatibility+
  sec(t('1. 메시지 메뉴','1. Message menu'),
+  '<p class="suite-chapter-intro ck-guide-menu-instruction">'+e(t('PC에서는 채팅 메시지를 우클릭하고, 모바일에서는 메시지의 이름, 날짜 또는 글자가 없는 빈 여백을 더블탭하면 메뉴가 나타납니다.','On PC, right-click a chat message. On mobile, double-tap the message name, timestamp or blank space without text to open the menu.'))+'</p>'+
   ex('menu','',t('각 메뉴를 눌러 기능을 확인해 보세요.','Select a menu item to explore its function.'))+
   notes([t('원문 복사','Copy original'),t('화면에 표시되는 내용과 관계없이 저장된 메시지의 원문을 복사합니다.','Copies the original stored message.'),'alone'],
         [t('원문 / 번역문 복사','Copy original / translation'),t('번역문 복사는 현재 스와이프에 유효한 Phrase Desk 번역 데이터가 있을 때만 나타납니다. 원문과 번역문을 별도로 복사하며 병기 원문이 섞인 화면을 번역문으로 복사하지 않습니다.','Translation copying appears only when the current swipe has valid Phrase Desk translation data. Original and translation are separate; mixed bilingual displays are never copied as translations.'),'phrase'],
@@ -39,7 +40,7 @@ export function chatKitGuideMarkup(language){
         [t('Aa와 연필','Aa and the pencil'),t('Phrase Desk 1.6.68 이상과 함께 사용하면 표현 기능(Aa)과 문장 수정(연필) 버튼이 동일한 선택 상태에서 함께 나타나고 사라집니다. 별도의 연동 설정은 필요하지 않습니다.','With Phrase Desk 1.6.68 or later, Aa (expressions) and the pencil (passage editing) share the same selection lifecycle. No additional integration setting is required.'),'phrase'],
         [t('번역문 편집 / 재번역','Translation editing / retranslation'),t('대응이 확인된 단일 번역 단위만 원문과 번역문을 함께 편집할 수 있습니다. 불확실하거나 여러 단위에 걸친 번역은 참고용으로 표시합니다. 저장 후 재번역을 선택한 경우에만 재번역을 요청합니다.','Only a verified single unit can be edited as a pair. Ambiguous or multi-unit translations are reference-only. Retranslation is requested only if explicitly selected after saving.'),'phrase']))+
  sec(t('4. 확장 설정','4. Extension settings'),
-  ex('settings','',t('네 영역의 체크박스를 바꿔 메시지 메뉴의 표시 항목을 확인해 보세요. 메뉴와 설정 글꼴은 실리태번 테마 글꼴 크기의 90%로 표시됩니다.','Toggle the four groups of checkboxes to preview the visible menu items. Menu and settings text use 90% of the SillyTavern theme font size.'))+
+  ex('settings','',t('네 영역의 체크박스를 바꿔 메시지 메뉴의 표시 항목을 확인해 보세요. 메뉴와 설정 글꼴은 실리태번 테마 글꼴 크기의 90%, 메뉴 상단의 채팅 정보는 80%로 표시됩니다.','Toggle the four groups of checkboxes to preview the visible menu items. Menu and settings text use 90% of the SillyTavern theme font size; chat information at the top of the menu uses 80%.'))+
   settingNotes([t('메뉴 열기','Open menu'),t('PC 우클릭과 모바일 더블탭을 각각 켜거나 끌 수 있습니다. 모바일에서는 본문 텍스트 선택이 유지됩니다.','Toggle the desktop right-click and mobile double-tap triggers independently. Mobile text selection remains available.')],
         [t('채팅 정보 표시','Chat information'),t('연결 프로필, 모델, 프리셋, Chat History 및 정보 제목을 선택합니다. Chat History는 마지막으로 기록된 Chat Completion 프롬프트의 채팅 기록 토큰 수이며 전체 채팅의 실시간 합계가 아닙니다.','Choose connection profile, model, preset, Chat History and labels. Chat History is the last recorded number of chat-history tokens in a Chat Completion prompt, not a live total.')],
         [t('메뉴 항목 표시','Menu items'),t('각 메뉴를 독립적으로 켜거나 끌 수 있습니다. 스와이프 청소와 수정 되돌리기는 실행 가능한 메시지에서만 나타납니다.','Toggle each menu action independently. Swipe cleanup and undo appear only for eligible messages.'),t('실제 확장 설정에는 번역문 복사 체크박스가 항상 표시됩니다. 켜 두어도 유효한 번역 데이터가 있는 메시지에서만 복사 메뉴가 나타납니다.','The translation-copy checkbox is always present in the actual extension settings. When enabled, the action appears only for messages with valid translation data.')],
@@ -52,5 +53,5 @@ export function chatKitGuide($,l){
  if(!quick.length||!manual.length)throw Error('Chat Kit guide boundaries missing: '+l);
  // Use the complete guide markup and the shared site article header; never repeat its title.
  $.root().empty().append(chatKitGuideMarkup(l));
- if($('aside.ck-guide-install pre').length!==1||$('aside.ck-guide-audience li').length!==3||$('.ck-guide-mode .ck-guide-mode-note[data-ck-phrase]').length!==1||$('.ck-guide-quick .path-steps').length!==4||$('[data-ck-preview]').length!==5)throw Error('Chat Kit guide structure invalid: '+l);
+ if($('aside.ck-guide-install pre').length!==1||$('aside.ck-guide-audience li').length!==3||$('h2 + .ck-guide-mode .ck-guide-mode-note[data-ck-phrase]').length!==1||$('.ck-guide-section > h3 + .ck-guide-menu-instruction').length!==1||$('.ck-guide-quick .path-steps').length!==4||$('[data-ck-preview]').length!==5)throw Error('Chat Kit guide structure invalid: '+l);
 }

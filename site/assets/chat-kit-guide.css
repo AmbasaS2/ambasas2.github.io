@@ -21,7 +21,8 @@
 .ck-guide-text{margin:0;line-height:1.62;overflow-wrap:anywhere;white-space:pre-wrap;user-select:text}
 .ck-guide-translation{margin:6px 0 0;color:var(--ck-muted);font-size:1em;line-height:1.55}
 .ck-guide-popup{font-size:1em;border:1px solid var(--ck-border);border-radius:11px;background:var(--ck-surface);box-shadow:0 5px 16px #0001;min-width:0;padding:7px;display:grid;gap:3px}
-.ck-guide-menu-head{display:grid;gap:3px;border-bottom:1px solid var(--ck-border);padding:4px 5px 8px;margin-bottom:3px;font-size:1em}
+/* The panel is 90% of the site font; 8/9 of that yields 80% for chat information. */
+.ck-guide-menu-head{display:grid;gap:3px;border-bottom:1px solid var(--ck-border);padding:4px 5px 8px;margin-bottom:3px;font-size:88.8888889%}
 .ck-guide-info-row{display:flex;align-items:baseline;gap:8px;min-width:0}
 .ck-guide-info-row>span:first-child:not(:only-child){color:var(--ck-muted);flex:none}
 .ck-guide-info-row>span:last-child{min-width:0;overflow-wrap:anywhere}
