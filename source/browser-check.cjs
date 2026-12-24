@@ -86,7 +86,7 @@ fs.mkdirSync(out,{recursive:true});
       assert.ok(state.glyphs.every(g=>g.font==='StudioFA'&&g.code>=0xf000&&g.hidden==='true'),'Font Awesome project and navigation glyphs');
       assert.ok(state.toolbar.every(g=>g.font==='StudioFA'&&g.content!=='none'),'Font Awesome toolbar glyphs');
       assert.ok(state.toolbar.at(-1).content.includes(mode==='dark'?'\uf185':'\uf186'),'Theme toggle uses sun/moon according to destination');
-      const expected=['comments','map','language','folder-open','diagram-project','book','scale-balanced','globe','book-open','headphones','gem','seedling','hat-wizard','images'];
+      const expected=['comments','map','language','folder-open','wrench','diagram-project','book','scale-balanced','globe','book-open','headphones','gem','seedling','hat-wizard','images'];
       assert.deepEqual(state.glyphs.slice(0,expected.length).map(g=>g.name),expected);
       if(state.homeNames.length){assert.equal(state.tones.length,3,'Three subdued accent tones');assert.match(state.ornament,mode==="dark"?/anon-ghost-emoji-dark\.svg/:/anon-ghost-emoji\.svg/);assert.deepEqual(state.homeNames,['Remus Lupin','Sirius Black','Regulus Black','George Weasley']);}
     };
