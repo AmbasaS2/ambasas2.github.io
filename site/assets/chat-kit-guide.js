@@ -5,7 +5,7 @@ function mountGuide(parent,korean=false,kind="menu",withPhrase=false){
   const button=(text,fn,cls='')=>{const e=make('button','ck-guide-button '+cls,text);e.type='button';e.addEventListener('click',fn);return e;};
   const note=txt=>make('p','ck-guide-note',txt);
   const row=(cls='ck-guide-actions')=>make('div',cls);
-  const title=txt=>make('h3','ck-guide-title',txt);
+  const title=txt=>{const e=make('div','ck-guide-title',txt);e.setAttribute('role','heading');e.setAttribute('aria-level','4');return e;};
   const label=(txt,input)=>{const l=make('label','ck-guide-label',txt);l.append(input);return l;};
   const field=(value='',type='text')=>{const e=make('input','ck-guide-input');e.type=type;e.value=value;return e;};
   const area=(value='',n=3)=>{const e=make('textarea','ck-guide-input');e.rows=n;e.value=value;return e;};
@@ -17,23 +17,25 @@ function mountGuide(parent,korean=false,kind="menu",withPhrase=false){
   const defaults=()=>({contextMenu:true,mobileDoubleTap:true,selectionEdit:true,info:{profile:false,model:true,preset:true,historyTokens:true,labels:true},menu:Object.fromEntries(Object.keys(itemLabels).map(k=>[k,true]))});
   let editorSelection=null,selectionTimer=null;
   const tab=kind==='edit'?'edit':kind==='settings'?'settings':'menu', initialPage=['alias','connection'].includes(kind)?kind:'main';
-  let settings=defaults(),selected=sampleCount-1,page=initialPage,hidden=Array(sampleCount).fill(false),snippet=makeSnippet(),aliasOn=false,aliasSource='',aliasReplacement='user',info={profile:'Story profile',model:'Example model',preset:'Story',historyTokens:'16,566t'},sampling={temperature:'0.8',top_p:'0.9',max_tokens:'1024'},samplePresets=[],statusText='',draft=null;
+  let settings=defaults(),selected=sampleCount-1,page=initialPage,hidden=Array(sampleCount).fill(false),snippet=makeSnippet(),aliasOn=false,aliasSource='',aliasReplacement='user',info={profile:'Story profile',model:'Example model',preset:'Story',historyTokens:'16,566t'},sampling={temperature:'0.8',top_p:'0.9',max_tokens:'1024'},samplePresets=[],statusText='',draft=null,confirmation=null;
   const root=make('section','ck-guide'),body=make('div','ck-guide-body'),status=make('p','ck-guide-status');
   status.setAttribute('role','status');status.setAttribute('aria-live','polite');
   parent.append(root);root.append(body,status);
   function statusSet(text){statusText=text;status.textContent=text;}
   const aliasNames=value=>[...new Set(String(value??'').split(/[,，]/u).map(s=>s.trim()).filter(Boolean))];
-  function reset(){window.getSelection()?.removeAllRanges();settings=defaults();selected=sampleCount-1;page=initialPage;hidden=Array(sampleCount).fill(false);snippet=makeSnippet();aliasOn=false;aliasSource='';aliasReplacement='user';info={profile:'Story profile',model:'Example model',preset:'Story',historyTokens:'16,566t'};sampling={temperature:'0.8',top_p:'0.9',max_tokens:'1024'};samplePresets=[];draft=null;statusSet('');draw();}
+  function reset(){window.getSelection()?.removeAllRanges();settings=defaults();selected=sampleCount-1;page=initialPage;hidden=Array(sampleCount).fill(false);snippet=makeSnippet();aliasOn=false;aliasSource='';aliasReplacement='user';info={profile:'Story profile',model:'Example model',preset:'Story',historyTokens:'16,566t'};sampling={temperature:'0.8',top_p:'0.9',max_tokens:'1024'};samplePresets=[];draft=null;confirmation=null;statusSet('');draw();}
   function menuItem(txt,glyph,fn,{sub=false,tail='',disabled=false,danger=false}={}){
     const b=make('button','ck-guide-menu-item'+(danger?' danger':''));b.type='button';b.disabled=disabled;
     b.append(make('span','ck-guide-glyph',glyph),make('span','',txt));if(sub||tail)b.append(make('span','ck-guide-tail',sub?'›':tail));
     b.addEventListener('click',fn);return b;
   }
-  function headBack(box,txt){const line=row('ck-guide-top');if(page!==initialPage||kind==='menu')line.append(button('‹ '+t('Back','뒤로'),()=>{page=['model','preset','profile','sampling'].includes(page)?'connection':'main';draw();}));line.append(title(txt));box.append(line);}
+  function headBack(box,txt,view){const line=row('ck-guide-top');if(view!==initialPage)line.append(button('‹ '+t('Back','뒤로'),()=>{page=['model','preset','profile','sampling'].includes(view)?'connection':initialPage;draw();}));line.append(title(txt));box.append(line);}
   function divider(box){if(box.childElementCount&&!box.lastElementChild.classList.contains('ck-guide-line'))box.append(make('div','ck-guide-line'));}
-  function submenu(id){page=id;draw();}
-  function confirmDialog(txt,fn,action){page='confirm';draw();const box=body.querySelector('.ck-guide-popup');box.replaceChildren(title(txt));const actions=row();actions.append(button(t('Cancel','취소'),()=>{page='main';draw();}),button(action,()=>{fn();page='main';draw();},'danger'));box.append(actions);}
-  function copy(){statusSet(t('Copies to the clipboard.','클립보드에 복사됩니다.'));}
+  function submenu(id){confirmation=null;page=id;statusSet('');draw();}
+  function closeDetail(){confirmation=null;page=initialPage;draw();}
+  function confirmDialog(key,txt,fn,action){confirmation={key,txt,fn,action};page='confirm';statusSet('');draw();}
+  function immediate(text){statusSet(text);if(page!==initialPage)closeDetail();}
+  function copy(){immediate(t('Copies to the clipboard.','클립보드에 복사됩니다.'));}
   function hideRange(a,b,unhide){let count=0;for(let i=a;i<=b;i++)if(hidden[i]===unhide){hidden[i]=!unhide;count++;}statusSet(unhide?t(count+' message(s) will be unhidden.','메시지 '+count+'개의 숨김이 해제됩니다.'):t(count+' message(s) will be hidden.','메시지 '+count+'개가 숨겨집니다.'));page='main';draw();}
   function removeRange(a,b){const count=b-a+1;statusSet(t(count+' message(s) will be deleted.','메시지 '+count+'개가 삭제됩니다.'));}
   function jump(i){if(!Number.isInteger(i)||i<0||i>=sampleCount)return;selected=i;page='main';statusSet(t('Moves to message #'+i,'메시지 #'+i+'로 이동합니다.'));draw();}
@@ -42,52 +44,52 @@ function mountGuide(parent,korean=false,kind="menu",withPhrase=false){
       const infoBox=make('div','ck-guide-menu-head');
       for(const k of keys){const line=make('div','ck-guide-info-row');if(settings.info.labels)line.append(make('span','',infoLabels[k]));line.append(make('span','',info[k]));infoBox.append(line);}box.append(infoBox);
     }
-    const add=(k,glyph,fn,opts={})=>{if(settings.menu[k])box.append(menuItem(itemLabels[k],glyph,fn,opts));};
-    add('undo','↶',()=>statusSet(t('Restores the text before editing.','문장 수정 이전 상태로 되돌립니다.')));
+    const add=(k,glyph,fn,opts={})=>{if(!settings.menu[k])return;const el=menuItem(itemLabels[k],glyph,fn,opts);const destination=k==='rangeHide'?'visibility':k;const expanded=page===destination||(k==='connection'&&['model','preset','profile','sampling'].includes(page))||(page==='confirm'&&confirmation?.key===k);if(!preview&&(opts.sub||['swipes','reload','remove','truncate'].includes(k))){el.setAttribute('aria-expanded',String(expanded));if(expanded)el.classList.add('ck-guide-selected');}box.append(el);};
+    add('undo','↶',()=>immediate(t('Restores the text before editing.','문장 수정 이전 상태로 되돌립니다.')));
     add('copy','⧉',copy);
     if(withPhrase)add('copyTranslation','⧉',copy);
-    add('swipes','⌫',()=>confirmDialog(t('Keep the current swipe only?','현재 스와이프만 남기시겠습니까?'),()=>statusSet(t('Only the current swipe remains.','현재 스와이프만 남습니다.')),itemLabels.swipes));
-    add('jump','↕',()=>submenu('jump'),{sub:true});add('alias','◉',()=>submenu('alias'),{sub:true});add('connection','⚙',()=>submenu('connection'),{sub:true});add('reload','↻',()=>confirmDialog(t('Refresh SillyTavern?','ST를 새로고침하시겠습니까?'),()=>{aliasOn=false;statusSet(t('Refreshes SillyTavern.','ST가 새로고침됩니다.'));},itemLabels.reload));
+    add('swipes','⌫',()=>confirmDialog('swipes',t('Keep the current swipe only?','현재 스와이프만 남기시겠습니까?'),()=>statusSet(t('Only the current swipe remains.','현재 스와이프만 남습니다.')),itemLabels.swipes));
+    add('jump','↕',()=>submenu('jump'),{sub:true});add('alias','◉',()=>submenu('alias'),{sub:true});add('connection','⚙',()=>submenu('connection'),{sub:true});add('reload','↻',()=>confirmDialog('reload',t('Refresh SillyTavern?','ST를 새로고침하시겠습니까?'),()=>{aliasOn=false;statusSet(t('Refreshes SillyTavern.','ST가 새로고침됩니다.'));},itemLabels.reload));
     if(settings.menu.hide||settings.menu.rangeHide)divider(box);
     if(settings.menu.hide)box.append(menuItem(hidden[selected]?t('Unhide this message','이 메시지만 숨김 해제'):t('Hide this message','이 메시지만 숨기기'),'◉',()=>hideRange(selected,selected,hidden[selected])));
     add('rangeHide','◉',()=>submenu('visibility'),{sub:true});
     if(settings.menu.remove||settings.menu.truncate)divider(box);
-    add('remove','×',()=>confirmDialog(t('Delete 1 message?','메시지 1개를 삭제하시겠습니까?'),()=>removeRange(selected,selected),t('Delete','삭제')),{danger:true});
-    add('truncate','✂',()=>confirmDialog(t('Delete '+(sampleCount-selected)+' message(s)?','메시지 '+(sampleCount-selected)+'개를 삭제하시겠습니까?'),()=>removeRange(selected,sampleCount-1),t('Delete','삭제')),{danger:true});
+    add('remove','×',()=>confirmDialog('remove',t('Delete 1 message?','메시지 1개를 삭제하시겠습니까?'),()=>removeRange(selected,selected),t('Delete','삭제')),{danger:true});
+    add('truncate','✂',()=>confirmDialog('truncate',t('Delete '+(sampleCount-selected)+' message(s)?','메시지 '+(sampleCount-selected)+'개를 삭제하시겠습니까?'),()=>removeRange(selected,sampleCount-1),t('Delete','삭제')),{danger:true});
     if(box.lastElementChild?.classList.contains('ck-guide-line'))box.lastElementChild.remove();
     if(!box.childElementCount)box.append(note(t('All menu items are hidden.','표시할 메뉴 항목이 없습니다.')));
   }
-  function popup(box){
-    if(page==='main'){mainMenu(box);return;}
-    if(page==='confirm')return;
-    if(page==='jump'){
-      headBack(box,itemLabels.jump);[[t('First','처음'),0],[t('Middle','중간'),Math.floor((sampleCount-1)/2)],[t('Latest','최신'),sampleCount-1]].forEach(([txt,i])=>box.append(menuItem(txt,'↕',()=>jump(i))));
+  function popup(box,view=page){
+    if(view==='main'){mainMenu(box);return;}
+    if(view==='confirm'&&confirmation){const {txt,fn,action}=confirmation;box.append(title(txt));const actions=row();actions.append(button(t('Cancel','취소'),closeDetail),button(action,()=>{fn();closeDetail();},'danger'));box.append(actions);return;}
+    if(view==='jump'){
+      headBack(box,itemLabels.jump,view);[[t('First','처음'),0],[t('Middle','중간'),Math.floor((sampleCount-1)/2)],[t('Latest','최신'),sampleCount-1]].forEach(([txt,i])=>box.append(menuItem(txt,'↕',()=>jump(i))));
       const number=field(String(selected),'number');number.min='0';number.max=String(sampleCount-1);box.append(label(t('Message number','메시지 번호'),number),button(t('Go','이동'),()=>jump(Number(number.value))));return;
     }
-    if(page==='alias'){
-      headBack(box,itemLabels.alias);const from=field(aliasSource),to=field(aliasReplacement);from.placeholder=t('Name, full name','이름, 전체 이름');
+    if(view==='alias'){
+      headBack(box,itemLabels.alias,view);const from=field(aliasSource),to=field(aliasReplacement);from.placeholder=t('Name, full name','이름, 전체 이름');
       box.append(label(t('Names to hide (comma-separated)','대상 이름'),from),label(t('Display as','표시할 이름'),to));
       const actions=row();if(aliasOn)actions.append(button(t('Unmask','해제'),()=>{aliasOn=false;statusSet(t('Name masking is removed.','이름 가리기가 해제됩니다.'));draw();}));
       actions.append(button(t('Apply','적용'),()=>{const names=aliasNames(from.value);if(!names.length||!to.value.trim()){statusSet(t('Enter both the target and display names.','대상 이름과 표시할 이름을 입력하세요.'));return;}aliasSource=names.join(', ');aliasReplacement=to.value.trim();aliasOn=true;statusSet(aliasSource+' → '+aliasReplacement);draw();},'primary'));box.append(actions);return;
     }
-    if(page==='visibility'){
-      headBack(box,itemLabels.rangeHide);
+    if(view==='visibility'){
+      headBack(box,itemLabels.rangeHide,view);
       const ranges=[[0,selected,t('First through here','처음부터 여기까지')],[selected,sampleCount-1,t('Here through latest','여기부터 최신까지')]];
       for(const [a,b,txt] of ranges){for(const unhide of [false,true]){const count=hidden.slice(a,b+1).filter(v=>v===unhide).length;box.append(menuItem(txt+(unhide?t(' unhide',' 숨김 해제'):t(' hide',' 숨기기')),'◉',()=>hideRange(a,b,unhide),{tail:String(count),disabled:count===0}));}divider(box);}
       if(box.lastElementChild?.classList.contains('ck-guide-line'))box.lastElementChild.remove();return;
     }
-    if(page==='connection'){
-      headBack(box,itemLabels.connection);for(const k of ['model','preset','profile'])box.append(menuItem(infoLabels[k],'⚙',()=>submenu(k),{sub:true,tail:info[k]}),note(info[k]));
+    if(view==='connection'){
+      headBack(box,itemLabels.connection,view);for(const k of ['model','preset','profile'])box.append(menuItem(infoLabels[k],'⚙',()=>submenu(k),{sub:true,tail:info[k]}),note(info[k]));
       box.append(menuItem(t('Sampling settings','샘플링 설정'),'≡',()=>submenu('sampling'),{sub:true}));return;
     }
-    if(['model','preset','profile'].includes(page)){
-      const k=page;headBack(box,infoLabels[k]);
+    if(['model','preset','profile'].includes(view)){
+      const k=view;headBack(box,infoLabels[k],view);
       const values=k==='model'?['Example model','Example small model']:k==='preset'?['Story','Concise']:['Story profile','Default profile'];
       for(const v of values)box.append(menuItem(v,v===info[k]?'✓':'○',()=>{info[k]=v;page='connection';statusSet(t('Example setting applied.','예시 설정을 적용했습니다.'));draw();}));
       return;
     }
-    if(page==='sampling'){
-      headBack(box,t('Sampling settings','샘플링 설정'));const inputs={};for(const [k,txt] of [['temperature','Temperature'],['top_p','Top P'],['max_tokens','Max tokens']]){const i=field(sampling[k],'number');i.step=k==='max_tokens'?'1':'0.1';inputs[k]=i;box.append(label(txt,i));}
+    if(view==='sampling'){
+      headBack(box,t('Sampling settings','샘플링 설정'),view);const inputs={};for(const [k,txt] of [['temperature','Temperature'],['top_p','Top P'],['max_tokens','Max tokens']]){const i=field(sampling[k],'number');i.step=k==='max_tokens'?'1':'0.1';inputs[k]=i;box.append(label(txt,i));}
       const values=()=>Object.fromEntries(Object.entries(inputs).map(([k,i])=>[k,i.value]));
       const n=field('');n.placeholder=t('Preset name','프리셋 이름');box.append(label(t('Save preset','프리셋 저장'),n));
       const action=row();action.append(button(t('Save','저장'),()=>{if(n.value.trim()){samplePresets.push({name:n.value.trim(),values:values()});draw();}}),button(t('Apply','적용'),()=>{sampling=values();page='connection';statusSet(t('Example sampling applied.','예시 샘플링을 적용했습니다.'));draw();},'primary'));box.append(action);
@@ -95,11 +97,15 @@ function mountGuide(parent,korean=false,kind="menu",withPhrase=false){
     }
   }
   function menuDemo(){
-    const compact=['alias','connection','model','preset','profile','sampling','confirm','visibility','jump'].includes(page);
-    const box=make('div','ck-guide-popup ck-guide-menu-only'+(compact?' ck-guide-menu-wide':''));
-    popup(box);
+    const layout=make('div','ck-guide-menu-layout');
+    const base=make('div','ck-guide-popup ck-guide-menu-only ck-guide-menu-main'+(initialPage!=='main'?' ck-guide-menu-wide':''));
+    popup(base,initialPage);layout.append(base);
+    if(page!==initialPage){
+      const detail=make('div','ck-guide-popup ck-guide-menu-only ck-guide-menu-wide ck-guide-menu-detail');
+      popup(detail,page);layout.append(detail);
+    }
     const actions=row('ck-guide-demo-reset');actions.append(button(t('Reset example','초기화'),reset));
-    body.append(box,actions);
+    body.append(layout,actions);
   }
   function settingsDemo(){
     const split=make('div','ck-guide-split'),form=make('div','ck-guide-settings'),preview=make('div','ck-guide-popup');

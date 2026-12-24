@@ -370,6 +370,45 @@ fs.mkdirSync(out,{recursive:true});
         assert.ok(Math.abs(scales.info-.8)<.015,lang+' chat information font scale '+scales.info);
         assert.ok(Math.abs(scales.item-.9)<.015,lang+' menu item font scale '+scales.item);
       }
+      // Opening a confirmation or nested menu must preserve the main menu.
+      const primary=ckMenu.locator('.ck-guide-menu-main'),detail=ckMenu.locator('.ck-guide-menu-detail');
+      const itemCount=await primary.locator('.ck-guide-menu-item').count();
+      const checkDetail=async()=>{
+        assert.equal(await primary.isVisible(),true);
+        assert.equal(await primary.locator('.ck-guide-menu-item').count(),itemCount);
+        assert.equal(await detail.isVisible(),true);
+        const state=await ckMenu.evaluate(el=>{
+          const rect=node=>{const r=node.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+          const base=parseFloat(getComputedStyle(el.parentElement).fontSize);
+          const main=el.querySelector('.ck-guide-menu-main'),detail=el.querySelector('.ck-guide-menu-detail');
+          return {layout:rect(el.querySelector('.ck-guide-menu-layout')),main:rect(main),detail:rect(detail),title:parseFloat(getComputedStyle(detail.querySelector('.ck-guide-title')).fontSize)/base};
+        });
+        assert.ok(Math.abs(state.title-.9)<.015,lang+' popup title font scale '+state.title);
+        if(state.layout.width>=state.main.width+state.detail.width+12-1)assert.ok(state.detail.x>=state.main.right+10&&Math.abs(state.detail.y-state.main.y)<2,lang+' detail beside menu');
+        else assert.ok(state.detail.y>=state.main.bottom+10,lang+' detail below menu');
+      };
+      for(const name of (lang==='ko'?['스와이프 청소','ST 새로고침','이 메시지만 삭제','최신까지 삭제']:['Clean swipes','Refresh ST','Delete this message','Delete through latest'])){
+        await primary.getByText(name,{exact:true}).click();await checkDetail();
+        assert.equal(await ckMenu.locator('.ck-guide-status').innerText(),'');
+        await detail.getByRole('button',{name:lang==='ko'?'취소':'Cancel',exact:true}).click();
+        assert.equal(await detail.count(),0);assert.equal(await primary.locator('.ck-guide-menu-item').count(),itemCount);
+      }
+      const swipesText=lang==='ko'?'스와이프 청소':'Clean swipes';
+      await primary.getByText(swipesText,{exact:true}).click();
+      await detail.getByRole('button',{name:swipesText,exact:true}).click();
+      assert.equal(await detail.count(),0);
+      assert.match(await ckMenu.locator('.ck-guide-status').innerText(),lang==='ko'?/현재 스와이프만 남습니다/:/Only the current swipe remains/);
+      for(const name of (lang==='ko'?['채팅 바로가기','이름 가리기','범위 숨기기 / 해제','연결 설정']:['Jump to chat position','Capture alias','Hide / unhide range','Connection settings'])){
+        await primary.getByText(name,{exact:true}).click();await checkDetail();
+        await detail.getByRole('button',{name:lang==='ko'?/뒤로/:/Back/}).click();assert.equal(await detail.count(),0);
+      }
+      const connection=page.locator('[data-ck-preview="connection"]');
+      await connection.locator('.ck-guide-menu-main').getByText(lang==='ko'?'모델':'Model',{exact:true}).click();
+      assert.equal(await connection.locator('.ck-guide-menu-main').isVisible(),true);
+      assert.equal(await connection.locator('.ck-guide-menu-detail').isVisible(),true);
+      await connection.locator('.ck-guide-menu-detail').getByText('Example small model',{exact:true}).click();
+      assert.equal(await connection.locator('.ck-guide-menu-detail').count(),0);
+      assert.match(await connection.locator('.ck-guide-menu-main').innerText(),/Example small model/);
     }
     await visit('ko/phrase-desk.html');
     await page.locator('.copy-install').click();
@@ -1297,6 +1336,20 @@ fs.mkdirSync(out,{recursive:true});
       }
     }
     assert.deepEqual(overflow,[],'mobile overflow');
+    await m.goto(base+'ko/chat-kit.html');
+    const mobileCK=m.locator('[data-ck-preview="menu"]');
+    await mobileCK.locator('.ck-guide-menu-main').getByText('스와이프 청소',{exact:true}).click();
+    const mobilePanels=await mobileCK.evaluate(el=>{
+      const primary=el.querySelector('.ck-guide-menu-main').getBoundingClientRect();
+      const detail=el.querySelector('.ck-guide-menu-detail').getBoundingClientRect();
+      const title=el.querySelector('.ck-guide-menu-detail .ck-guide-title');
+      return {mainBottom:primary.bottom,detailTop:detail.top,detailRight:detail.right,titleRatio:parseFloat(getComputedStyle(title).fontSize)/parseFloat(getComputedStyle(el.parentElement).fontSize)};
+    });
+    assert.ok(mobilePanels.detailTop>=mobilePanels.mainBottom+10,'mobile Chat Kit detail below menu');
+    assert.ok(mobilePanels.detailRight<=390&&Math.abs(mobilePanels.titleRatio-.9)<.015,'mobile Chat Kit compact title and fit');
+    assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=2),'mobile Chat Kit popup overflow');
+    await mobileCK.locator('.ck-guide-menu-detail').getByRole('button',{name:'취소',exact:true}).click();
+    assert.equal(await mobileCK.locator('.ck-guide-menu-detail').count(),0);
     await m.goto(base+'ko/index.html');await m.screenshot({path:out+'/mobile-home.png',fullPage:true});
     await m.locator('#menu').click();
     assert.equal(await m.locator('#sidebar').isVisible(),true);
