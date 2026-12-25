@@ -12,6 +12,8 @@ async function checkMemoryDialogs(page){
  assert.ok(await expanded.locator('[data-mbf="largeFormat"]').evaluate(x=>x.readOnly&&x.value.length>0));
  await expanded.locator('[data-mb="studio-cancel"]').click();
  await dialog.locator('[data-mb="dismiss"]').first().click();
+ const section=page.locator('details').filter({has:page.locator('#sloth-hide')}).last();
+ if(!await section.evaluate(x=>x.open))await section.locator(':scope > summary').click();
  await page.locator('[data-memory-preview="chat-settings"] [data-mb="launch:chat-settings"]').click();
  const adv=page.locator('dialog[open][data-float="advanced"]');
  assert.ok(await adv.locator('[data-mbf="googlePreview"]').isVisible());
