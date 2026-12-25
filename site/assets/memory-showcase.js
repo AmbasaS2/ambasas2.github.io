@@ -145,7 +145,44 @@ function settings(root){
  const orderLabels={instructions:t('지시문','Instructions'),additionalContext:t('추가 컨텍스트','Additional context'),previousMemories:t('이전 기억','Previous memories'),sceneTranscript:t('수집할 대화','Scene transcript'),priorEntry:t('기존 항목','Prior entry'),sceneText:t('장면 본문','Scene text'),responseFormat:t('응답 형식','Response format'),acceptedSummaries:t('승인된 요약','Accepted summaries'),previousSummary:t('이전 요약','Previous summary'),sourceEntries:t('원본 항목','Source entries')};
  const orderEditor=()=>{const list=s.orderDraft[s.orderType];return box(t('요약 프롬프트 순서 설정','Prompt block order'),row(t('프롬프트 종류','Prompt type'),sel('orderType',[['summary',t('요약','Summary')],['sidePrompt',t('사이드 프롬프트','Side prompt')],['consolidation',t('기억 통합','Consolidation')]],s.orderType))+list.map((key,i)=>'<div class="mb-list-line"><span>'+e((i+1)+'. '+orderLabels[key])+'</span>'+actions(btn('order-move:'+i+':-1','↑','quiet',i===0),btn('order-move:'+i+':1','↓','quiet',i===list.length-1))+'</div>').join('')+actions(btn('order-reset',t('기본 순서','Default order'),'quiet'),btn('order-cancel',cancel(),'quiet'),primary('order-save',save()))+info(t('두 모드에 공통으로 적용됩니다.','Shared by both modes.')))};
  const advAI=()=>check('remember',t('이 채팅 수집 AI 별도 기억','Remember collection AI for this chat'),s.remember)+(s.remember?row(t('수집 AI','Collection AI'),profile('profile')):'')+row(t('요약 검증 AI','Summary verification AI'),profile('verifyAI'))+row(t('초안 번역 AI','Draft translation AI'),profile('translationAI'))+row(t('기억 정비소 AI','Memory Workshop AI'),profile('workshopAI'))+row(t('최대 응답 토큰','Max response tokens'),number('max',s.max,1))+row(t('AI 요청 타임아웃 (초)','AI request timeout (sec)'),number('timeout',s.timeout,0))+actions(btn('prompt-order',t('요약 프롬프트 순서 설정','Prompt block order')))+(s.help==='order'?orderEditor():'');
- const chatSettings=()=>check('link',t('캐릭터 로어북 자동 연동','Automatically link character lorebooks'),s.link)+check('rollback',t('메시지 삭제 시 자동 롤백','Automatic rollback on message deletion'),s.rollback)+companionRow('applyStloBudget',t('예산관리기 권장 설정 자동 적용','Apply recommended STLO settings automatically'),s.applyStloBudget,t('최초 수집 완료 후 메모리북 전용 로어북에 STLO 권장 설정을 적용합니다. 사용자가 직접 변경한 설정은 유지됩니다.','After the first collection, apply recommended STLO settings to dedicated Memory Books lorebooks. Your own settings are preserved.'))+companionRow('translateCollected',t('수집된 기억 자동 번역 연동 (로북매)','Automatically translate collected memories'),s.translateCollected,t('저장 후 로어북 매니저에서 선택한 항목만 번역합니다. 원문과 번역 언어가 같으면 미리 본 번역을 재사용합니다. 빠진 항목에는 추가 AI 요청이 발생할 수 있습니다.','After saving, Lorebook Manager translates only selected fields. It reuses previews when the source text and target language match. Missing fields may require additional AI requests.'))+check('hide',t('/hide 처리','Hide after collection'),s.hide)+(s.hide?row(t('남길 최근 수집 메시지 수','Recent collected messages to keep'),number('keep',s.keep,0,50)):'');
+ const chatSettings=()=>check('link',t('캐릭터 로어북 자동 연동','Automatically link character lorebooks'),s.link)+check('rollback',t('메시지 삭제 시 자동 롤백','Automatic rollback on message deletion'),s.rollback)+companionRow('applyStloBudget',t('예산관리기 권장 설정 자동 적용','Apply recommended STLO settings automatically'),s.applyStloBudget,t('최초 수집 완료 후 메모리북 전용 로어북에 STLO 권장 설정을 적용합니다. 사용자가 직접 변경한 설정은 유지됩니다.','After the first collection, apply recommended STLO settings to dedicated Memory Books lorebooks. Your own settings are preserved.'))+companionRow('googlePreview',t('미리보기 Google 번역 사용','Use Google Translate for previews'),s.googlePreview,t('실제 확장에서 번역을 누르면 원문이 Google로 전송됩니다. 이 체험에서는 전송하지 않습니다.','In the extension, translating sends source text to Google. This demo sends nothing.'))+companionRow('translateCollected',t('수집된 기억 자동 번역 연동 (로북매)','Automatically translate collected memories'),s.translateCollected,t('저장 후 로어북 매니저에서 선택한 항목만 번역합니다. 원문과 번역 언어가 같으면 AI 미리보기를 재사용할 수 있습니다. Google 미리보기는 제외됩니다. 빠진 항목에는 추가 AI 요청이 발생할 수 있습니다.','After saving, Lorebook Manager translates only selected fields. It can reuse AI previews (never Google previews) when the source text and target language match. Missing fields may require additional AI requests.'))+info((s.googlePreview?t('Google 미리보기 · 원문 저장','Google preview · Save original'):t('AI 미리보기 · 원문 저장','AI preview · Save original'))+' · '+(s.translateCollected?t('로북매 설정에 따라 번역','Translate per Manager settings'):t('자동 번역 꺼짐','Auto-translation off')))+check('hide',t('/hide 처리','Hide after collection'),s.hide)+(s.hide?row(t('남길 최근 수집 메시지 수','Recent collected messages to keep'),number('keep',s.keep,0,50)):'');
+ const kinds={summary:t('요약','Summary'),side:t('사이드','Side'),compress:t('압축','Compress'),merge:t('병합','Merge'),split:t('분할','Split')};
+ const advanced={'advanced-ai':t('AI 설정','AI'),'chat-settings':t('기억 관리','Memory'),'mini-settings':t('표시 및 알림','Display'),debug:t('디버그','Debug')};
+ const tabs=(group,labels,active)=>'<div class="mb-tabs mb-demo-tabs">'+Object.entries(labels).map(([key,label])=>tab(group+':'+key,label,key===active)).join('')+'</div>';
+ const samples={summary:'Collect completed events. Keep the timeline and consequences.',side:'Write a diary entry in the first person.',compress:'Preserve key decisions in {{target_chars}} characters ({{keep_percent}}%).',merge:'Combine {{scene_count}} related Scenes in chronological order.',split:'Separate distinct events from {{scene_count}} source Scene(s).'};
+ const formats={summary:'{"events":[…],"edits":[]}',side:'Date · Diary entry',compress:'{"scene":"…"}',merge:'{"title":"…","content":"…","keywords":["…"]}',split:'{"parts":[…]}'};
+ const copies=new Map(),drafts=new Map();
+ let page=p,kind='summary',view='',expanded=false,editing=false;
+ const key=()=>kind==='summary'?kind+s.prompt:kind;
+ const limits={default:t('분량 제한 없음','No length limit'),dense:t('목표 520단어','Target 520 words'),compact:t('목표 320단어','Target 320 words'),core:t('목표 170단어','Target 170 words')};
+ function resetDraft(){
+   const copy=drafts.get(key())||copies.get(key());
+   editing=!!copy;
+   s.instructions=copy?.text??samples[kind]+(kind==='summary'?' '+limits[s.prompt]:'');
+   s.format=copy?.format??formats[kind];
+ }
+ const field=(label,n,val,locked)=>row(label,area(n,val).replace('<textarea','<textarea'+(locked?' readonly':'')));
+ const expand=(action,label)=>'<button type="button" class="mb-btn quiet" data-mb="'+action+'" title="'+e(label)+'" aria-label="'+e(label)+'">⛶</button>';
+ function studio(){
+   const names={instructions:t('작성 지침','Instructions'),format:t('응답 형식','Response format'),full:t('전체 프롬프트','Full prompt')};
+   if(expanded){
+     const locked=view==='full'||!editing||(view==='format'&&kind!=='side');
+     const val=view==='full'?[s.largeText,s.largeFormat,'{{Scene}}'].join('\n\n'):view==='format'?s.largeFormat:s.largeText;
+     return tabs('view',names,view)+field(names[view],view==='full'?'full':view==='format'?'largeFormat':'largeText',val,locked)+
+       info(locked?t('읽기 전용 · 축약 예시','Read only · Short example'):t('적용한 뒤 원래 편집기에서 저장하세요.','Apply, then save in the editor.'))+
+       actions(btn('studio-cancel',editing?cancel():close()),editing?primary('studio-apply',t('적용','Apply')):'');
+   }
+   return tabs('kind',kinds,kind)+
+     (kind==='summary'?row(t('요약 프롬프트','Summary prompt'),sel('prompt',promptNames,s.prompt)):info(kind==='side'?'Diary':kinds[kind]))+
+     field(names.instructions,'instructions',s.instructions,!editing)+
+     actions(expand('prompt-view',t('크게 보기','Expand')),btn('prompt-copy',t('복제','Duplicate'),'quiet'),primary('prompt-save',save(),!editing))+
+     (kind==='side'?field(names.format,'format',s.format,!editing)+actions(expand('format-view',t('응답 형식 크게 보기','Expand response format'))):'')+
+     info((editing?t('연습용 사본','Practice copy'):t('기본 예시 · 복제 후 수정','Example · Duplicate to edit'))+(kind==='summary'?' · '+limits[s.prompt]:''));
+ }
+ if(p==='prompts'){
+   resetDraft();
+   root.addEventListener('change',ev=>{if(ev.target.dataset.mbf==='prompt'){resetDraft();s.notice=''}});
+ }
  function draw(){
   let body='',head=actualTitle;
   if(p==='mode'){
@@ -154,17 +191,23 @@ function settings(root){
   else if(p==='overview-books'){head=t('현재 기억','Current memories');body='<div class="mb-tabs">'+tab('books:nexus','🧭 Nexus',s.tabBooks==='nexus')+tab('books:memory','📕 Memory',s.tabBooks==='memory')+'</div>'+(s.tabBooks==='nexus'?nexusRows:sceneRows).map((r,i)=>memoryRecord(r,s.tabBooks+i,s.translated,s.open[s.tabBooks+i])).join('');}
   else if(p==='branch'){body=drawer(t('고급 설정','Advanced settings'),drawer(t('채팅별 로어북 / 분기','Chat-specific books / branching'),row(t('기억 사용 범위','Memory scope'),sel('scope',[['shared',t('캐릭터 공용 기억','Character-shared memories')],['separate',t('이 채팅에만 로어북 따로 지정','Use separate books for this chat')]],s.scope))+(s.scope==='separate'?books()+row(t('분기 채팅','Branch chat'),sel('branch',[['copy',t('원본 로어북 복사','Copy original books')],['empty',t('빈 로어북으로 시작','Start with empty books')]],s.branch))+help(t('원본 복사는 마지막 저장 시점이 일치할 때 가능합니다.','Copy requires matching last-save checkpoints.')):''),true),true);}
   else if(p==='ai'){body=drawer(t('수집 설정','Collection settings'),row(t('수집에 사용할 AI','Memory collection AI'),profile('profile'))+check('verify',t('요약 검증 및 재시도','Review and retry summaries'),s.verify)+(s.verify?row(t('요약 검증 AI','Summary verification AI'),profile('verifyAI')):'')+info(s.verify?t('검증 요청이 최대 한 번 더 발생할 수 있습니다.','May make one extra review request.'):t('요약 검증 꺼짐','Summary verification off')),true,profiles.find(x=>x[0]===s.profile)?.[1]);}
-  else if(p==='prompts'){const limits={default:t('분량 제한 없음','No length limit'),dense:t('목표 520단어','Target 520 words'),compact:t('목표 320단어','Target 320 words'),core:t('목표 170단어','Target 170 words')};body=drawer(t('수집 설정','Collection settings'),row(t('요약 프롬프트','Summary prompts'),sel('prompt',promptNames,s.prompt))+actions(btn('prompt-view','⤢ '+t('전체 보기','View full prompt'),'quiet'),btn('prompt-copy',t('복제','Duplicate'),'quiet'),btn('prompt-save',save()))+info(limits[s.prompt])+ (s.help==='prompt'?box(t('프롬프트','Prompt'),area('custom',s.custom||'Collect completed scenes with Timeline, Scene, Result and relevant keywords. '+limits[s.prompt])):''),true);}
+  else if(p==='prompts'){head=t('프롬프트 관리','Prompt manager');body=studio();}
   else if(p==='injection'){body=drawer(t('로어북 준비','Lorebook setup'),drawer(t('주입 설정','Injection settings'),injection()+help(t('새로 만드는 항목에 적용됩니다. 기존 항목은 유지합니다.','Applies to new entries; preserves existing settings.')),true),true);}
-  else if(p==='advanced-ai'){body=drawer(t('고급 설정','Advanced settings'),drawer(t('AI 설정','AI settings'),advAI(),true),true);}
-  else if(p==='chat-settings'){body=drawer(t('고급 설정','Advanced settings'),drawer(t('채팅 및 기억 관리','Chat and memory management'),chatSettings(),true),true);}
-  else if(p==='mini-settings'){body=drawer(t('고급 설정','Advanced settings'),drawer(t('알림 설정','Reminders'),check('reminder',t('수집 알림','Collection reminders'),s.reminder)+(s.reminder?row(t('메시지 간격','Message interval'),number('interval',s.interval,1)):''),false)+drawer(t('미니 메뉴','Mini menu'),check('mini',t('입력창에 표시','Show by chat input'),s.mini)+(s.mini?row(t('아이콘','Icon'),sel('icon',['📕','📖','🦥','🧠','📚','📝','🔖','⌛','💭','🧭','🪄','🗂️','🗝️','💡','⭐','🌙','🦉','🪶','✉️','🐾'].map(x=>[x,x]),s.icon))+row(t('위치','Position'),sel('position',[['left',t('왼쪽','Left')],['right',t('오른쪽','Right')]],s.position))+row(t('아이콘 크기','Icon size'),'<input type="range" min="10" max="28" data-mbf="size" value="'+e(s.size)+'">'):'')+'<div class="mb-inputbar">'+(s.mini&&s.position==='left'?'<span style="font-size:'+e(s.size)+'px">'+e(s.icon)+'</span>':'')+'<span class="mb-input-placeholder">'+t('메시지 입력…','Type a message…')+'</span>'+(s.mini&&s.position==='right'?'<span style="font-size:'+e(s.size)+'px">'+e(s.icon)+'</span>':'')+'<span>➤</span></div>',true),true);}
+  else if(advanced[p]){
+   head=t('고급 설정','Advanced settings');
+   body=tabs('advanced',advanced,page);
+   if(page==='advanced-ai')body+=advAI();
+   else if(page==='chat-settings')body+=chatSettings();
+   else if(page==='mini-settings')body+=drawer(t('알림 설정','Reminders'),check('reminder',t('수집 알림','Collection reminders'),s.reminder)+(s.reminder?row(t('메시지 간격','Message interval'),number('interval',s.interval,1)):''),false)+drawer(t('미니 메뉴','Mini menu'),check('mini',t('입력창에 표시','Show by chat input'),s.mini)+(s.mini?row(t('아이콘','Icon'),sel('icon',['📕','📖','🦥','🧠','📚','📝','🔖','⌛','💭','🧭','🪄','🗂️','🗝️','💡','⭐','🌙','🦉','🪶','✉️','🐾'].map(x=>[x,x]),s.icon))+row(t('위치','Position'),sel('position',[['left',t('왼쪽','Left')],['right',t('오른쪽','Right')]],s.position))+row(t('아이콘 크기','Icon size'),'<input type="range" min="10" max="28" data-mbf="size" value="'+e(s.size)+'">'):'')+'<div class="mb-inputbar">'+(s.mini&&s.position==='left'?'<span style="font-size:'+e(s.size)+'px">'+e(s.icon)+'</span>':'')+'<span class="mb-input-placeholder">'+t('메시지 입력…','Type a message…')+'</span>'+(s.mini&&s.position==='right'?'<span style="font-size:'+e(s.size)+'px">'+e(s.icon)+'</span>':'')+'<span>➤</span></div>',true);
+   else body+=btn('debug',t('🐞 디버그 로그','🐞 Debug logs'))+(s.log?box(t('디버그 로그','Debug logs'),'<pre class="mb-native-log">[STMB] Collection prepared: 120–145\n[STMB] Review: 2 scenes, 1 Nexus update\n[STMB] Save verified</pre>'+actions(btn('copylog',t('로그 복사','Copy log')),btn('debug',close()))):'');}
+
+
   else if(p==='individual'){
    head=t('기억 주입 변경','Change memory injection');
    const names=['001 - The first meeting','002 - The library','003 - The map','004 - The first clue','005 - The letter','006 - The promise','007 - The common room','008 - The investigation'];
    body=drawer(t('역할별 일괄 변경','Bulk by role'),injection())+drawer(t('개별 기억','Individual memories'),box('Memory - Remus',check('all',t('전체 선택','Select all'),s.all)+value(t('선택','Selected'),String(Object.values(s.selected).filter(Boolean).length))+actions(...modes.map(([v,l])=>btn('bulk:'+v,l,'quiet')))+names.slice(0,s.individualCount).map((n,i)=>'<div class="mb-recall-entry">'+check('choose'+i,n,!!s.selected[i])+role('', 'entry'+i)+(s['entry'+i]==='keyword'?row(t('키워드','Keywords'),text('keyword'+i,s['keyword'+i]||'',t('쉼표로 구분','Separate by commas'))):'')+'</div>').join('')+actions(btn('more',t('더 보기 (+5)','Show more (+5)'),'quiet',s.individualCount>=names.length),btn('all-show',t('전체 보기','Show all'),'quiet',s.individualCount>=names.length))),true)+actions(primary('review-individual',t('변경 내용 검토','Review changes')))+(s.confirm?box(t('변경 내용 검토','Review changes'),info(t('선택한 항목의 주입 방식을 변경합니다.','Change recall for selected entries.'))+actions(primary('save-individual',save()),btn('cancel-individual',cancel()))):'');
   }
-  else if(p==='debug'){body=drawer(t('고급 설정','Advanced settings'),btn('debug',t('🐞 디버그 로그','🐞 Debug logs')),true)+(s.log?box(t('디버그 로그','Debug logs'),'<pre class="mb-native-log">[STMB] Collection prepared: 120–145\n[STMB] Review: 2 scenes, 1 Nexus update\n[STMB] Save verified</pre>'+actions(btn('copylog',t('로그 복사','Copy log')),btn('debug',close()))):'');}
+
   if(s.notice)body+=info(s.notice);
   shell(root,head,body,false);
   const guideTopic=({injection:'mb-recall',auto:'mb-auto','side-config':'mb-auto',branch:'mb-links','chat-settings':'mb-links'})[preset(root)]||'mb-settings';
@@ -188,9 +231,14 @@ function settings(root){
   else if(a==='order-reset')s.orderDraft[s.orderType]=[...defaultOrders[s.orderType]];
   else if(a==='order-cancel'){s.orderDraft=null;s.help=''}
   else if(a==='order-save'){s.orders=s.orderDraft;s.orderDraft=null;s.help='';s.notice=t('프롬프트 순서를 저장했습니다.','Prompt order saved.')}
-  else if(a==='prompt-view')s.help=s.help==='prompt'?'':'prompt';
-  else if(a==='prompt-copy'){s.help='prompt';s.notice=t('프롬프트를 복제했습니다.','Prompt duplicated.')}
-  else if(a==='prompt-save')s.notice=t('프롬프트를 저장했습니다.','Prompt saved.');
+  else if(a.startsWith('advanced:')){page=a.split(':')[1];s.log=false;s.help='';s.notice=''}
+  else if(a.startsWith('kind:')){if(editing)drafts.set(key(),{text:s.instructions,format:s.format});kind=a.split(':')[1];resetDraft();s.notice=''}
+  else if(a==='prompt-view'||a==='format-view'){s.largeText=s.instructions;s.largeFormat=s.format;expanded=true;view=a==='prompt-view'?'instructions':'format';s.notice=''}
+  else if(a.startsWith('view:'))view=a.split(':')[1];
+  else if(a==='studio-cancel')expanded=false;
+  else if(a==='studio-apply'){s.instructions=s.largeText;if(kind==='side')s.format=s.largeFormat;expanded=false;s.notice=t('편집기에 적용했어요. 저장을 눌러 주세요.','Applied to editor. Select Save.')}
+  else if(a==='prompt-copy'){editing=true;s.notice=t('사본을 수정해 보세요.','Edit the copy.')}
+  else if(a==='prompt-save'){drafts.delete(key());copies.set(key(),{text:s.instructions,format:s.format});s.notice=t('이 패널에만 저장했어요. 새로고침하면 초기화돼요.','Saved in this panel until reload.')}
   else if(a==='debug')s.log=!s.log;
   else if(a==='copylog'){navigator.clipboard?.writeText('[STMB] Collection prepared: 120–145\n[STMB] Review: 2 scenes, 1 Nexus update\n[STMB] Save verified').then(()=>{s.notice=t('로그를 복사했습니다.','Log copied.');draw()}).catch(()=>{s.notice=t('로그를 선택해서 복사하세요.','Select and copy the log.');draw()});return}
   draw()
@@ -419,10 +467,23 @@ function workshop(root){
   else if(s.screen==='undo-collect'||s.screen==='undo-work'){body=box(t('복원 검토','Review restoration'),s.screen==='undo-work'?row(t('작업 이력','History'),sel('history',[['1',t('기억 조작 / 변경 2건','Memory revision / 2 changes')],['2',t('Scene 정비 / 변경 1건','Scene maintenance / 1 change')]],s.history)):'<div class="mb-list-line"><span>'+t('마지막 수집','Latest collection')+'</span><strong>Scene 13</strong></div>'+info(t('해당 수집으로 숨긴 메시지도 복원합니다.','Messages hidden by the collection are restored.')))+info(t('AI 요청 없이 복원합니다. 실제 환경에서는 이후 변경에 따라 제한될 수 있습니다.','Restores without an AI request. Later changes may restrict restoration in the actual extension.'))+actions(btn('restore',t('복원','Restore'),'primary'),btn('home',t('취소','Cancel')))}
   else if(s.screen==='npc'){body=box(t('NPC 정리','Organize NPCs'),check('c1','Sirius Black',s.c1)+row(t('저장 로어북','Save to'),sel('npcBook',[['existing','NPC - Remus'],['new',t('새 로어북 생성','Create lorebook')]],s.npcBook||'existing'))+actions(primary('apply-direct',t('선택 저장','Save selected'),!s.c1)))}else if(s.screen==='stats'){body=box(t('최근 수집 통계','Recent collection statistics'),value(t('저장 성공','Saved'),'3')+value(t('AI 요청','AI requests'),'4')+value(t('새 Scene','New scenes'),'4'))}else if(s.screen==='skip'){body=box(t('이미 저장한 메시지 범위','Already saved message ranges'),row(t('범위','Ranges'),text('skip',s.skip,'0-18, 22-25'))+info(t('원문 범위를 등록해 중복 수집을 피합니다. 새 기억을 만들거나 Hide를 변경하지 않습니다.','Registers source ranges to avoid duplicate collection. Does not create memories or change Hide.'))+actions(btn('apply-direct',t('등록','Register'),'primary'),btn('home',t('취소','Cancel'))))}
   if(s.screen==='home')body=help(t("Scene 압축·병합·분할, Nexus 중복·충돌 정리, 사건 수정, 기억 용량 확인, 지원되는 변경 되돌리기를 할 수 있습니다. 기존 압축·통합 기능을 대신하는 게으름뱅이 모드의 정비 기능입니다.","Shorten, merge and split Scenes; resolve duplicate or conflicting Nexus memories, revise events, check memory size and undo supported changes. This is Sloth mode’s alternative to the original compression and consolidation workflow."))+body;
+  if(manual&&s.screen==='scene'&&s.stage==='input'&&document.querySelector('[data-memory-preview="prompts"]')){
+   const kind=s.sceneOp==='shorten'?'compress':s.sceneOp;
+   const name={compress:t('압축','Compress'),merge:t('병합','Merge'),split:t('분할','Split')}[kind];
+   body+=actions(btn('studio-link:'+kind,'✎ '+name+t(' · 이번 작업 ↗',' · This run ↗'),'quiet'));
+  }
   shell(root,s.screen==='home'?t('기억 정비소','Memory Workshop'):(cfg()?.[2]|| (s.screen==='npc'?t('NPC 정리','Organize NPCs'):t('최근 수집 통계','Recent collection statistics'))),body,s.screen!=='home');
   if(s.screen==='home')root.querySelector('.mb-header').insertAdjacentHTML('beforeend',previewHelpButton('mb'));
  }
- function act(a){if(a==='merge-help'){const target=root.querySelector('[data-merge-help]');target.hidden=!target.hidden;root.querySelector('[data-mb="merge-help"]').setAttribute('aria-expanded',String(!target.hidden));return}
+ function act(a){
+  if(a.startsWith('studio-link:')){
+   const panel=document.querySelector('[data-memory-preview="prompts"]');
+   panel?.querySelector('[data-mb="kind:'+a.slice(12)+'"]')?.click();
+   panel?.scrollIntoView({block:'center'});
+   panel?.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+   return;
+  }
+  if(a==='merge-help'){const target=root.querySelector('[data-merge-help]');target.hidden=!target.hidden;root.querySelector('[data-mb="merge-help"]').setAttribute('aria-expanded',String(!target.hidden));return}
  else if(a==='merge-all'||a==='merge-none'){s.mergePicked=[];if(a==='merge-all')for(const i of s.mergeAvailable)if(!mergeConflict(i,s.mergePicked))s.mergePicked.push(i);updateMergeChoices();return}
  else if(a==='merge-language'){
   const opened=[...root.querySelectorAll('[data-merge-detail][open],[data-merge-body][open]')].map(d=>d.dataset.mergeDetail!==undefined?'[data-merge-detail="'+d.dataset.mergeDetail+'"]':'[data-merge-body="'+d.dataset.mergeBody+'"]');
@@ -473,7 +534,7 @@ function stats(root){
 
 if(window.slothFlow)window.slothFlow.prepareExample(sceneRows,nexusRows[0]);
 const roots=document.querySelectorAll('[data-memory-preview]');
-if(roots.length){const link=document.createElement('link');link.rel='stylesheet';link.href='../assets/memory-guide-v1.css?v=readflow3';document.head.append(link)}
+if(roots.length){const link=document.createElement('link');link.rel='stylesheet';link.href='../assets/memory-guide-v1.css?v=studio109';document.head.append(link)}
 for(const root of roots){
  const p=preset(root);
  const fn=p==='tutorial'?tutorial:['quick','mini','collect','range','progress','review','start','side-run','side-review'].includes(p)?collection:['auto','side-config'].includes(p)?side:['npc','npc-review'].includes(p)?npc:['workshop','overview','nexus','retcon','retcon-review','scene-merge','scene-split','scene-shorten','inject','undo-collect','undo-work','skip'].includes(p)?workshop:p==='stats'?stats:settings;

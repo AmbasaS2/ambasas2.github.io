@@ -11,6 +11,8 @@ const nav={
  ],
  'memory-books':[
   ['preview-memory-settings','📚','처음 설정하기','Set up memory books'],
+  ['preview-memory-prompts','✍️','프롬프트 관리','Prompt manager'],
+  ['preview-memory-chat-settings','🌐','미리보기 번역','Preview translation'],
   ['preview-memory-mini','📥','기억 수집하기','Collect memories'],
   ['preview-memory-side','⏰','자동 수집','Automatic collection'],
   ['preview-memory-side-config','📔','사이드 프롬프트','Side Prompts'],
@@ -99,7 +101,7 @@ const subdivisions={
 // comparisons, request examples, defaults and restore warnings stay visible.
 const technical={
  'memory-books':[
-  ['preview-memory-prompts','.mb-note-group',2],
+  ['preview-memory-prompts','.mb-note-group',3],
   ['preview-memory-stats','.mb-note-group',2]
  ],
  'lorebook-ordering':[
@@ -116,7 +118,7 @@ const sectionIntro={
   ['일기, 명대사 등 원하는 기록을 일반 기억 수집과 별도로 남깁니다. 자동 수집을 켜지 않아도 사용할 수 있습니다.','Keep diaries, memorable quotes and other records separately from ordinary memory collection. Side Prompts can run with automatic memory collection off.'],
   ['인물 정보가 많다면 별도 NPC 책을 연결하거나 정리합니다.','Connect or organize a separate NPC book when you have many character records.'],
   ['평소에는 열 필요가 없어요. 기억을 확인하거나 바꾸고 싶을 때 필요한 기능을 고르세요.','Open only when you need to inspect or change memories.'],
-  ['기본값으로 잘 작동한다면 이 설정들은 그대로 두어도 됩니다.','Keep the defaults if they work for you.'],
+  ['고급 설정을 열면 별도 창이 뜹니다. AI 설정, 기억 관리, 표시 및 알림, 디버그 탭에서 원하는 항목을 찾으세요.','Advanced settings opens a separate window with AI, Memory, Display and Debug tabs.'],
   ['저장 결과, AI 사용량과 복구 상태를 확인합니다.','Inspect saved results, AI usage and recovery.']
  ],
  'lorebook-ordering':[], // the existing, approved native-tab introductions stay

@@ -249,8 +249,8 @@ export const memoryGuideDetails={
             "Chat-specific memories"
           ],
           "body": [
-            "고급 설정 → 채팅별 로어북 / 분기에서 이 채팅에만 로어북 따로 지정을 선택합니다.",
-            "In Advanced settings → Chat-specific books / branching, choose separate books for this chat."
+            "고급 설정 → 기억 관리 → 채팅별 로어북 / 분기에서 이 채팅에만 로어북 따로 지정을 선택합니다.",
+            "In Advanced settings → Memory → Chat-specific books / branching, choose separate books for this chat."
           ]
         },
         {
@@ -469,6 +469,13 @@ export const memoryGuideDetails={
         {
           "kind": "paragraph",
           "body": [
+            "설정의 프롬프트 관리, 요약·사이드 옆 편집 아이콘, 기억 정비소의 이번 작업 옆 아이콘은 같은 창을 엽니다. 어느 경로로 들어가도 요약·사이드·압축·병합·분할 탭과 각 탭의 저장된 프롬프트를 볼 수 있어요.",
+            "Open Prompt manager from settings, the edit icon beside Summary or Side, or This run in Memory Workshop. All five tabs and their saved presets are available from each entry point."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "body": [
             "기본 프롬프트를 복제한 뒤 수정하고 저장할 수 있습니다.",
             "Duplicate a built-in prompt, edit it, then save."
           ]
@@ -478,6 +485,43 @@ export const memoryGuideDetails={
           "body": [
             "라이브러리에서 전체 보기, 복제, 수정, 저장, 이름 변경과 호환 JSON 가져오기 / 내보내기를 지원합니다.",
             "The prompt library supports full view, duplicate, edit, save, rename, and compatible JSON import/export."
+          ]
+        }
+      ]
+    },
+    {
+      "icon": "⛶",
+      "title": [
+        "크게 보기와 저장",
+        "Expand and save"
+      ],
+      "rows": [
+        {
+          "kind": "paragraph",
+          "body": [
+            "작성 지침에서 원하는 내용을 적으세요. 압축의 {{keep_percent}}와 {{target_chars}}는 유지할 비율과 목표 글자 수로, 병합·분할의 {{scene_count}}는 원본 Scene 수로 바뀝니다.",
+            "In Instructions, use {{keep_percent}} and {{target_chars}} for the compression percentage and character target. {{scene_count}} gives the source Scene count for merging and splitting."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "body": [
+            "응답 형식은 사이드의 사용자 사본에서만 수정할 수 있어요. 사이드는 응답 형식 옆 ⛶로 바로 열 수 있습니다. 나머지 탭은 결과를 읽는 데 필요한 형식을 보여줍니다.",
+            "Only a custom Side copy has an editable response format. Open it directly with ⛶ beside the format. Other tabs show the required format for reference."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "body": [
+            "전체 프롬프트는 예시 데이터로 조립한 읽기 전용 화면입니다. 실제 대화를 읽거나 AI를 호출하지 않아요. 확대 창에서 적용한 뒤 원래 편집기에서 저장하세요. 취소하면 확대 창에서 고친 내용만 버립니다.",
+            "Full prompt is a read-only sample assembled without reading your chat or calling AI. Apply changes, then save in the original editor. Cancel discards only changes made in the expanded view."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "body": [
+            "정비소의 이번 작업에서 선택한 프롬프트는 기본값을 바꾸지 않습니다. 이 페이지의 체험은 축약 예시를 사용하며 새로고침하면 초기화됩니다.",
+            "This run leaves the Workshop default unchanged. This page uses shortened examples and resets on reload."
           ]
         }
       ]
@@ -903,6 +947,29 @@ export const memoryGuideDetails={
           "body": [
             "수집을 취소하면 새 기억을 저장하지 않고 원문도 숨기지 않습니다. 실패 안내가 나오면 사유를 확인하고 다시 수집할 수 있습니다.",
             "Cancelling saves no new memories and hides no source messages. Check failure guidance before trying again."
+          ]
+        }
+      ]
+    },
+    {
+      "icon": "🌐",
+      "title": [
+        "번역 중 숫자가 뜻하는 것",
+        "Reading translation progress"
+      ],
+      "rows": [
+        {
+          "kind": "paragraph",
+          "body": [
+            "기본 AI는 첫 요청에서 ‘번역 중…’을 표시합니다. 일부만 성공하면 읽을 수 있는 번역부터 보여주고 ‘번역 보정 중 (n/m)’으로 빠진 부분만 다시 처리합니다. 실패한 부분은 원문으로 남습니다.",
+            "AI starts with “Translating…”. If only part succeeds, available translations appear first. “Correcting translation (n/m)” tracks recovery of missing text. Unresolved items keep their originals."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "body": [
+            "Google은 ‘번역 중 (n/m)’으로 표시합니다. n은 번역이 끝난 서로 다른 원문 수이고 m은 전체 대상 수입니다. 여러 항목이 함께 끝나면 숫자가 한 번에 올라갑니다.",
+            "Google displays “Translating (n/m)”. The count tracks completed distinct texts out of the total. Several can finish together, so the count can jump."
           ]
         }
       ]
@@ -2465,6 +2532,29 @@ export const memoryGuideDetails={
       ]
     },
     {
+      "icon": "🌐",
+      "title": [
+        "미리보기 Google 번역 사용",
+        "Use Google Translate for previews"
+      ],
+      "rows": [
+        {
+          "kind": "paragraph",
+          "body": [
+            "기본값은 꺼짐(AI)입니다. 켜고 수집 내용 확인에서 번역을 누르면 미리볼 원문이 Google로 전송됩니다. 저장할 때는 원문만 사용합니다.",
+            "Off by default (AI). When enabled, translating a collection preview sends the source text to Google. Saving uses only the original."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "body": [
+            "Google 미리보기는 로북매에 넘기지 않습니다. 자동 번역 연동을 켰다면 로북매가 저장 후 설정에 따라 따로 번역합니다. AI 미리보기는 원문과 대상 언어가 일치하면 재사용할 수 있습니다.",
+            "Google previews never pass to Lorebook Manager. If linked, it translates separately after saving according to its settings. Matching AI previews can be reused for the same text and language."
+          ]
+        }
+      ]
+    },
+    {
       "icon": "⚙️",
       "title": [
         "선택적 확장 연동",
@@ -2741,8 +2831,8 @@ export const memoryGuideDetails={
         {
           "kind": "paragraph",
           "body": [
-            "고급 설정 맨 아래에서 디버그 로그를 열어 복사하세요.",
-            "Open Debug logs at the bottom of Advanced settings and copy the log."
+            "고급 설정 → 디버그에서 디버그 로그를 열어 복사하세요.",
+            "Open Debug logs under Advanced settings → Debug and copy the log."
           ]
         },
         {

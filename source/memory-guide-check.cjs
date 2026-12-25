@@ -87,6 +87,21 @@ module.exports=async function checkMemory({page,visit,out}){
  await b('progress','cancel').click();await b('progress','confirm').click();assert.match(await p('progress').locator('.mb-info').last().innerText(),/취소/);
  await f('books','nexus').selectOption('none');assert.match(await p('books').locator('.mb-info').last().innerText(),/첫 수집/);
  await f('prompts','prompt').selectOption('compact');assert.match(await p('prompts').locator('.mb-info').last().innerText(),/320/);
+ await b('prompts','kind:side').click();await b('prompts','prompt-copy').click();await b('prompts','format-view').click();
+ await f('prompts','largeFormat').fill('Date and place');await b('prompts','view:full').click();
+ assert.ok(await f('prompts','full').evaluate(x=>x.readOnly));assert.match(await f('prompts','full').inputValue(),/Date and place/);
+ await b('prompts','studio-apply').click();await b('prompts','prompt-save').click();
+ await b('prompts','format-view').click();await f('prompts','largeFormat').fill('discard');await b('prompts','studio-cancel').click();
+ assert.equal(await f('prompts','format').inputValue(),'Date and place');
+ for(const [op,kind] of [['merge','merge'],['split','split'],['shorten','compress']]){
+  await b('scene-'+op,'studio-link:'+kind).click();
+  assert.equal(await b('prompts','kind:'+kind).getAttribute('aria-pressed'),'true');
+  await b('prompts','prompt-view').click();await b('prompts','view:format').click();
+  assert.ok(await f('prompts','largeFormat').evaluate(x=>x.readOnly));await b('prompts','studio-cancel').click();
+ }
+ await b('prompts','kind:summary').click();await b('advanced-ai','advanced:chat-settings').click();
+ await f('advanced-ai','googlePreview').check();assert.equal(await f('advanced-ai','translateCollected').isChecked(),false);
+ await b('advanced-ai','advanced:advanced-ai').click();
  await p('injection').locator('.mb-recall-picker summary').first().click();await b('injection','recall:core:vector').click();
  assert.match(await p('injection').locator('.mb-recall-picker summary').first().innerText(),/벡터/);
  await p('injection').locator('[data-mbf="memoryPosition"]').selectOption('1');assert.equal(await p('injection').locator('[data-mbf="nexusPosition"]').inputValue(),'0');

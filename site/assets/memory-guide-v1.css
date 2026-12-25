@@ -149,3 +149,8 @@
 @font-face{font-family:MemoryGlyphs;src:url(./iriver-native/webfonts/fa-solid-900.woff2) format('woff2');font-weight:900}
 [data-memory-preview] .mb-language-icon{font:900 1em MemoryGlyphs}
 [data-memory-preview] .mb-btn[aria-pressed=true] .mb-language-icon{color:var(--accent-strong)}
+
+[data-memory-preview] .mb-demo-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+[data-memory-preview] .mb-demo-tabs button{flex:1 1 auto;min-width:0;width:auto;padding:6px 5px;overflow-wrap:anywhere}
+[data-memory-preview="prompts"] textarea{width:100%;min-width:0;resize:vertical}
+[data-memory-preview="prompts"] textarea:is([data-mbf="largeText"],[data-mbf="largeFormat"],[data-mbf="full"]){min-height:clamp(140px,30vh,320px)}

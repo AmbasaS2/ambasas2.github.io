@@ -30,7 +30,7 @@ export function memoryGuide($,l){
  ex('branch','채팅별 로어북 / 분기','Chat-specific books / branching','공용 기억, 별도 지정, 원본 복사와 빈 책을 선택해 보세요.','Try shared, separate, copied or empty books.'))+
  sec('2. ⚙️ 수집 AI와 기억 설정','2. ⚙️ Collection AI and memory settings',
  ex('ai','수집에 사용할 AI','Collection AI','RP와 별도의 연결 프로필을 선택하세요.','Select a connection profile separate from RP.')+
- ex('prompts','요약 프롬프트','Summary prompt','프리셋을 바꾸고 각 Scene의 목표 분량을 확인하세요.','Switch presets to inspect each Scene’s target length.')+
+ ex('prompts','프롬프트 관리','Prompt manager','사이드 탭에서 복제한 뒤 응답 형식 옆 ⛶를 눌러 보세요. 수정 후 적용하고 저장하세요.','Duplicate the Side example and select ⛶ beside Response format. Edit, apply and save.')+
  ex('injection','주입 설정','Injection settings','역할 옆 아이콘으로 주입 방식을 선택하고 Nexus와 Memory의 삽입 위치를 따로 정하세요.','Choose recall beside each role and set separate insertion positions for Nexus and Memory.'))+
  sec('3. 📥 기억 수집하기','3. 📥 Collect memories',
  ex('mini','입력창의 미니 메뉴','Mini menu beside chat input','책 버튼을 눌러 다섯 가지 기능을 열어 보세요.','Click the book to reveal the five actions.')+
@@ -71,11 +71,11 @@ export function memoryGuide($,l){
  more('기존 메모리북 기능을 사용하려면','Using original Memory Books','<p>'+t('기존 메모리북 모드에서 원본 기능을 사용할 수 있습니다.','Choose Original to access the original features.')+'</p><p><a href="https://github.com/AmbasaS2/sloth-memory-books/blob/main/Start_Here.md">'+t('원본 기능 전체 사용설명서','Original feature guide')+'</a></p>'))+
  sec('8. ⚙️ 고급 설정','8. ⚙️ Advanced settings',
  ex('advanced-ai','AI 설정','AI settings','요약 프롬프트 순서를 바꾸거나 검증, 번역, 정비소 AI와 요청 한도를 설정하세요. 순서 설정은 두 모드에 공통 적용됩니다.','Reorder prompt blocks or set verification, translation and Workshop AI and request limits. Prompt order is shared by both modes.')+
- ex('chat-settings','채팅 및 기억 관리','Chat and memory management','Hide와 자동 롤백을 조절하거나 함께 설치한 확장의 자동 연동을 설정하세요.','Adjust Hide and rollback or enable optional integration with installed companions.')+
- ex('mini-settings','알림 / 미니 메뉴','Reminders / mini menu','아이콘 표시 여부, 모양, 위치, 크기를 조절하세요.','Change icon visibility, appearance, position and size.'))+
+ ex('chat-settings','기억 관리','Memory','Google 미리보기와 로북매 자동 번역을 따로 켜 보세요. 체험에서는 원문을 전송하지 않습니다.','Toggle Google previews and Manager translation independently. The demo sends nothing.')+
+ ex('mini-settings','표시 및 알림','Display','아이콘 표시 여부, 모양, 위치, 크기를 조절하세요.','Change icon visibility, appearance, position and size.'))+
  sec('9. 📊 수집 통계와 복구','9. 📊 Collection statistics and recovery',
  ex('stats','최근 수집 통계','Recent collection statistics','수집 기록, AI 사용량, 복구를 확인하세요.','Inspect collection history, usage and recovery.','memory-stats')+
- ex('debug','🐞 디버그 로그','🐞 Debug logs','고급 설정 맨 아래의 로그 버튼을 눌러 복사하세요.','Open the log button at the bottom of Advanced settings and copy logs.')));
+ ex('debug','🐞 디버그 로그','🐞 Debug logs','고급 설정 → 디버그의 로그 버튼을 눌러 복사하세요.','Open the log button under Advanced settings → Debug and copy logs.')));
  $('figure').has('img').remove();$('img').each((_,n)=>{const q=$(n),a=q.closest('a.image-link');a.length?a.remove():q.remove()});
  $('.showcase-note,.demo-reference').remove();
  $('p,figcaption').each((_,n)=>{const q=$(n);if(!q.text().trim()&&!q.find('button,input,code,a').length)q.remove()});
