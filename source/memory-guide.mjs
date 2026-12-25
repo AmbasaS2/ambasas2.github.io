@@ -27,10 +27,10 @@ export function memoryGuide($,l){
  ex('mode','사용 모드','Usage mode','상단 모드와 탭을 각각 바꿔 보세요. 두 모드의 공통 설정은 한쪽에서 변경하면 다른 쪽에도 적용됩니다.','Switch the mode and workspace tabs separately. Editing a shared setting in one mode also updates the other.')+
  ex('books','Nexus와 Memory 지정','Choose Nexus and Memory','로어북 준비에서 두 책을 지정하거나 미지정으로 바꿔 보세요.','Choose two books or leave them unassigned.','memory-settings')+
  ex('overview-books','두 책의 기억 읽기','Read the two books','코어, 현재 상태, 앵커, NPC와 Scene을 펼쳐 보세요.','Expand Core, Current, Anchor, NPC and Scenes.')+
- ex('branch','채팅별 로어북 / 분기','Chat-specific books / branching','공용 기억, 별도 지정, 원본 복사와 빈 책을 선택해 보세요.','Try shared, separate, copied or empty books.'))+
+ ex('branch','채팅별 로어북 / 분기','Chat-specific books / branching','고급 설정 → 기억 관리에서 채팅별 로어북 / 분기를 열어 공용 기억과 별도 지정을 비교하세요.','Open Advanced settings → Memory → Chat-specific books / branching to compare shared and separate books.'))+
  sec('2. ⚙️ 수집 AI와 기억 설정','2. ⚙️ Collection AI and memory settings',
  ex('ai','수집에 사용할 AI','Collection AI','RP와 별도의 연결 프로필을 선택하세요.','Select a connection profile separate from RP.')+
- ex('prompts','프롬프트 관리','Prompt manager','사이드 탭에서 복제한 뒤 응답 형식 옆 ⛶를 눌러 보세요. 수정 후 적용하고 저장하세요.','Duplicate the Side example and select ⛶ beside Response format. Edit, apply and save.')+
+ ex('prompts','프롬프트 관리','Prompt manager','프롬프트 관리 → 사이드에서 파일에 +가 붙은 아이콘으로 새 사본을 만드세요. 응답 형식 옆 ⛶로 수정한 뒤 적용하고 디스크 아이콘으로 저장하세요.','Open Prompt manager → Side. Use the file-plus icon to save a copy. Expand Response format, edit, apply and save with the disk icon.')+
  ex('injection','주입 설정','Injection settings','역할 옆 아이콘으로 주입 방식을 선택하고 Nexus와 Memory의 삽입 위치를 따로 정하세요.','Choose recall beside each role and set separate insertion positions for Nexus and Memory.'))+
  sec('3. 📥 기억 수집하기','3. 📥 Collect memories',
  ex('mini','입력창의 미니 메뉴','Mini menu beside chat input','책 버튼을 눌러 다섯 가지 기능을 열어 보세요.','Click the book to reveal the five actions.')+
@@ -71,8 +71,8 @@ export function memoryGuide($,l){
  more('기존 메모리북 기능을 사용하려면','Using original Memory Books','<p>'+t('기존 메모리북 모드에서 원본 기능을 사용할 수 있습니다.','Choose Original to access the original features.')+'</p><p><a href="https://github.com/AmbasaS2/sloth-memory-books/blob/main/Start_Here.md">'+t('원본 기능 전체 사용설명서','Original feature guide')+'</a></p>'))+
  sec('8. ⚙️ 고급 설정','8. ⚙️ Advanced settings',
  ex('advanced-ai','AI 설정','AI settings','요약 프롬프트 순서를 바꾸거나 검증, 번역, 정비소 AI와 요청 한도를 설정하세요. 순서 설정은 두 모드에 공통 적용됩니다.','Reorder prompt blocks or set verification, translation and Workshop AI and request limits. Prompt order is shared by both modes.')+
- ex('chat-settings','기억 관리','Memory','Google 미리보기와 로북매 자동 번역을 따로 켜 보세요. 체험에서는 원문을 전송하지 않습니다.','Toggle Google previews and Manager translation independently. The demo sends nothing.')+
- ex('mini-settings','표시 및 알림','Display','아이콘 표시 여부, 모양, 위치, 크기를 조절하세요.','Change icon visibility, appearance, position and size.'))+
+ ex('chat-settings','기억 관리','Memory','고급 설정 → 기억 관리에서 Google 미리보기와 로북매 자동 번역을 따로 켜 보세요. 체험에서는 원문을 전송하지 않습니다.','In Advanced settings → Memory, toggle Google previews and Manager translation independently. The demo sends nothing.')+
+ ex('mini-settings','표시 및 알림','Display','고급 설정 → 표시 및 알림에서 미니 메뉴 아이콘의 모양, 위치와 크기를 조절하세요.','Open Advanced settings → Display to change the mini menu icon, position and size.'))+
  sec('9. 📊 수집 통계와 복구','9. 📊 Collection statistics and recovery',
  ex('stats','최근 수집 통계','Recent collection statistics','수집 기록, AI 사용량, 복구를 확인하세요.','Inspect collection history, usage and recovery.','memory-stats')+
  ex('debug','🐞 디버그 로그','🐞 Debug logs','고급 설정 → 디버그의 로그 버튼을 눌러 복사하세요.','Open the log button under Advanced settings → Debug and copy logs.')));

@@ -1,7 +1,25 @@
 const assert=require('node:assert/strict');
 const ids={mb:['tutorial','books','overview-books','ai','prompts','injection','branch','skip','mini','range','chat-settings','start','auto','side-run','npc-review','retcon','retcon-review','workshop','undo-work','stats'],st:['budget','protection','connection','injection','adaptive','tendency','partial','report-jev'],wi:['settings','chat','reasons','insight','order','report','reader']};
+async function checkMemoryDialogs(page){
+ const launcher=page.locator('[data-memory-preview="prompts"] .mb-launch [data-mb="launch:summary"]');
+ await launcher.click();
+ const dialog=page.locator('dialog[open][data-float="manager"]');
+ await dialog.locator('[data-mb="kind:side"]').click();
+ assert.equal(await dialog.locator('[data-mbf="preset"] option').count(),2);
+ assert.ok(await dialog.evaluate(d=>d.matches(':modal')&&d.scrollWidth<=d.clientWidth+2&&d.getBoundingClientRect().width<=innerWidth));
+ await dialog.locator('[data-mb="format-view"]').click();
+ const expanded=page.locator('dialog[open][data-float="expanded"]');
+ assert.ok(await expanded.locator('[data-mbf="largeFormat"]').evaluate(x=>x.readOnly&&x.value.length>0));
+ await expanded.locator('[data-mb="studio-cancel"]').click();
+ await dialog.locator('[data-mb="dismiss"]').first().click();
+ await page.locator('[data-memory-preview="chat-settings"] [data-mb="launch:chat-settings"]').click();
+ const adv=page.locator('dialog[open][data-float="advanced"]');
+ assert.ok(await adv.locator('[data-mbf="googlePreview"]').isVisible());
+ await adv.locator('[data-mb="dismiss"]').click();
+}
 async function structure(page,visit,lang){
  await visit(lang+'/sloth-guide.html');
+ await checkMemoryDialogs(page);
  assert.equal(await page.locator('article.doc img').count(),0,lang+' redundant images');
  assert.equal(await page.locator('article.doc [data-complete]').count(),0);
  assert.equal(await page.locator('.sl-role-card').count(),4);
@@ -88,6 +106,7 @@ async function checkMobile(page,base,out){
  for(const lang of ['ko','en']){
   await structure(page,p=>page.goto(base+p),lang);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),lang+' mobile sloth guide width');
+  await checkMemoryDialogs(page);
   await page.locator('#sloth-rp .wi-composer button').click();
   assert.equal(await page.locator('#sloth-rp .sl-rp-inserted [data-wi="entry:scene"]').count(),1,lang+' first-click recall');
   const c=page.locator('#sloth-collect [data-memory-preview]');await c.locator('[data-mb="menu"]').click();await c.locator('[data-mb="memory"]').click();await c.locator('[data-mb="review"]').click();await c.locator('[data-mb="finish"]').click();await c.locator('[data-mb="save"]').click();

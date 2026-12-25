@@ -150,7 +150,36 @@
 [data-memory-preview] .mb-language-icon{font:900 1em MemoryGlyphs}
 [data-memory-preview] .mb-btn[aria-pressed=true] .mb-language-icon{color:var(--accent-strong)}
 
-[data-memory-preview] .mb-demo-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
-[data-memory-preview] .mb-demo-tabs button{flex:1 1 auto;min-width:0;width:auto;padding:6px 5px;overflow-wrap:anywhere}
-[data-memory-preview="prompts"] textarea{width:100%;min-width:0;resize:vertical}
-[data-memory-preview="prompts"] textarea:is([data-mbf="largeText"],[data-mbf="largeFormat"],[data-mbf="full"]){min-height:clamp(140px,30vh,320px)}
+[data-memory-preview] .mb-launch,[data-memory-preview] .mb-pick,[data-memory-preview] .mb-toolrow,[data-memory-preview] .mb-float-head{display:flex;align-items:center;gap:6px;min-width:0;margin:8px 0}
+[data-memory-preview] .mb-launch .mb-btn{flex:1;margin:0;width:auto;font-size:14px}
+[data-memory-preview] .mb-pick{flex-wrap:wrap}
+[data-memory-preview] .mb-pick select,[data-memory-preview] .mb-float input:not([type="checkbox"],[type="range"]){border:1px solid var(--line);border-radius:6px;color:var(--text);background:var(--surface);padding:6px;min-width:0;max-width:100%;font:inherit;box-sizing:border-box}
+[data-memory-preview] .mb-pick select{flex:1 1 80px;width:0}
+[data-memory-preview] .mb-float input:not([type="checkbox"],[type="range"]){width:100%}
+[data-memory-preview] .mb-toolrow strong,[data-memory-preview] .mb-float-head strong,[data-memory-preview] .mb-format{flex:1;min-width:0;overflow-wrap:anywhere}
+[data-memory-preview] button.mb-tool{display:inline-flex;justify-content:center;align-items:center;flex:0 0 29px;min-width:0;width:29px;height:29px;margin:0;padding:3px;border-radius:6px;background:var(--surface);color:var(--text);border:1px solid var(--line);font-size:17px;cursor:pointer}
+[data-memory-preview] button.mb-tool:is(:hover,:focus-visible){color:var(--accent-strong);background:var(--soft)}
+[data-memory-preview] button.mb-tool:disabled{opacity:.36;cursor:default}
+html:has(dialog.mb-float[open]){overflow:hidden}
+[data-memory-preview] dialog.mb-float{position:fixed;inset:0;box-sizing:border-box;margin:auto;padding:0;width:min(94vw,500px);max-width:94vw;height:fit-content;max-height:88dvh;border:1px solid var(--line);background:var(--paper);color:var(--text);border-radius:12px;font:inherit;font-size:15px;line-height:1.45;text-align:left;box-shadow:0 12px 54px #0003;overflow:hidden}
+[data-memory-preview] dialog.mb-float[open]{display:flex;flex-direction:column}
+dialog.mb-float::backdrop{background:#0005}
+[data-memory-preview] dialog.mb-float[data-float="expanded"]{width:min(94vw,820px)}
+[data-memory-preview] dialog.mb-float:is([data-float="name"],[data-float="confirm"]){width:min(94vw,390px)}
+[data-memory-preview] .mb-float-head{padding:10px 14px;margin:0;font-size:17px;flex-shrink:0}
+[data-memory-preview] .mb-float-head button{border:none;background:transparent}
+[data-memory-preview] .mb-float-body{overflow:auto;min-height:0;overscroll-behavior:contain;overflow-wrap:anywhere;padding:0 14px 14px;outline:none}
+[data-memory-preview] .mb-float .mb-demo-tabs{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+[data-memory-preview] .mb-float .mb-demo-tabs button{flex:1 1 auto;min-width:0;width:auto;padding:7px 4px;background:none;border-radius:0;border:0;border-bottom:2px solid transparent;opacity:.72;font:inherit;color:inherit;cursor:pointer}
+[data-memory-preview] .mb-float .mb-demo-tabs button[aria-pressed=true]{opacity:1;font-weight:700;border-color:currentColor}
+[data-memory-preview] .mb-float textarea{display:block;box-sizing:border-box;width:100%;min-width:0;height:auto;max-height:42dvh;padding:9px;resize:vertical;font:inherit;font-size:14px;line-height:1.45;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:8px 0}
+[data-memory-preview] .mb-float[data-float="expanded"] textarea{height:48dvh;max-height:54dvh}
+[data-memory-preview] .mb-float small{display:block;color:var(--muted);font-size:13px}
+[data-memory-preview] .mb-format summary{cursor:pointer}
+[data-memory-preview] .mb-float .mb-actions{flex-wrap:wrap}
+@media(max-width:480px){
+ [data-memory-preview] .mb-float .mb-demo-tabs button{font-size:13px;padding:7px 2px}
+ [data-memory-preview] .mb-float .mb-demo-tabs{gap:1px}
+ [data-memory-preview] .mb-float-body{padding-inline:10px}
+ [data-memory-preview] .mb-float textarea,[data-memory-preview] .mb-pick select{font-size:16px}
+}

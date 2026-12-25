@@ -86,26 +86,33 @@ module.exports=async function checkMemory({page,visit,out}){
  await b('review','save').click();assert.match(await p('review').locator('.mb-info').last().innerText(),/Scene 2개/);
  await b('progress','cancel').click();await b('progress','confirm').click();assert.match(await p('progress').locator('.mb-info').last().innerText(),/취소/);
  await f('books','nexus').selectOption('none');assert.match(await p('books').locator('.mb-info').last().innerText(),/첫 수집/);
- await f('prompts','prompt').selectOption('compact');assert.match(await p('prompts').locator('.mb-info').last().innerText(),/320/);
- await b('prompts','kind:side').click();await b('prompts','prompt-copy').click();await b('prompts','format-view').click();
- await f('prompts','largeFormat').fill('Date and place');await b('prompts','view:full').click();
+ const modal=type=>page.locator('dialog[open][data-float="'+type+'"]');
+ const press=(type,action)=>modal(type).locator('[data-mb="'+action+'"]').first().click();
+ await f('prompts','prompt').selectOption('compact');await b('prompts','launch:summary').last().click();
+ assert.equal(await f('prompts','preset').inputValue(),'compact');assert.match(await f('prompts','instructions').inputValue(),/320/);
+ await b('prompts','kind:side').click();await b('prompts','prompt-copy').click();await modal('name').locator('[type=submit]').click();
+ await b('prompts','format-view').click();await f('prompts','largeFormat').fill('Date and place');await b('prompts','view:full').click();
  assert.ok(await f('prompts','full').evaluate(x=>x.readOnly));assert.match(await f('prompts','full').inputValue(),/Date and place/);
  await b('prompts','studio-apply').click();await b('prompts','prompt-save').click();
  await b('prompts','format-view').click();await f('prompts','largeFormat').fill('discard');await b('prompts','studio-cancel').click();
- assert.equal(await f('prompts','format').inputValue(),'Date and place');
+ assert.equal(await f('prompts','format').inputValue(),'Date and place');await f('prompts','instructions').fill('Temporary practice edit');await press('manager','dismiss');await press('confirm','stay');
+ await press('manager','dismiss');await press('confirm','no');
  for(const [op,kind] of [['merge','merge'],['split','split'],['shorten','compress']]){
-  await b('scene-'+op,'studio-link:'+kind).click();
-  assert.equal(await b('prompts','kind:'+kind).getAttribute('aria-pressed'),'true');
-  await b('prompts','prompt-view').click();await b('prompts','view:format').click();
-  assert.ok(await f('prompts','largeFormat').evaluate(x=>x.readOnly));await b('prompts','studio-cancel').click();
+  const origin='scene-'+op;
+  await b(origin,'launch:'+kind).click();
+  assert.equal(await b(origin,'kind:'+kind).getAttribute('aria-pressed'),'true');
+  await b(origin,'prompt-view').click();await b(origin,'view:format').click();
+  assert.ok(await f(origin,'largeFormat').evaluate(x=>x.readOnly));await b(origin,'studio-cancel').click();await press('manager','dismiss');
+  assert.ok(await b(origin,'launch:'+kind).evaluate(x=>x===document.activeElement));
  }
- await b('prompts','kind:summary').click();await b('advanced-ai','advanced:chat-settings').click();
+ await b('advanced-ai','launch:advanced-ai').click();await b('advanced-ai','advanced:chat-settings').click();
  await f('advanced-ai','googlePreview').check();assert.equal(await f('advanced-ai','translateCollected').isChecked(),false);
  await b('advanced-ai','advanced:advanced-ai').click();
+ await b('advanced-ai','prompt-order').click();await b('advanced-ai','order-move:1:-1').click();await b('advanced-ai','order-save').click();await b('advanced-ai','prompt-order').click();assert.match(await p('advanced-ai').locator('.mb-list-line').first().innerText(),/추가 컨텍스트/);await b('advanced-ai','order-cancel').click();
+ await press('advanced','dismiss');
  await p('injection').locator('.mb-recall-picker summary').first().click();await b('injection','recall:core:vector').click();
  assert.match(await p('injection').locator('.mb-recall-picker summary').first().innerText(),/벡터/);
  await p('injection').locator('[data-mbf="memoryPosition"]').selectOption('1');assert.equal(await p('injection').locator('[data-mbf="nexusPosition"]').inputValue(),'0');
- await b('advanced-ai','prompt-order').click();await b('advanced-ai','order-move:1:-1').click();await b('advanced-ai','order-save').click();await b('advanced-ai','prompt-order').click();assert.match(await p('advanced-ai').locator('.mb-list-line').first().innerText(),/추가 컨텍스트/);await b('advanced-ai','order-cancel').click();
  await f('auto','auto').check();assert.equal(await f('auto','tokens').inputValue(),'40000');await f('auto','unit').selectOption('messages');assert.equal(await f('auto','messages').inputValue(),'50');
  await b('auto','tab:side').click();await b('auto','run').click();await b('auto','save').click();assert.match(await p('auto').locator('.mb-info').last().innerText(),/저장/);
  await b('side-run','source:scene').click();await b('side-run','review').click();await b('side-run','save').click();
@@ -157,9 +164,11 @@ module.exports=async function checkMemory({page,visit,out}){
  assert.equal(await p('workshop').locator('[data-merge-choice]').count(),0);
  assert.equal(await p('workshop').locator('.mb-proposal').count(),1);
  assert.match(await p('workshop').innerText(),/011, 013/);assert.match(await p('workshop').innerText(),/Timeline: Day 3/);assert.match(await p('workshop').innerText(),/They apologized/);await b('workshop','apply').click();
+ await b('chat-settings','launch:chat-settings').click();
  await f('chat-settings','applyStloBudget').uncheck();assert.equal(await f('chat-settings','translateCollected').isChecked(),false);
  await b('chat-settings','companion-info:translateCollected').click();assert.match(await p('chat-settings').locator('[data-companion-help="translateCollected"]').innerText(),/추가 AI/);
  await f('chat-settings','translateCollected').check();assert.equal(await f('chat-settings','translateCollected').isChecked(),true);
+ await press('advanced','dismiss');
  await b('workshop','scene:split').click();await b('workshop','analyze').click();
  assert.equal(await p('workshop').locator('.mb-proposal').count(),2);
  await b('workshop','home').first().click();await b('workshop','open:inject').click();
@@ -170,7 +179,9 @@ module.exports=async function checkMemory({page,visit,out}){
  await f('individual','all').check();await b('individual','bulk:keyword').click();await b('individual','review-individual').click();
  assert.match(await p('individual').locator('.mb-info').last().innerText(),/키워드/);
  await b('stats','tab:usage').click();assert.match(await p('stats').locator('.mb-summary-strip').innerText(),/24,100/);
+ await b('debug','launch:debug').click();
  await b('debug','debug').click();assert.ok(await p('debug').locator('.mb-native-log').isVisible());
+ await press('advanced','dismiss');
  if(out){fs.mkdirSync(out,{recursive:true});await p('workshop').screenshot({path:out+'/memory-workshop.png'});await p('collect').screenshot({path:out+'/memory-collection.png'});}
  console.log('MEMORY PASS: 39 contextual panels x 2 languages; tutorial, range, review, translation, cancel, setup, auto, NPC, workshop, recall, statistics and debug.');
 };

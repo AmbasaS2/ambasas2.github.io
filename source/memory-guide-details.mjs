@@ -520,8 +520,8 @@ export const memoryGuideDetails={
         {
           "kind": "paragraph",
           "body": [
-            "정비소의 이번 작업에서 선택한 프롬프트는 기본값을 바꾸지 않습니다. 이 페이지의 체험은 축약 예시를 사용하며 새로고침하면 초기화됩니다.",
-            "This run leaves the Workshop default unchanged. This page uses shortened examples and resets on reload."
+            "정비소의 이번 작업에서 선택한 프롬프트는 기본값을 바꾸지 않습니다. 설명서에는 기본 프롬프트와 이 페이지에서 만든 사본만 표시합니다. 응답 구조와 전체 조합은 축약 예시입니다. 사본은 새로고침하면 초기화됩니다.",
+            "This run leaves the Workshop default unchanged. The guide lists built-ins and practice copies only. Sample schemas and full previews are abbreviated. Practice copies reset on reload."
           ]
         }
       ]
