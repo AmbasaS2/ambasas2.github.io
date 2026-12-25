@@ -186,7 +186,7 @@ function launch(host,start){
 function openEditor(root,dlg,body,start){
  const oneRun=!!root.querySelector('[data-mbf="runPreset"]'),chosen={...selected,...(oneRun?runPicks.get(root):{})};
  let kind=start,record,draft;
- const formats={summary:'{"events":[…],"edits":[]}',compress:'{"scene":"…"}',merge:'{"title":"…","content":"…","keywords":["…"]}',split:'{"parts":[…]}'};
+ const formats={summary:'{"events":[{"title":"…","complete":true,"reason":"…","segments":[[1,2]],"timeline":"Unknown","scene":"…","result":"…","keywords":["…"]},{"title":"…","complete":false,"reason":"…","segments":[[2,3]]}],"edits":[{"uid":7,"content":"…"},{"action":"create","kind":"lt","title":"…","content":"…","keywords":["…"]}]}',compress:'{"scene":"…"}',merge:'{"title":"…","content":"…","keywords":["…"]}',split:'{"parts":[…]}'};
  const field=(id,v,rows,label,locked)=>'<textarea rows="'+rows+'" data-mbf="'+id+'" aria-label="'+e(label)+'" spellcheck="false"'+(locked?' readonly':'')+'>'+e(v)+'</textarea>';
  const instructions=t('작성 지침','Instructions'),response=t('응답 형식','Response format');
  function read(k){
